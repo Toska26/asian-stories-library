@@ -1,0 +1,109 @@
+{
+  "codigo": "DR001623",
+  "bl": false,
+  "titulo": "Shiawase wa Tabete Nete Mate: Soushun no Youjou-hen",
+  "tituloOriginal": "しあわせは食べて寝て待て～早春の養生編～",
+  "alias": [
+    "Shiawase wa Tabete Nete Matte: Soushun no Youjou-hen",
+    "Happiness Comes from Eating, Sleeping and Waiting: Early Spring Wellness"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "ESP",
+  "estado": "finalizado",
+  "estreno": "2026-08-18",
+  "finalizacion": "2026-08-18",
+  "episodios": 1,
+  "duracion": 72,
+  "generos": [
+    "Drama",
+    "Slice of Life"
+  ],
+  "tags": [
+    "Especial",
+    "Vida cotidiana",
+    "Cocina medicinal",
+    "Bienestar",
+    "Historia adicional"
+  ],
+  "personas": [
+    {
+      "nombre": "Mugimaki Satoko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hajiro Tsukasa",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Miyama Suzu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Koma Natsuki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "To Keiichiro",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Aoba Otome",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000169",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001622"
+      ],
+      "titulo": "Shiawase wa Tabete Nete Mate",
+      "episodios": [],
+      "descripcion": "Especial ambientado entre los episodios 6 y 7 de la serie original, con una nueva historia de Satoko, Tsukasa y Suzu."
+    }
+  ],
+  "sinopsis": "Satoko ha dejado atrás la idea de mudarse al campo y se siente algo desanimada. Tsukasa la invita a dar un paseo temprano por la mañana, aunque ella duda por su estado de salud. Mientras Suzu y Koma conversan sobre el amor, Suzu invita a Satoko a su casa. Entre los vecinos, el trabajo y la cocina medicinal, Satoko vuelve a descubrir pequeñas alegrías en la vida cotidiana.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/l0zpPJ_4f.jpg"
+    ]
+  },
+  "activo": true
+}
