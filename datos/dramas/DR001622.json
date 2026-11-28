@@ -1,0 +1,151 @@
+{
+  "codigo": "DR001622",
+  "bl": false,
+  "titulo": "Shiawase wa Tabete Nete Mate",
+  "tituloOriginal": "しあわせは食べて寝て待て",
+  "alias": [
+    "Shiawase wa Tabete Nete Matte",
+    "Happiness Comes from Eating, Sleeping and Waiting",
+    "Eat, Sleep, then Wait for Happiness"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2025,
+  "tipo": "DR",
+  "origen": {
+    "tipo": "Manga",
+    "relacion": "Adaptación",
+    "titulo": "Shiawase wa Tabete Nete Mate",
+    "tituloOriginal": "しあわせは食べて寝て待て",
+    "autor": "Tori Mizunagi (水凪トリ)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 9,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2025-04-01",
+  "finalizacion": "2025-05-27",
+  "generos": [
+    "Drama",
+    "Slice of Life"
+  ],
+  "tags": [
+    "Vida cotidiana",
+    "Cocina medicinal",
+    "Bienestar",
+    "Vida en comunidad",
+    "Adaptación de manga"
+  ],
+  "personas": [
+    {
+      "nombre": "Mugimaki Satoko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hajiro Tsukasa",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Miyama Suzu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "To Keiichiro",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Aoba Otome",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Mashiko Hiroki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tomoezawa Chiharu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sorihashi Riku",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yatsugashira Hitoshi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Koma Natsuki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Mejiro Yumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Mugimaki Keiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000169",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Mugimaki Satoko, una mujer soltera de 38 años que trabaja cuatro días a la semana, ve cómo su vida cambia al descubrir que padece una enfermedad crónica. Tras dejar su empleo y buscar una vivienda más asequible, se muda a un antiguo complejo residencial. Allí conoce a Suzu, la anciana propietaria, y a Tsukasa, un inquilino que prepara platos inspirados en la cocina medicinal japonesa. A través de la comida, los vecinos y las pequeñas experiencias cotidianas, Satoko comienza a recuperar el equilibrio y a encontrar nuevas formas de felicidad.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/JBe4Lm_4f.jpg"
+    ]
+  },
+  "activo": true
+}
