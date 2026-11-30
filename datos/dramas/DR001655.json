@@ -1,0 +1,51 @@
+{
+  "codigo": "DR001655",
+  "titulo": "Kyotojin no Hisokana Tanoshimi Rouge — Keishō",
+  "tituloOriginal": "京都人の密かな愉しみ Rouge－継承－",
+  "alias": [
+    "Kyotojin no Hisokana Tanoshimi Rouge",
+    "The Secret Pleasures of Kyotoites: Rouge — Inheritance"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 9,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2026-01-04",
+  "finalizacion": "2026-03-22",
+  "generos": [
+    "Drama"
+  ],
+  "universo": "UN000035",
+  "relaciones": [
+    {
+      "tipo": "precuela",
+      "codigos": [
+        "DR001653"
+      ],
+      "titulo": "Kyotojin no Hisokana Tanoshimi",
+      "descripcion": "Continúa la historia de Sanyako iniciada en la producción original."
+    },
+    {
+      "tipo": "crossover",
+      "codigos": [
+        "DR001654"
+      ],
+      "titulo": "Kyotojin no Hisokana Tanoshimi Blue — Shugyō-chū",
+      "descripcion": "Cruce de personajes y tramas con la serie Blue, cuyos personajes reaparecen durante esta producción."
+    }
+  ],
+  "sinopsis": "Tercera etapa de la saga, que retoma la historia de Sanyako y la familia vinculada a la tradicional confitería de Kioto. La joven Rak, criada en Francia, se enfrenta a la posibilidad de asumir el legado familiar, mientras las decisiones de tres generaciones de mujeres, los vínculos personales y el futuro del negocio se entrelazan. La serie también recupera personajes de Blue y reúne ambas líneas narrativas.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/l0mKj4_4f.jpg"
+    ]
+  },
+  "activo": true
+}
