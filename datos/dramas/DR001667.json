@@ -45,6 +45,22 @@
         "Actor"
       ],
       "principal": true
+    },
+    {
+      "nombre": "Hachigorō",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Oshizu",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
     }
   ],
   "entidades": [
