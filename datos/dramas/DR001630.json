@@ -1,0 +1,43 @@
+{
+  "codigo": "DR001630",
+  "bl": false,
+  "titulo": "Ōoka Echizen 7",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen 7"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2024,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 7
+  },
+  "serie": "SR001624",
+  "temporadas": 9,
+  "temporada": 7,
+  "episodios": 8,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2024-06-23",
+  "finalizacion": "2024-08-11",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "Durante el gobierno del shōgun Tokugawa Yoshimune, el magistrado Ōoka Tadasuke vela por la justicia y el bienestar de los habitantes de Edo. Con sus colaboradores, investiga delitos, resuelve disputas y atiende los problemas de la ciudad, combinando la aplicación de la ley con la compasión.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/kAdB2O_4f.jpg"
+    ]
+  },
+  "activo": true
+}
