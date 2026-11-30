@@ -1,0 +1,50 @@
+{
+  "codigo": "DR001634",
+  "bl": false,
+  "titulo": "Ōoka Echizen Special: Oyako o Tsunagu Meisabaki",
+  "tituloOriginal": "大岡越前スペシャル 親子をつなぐ名裁き",
+  "alias": [],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2019,
+  "tipo": "ESP",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 22
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 89,
+  "estado": "finalizado",
+  "estreno": "2019-01-04",
+  "finalizacion": "2019-01-04",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura",
+    "Especial"
+  ],
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001627"
+      ],
+      "titulo": "Ōoka Echizen",
+      "episodios": [],
+      "descripcion": "Especial vinculado a la serie moderna y asociado a la temporada indicada."
+    }
+  ],
+  "sinopsis": "Mientras Tadasuke cumple una misión oficial fuera de Edo, su hijo es secuestrado. El magistrado debe afrontar la amenaza contra su familia sin renunciar a su deber.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true
+}
