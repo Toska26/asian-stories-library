@@ -1,0 +1,75 @@
+{
+  "codigo": "DR001664",
+  "titulo": "Zeni-gata Heiji (1966)",
+  "tituloOriginal": "銭形平次",
+  "alias": [
+    "Zenigata Heiji",
+    "Zeni-gata Heiji — Hashizō Ōkawa"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 1966,
+  "tipo": "DR",
+  "universo": "UN000037",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Zeni-gata Heiji Torimono Hikae",
+    "tituloOriginal": "銭形平次捕物控",
+    "autor": "Kōdō Nomura (野村胡堂)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 888,
+  "duracion": 54,
+  "estado": "finalizado",
+  "generos": [
+    "Drama",
+    "Histórico",
+    "Misterio"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Detective",
+    "Investigación criminal",
+    "Adaptación literaria"
+  ],
+  "personas": [
+    {
+      "nombre": "Zenigata Heiji",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000178",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "El célebre oficial auxiliar de Edo, Heiji, resuelve los casos más difíciles con su ingenio, su sentido de la justicia y su inconfundible lanzamiento de monedas. Hashizō Ōkawa protagoniza esta longeva adaptación de las novelas de Kōdō Nomura, emitida durante dieciocho años y formada por 888 episodios.",
+  "activo": true,
+  "estreno": "1966-05-04",
+  "finalizacion": "1984-04-04",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/xx3Zz_4f.jpg",
+      "https://www.themoviedb.org/t/p/w1280/bO2Z7kblezJWPlrAbDZ6Q3ppVQ.jpg"
+    ]
+  }
+}
