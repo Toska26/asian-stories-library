@@ -1,0 +1,41 @@
+{
+  "codigo": "DR001641",
+  "bl": false,
+  "titulo": "Ōoka Echizen — Parte 5",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen Part 5"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 1978,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 5
+  },
+  "serie": "SR001637",
+  "temporadas": 15,
+  "temporada": 5,
+  "episodios": 26,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "1978-02-06",
+  "finalizacion": "1978-07-31",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "En el Japón del periodo Edo, el magistrado Ōoka Tadasuke ejerce como juez de Edo bajo el shōgun Tokugawa Yoshimune. A través de investigaciones y juicios, resuelve delitos y conflictos sociales procurando equilibrar la ley con la humanidad.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true
+}
