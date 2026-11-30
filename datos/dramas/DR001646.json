@@ -1,0 +1,41 @@
+{
+  "codigo": "DR001646",
+  "bl": false,
+  "titulo": "Ōoka Echizen — Parte 10",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen Part 10"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 1988,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 10
+  },
+  "serie": "SR001637",
+  "temporadas": 15,
+  "temporada": 10,
+  "episodios": 27,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "1988-02-29",
+  "finalizacion": "1988-09-05",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "En el Japón del periodo Edo, el magistrado Ōoka Tadasuke ejerce como juez de Edo bajo el shōgun Tokugawa Yoshimune. A través de investigaciones y juicios, resuelve delitos y conflictos sociales procurando equilibrar la ley con la humanidad.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true
+}
