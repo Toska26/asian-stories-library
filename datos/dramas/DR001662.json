@@ -1,0 +1,61 @@
+{
+  "codigo": "DR001662",
+  "titulo": "Zeni-gata Heiji Torimono Hikae (1958)",
+  "tituloOriginal": "銭形平次捕物控",
+  "alias": [
+    "Zenigata Heiji Torimono Hikae",
+    "Zeni-gata Heiji — Tomisaburō Wakayama"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 1958,
+  "tipo": "DR",
+  "universo": "UN000037",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Zeni-gata Heiji Torimono Hikae",
+    "tituloOriginal": "銭形平次捕物控",
+    "autor": "Kōdō Nomura (野村胡堂)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 103,
+  "duracion": 30,
+  "estado": "finalizado",
+  "generos": [
+    "Drama",
+    "Histórico",
+    "Misterio"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Detective",
+    "Investigación criminal",
+    "Adaptación literaria"
+  ],
+  "personas": [
+    {
+      "nombre": "Zenigata Heiji",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "En Edo, el astuto oficial auxiliar Heiji resuelve robos, asesinatos y otros delitos gracias a su capacidad de observación, su ingenio y su célebre técnica de lanzar monedas. Tomisaburō Wakayama protagoniza esta primera adaptación televisiva de las historias de misterio histórico creadas por Kōdō Nomura.",
+  "activo": true
+}
