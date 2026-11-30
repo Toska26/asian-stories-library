@@ -1,0 +1,52 @@
+{
+  "codigo": "DR001628",
+  "bl": false,
+  "titulo": "Ōoka Echizen 5",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen 5"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2020,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 5
+  },
+  "serie": "SR001624",
+  "temporadas": 9,
+  "temporada": 5,
+  "episodios": 7,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2020-01-10",
+  "finalizacion": "2020-02-21",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "Durante el gobierno del shōgun Tokugawa Yoshimune, el magistrado Ōoka Tadasuke vela por la justicia y el bienestar de los habitantes de Edo. Con sus colaboradores, investiga delitos, resuelve disputas y atiende los problemas de la ciudad, combinando la aplicación de la ley con la compasión.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true,
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001635"
+      ],
+      "titulo": "Especial de 2019",
+      "episodios": [],
+      "descripcion": "Especial asociado a esta temporada."
+    }
+  ]
+}
