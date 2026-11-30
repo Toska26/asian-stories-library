@@ -46,6 +46,46 @@
         "Actor"
       ],
       "principal": true
+    },
+    {
+      "nombre": "Hachigorō",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Oshizu",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Manashichi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sasano Shinzaburō",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tsubame",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
     }
   ],
   "entidades": [
