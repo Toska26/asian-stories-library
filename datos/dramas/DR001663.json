@@ -1,0 +1,63 @@
+{
+  "codigo": "DR001663",
+  "titulo": "Zeni-gata Heiji Torimono Hikae (1962)",
+  "tituloOriginal": "銭形平次捕物控",
+  "alias": [
+    "Zenigata Heiji Torimono Hikae",
+    "Zeni-gata Heiji — Shōji Yasui"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 1962,
+  "tipo": "DR",
+  "universo": "UN000037",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Zeni-gata Heiji Torimono Hikae",
+    "tituloOriginal": "銭形平次捕物控",
+    "autor": "Kōdō Nomura (野村胡堂)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 48,
+  "duracion": 30,
+  "estado": "finalizado",
+  "generos": [
+    "Drama",
+    "Histórico",
+    "Misterio"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Detective",
+    "Investigación criminal",
+    "Adaptación literaria"
+  ],
+  "personas": [
+    {
+      "nombre": "Zenigata Heiji",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "En el Edo del periodo Tokugawa, el oficial auxiliar Heiji investiga delitos y protege a la gente común con inteligencia, sentido de la justicia y su habilidad para lanzar monedas. Shōji Yasui interpreta al protagonista en esta nueva adaptación televisiva de las novelas de Kōdō Nomura.",
+  "activo": true,
+  "estreno": "1962-04-07",
+  "finalizacion": "1963-06-29"
+}
