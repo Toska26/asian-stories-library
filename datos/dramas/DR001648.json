@@ -1,0 +1,41 @@
+{
+  "codigo": "DR001648",
+  "bl": false,
+  "titulo": "Ōoka Echizen — Parte 12",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen Part 12"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 1991,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 12
+  },
+  "serie": "SR001637",
+  "temporadas": 15,
+  "temporada": 12,
+  "episodios": 24,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "1991-10-14",
+  "finalizacion": "1992-03-30",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "En el Japón del periodo Edo, el magistrado Ōoka Tadasuke ejerce como juez de Edo bajo el shōgun Tokugawa Yoshimune. A través de investigaciones y juicios, resuelve delitos y conflictos sociales procurando equilibrar la ley con la humanidad.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true
+}
