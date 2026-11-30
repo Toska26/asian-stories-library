@@ -1,0 +1,79 @@
+{
+  "codigo": "DR001665",
+  "titulo": "Zeni-gata Heiji (1987)",
+  "tituloOriginal": "銭形平次",
+  "alias": [
+    "Zenigata Heiji",
+    "Zeni-gata Heiji — Morio Kazama"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 1987,
+  "tipo": "DR",
+  "universo": "UN000037",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Zeni-gata Heiji Torimono Hikae",
+    "tituloOriginal": "銭形平次捕物控",
+    "autor": "Kōdō Nomura (野村胡堂)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 37,
+  "duracion": 54,
+  "estado": "finalizado",
+  "generos": [
+    "Drama",
+    "Histórico",
+    "Misterio"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Detective",
+    "Investigación criminal",
+    "Adaptación literaria"
+  ],
+  "personas": [
+    {
+      "nombre": "Zenigata Heiji",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000176",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "En el Edo del siglo XIX, el detective Heiji se enfrenta a delitos y conflictos que amenazan a los habitantes de la ciudad. Con su aguda capacidad deductiva, su destreza con el jitte y su característico lanzamiento de monedas, desentraña cada caso mientras vela por la gente corriente. Morio Kazama encabeza esta reinterpretación televisiva del personaje.",
+  "activo": true,
+  "estreno": "1987-01-06",
+  "finalizacion": "1987-12-22",
+  "especiales": [
+    {
+      "titulo": "Especiales televisivos",
+      "episodios": 3
+    }
+  ],
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/23EA2f.jpg"
+    ]
+  }
+}
