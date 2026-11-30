@@ -210,5 +210,12 @@
         "pais": "TH",
         "descripcion": "Universo limitado a las adaptaciones GL de novelas de Snow Leopard producidas por GMMTV que comparten escenarios y personajes recurrentes. Incluye Whale Store xoxo, Enemies with Benefits, Bake Love Feeling y el especial Married to My Enemy; no representa el conjunto de producciones GL de GMMTV.",
         "activo": true
+    },
+    {
+        "codigo": "UN000035",
+        "nombre": "Kyotojin no Hisokana Tanoshimi",
+        "pais": "JP",
+        "descripcion": "Universo narrativo de las producciones de NHK Kyotojin no Hisokana Tanoshimi. Reúne la serie original (2015–2017), el spin-off Blue — Shugyō-chū (2017–2022) y la continuación Rouge — Keishō (2026), que comparten el entorno de Kioto y personajes cuyas historias se cruzan entre las distintas etapas.",
+        "activo": true
     }
 ]
