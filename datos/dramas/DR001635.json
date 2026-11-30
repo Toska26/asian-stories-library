@@ -1,0 +1,53 @@
+{
+  "codigo": "DR001635",
+  "bl": false,
+  "titulo": "Ōoka Echizen Special: Hatsuharu ni Chiru Kagebōshi",
+  "tituloOriginal": "大岡越前スペシャル 初春に散る影法師",
+  "alias": [],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2021,
+  "tipo": "ESP",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 24
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 89,
+  "estado": "finalizado",
+  "estreno": "2021-01-01",
+  "finalizacion": "2021-01-01",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura",
+    "Especial"
+  ],
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001628"
+      ],
+      "titulo": "Ōoka Echizen",
+      "episodios": [],
+      "descripcion": "Especial vinculado a la serie moderna y asociado a la temporada indicada."
+    }
+  ],
+  "sinopsis": "Una serie de asesinatos sacude Edo y un testigo señala a Tadasuke como responsable. La investigación conduce hasta Tsukishima Sanai, un rōnin idéntico al magistrado y ligado a una antigua venganza.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/7iTGdSDaoT1xFUbWpUbsl2XMPTv.jpg",
+      "https://i.mydramalist.com/RgDxo_4f.jpg"
+    ]
+  },
+  "activo": true
+}
