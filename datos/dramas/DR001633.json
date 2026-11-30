@@ -1,0 +1,52 @@
+{
+  "codigo": "DR001633",
+  "bl": false,
+  "titulo": "Ōoka Echizen Special: Shirasu ni Saita Shinjitsu",
+  "tituloOriginal": "大岡越前スペシャル 白洲に咲いた真実",
+  "alias": [],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2017,
+  "tipo": "ESP",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 20
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 73,
+  "estado": "finalizado",
+  "estreno": "2017-01-03",
+  "finalizacion": "2017-01-03",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura",
+    "Especial"
+  ],
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001626"
+      ],
+      "titulo": "Ōoka Echizen",
+      "episodios": [],
+      "descripcion": "Especial vinculado a la serie moderna y asociado a la temporada indicada."
+    }
+  ],
+  "sinopsis": "Un anciano samurái confiesa falsamente un asesinato. Tadasuke comprende que la confesión oculta otra verdad e investiga qué ocurrió. El especial reúne a Tōru Higashiyama y Gō Katō, protagonista de la serie clásica.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/3wlJdf.jpg"
+    ]
+  },
+  "activo": true
+}
