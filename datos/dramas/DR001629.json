@@ -1,0 +1,54 @@
+{
+  "codigo": "DR001629",
+  "bl": false,
+  "titulo": "Ōoka Echizen 6",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen 6"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2022,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 6
+  },
+  "serie": "SR001624",
+  "temporadas": 9,
+  "temporada": 6,
+  "episodios": 8,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2022-05-13",
+  "finalizacion": "2022-07-01",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "Durante el gobierno del shōgun Tokugawa Yoshimune, el magistrado Ōoka Tadasuke vela por la justicia y el bienestar de los habitantes de Edo. Con sus colaboradores, investiga delitos, resuelve disputas y atiende los problemas de la ciudad, combinando la aplicación de la ley con la compasión.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/4Pjrw_4f.jpg"
+    ]
+  },
+  "activo": true,
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001636"
+      ],
+      "titulo": "Especial de 2020",
+      "episodios": [],
+      "descripcion": "Especial asociado a esta temporada."
+    }
+  ]
+}
