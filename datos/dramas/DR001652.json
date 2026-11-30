@@ -1,0 +1,54 @@
+{
+  "codigo": "DR001652",
+  "bl": false,
+  "titulo": "Ōoka Echizen: 2-Hour Special",
+  "tituloOriginal": "大岡越前 2時間スペシャル",
+  "alias": [
+    "Ooka Echizen 2-Hour Special"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2006,
+  "tipo": "ESP",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 16
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 119,
+  "estado": "finalizado",
+  "estreno": "2006-03-20",
+  "finalizacion": "2006-03-20",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura",
+    "Especial"
+  ],
+  "sinopsis": "Especial televisivo protagonizado por Gō Katō que recupera al magistrado Ōoka Tadasuke y su labor de investigación y justicia en Edo. Supone el regreso de la serie clásica tras la conclusión de su decimoquinta parte.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/jMatIIiWYFcLSpzbznMQsAjN8fH.jpg"
+    ]
+  },
+  "activo": true,
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001651"
+      ],
+      "titulo": "Ōoka Echizen — Parte 15",
+      "episodios": [],
+      "descripcion": "Especial conmemorativo posterior a la última parte de la serie clásica."
+    }
+  ]
+}
