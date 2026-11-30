@@ -1545,17 +1545,14 @@
   },
   {
     "codigo": "EN000173",
-    "nombre": "Daiei Film",
+    "nombre": "大英映画",
     "pais": "JP",
     "tipos": [
       "Productora"
     ],
     "activo": true,
     "alias": [
-      "大映",
-      "大映映画",
-      "Daiei Eiga",
-      "Daiei Motion Picture Company"
+      "Daiei Eiga"
     ]
   },
   {
