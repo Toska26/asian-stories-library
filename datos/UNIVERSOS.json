@@ -224,5 +224,12 @@
     "pais": "JP",
     "descripcion": "Universo de adaptaciones audiovisuales de las novelas de Seishi Yokomizo protagonizadas por el detective Kindaichi Kōsuke. Reúne versiones de distintas historias y adaptaciones independientes; compartir universo no implica continuidad narrativa entre ellas.",
     "activo": true
+  },
+  {
+    "codigo": "UN000037",
+    "nombre": "Zeni-gata Heiji (銭形平次)",
+    "pais": "JP",
+    "descripcion": "Universo de adaptaciones audiovisuales del personaje Heiji, protagonista de las novelas de misterio históricas Zeni-gata Heiji Torimono Hikae, de Kōdō Nomura. Reúne las distintas versiones televisivas y cinematográficas del personaje, aunque tengan repartos, equipos creativos y continuidades independientes; su pertenencia al universo no implica continuidad narrativa entre ellas.",
+    "activo": true
   }
 ]
