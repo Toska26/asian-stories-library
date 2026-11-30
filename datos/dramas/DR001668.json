@@ -1,0 +1,81 @@
+{
+  "codigo": "DR001668",
+  "titulo": "Zeni-gata Heiji (2026)",
+  "tituloOriginal": "銭形平次",
+  "alias": [
+    "Zenigata Heiji",
+    "Special Jidaigeki: Zeni-gata Heiji",
+    "Zeni-gata Heiji — Kazuya Kamenashi"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "ESP",
+  "universo": "UN000037",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Zeni-gata Heiji Torimono Hikae",
+    "tituloOriginal": "銭形平次捕物控",
+    "autor": "Kōdō Nomura (野村胡堂)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 89,
+  "estado": "finalizado",
+  "generos": [
+    "Drama",
+    "Histórico",
+    "Misterio"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Detective",
+    "Investigación criminal",
+    "Adaptación literaria"
+  ],
+  "personas": [
+    {
+      "nombre": "Zenigata Heiji",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000169",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000178",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "En el Edo de la era Bunka-Bunsei, Heiji todavía es un joven oficial auxiliar cuyo nombre no se ha hecho famoso. Un gran caso, rodeado de asesinatos, intrigas y una compañía itinerante de artistas, pondrá a prueba su capacidad de observación y su extraordinario talento para resolver crímenes. Esta versión reinventa el origen del célebre detective para la era Reiwa, con Kazuya Kamenashi en el papel protagonista.",
+  "activo": true,
+  "estreno": "2026-03-23",
+  "finalizacion": "2026-08-21",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/yWKmmn_4f.jpg"
+    ]
+  }
+}
