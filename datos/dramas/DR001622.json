@@ -147,5 +147,16 @@
       "https://i.mydramalist.com/JBe4Lm_4f.jpg"
     ]
   },
-  "activo": true
+  "activo": true,
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001623"
+      ],
+      "titulo": "Shiawase wa Tabete Nete Mate: Soushun no Youjou-hen",
+      "episodios": [],
+      "descripcion": "Especial de 2026 ambientado entre los episodios 6 y 7 de esta serie."
+    }
+  ]
 }
