@@ -1,0 +1,75 @@
+{
+  "codigo": "DR001666",
+  "titulo": "Zeni-gata Heiji (1991)",
+  "tituloOriginal": "銭形平次",
+  "alias": [
+    "Zenigata Heiji",
+    "Zeni-gata Heiji — Kinya Kitaōji"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 1991,
+  "tipo": "DR",
+  "universo": "UN000037",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Zeni-gata Heiji Torimono Hikae",
+    "tituloOriginal": "銭形平次捕物控",
+    "autor": "Kōdō Nomura (野村胡堂)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 88,
+  "duracion": 54,
+  "estado": "finalizado",
+  "generos": [
+    "Drama",
+    "Histórico",
+    "Misterio"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Detective",
+    "Investigación criminal",
+    "Adaptación literaria"
+  ],
+  "personas": [
+    {
+      "nombre": "Zenigata Heiji",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000178",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Heiji, un respetado oficial auxiliar de Edo, investiga crímenes junto a su equipo y protege a los habitantes de la ciudad. Kinya Kitaōji interpreta al personaje en una producción compuesta por siete series televisivas emitidas entre 1991 y 1998, con 88 episodios y casos autoconclusivos ambientados en el periodo Edo.",
+  "activo": true,
+  "estreno": "1991-05-29",
+  "finalizacion": "1998-02-25",
+  "especiales": [
+    {
+      "titulo": "Especial televisivo previo a la serie (1990-07-11)",
+      "episodios": 1
+    }
+  ]
+}
