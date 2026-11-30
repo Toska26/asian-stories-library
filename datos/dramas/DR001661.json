@@ -1,0 +1,121 @@
+{
+  "codigo": "DR001661",
+  "titulo": "Akuma no Temariuta",
+  "tituloOriginal": "悪魔の手毬唄",
+  "alias": [
+    "Akuma no Temariuta",
+    "The Devil's Ballad"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "ESP",
+  "universo": "UN000036",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Akuma no Temariuta",
+    "tituloOriginal": "悪魔の手毬唄",
+    "autor": "Seishi Yokomizo (横溝正史)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 2,
+  "duracion": "89 min",
+  "estado": "finalizado",
+  "estreno": "2026-03-14",
+  "finalizacion": "2026-03-21",
+  "generos": [
+    "Misterio",
+    "Drama"
+  ],
+  "tags": [
+    "Kindaichi Kōsuke",
+    "Detective",
+    "Adaptación literaria",
+    "Investigación criminal"
+  ],
+  "personas": [
+    {
+      "nombre": "Kindaichi Kōsuke",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000169",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000175",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "adaptacion",
+      "codigos": [
+        "DR001656"
+      ],
+      "titulo": "Yokomizo Seishi Series I: Akuma no Temariuta (1977)",
+      "descripcion": "Otra adaptación televisiva independiente de la novela homónima de Seishi Yokomizo; ambas versiones comparten la obra de origen, pero no una continuidad narrativa."
+    },
+    {
+      "tipo": "adaptacion",
+      "codigos": [
+        "DR001657"
+      ],
+      "titulo": "Akuma no Temariuta (1990)",
+      "descripcion": "Otra adaptación televisiva independiente de la novela homónima de Seishi Yokomizo; ambas versiones comparten la obra de origen, pero no una continuidad narrativa."
+    },
+    {
+      "tipo": "adaptacion",
+      "codigos": [
+        "DR001658"
+      ],
+      "titulo": "Akuma no Temariuta (1993)",
+      "descripcion": "Otra adaptación televisiva independiente de la novela homónima de Seishi Yokomizo; ambas versiones comparten la obra de origen, pero no una continuidad narrativa."
+    },
+    {
+      "tipo": "adaptacion",
+      "codigos": [
+        "DR001659"
+      ],
+      "titulo": "Akuma no Temariuta (2009)",
+      "descripcion": "Otra adaptación televisiva independiente de la novela homónima de Seishi Yokomizo; ambas versiones comparten la obra de origen, pero no una continuidad narrativa."
+    },
+    {
+      "tipo": "adaptacion",
+      "codigos": [
+        "DR001660"
+      ],
+      "titulo": "Akuma no Temariuta: Kindaichi Kōsuke, Futatabi (2019)",
+      "descripcion": "Otra adaptación televisiva independiente de la novela homónima de Seishi Yokomizo; ambas versiones comparten la obra de origen, pero no una continuidad narrativa."
+    }
+  ],
+  "sinopsis": "El detective Kindaichi Kōsuke llega a la remota aldea de Onikōbe, donde una antigua canción infantil de temariuta parece anunciar una serie de asesinatos. Mientras las jóvenes del pueblo se convierten en víctimas de crímenes que reproducen los versos de la canción, Kindaichi investiga los secretos familiares, los rencores y un antiguo asesinato que siguen marcando a la comunidad.",
+  "activo": true,
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/bv3AWE_4f.jpg"
+    ]
+  }
+}
