@@ -580,5 +580,15 @@
     "tipo": "Franquicia",
     "descripcion": "Franquicia japonesa basada en el manga Haguregumo (浮浪雲), de George Akiyama. Reúne las adaptaciones televisivas de 1978, 1990 y 2026, así como la película de animación de 1982. Las versiones de 1978, 1982 y 1990 son adaptaciones independientes de la misma obra; las temporadas de 2026 y 2027 forman una única serie televisiva.",
     "activo": true
+  },
+  {
+    "codigo": "FR000063",
+    "nombre": "Ōoka Echizen",
+    "pais": [
+      "JP"
+    ],
+    "tipo": "Franquicia",
+    "descripcion": "Franquicia japonesa centrada en las adaptaciones televisivas de la figura histórica del magistrado Ōoka Tadasuke. Reúne la serie clásica de TBS (1970–1999) y su especial de 2006, además de la serie moderna de NHK iniciada en 2013 y sus especiales.",
+    "activo": true
   }
 ]
