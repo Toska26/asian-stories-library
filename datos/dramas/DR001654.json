@@ -1,0 +1,52 @@
+{
+  "codigo": "DR001654",
+  "titulo": "Kyotojin no Hisokana Tanoshimi Blue — Shugyō-chū",
+  "tituloOriginal": "京都人の密かな愉しみ Blue 修業中",
+  "alias": [
+    "Kyotojin no Hisokana Tanoshimi Blue",
+    "The Secret Pleasures of Kyotoites: Blue — Apprenticeship"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2017,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 5,
+  "duracion": 111,
+  "estado": "finalizado",
+  "estreno": "2017-09-30",
+  "finalizacion": "2022-05-28",
+  "generos": [
+    "Drama",
+    "Documental"
+  ],
+  "universo": "UN000035",
+  "relaciones": [
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001653"
+      ],
+      "titulo": "Kyotojin no Hisokana Tanoshimi",
+      "descripcion": "Spin-off ambientado en el mismo mundo, centrado en cinco jóvenes que se forman en oficios y tradiciones de Kioto."
+    },
+    {
+      "tipo": "crossover",
+      "codigos": [
+        "DR001655"
+      ],
+      "titulo": "Kyotojin no Hisokana Tanoshimi Rouge — Keishō",
+      "descripcion": "Comparte universo y recupera personajes de Blue en la etapa de Rouge."
+    }
+  ],
+  "sinopsis": "Spin-off de la serie original que sigue a cinco jóvenes amigos de Kioto mientras se forman en oficios tradicionales y buscan su propio camino. Entre la jardinería, la cerámica, la cocina y la elaboración de pan, sus experiencias de aprendizaje, sus conflictos con maestros y familiares y sus vínculos personales avanzan al ritmo de las estaciones y las celebraciones de la ciudad.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/73ReWy_4f.jpg"
+    ]
+  },
+  "activo": true
+}
