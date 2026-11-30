@@ -456,7 +456,8 @@
     "nombre": "TV Asahi",
     "pais": "JP",
     "tipos": [
-      "Productora"
+      "Productora",
+      "Emisora"
     ],
     "activo": true
   },
@@ -1508,7 +1509,10 @@
     "alias": [
       "TBS",
       "TBSテレビ",
-      "Tokyo Broadcasting System Television"
+      "Tokyo Broadcasting System Television",
+      "KRT",
+      "Radio Tokyo Television",
+      "ラジオ東京テレビ"
     ],
     "pais": "JP",
     "tipos": [
@@ -1572,6 +1576,46 @@
     "nombre": "The Rock",
     "alias": [
       "ザロック"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000176",
+    "nombre": "Union Eiga",
+    "alias": [
+      "ユニオン映画"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000177",
+    "nombre": "Nippon TV",
+    "alias": [
+      "日本テレビ放送網",
+      "Nippon Television Network Corporation",
+      "NTV"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Emisora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000178",
+    "nombre": "Toei",
+    "alias": [
+      "東映",
+      "東映株式会社",
+      "Tōei Company"
     ],
     "pais": "JP",
     "tipos": [
