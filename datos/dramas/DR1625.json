@@ -1,0 +1,41 @@
+{
+  "codigo": "DR1625",
+  "bl": false,
+  "titulo": "Ōoka Echizen 2",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen 2"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2014,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 2
+  },
+  "serie": "SR001624",
+  "temporadas": 9,
+  "temporada": 2,
+  "episodios": 10,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2014-10-03",
+  "finalizacion": "2014-12-05",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "Durante el gobierno del shōgun Tokugawa Yoshimune, el magistrado Ōoka Tadasuke vela por la justicia y el bienestar de los habitantes de Edo. Con sus colaboradores, investiga delitos, resuelve disputas y atiende los problemas de la ciudad, combinando la aplicación de la ley con la compasión.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true
+}
