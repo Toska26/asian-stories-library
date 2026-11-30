@@ -1,0 +1,50 @@
+{
+  "codigo": "DR001636",
+  "bl": false,
+  "titulo": "Ōoka Echizen Special: Ōharan! Shukumei no Shirasu",
+  "tituloOriginal": "大岡越前スペシャル 大波乱！宿命の白洲",
+  "alias": [],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2023,
+  "tipo": "ESP",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 26
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 89,
+  "estado": "finalizado",
+  "estreno": "2023-12-29",
+  "finalizacion": "2023-12-29",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura",
+    "Especial"
+  ],
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001629"
+      ],
+      "titulo": "Ōoka Echizen",
+      "episodios": [],
+      "descripcion": "Especial vinculado a la serie moderna y asociado a la temporada indicada."
+    }
+  ],
+  "sinopsis": "Un asesinato y la identidad disputada de un criado llevan a Tadasuke a investigar un caso relacionado con las consecuencias del incidente de Akō.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true
+}
