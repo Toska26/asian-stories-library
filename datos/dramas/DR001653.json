@@ -1,0 +1,51 @@
+{
+  "codigo": "DR001653",
+  "titulo": "Kyotojin no Hisokana Tanoshimi",
+  "tituloOriginal": "京都人の密かな愉しみ",
+  "alias": [
+    "The Secret Pleasures of Kyotoites"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2015,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 5,
+  "duracion": 118,
+  "estado": "finalizado",
+  "estreno": "2015-01-03",
+  "finalizacion": "2017-05-13",
+  "generos": [
+    "Drama",
+    "Documental"
+  ],
+  "universo": "UN000035",
+  "relaciones": [
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001654"
+      ],
+      "titulo": "Kyotojin no Hisokana Tanoshimi Blue — Shugyō-chū",
+      "descripcion": "Producción derivada centrada en una nueva generación de jóvenes artesanos y profesionales de Kioto."
+    },
+    {
+      "tipo": "secuela",
+      "codigos": [
+        "DR001655"
+      ],
+      "titulo": "Kyotojin no Hisokana Tanoshimi Rouge — Keishō",
+      "descripcion": "Continuación de la línea narrativa de Sanyako y de la familia Sawafuji."
+    }
+  ],
+  "sinopsis": "Serie híbrida de drama y documental que explora la vida, las costumbres y los códigos culturales de Kioto a través de la historia de Sanyako, la joven heredera de una tradicional confitería wagashi, y de las personas que la rodean. A lo largo de cinco entregas especiales, las historias familiares y sentimentales se entrelazan con las estaciones, la gastronomía y las tradiciones de la antigua capital japonesa.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/81ld7Q_4f.jpg"
+    ]
+  },
+  "activo": true
+}
