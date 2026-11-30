@@ -1,0 +1,41 @@
+{
+  "codigo": "DR1624",
+  "bl": false,
+  "titulo": "Ōoka Echizen",
+  "tituloOriginal": "大岡越前",
+  "alias": [
+    "Ooka Echizen"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2013,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000063",
+    "orden": 1
+  },
+  "serie": "SR001624",
+  "temporadas": 9,
+  "temporada": 1,
+  "episodios": 9,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2013-03-30",
+  "finalizacion": "2014-01-24",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "tags": [
+    "Periodo Edo",
+    "Justicia",
+    "Magistratura"
+  ],
+  "sinopsis": "Durante el gobierno del shōgun Tokugawa Yoshimune, el magistrado Ōoka Tadasuke vela por la justicia y el bienestar de los habitantes de Edo. Con sus colaboradores, investiga delitos, resuelve disputas y atiende los problemas de la ciudad, combinando la aplicación de la ley con la compasión.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true
+}
