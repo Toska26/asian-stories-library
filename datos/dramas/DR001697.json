@@ -1,7 +1,7 @@
 {
   "codigo": "DR001697",
   "bl": false,
-  "titulo": "Toki Sudeni Osushi!?",
+  "titulo": "Is It Too Late for Sushi?",
   "tituloOriginal": "時すでにおスシ!?",
   "pais": [
     "JP"
@@ -12,99 +12,13 @@
   "temporadas": 1,
   "temporada": 1,
   "episodios": 10,
-  "duracion": 57,
+  "duracion": 60,
   "estado": "finalizado",
   "estreno": "2026-04-07",
   "finalizacion": "2026-06-09",
   "generos": [
-    "Drama",
-    "Comedia"
-  ],
-  "personas": [
-    {
-      "nombre": "Machiyama Minato",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Oedo Kaiya",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Kakinoki Kurumi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Machiyama Nagisa",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Mori Aoto",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Sakita Aika",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Numata Dai",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Machiyama Wataru",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Komiyama Ranko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Yokota Munemitsu",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Isoda Izumi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Tateishi Funeo",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    }
+    "Comedia",
+    "Drama"
   ],
   "entidades": [
     {
@@ -115,12 +29,15 @@
       ]
     }
   ],
-  "sinopsis": "Cuando su hijo se independiza, Minato Machiyama, de cincuenta años, se encuentra ante una nueva etapa de su vida y no sabe qué hacer con el tiempo que antes dedicaba a cuidar de él. Animada por una amiga, se matricula en una academia de sushi donde conoce al estricto instructor Kaiya Oedo y a otros alumnos. Allí comienza un nuevo desafío personal y descubre posibilidades que creía haber dejado atrás.",
+  "sinopsis": "Minato Machiyama ha dedicado su vida a su hijo desde que enviudó. Cuando él se independiza, a los cincuenta años, Minato recupera por primera vez tiempo para sí misma y decide afrontar un nuevo reto: estudiar en una academia de sushi para convertirse en profesional. Allí descubre que un cliente habitual del supermercado donde trabaja es en realidad Umiya Oedo, un instructor estricto que evita implicarse demasiado con los demás. Entre compañeros de distintas generaciones, Minato comienza una nueva etapa.",
   "multimedia": {
     "portada": [
       "https://www.themoviedb.org/t/p/w1280/oKZYZoJqeemSntNmCVoQm1Ersav.jpg"
     ]
   },
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "alias": [
+    "Toki Sudeni Osushi!?"
+  ]
 }
