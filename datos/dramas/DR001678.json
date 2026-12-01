@@ -1,0 +1,62 @@
+{
+  "codigo": "DR001678",
+  "bl": false,
+  "titulo": "Kono Aji mo Mata Itsuka Koishiku Naru",
+  "tituloOriginal": "この味もまたいつか恋しくなる",
+  "alias": [
+    "This Taste Will Become Dear to Me Someday"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "ESP",
+  "origen": {
+    "tipo": "Ensayos",
+    "relacion": "Adaptación",
+    "titulo": "Kono Aji mo Mata Itsuka Koishiku Naru",
+    "tituloOriginal": "この味もまたいつか恋しくなる",
+    "autor": "Moegara (燃え殻)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 2,
+  "duracion": 60,
+  "estado": "finalizado",
+  "estreno": "2026-11-14",
+  "finalizacion": "2026-11-21",
+  "generos": [
+    "Drama",
+    "Romance"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000169",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000180",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Drama especial de dos partes basado en los ensayos de Moegara. A través de ocho relatos, el protagonista recuerda momentos de su vida vinculados a comidas, lugares y personas, y cómo ciertos sabores pueden despertar la nostalgia por relaciones y experiencias que parecían olvidadas.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/KnbKOX_4f.jpg"
+    ]
+  },
+  "activo": true
+}
