@@ -1,0 +1,59 @@
+{
+  "codigo": "DR001669",
+  "bl": false,
+  "titulo": "Toyotomi Kyōdai!",
+  "tituloOriginal": "豊臣兄弟！",
+  "alias": [
+    "Toyotomi Kyodai!"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 48,
+  "duracion": 45,
+  "estado": "en_emision",
+  "estreno": "2026-01-04",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "personas": [
+    {
+      "nombre": "Toyotomi Hidenaga",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Toyotomi Hideyoshi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Taiga drama histórico que narra el ascenso de Toyotomi Hidenaga, hermano menor de Toyotomi Hideyoshi, y su papel como estratega y apoyo fundamental durante el periodo Sengoku. La historia sigue la ambición y los vínculos entre los hermanos mientras avanzan hacia la unificación de Japón.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/yWl8VB_4f.jpg"
+    ]
+  },
+  "activo": true
+}
