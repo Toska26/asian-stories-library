@@ -1,0 +1,63 @@
+{
+  "codigo": "DR001674",
+  "bl": false,
+  "titulo": "Wasuregusa no Saku Machi de",
+  "tituloOriginal": "勿忘草の咲く町で ～安曇野診療記～",
+  "alias": [
+    "Wasuregusa no Saku Machi de: Azumino Shinryōki",
+    "In the Town Where Forget-Me-Nots Bloom"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "MIN",
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Wasuregusa no Saku Machi de — Azumino Shinryōki",
+    "tituloOriginal": "勿忘草の咲く町で ～安曇野診療記～",
+    "autor": "Sōsuke Natsukawa (夏川草介)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 8,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2026-06-28",
+  "finalizacion": "2026-08-16",
+  "generos": [
+    "Drama",
+    "Medicina"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000179",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000176",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Drama médico y humano ambientado en un hospital de la región de Azumino. Una joven enfermera y un médico residente acompañan a pacientes y familias ante decisiones complejas sobre el final de la vida, mientras afrontan sus propias dudas, aprenden a trabajar juntos y desarrollan una relación personal.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/mOKWg2_4f.jpg"
+    ]
+  },
+  "activo": true
+}
