@@ -1,7 +1,7 @@
 {
   "codigo": "DR001704",
   "bl": false,
-  "titulo": "VIVANT (2026)",
+  "titulo": "VIVANT (película, 2026)",
   "tituloOriginal": "VIVANT",
   "pais": [
     "JP"
@@ -55,5 +55,9 @@
   "sinopsis": "La película reúne de nuevo a los personajes de VIVANT para una nueva aventura que lleva a la pantalla grande la historia iniciada en la serie. TBS la presenta como la culminación de la historia y el cierre de los misterios que han acompañado a Nogi y a sus aliados.",
   "activo": true,
   "revisado": false,
-  "duracion": 148
+  "duracion": 148,
+  "alias": [
+    "VIVANT (2026 film)",
+    "映画『VIVANT』"
+  ]
 }
