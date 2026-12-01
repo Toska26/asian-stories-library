@@ -1,0 +1,52 @@
+{
+  "codigo": "DR001677",
+  "bl": false,
+  "titulo": "Blossom",
+  "tituloOriginal": "ブラッサム",
+  "alias": [
+    "Asadora Blossom",
+    "Hano Tama"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 130,
+  "duracion": 15,
+  "estado": "en_emision",
+  "estreno": "2026-09-28",
+  "generos": [
+    "Drama",
+    "Biográfico"
+  ],
+  "personas": [
+    {
+      "nombre": "Hano Tama",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Asadora de ficción inspirada en la vida de la escritora Uno Chiyo. Sigue a Tama, una joven que crece en la región de Iwakuni y busca abrirse camino como escritora en una época de cambios, enfrentándose a las convenciones sociales, la familia y sus propias ambiciones.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/81ynyK_4f.jpg"
+    ]
+  },
+  "activo": true
+}
