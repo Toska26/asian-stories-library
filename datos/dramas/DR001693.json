@@ -1,7 +1,7 @@
 {
   "codigo": "DR001693",
   "bl": false,
-  "titulo": "Kimi no Suki wa Muteki",
+  "titulo": "Your Love So Invincible",
   "tituloOriginal": "君の好きは無敵",
   "pais": [
     "JP"
@@ -12,93 +12,13 @@
   "temporadas": 1,
   "temporada": 1,
   "episodios": 10,
-  "duracion": 57,
+  "duracion": 60,
   "estado": "finalizado",
   "estreno": "2026-07-14",
   "finalizacion": "2026-09-15",
   "generos": [
-    "Drama",
     "Comedia",
     "Romance"
-  ],
-  "personas": [
-    {
-      "nombre": "Kusakabe Anna",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Seo Mizuki",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Sasaoka Suzuka",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Koitabashi Mugi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Fuchinobe Ren",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kawasaki Rena",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kominami Noriko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Hirose Takaaki",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Sakoda Tsutomu",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Oshima Takumi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Mondo Mariko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    }
   ],
   "entidades": [
     {
@@ -107,20 +27,17 @@
         "Emisora",
         "Productora"
       ]
-    },
-    {
-      "codigo": "EN000195",
-      "funcion": [
-        "Productora"
-      ]
     }
   ],
-  "sinopsis": "Kusakabe Anna, que no comprende bien qué significa lo «mono» ni cómo expresar sus propios gustos, comienza a trabajar con el peculiar diseñador de personajes Seo Mizuki. Juntos se proponen crear un personaje capaz de triunfar en el competitivo negocio de las mascotas y los productos de personajes. Mientras colaboran, ambos se enfrentan a sus propias ideas sobre el gusto, el afecto y aquello que hace que algo resulte especial.",
+  "sinopsis": "Anna Kusakabe, consultora de éxito, abandona repentinamente su empleo y empieza a ganarse la vida con trabajos ocasionales. En uno de ellos conoce a Mizuki Seo, un excéntrico diseñador de personajes que acepta encargos por precios injustamente bajos. Anna intenta defenderlo y termina ayudándolo a crear personajes. Juntos se proponen dar vida a una creación capaz de convertirse en un éxito mundial, mientras descubren el valor de aquello que les gusta y consideran adorable.",
   "multimedia": {
     "portada": [
       "https://www.themoviedb.org/t/p/w1280/tjh1nFPblRHefYdIRi4ZIfrkKkM.jpg"
     ]
   },
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "alias": [
+    "Kimi no Suki wa Muteki"
+  ]
 }
