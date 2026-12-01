@@ -1,0 +1,34 @@
+name: Auditoría Manual de Mantenimiento
+
+on:
+  workflow_dispatch: # Solo se ejecuta cuando tú pulsas el botón en GitHub Actions
+
+permissions:
+  contents: write
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ejecutar auditoría de mantenimiento
+        run: node scripts/auditoria_mantenimiento.js
+
+      - name: Guardar informes en carpeta auditoria/
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add auditoria/pendientes.json auditoria/resumen_mantenimiento.txt
+          if ! git diff --staged --quiet; then
+            git commit -m "📋 Actualizar informes de auditoría de mantenimiento"
+            git push
+          else
+            echo "No hay cambios en los informes de auditoría."
+          fi
