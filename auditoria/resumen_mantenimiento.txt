@@ -1,0 +1,370 @@
+📋 AUDITORÍA DE MANTENIMIENTO (2026-12-01)
+==================================================
+Progreso de revisión: 0 / 1686 fichas cerradas (0.0%)
+Pendientes de revisar: 1686
+--------------------------------------------------
+• En emisión: 104
+• Próximos / Anunciados: 100
+• Alertas de fechas desfasadas: 10
+• Especiales por revisar/migrar (no revisados): 130
+• Sin portada (no revisados): 122
+• Sin sinopsis (no revisados): 49
+• Sin reparto/personas (no revisados): 941
+• Sin entidades (no revisados): 1417
+• Códigos rotos (global): 0
+==================================================
+
+--- ALERTAS DE FECHAS DESFASADAS (10) ---
+  [DR000033] Police in Love (2026) -> Finalización pasada (2026-11-28) -> revisar si ya finalizó
+  [DR000244] Double Shuffle (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
+  [DR001097] The Remarried Empress (2026) -> Finalización pasada (2026-11-25) -> revisar si ya finalizó
+  [DR001109] Nine to Six (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
+  [DR001276] Good Partner Season 2 (2026) -> Estreno alcanzado (2026-11-20) -> revisar si pasó a en_emision/finalizado
+  [DR001278] The Grim Lover (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
+  [DR001279] Story Starts From Bed (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
+  [DR001280] The Way Back to You (2026) -> Estreno alcanzado (2026-11-23) -> revisar si pasó a en_emision/finalizado
+  [DR001436] Wintertime (2026) -> Estreno alcanzado (2026-11-27) -> revisar si pasó a en_emision/finalizado
+  [DR001444] My Boss I Love You (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
+
+--- EN EMISIÓN (104) ---
+  [DR000033] Police in Love (2026) -> Finalización pasada (2026-11-28) -> revisar si ya finalizó
+  [DR000036] The Crow Club (2026)
+  [DR000078] Lovers & Gangsters (2026)
+  [DR000102] Gunshot (2026)
+  [DR000609] Not Yours (2026)
+  [DR000710] When It Rains, It Pours: Mellow Rain (2026)
+  [DR000711] The Proper Way to Write Love Season 2 (2026)
+  [DR000713] School Trip: Joined a Group I'm Not Close To Season 2 (2026)
+  [DR000919] The Chemistry (2026)
+  [DR001069] Fool in Love (2026)
+  [DR001070] Good Boy Series (2026)
+  [DR001071] Teach Me, Touch Me (2026)
+  [DR001075] Training the Intern (2026)
+  [DR001076] Second Plate (2026)
+  [DR001077] Merry Berry Love (2026)
+  [DR001080] Doctor X: Age of the White Mafia (2026)
+  [DR001081] 100 Days of Deception (2026)
+  [DR001082] Make Me Tremble (2026)
+  [DR001083] Love in Disguise (2026)
+  [DR001085] Final Table (2026)
+  [DR001086] It's You, Regardless (2026)
+  [DR001087] Summer Vacation (2026)
+  [DR001089] The Perfect Lie (2026)
+  [DR001097] The Remarried Empress (2026) -> Finalización pasada (2026-11-25) -> revisar si ya finalizó
+  [DR001098] One of a Kind Romance (2026)
+  [DR001099] What a Boss Wants (2026)
+  [DR001103] Crash 2: Road of Rage (2026)
+  [DR001107] Happy Anding (2026)
+  [DR001112] Tengu no Daidokoro Season 3 (2026)
+  [DR001120] Oishii Kyūshoku Season 4 (2026)
+  [DR001125] Banshaku no Ryūgi 5 (2026)
+  [DR001127] Watashi ga Anata to Iru Riyū 2 (2026)
+  [DR001128] Doubt: Revenge After 15 Years (2026)
+  [DR001129] Beans and Wheat (2026)
+  [DR001130] Naked People (2026)
+  [DR001131] Uzume's Rebirth (2026)
+  [DR001132] That's Enough, Dad! (2026)
+  [DR001133] Hide & Seek: The Girlfriend One Second Before Zero (2026)
+  [DR001134] Tsuma o Intai Shimasu (2026)
+  [DR001135] kiDnap GAME (2026)
+  [DR001136] Political Lupin (2026)
+  [DR001137] Wheat, Butter, and Revenge (2026)
+  [DR001138] Masked Teacher: From the Day He Lost His Wife (2026)
+  [DR001139] How to Get a Boyfriend Who Deeply Adores You (2026)
+  [DR001140] The Kitchen of 16 Nights (2026)
+  [DR001141] Red Light Elegy (2026)
+  [DR001142] We Who Told Lies (2026)
+  [DR001143] Life Trade (2026)
+  [DR001144] Welcome Back, First Love (2026)
+  [DR001145] Hakone Ekiden: Our Story (2026)
+  [DR001151] Kyūmei Byōtō 24-ji — Temporada 6 (2026)
+  [DR001153] Iroha's Love Crosses Time (2026)
+  [DR001154] A Calm Sea and Beautiful Days with You T2 (2026)
+  [DR001156] Extraordinary Attorney Minami (2026)
+  [DR001157] Company Employee (2026)
+  [DR001158] Borders (2026)
+  [DR001159] LOST10 (2026)
+  [DR001160] Brother, Sister (2026)
+  [DR001161] SQUALL (2026)
+  [DR001162] The Blue Flowers and the Ceramic Forest (2026)
+  [DR001163] Devoted Love: Actually, the Strongest Hero (2026)
+  [DR001164] My Rival & Me (2026)
+  [DR001166] Tamed (2026)
+  [DR001271] Let's Go (2026)
+  [DR001273] The Silent Storm (2026)
+  [DR001274] It's Just Business (2026)
+  [DR001275] Sword & Silence (2026)
+  [DR001277] My Secret Boyfriends (2026)
+  [DR001281] The Leftovers (2026)
+  [DR001282] War of Thorns (2026)
+  [DR001416] Sleeping with the Enemy (2026)
+  [DR001430] Kahwin Satu Keluarga (2026)
+  [DR001433] Blossom in Darkness (2026)
+  [DR001434] Taming the Husband (2026)
+  [DR001437] The Last Lock of Love (2026)
+  [DR001438] Love Me to Hurt Me (2026)
+  [DR001439] Under Her Rules (2026)
+  [DR001440] Oxytoxin (2026)
+  [DR001441] Love Bound (2026)
+  [DR001442] Love Game with My Enemy (2026)
+  [DR001511] Sawasdee Love (2026)
+  [DR001513] River of No Return (2026)
+  [DR001515] Sound:Track (2026)
+  [DR001516] The Substitute (2026)
+  [DR001522] Nowhere to Hide (2026)
+  [DR001523] Tears Between Us (2026)
+  [DR001525] Madu atau Racun (2026)
+  [DR001526] Dua Nyawa (2026)
+  [DR001542] My Dear Kudumbam (2026)
+  [DR001552] Ah Gong's Talks (2026)
+  [DR001553] Indebted (2026)
+  [DR001565] Spring Village Women's Football Team (2026)
+  [DR001566] Xóm nhỏ (2026)
+  [DR001573] The Roofless House (2026)
+  [DR001589] Born to Shine (2026)
+  [DR001591] The Master Cutter: Anak ng Sinulid (2026)
+  [DR001593] Taskforce Firewall (2026)
+  [DR001596] Delivery Boi (2026)
+  [DR001597] Sigabo (2026)
+  [DR001602] The Loyalty Game: Level Up (2026)
+  [DR001608] Mommy Guard (2026)
+  [DR001669] Toyotomi Kyōdai! (2026)
+  [DR001677] Blossom (2026)
+  [DR001690] Merry Berry Love (2026)
+
+--- PRÓXIMOS Y ANUNCIADOS (100) ---
+  [DR000037] The Invisible Dragon (2026)
+  [DR000051] Write You Again (2026)
+  [DR000055] I Will Always Save You (2026)
+  [DR000058] Plan B to U (2026)
+  [DR000070] Twenty One (2026)
+  [DR000074] Heartbound (2026)
+  [DR000084] How to Survive My CEO (2026)
+  [DR000088] Cupid's Ghost (2026)
+  [DR000093] Billionaire Biker (2026)
+  [DR000118] Light on Me 2 (2026)
+  [DR000244] Double Shuffle (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
+  [DR000927] Playboyy Season 2 (s/f)
+  [DR001101] Gift (2026)
+  [DR001105] The Second Signal (2026)
+  [DR001109] Nine to Six (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
+  [DR001244] The Guardian Liu Hengshun (2026)
+  [DR001276] Good Partner Season 2 (2026) -> Estreno alcanzado (2026-11-20) -> revisar si pasó a en_emision/finalizado
+  [DR001278] The Grim Lover (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
+  [DR001279] Story Starts From Bed (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
+  [DR001280] The Way Back to You (2026) -> Estreno alcanzado (2026-11-23) -> revisar si pasó a en_emision/finalizado
+  [DR001284] The Leftovers Season 2 (2027)
+  [DR001285] The Leftovers Season 3 (2027)
+  [DR001298] Midsummer Clarity (2027)
+  [DR001299] Crazy Key (2026)
+  [DR001300] Babel Tower (2026)
+  [DR001301] The King of Drama (2026)
+  [DR001302] Love Hunting Plan (2026)
+  [DR001304] Where Colors Dream T2 (2028)
+  [DR001435] On My Way (2026)
+  [DR001436] Wintertime (2026) -> Estreno alcanzado (2026-11-27) -> revisar si pasó a en_emision/finalizado
+  [DR001443] King of Bar Host (2026)
+  [DR001444] My Boss I Love You (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
+  [DR001445] Love Trap (2027)
+  [DR001446] Love's Echoes (2027)
+  [DR001447] The Spooky Love Tale (2027)
+  [DR001448] Shooting Stars (2027)
+  [DR001449] A Season to Remember (2027)
+  [DR001450] The HALO (2027)
+  [DR001451] Boys 4 Moms (2027)
+  [DR001452] Pineapple Leaf Blade (2027)
+  [DR001453] Love After Class (2027)
+  [DR001454] I Wanna Hold Your Hand (2027)
+  [DR001455] Our Melodies (2027)
+  [DR001456] Your Eyes, My Ears (2027)
+  [DR001457] Cinematch (2027)
+  [DR001458] Starscope (2027)
+  [DR001459] Saran Wants You! (2027)
+  [DR001460] Stalemate (2027)
+  [DR001461] Fake Boss, Real Boyfriend (2027)
+  [DR001462] Our Lyrics (2027)
+  [DR001463] Shrimply Mine (2027)
+  [DR001464] Lost in Your Eyes (2027)
+  [DR001465] Cherish (2027)
+  [DR001466] Beyond You (2027)
+  [DR001467] My Beautiful Enemy (2027)
+  [DR001468] Be Mine (2027)
+  [DR001469] Safety Flirt (2027)
+  [DR001470] Above Her Class (2027)
+  [DR001471] Kiss Me, Stranger (2027)
+  [DR001472] Sword of Lips (2027)
+  [DR001473] The City of Suits (2027)
+  [DR001474] Lock On You (2027)
+  [DR001477] Bake Love Feeling (2026)
+  [DR001478] Married to My Enemy (2026)
+  [DR001479] No.1 Student (2027)
+  [DR001480] Hook Your Heart (2027)
+  [DR001481] LUST (2026)
+  [DR001482] The Ghost Family (2027)
+  [DR001483] Ayothaya Ayeyarwady (2027)
+  [DR001484] Mr. Dior (2027)
+  [DR001485] Time Zone (2027)
+  [DR001486] See You as a Flower (2027)
+  [DR001487] Roommate Chaos (2027)
+  [DR001488] Kiss Me, Remember? (2027)
+  [DR001489] You(r)Tuber (2027)
+  [DR001490] HUG E-LHEE: Somtum Rhapsody (2027)
+  [DR001491] Passenger Seat Number X (2027)
+  [DR001492] The Scent of Sorrow (2027)
+  [DR001493] Friend Benefit (2027)
+  [DR001494] Still Holding Up Like the Moon (2027)
+  [DR001495] 30 Days of Us (2027)
+  [DR001496] Into Racha The Series (2027)
+  [DR001497] 20 Lists (2027)
+  [DR001498] The Editor’s Midlife Love (2027)
+  [DR001499] Love in the Fast Lane (2027)
+  [DR001500] Sweet Bond (2027)
+  [DR001501] Villain Star (2027)
+  [DR001502] Did You Know (2027)
+  [DR001503] Love Desire (2027)
+  [DR001504] Unknown Lover (2027)
+  [DR001505] Identity Zero (2027)
+  [DR001506] How Come I Became the Protagonist? (2027)
+  [DR001507] Don't Peek (2027)
+  [DR001508] MANUKAI (2027)
+  [DR001509] PAYBACK Special Episode (2027)
+  [DR001554] Down at Motel 629 (2026)
+  [DR001555] Fish Head Curry (2026)
+  [DR001568] Love Song of the Wind (2026)
+  [DR001616] Akinai Seiden: Kin to Gin Kanketsu-hen (2027)
+  [DR001621] Haguregumo 2 (2027)
+
+--- ESPECIALES POR REVISAR / MIGRAR A RELACIONES (130) ---
+  [DR000002] 2gether (2020) -> 2 especial(es): Play2gether | 2gether: Behind the Scenes
+  [DR000003] Still 2gether (2020) -> 1 especial(es): Still 2gether: Behind the Scenes
+  [DR000009] Until We Meet Again (2019) -> 1 especial(es): Until We Meet Again Special
+  [DR000010] Between Us (2022) -> 1 especial(es): Between Us Special
+  [DR000011] Stay by My Side (2023) -> 1 especial(es): Special Episode
+  [DR000012] You Are Mine (2023) -> 1 especial(es): You Are Mine For the Rest of Your Life
+  [DR000013] VIP Only (2023) -> 1 especial(es): Special Episode
+  [DR000015] Love in the Air (2022) -> 1 especial(es): Special
+  [DR000016] Wedding Plan (2023) -> 1 especial(es): Special Step: Wedding Plan
+  [DR000020] SOTUS (2016) -> 2 especial(es): SOTUS: Very Special EP | Our Skyy — SOTUS
+  [DR000024] TharnType (2019) -> 2 especial(es): Lhong's Story | Our Final Love
+  [DR000025] TharnType 2: 7 Years of Love (2020) -> 1 especial(es): The Wedding Day
+  [DR000027] Kiss Me Again (2018) -> 1 especial(es): Our Skyy — Kiss Me Again
+  [DR000029] Don't Say No (2021) -> 2 especial(es): The Secret (Love) - LeoFiat Special | When My Heart Says I Love You
+  [DR000052] Vice Versa (2022) -> 1 especial(es): Our Skyy 2 — Vice Versa
+  [DR000059] My School President (2022) -> 1 especial(es): Our Skyy 2 — My School President
+  [DR000063] Only Boo! (2024) -> 1 especial(es): บุกที่กอง แค่ที่แกง Only Boo!
+  [DR000064] Head 2 Head (2025) -> 1 especial(es): ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head Special
+  [DR000065] WEIRDO-101 (2026) -> 1 especial(es): WEIRDO-101 แรงโน้มถ่วงระหว่างเรา Special
+  [DR000067] A Dog and a Plane (2026) -> 1 especial(es): หมาเห่าเครื่องบิน A Dog and A Plane : Boarding Time
+  [DR000068] Perfect 10 Liners (2024) -> 1 especial(es): สายรหัสเทวดา Perfect 10 Liners Special
+  [DR000069] My Romance Scammer (2026) -> 1 especial(es): My Romance Scammer รักจริง หลังแต่ง Special
+  [DR000071] Never Let Me Go (2022) -> 1 especial(es): Our Skyy 2 — Never Let Me Go
+  [DR000076] A Boss and a Babe (2023) -> 1 especial(es): Our Skyy 2 — A Boss and a Babe
+  [DR000079] Star in My Mind (2022) -> 1 especial(es): Our Skyy 2 — Star in My Mind
+  [DR000085] A Tale of Thousand Stars (2021) -> 1 especial(es): Our Skyy 2 — A Tale of Thousand Stars
+  [DR000089] The Eclipse (2022) -> 1 especial(es): Our Skyy 2 — The Eclipse
+  [DR000095] Senior Secret Love: Puppy Honey (2016) -> 1 especial(es): Our Skyy — Puppy Honey
+  [DR000097] Theory of Love (2019) -> 1 especial(es): Stand By Me
+  [DR000120] Semantic Error (2022) -> 1 especial(es): Semantic Error: Short Animation
+  [DR000122] First Love Again (2022) -> 1 especial(es): First Love, Again: Special
+  [DR000131] Choco Milk Shake (2022) -> 1 especial(es): Behind Story
+  [DR000390] Hermoso (2025) -> 1 especial(es): Where is Andres?
+  [DR000435] The Time Adventure of Tô An (2020) -> 3 especial(es): The Story of Ngoc Chi | The Love of Ngoc Nga | The Loneliness of Henry
+  [DR000436] Stage of Love (2020) -> 2 especial(es): Extra Episode 1: Hy & Khanh | Extra Episode 2: Huan
+  [DR000459] A Love Song For My Beloved (2022) -> 2 especial(es): A Love Song For My Beloved — Special Episode 1 | A Love Song For My Beloved — Special Episode 2
+  [DR000464] The Star Always Follows You (2022) -> 1 especial(es): Stormy Honeymoon
+  [DR000483] My Little Ghost (2025) -> 1 especial(es): Episode 10 — Special Ending
+  [DR000488] Hehe & He (2018) -> 3 especial(es): EP0 | Special Episode 1 | Special Episode 2
+  [DR000496] Stay Still (2023) -> 1 especial(es): EP0
+  [DR000654] Eternal Yesterday (2022) -> 1 especial(es): Eternal Yesterday: Complete Edition
+  [DR000666] Our Dining Table (2023) -> 1 especial(es): Our Dining Table: Spin-Off
+  [DR000676] Perfect Propose (2024) -> 1 especial(es): Perfect Propose: Dream Edition
+  [DR000684] At 25:00 in Akasaka (2025) -> 1 especial(es): Hiru no Yume: Another Side
+  [DR000688] Takara's Treasure (2024) -> 1 especial(es): Takara's Treasure: Taishin Turns 20
+  [DR000696] Love in the Air: Premonition of Love (2024) -> 2 especial(es): Love in the Air: Premonition of Love — Special 1 | Love in the Air: Premonition of Love — Special 2
+  [DR000697] Our Youth (2024) -> 1 especial(es): Our Youth — Special
+  [DR000698] Love Sea (2024) -> 1 especial(es): Love Sea: Special Episode
+  [DR000699] Love Sea: The Home for Lovers (2025) -> 2 especial(es): Love Sea: The Home for Lovers — Special 1 | Love Sea: The Home for Lovers — Special 2
+  [DR000706] School Trip: Joined a Group I'm Not Close To (2025) -> 2 especial(es): School Trip: Joined a Group I’m Not Close To — After Story 1 | School Trip: Joined a Group I’m Not Close To — After Story 2
+  [DR000707] Chosen Home (2025) -> 1 especial(es): Mou Hitori no Sakuta Saku, no Koi
+  [DR000722] I'm Kishi Knight: Your Private Tutor (2026) -> 2 especial(es): Special Lesson Part 1 | Special Lesson Part 2
+  [DR000725] The Boy Next World: My Destiny (2026) -> 2 especial(es): Special Episode 1 | Special Episode 2
+  [DR000728] Fake Fact Lips (2026) -> 1 especial(es): Bonus Special
+  [DR000732] The Servant Prince (2026) -> 1 especial(es): Epilogue Special
+  [DR000763] My Dear Loser: Edge of 17 (2017) -> 1 especial(es): Our Skyy — Edge of 17
+  [DR000766] Bangkok G Story (2017) -> 1 especial(es): Bangkok G Story: Samet Island
+  [DR000771] 'Cause You're My Boy (2018) -> 1 especial(es): 'Cause You're My Boy — Our Skyy
+  [DR000781] The Effect (2019) -> 3 especial(es): The Effect — Special 1 | The Effect — Special 2 | The Effect — Episode 0
+  [DR000786] Why R U? (2020) -> 1 especial(es): SaifahZon Story
+  [DR000789] I Told Sunset About You (2020) -> 1 especial(es): Last Twilight in Phuket
+  [DR000793] YYY (2020) -> 1 especial(es): YYY Special: Episode 0
+  [DR000797] My Engineer (2020) -> 1 especial(es): My Engineer Summer Trip
+  [DR000803] Ingredients (2020) -> 1 especial(es): Ingredients Special
+  [DR000806] Roommate (2020) -> 1 especial(es): Roommate Special Episode
+  [DR000811] Lovely Writer (2021) -> 1 especial(es): 2 Years Later I 2Gether or not?
+  [DR000812] Y-Destiny (2021) -> 1 especial(es): Y-Destiny Special
+  [DR000814] Bite Me (2021) -> 1 especial(es): Bite Me Special Episode
+  [DR000820] Love Area T1 (2021) -> 1 especial(es): Love Area Special Ep. 0
+  [DR000821] Love Area T2 (2022) -> 2 especial(es): Love Area Part 2: Episode 0 | Love Area Part 2: Exclusive Episode
+  [DR000838] Loveless Society (2021) -> 1 especial(es): Loveless Society Episode 0
+  [DR000854] Secret Crush on You (2022) -> 1 especial(es): Secret Crush on You — Special Episode
+  [DR000860] KinnPorsche (2022) -> 2 especial(es): KinnPorsche — Special Episode | KinnPorsche — Side Story
+  [DR000864] Check Out (2022) -> 2 especial(es): Check Out — Episode 0 | Check Out — Special Episode 13
+  [DR000866] On Cloud Nine (2022) -> 1 especial(es): On Cloud Nine — Special Scenes
+  [DR000868] Coffee Melody (2022) -> 2 especial(es): Coffee Melody Special Episode 1 — Pleng Ruk & Duan Yi | Coffee Melody Special Episode 2 — Tid Nuea & Jean
+  [DR000878] The Promise (2022) -> 2 especial(es): Phupha | Nanfah
+  [DR000880] Ghost Host, Ghost House (2022) -> 1 especial(es): Knock Knock
+  [DR000884] The Promise (2023) -> 1 especial(es): Honeymoon Lost and Found
+  [DR000886] Ai Long Nhai (2022) -> 1 especial(es): Ai Nhai
+  [DR000891] 609 Bedtime Story (2022) -> 1 especial(es): Dream On
+  [DR000892] War of Y (2022) -> 4 especial(es): The New Ship | War of Managers | Y-Idol | Wife
+  [DR000893] My Universe (2023) -> 12 especial(es): Casanova Begins | Marry Go Round | Right Time, Right You | You Are My Soulmate | Lucky Love | The Camp Fire | Friends Forever | Fake Love | Pisces of Me | 1626 | Refund Love | I Wish You Love
+  [DR000896] Bake Me Please (2023) -> 1 especial(es): Bake Me Please Epilogue
+  [DR000904] Dinosaur Love (2023) -> 1 especial(es): Dinosaur Love: Go to Vietnam
+  [DR000907] Hit Bite Love (2023) -> 1 especial(es): Hit Bite Love: Episode 0
+  [DR000909] I Feel You Linger in the Air (2023) -> 1 especial(es): Scent of Memory
+  [DR000913] Low Frequency (2023) -> 1 especial(es): Low Frequency Special Episode
+  [DR000915] My Dear Gangster Oppa (2023) -> 1 especial(es): My Dear Gangster Oppa Special Episode
+  [DR000920] The Luminous Solution (2023) -> 5 especial(es): Side Story Nack-Napat | Side Story Mai-Thana | Side Story Ryou-Patis | Side Story Keaw-Kanda | Side Story Pain
+  [DR000929] The Sign (2023) -> 1 especial(es): Special Episode Encore
+  [DR000930] Tin Tem Jai (2023) -> 2 especial(es): Special Episode 1 | Special Episode 2
+  [DR000932] Venus in the Sky (2023) -> 1 especial(es): Special Episode
+  [DR000937] Addicted Heroin (2024) -> 1 especial(es): Addicted Heroin Special
+  [DR000939] Fourever You (2024) -> 2 especial(es): JohanNorth: The Glowing of Love — Part One | JohanNorth: The Glowing of Love — Part Two
+  [DR000940] Beside The Sky (2025) -> 1 especial(es): Beside The Sky — Special Episode
+  [DR000941] The Sun From Another Star (2026) -> 1 especial(es): The Sun From Another Star — Special Episode
+  [DR000942] Lately, It’s Winter Season (2026) -> 1 especial(es): Fourever You — Special Episode
+  [DR000947] City of Stars (2024) -> 1 especial(es): City of Stars — Special Episode
+  [DR000949] Deep Night (2024) -> 1 especial(es): Deep Night — Special Episode
+  [DR000956] Sunset x Vibes (2024) -> 1 especial(es): Sunset x Vibes — Special EP.
+  [DR000966] Kidnap (2024) -> 1 especial(es): Kidnap Special
+  [DR000968] Jack & Joker: U Steal My Heart! (2024) -> 1 especial(es): Jack & Joker: Special Episode
+  [DR000969] Bad Guy My Boss (2024) -> 1 especial(es): Bad Guy My Boss — Special Episode
+  [DR000972] Your Sky (2024) -> 1 especial(es): Your Sky of Us
+  [DR000999] I Promise I Will Come Back (2025) -> 1 especial(es): I Promise I Will Come Back Special Episode
+  [DR001001] Knock Out (2025) -> 1 especial(es): Knock Out Special Episode
+  [DR001018] Interminable (2025) -> 1 especial(es): Interminable Special Episode
+  [DR001021] My Stubborn (2025) -> 2 especial(es): My Stubborn Special Episode | My Stubborn Special Episode 2
+  [DR001024] Me and Thee (2025) -> 1 especial(es): Thee and Thee
+  [DR001026] Reloved (2025) -> 2 especial(es): Reloved Special Episode | Otherwise, Us
+  [DR001028] Peach Lover (2026) -> 1 especial(es): Peach Lover Special Episode
+  [DR001032] Love Alert (2025) -> 1 especial(es): Special Episode
+  [DR001033] Yesterday (2026) -> 1 especial(es): Special Episode
+  [DR001039] Magic Move (2026) -> 1 especial(es): Special Episode
+  [DR001040] Love of Silom (2026) -> 1 especial(es): Special Episodes
+  [DR001043] Wu (2026) -> 1 especial(es): Wu Special
+  [DR001044] Your Dear Daddy (2026) -> 2 especial(es): เรียกแด๊ดมาเล่น (Come Play, Dear Daddy) | เรียกแด๊ดมาเล่น (Come Play, Dear Daddy)
+  [DR001045] When Oranges Fall (2026) -> 1 especial(es): When Oranges Fall Special
+  [DR001047] PayBack The Series (2026) -> 1 especial(es): PAYBACK Special Episode
+  [DR001049] Lost to Light (2026) -> 2 especial(es): Special EP1 | Special EP2
+  [DR001092] Doctor-X T3 (2014) -> 1 especial(es): Doctor-X Special
+  [DR001111] Tengu no Daidokoro Season 2 (2024) -> 1 especial(es): Tengu no Daidokoro Season2 Hōsō Chokuzen SP
+  [DR001126] Watashi ga Anata to Iru Riyū (2025) -> 1 especial(es): Watashi ga Anata to Iru Riyū Special: Guam ga Kureta, Ano Hi no Tsuzuki
+  [DR001146] Kyūmei Byōtō 24-ji — Temporada 1 (1999) -> 1 especial(es): Kyūmei Byōtō 24-ji: Shinsun Special – Kyūshutsu Time Limit
+  [DR001148] Kyūmei Byōtō 24-ji — Temporada 3 (2005) -> 1 especial(es): Kyūmei Byōtō 24-ji: Another Story – Kangoshi-tachi no Kyūmei Kyūkyū Center
+  [DR001149] Kyūmei Byōtō 24-ji — Temporada 4 (2009) -> 2 especial(es): Kyūmei Byōtō 24-ji: Emergency Special – Kyūmei-i Kojima Kaede | Kyūmei Byōtō 24-ji – 2010 Special
+  [DR001607] Project Loki (2026) -> 1 especial(es): Project Loki: Case Zero
+  [DR001665] Zeni-gata Heiji (1987) (1987) -> 1 especial(es): Especiales televisivos
+  [DR001666] Zeni-gata Heiji (1991) (1991) -> 1 especial(es): Especial televisivo previo a la serie (1990-07-11)
+
+--- CÓDIGOS ROTOS (0) ---
+  (Ninguno)
