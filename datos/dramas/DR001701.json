@@ -1,0 +1,178 @@
+{
+  "codigo": "DR001701",
+  "bl": false,
+  "titulo": "DREAM STAGE",
+  "tituloOriginal": "DREAM STAGE",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 9,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-16",
+  "finalizacion": "2026-03-13",
+  "generos": [
+    "Drama",
+    "Música"
+  ],
+  "personas": [
+    {
+      "nombre": "Azuma Jun",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Endo Minase",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nam Ha-yoon",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kaisei",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yungi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ato",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Turn",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yuya",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kimgon",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Dohyun",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ryo",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yeonu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Aiku",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Iro",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nick",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kaji Keiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Komari",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Park Ji-soo",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Choi Gi-young",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Jun Azuma, un antiguo productor musical expulsado de la industria del K-pop, conoce a NAZE, un grupo masculino con dificultades para abrirse camino, y vuelve a encontrar una razón para trabajar en la música. Junto a su antigua pareja, Ha-yoon, intenta ayudar a los jóvenes artistas a superar los obstáculos del sector y alcanzar sus sueños, mientras se enfrentan a la competencia de otros grupos.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/6KkjaNvng1cvqXpwVjRJjmY199n.jpg",
+      "https://www.themoviedb.org/t/p/w1280/hkf2trBm1G5p8DqWTnJE68Qz2sG.jpg",
+      "https://i.mydramalist.com/JBdd5y_3f.jpg",
+      "https://i.mydramalist.com/JBdd8y_3f.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
