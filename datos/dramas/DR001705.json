@@ -1,0 +1,48 @@
+{
+  "codigo": "DR001705",
+  "bl": false,
+  "titulo": "Delinquent to Doctor",
+  "tituloOriginal": "ヤンドク！",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-12",
+  "finalizacion": "2026-03-23",
+  "generos": [
+    "Drama",
+    "Medicina"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000195",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Una antigua delincuente que ha decidido convertirse en médica trabaja en un hospital y se enfrenta a casos difíciles, prejuicios y conflictos con sus colegas, mientras su carácter directo y su experiencia en la calle le permiten conectar con pacientes que otros no comprenden.",
+  "activo": true,
+  "revisado": false,
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/oJ6j2MScHZCSW4VnQUA0XLFPTd3.jpg",
+      "https://www.themoviedb.org/t/p/w1280/lwIIqEs2SZJZ98TtMinAEVMiSh4.jpg",
+      "https://www.themoviedb.org/t/p/w1280/gKfRokGgnj4FNct8gtu0XYgDUb4.jpg",
+      "https://www.themoviedb.org/t/p/w1280/mulObFU7HtMVtpZhIp0TZ7ZKcia.jpg",
+      "https://i.mydramalist.com/73Vw7R_3f.jpg"
+    ]
+  }
+}
