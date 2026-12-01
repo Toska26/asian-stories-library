@@ -1,0 +1,65 @@
+{
+  "codigo": "DR001695",
+  "bl": false,
+  "titulo": "Tagusari Brothers",
+  "tituloOriginal": "田鎖ブラザーズ",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-04-17",
+  "finalizacion": "2026-06-19",
+  "generos": [
+    "Drama",
+    "Crimen",
+    "Suspense"
+  ],
+  "personas": [
+    {
+      "nombre": "Tagusari Makoto",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Tagusari Minoru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000195",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Los hermanos Tagusari, Makoto y Minoru, se convierten en policía y forense para investigar el asesinato de sus padres, un crimen cuya prescripción llegó apenas dos días antes de que se aboliera el plazo para los delitos de homicidio. Mientras trabajan en los casos que se presentan ante ellos, continúan persiguiendo la verdad de aquella tragedia ocurrida treinta y un años atrás.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/69MPQL5lEcmI3x82tgCSVUZGha.jpg",
+      "https://i.mydramalist.com/DkQDeq_3f.jpg",
+      "https://i.mydramalist.com/PxqAZZ_3f.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
