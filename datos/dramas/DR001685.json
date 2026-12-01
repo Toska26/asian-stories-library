@@ -1,0 +1,105 @@
+{
+  "codigo": "DR001685",
+  "bl": false,
+  "titulo": "Before You Are Sentenced to Death",
+  "tituloOriginal": "君が死刑になる前に",
+  "alias": [
+    "Kimi ga Shikei ni Naru Mae ni"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-04-02",
+  "generos": [
+    "Drama",
+    "Misterio",
+    "Suspense",
+    "Ciencia ficción"
+  ],
+  "personas": [
+    {
+      "nombre": "Sakabe Kotarō",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Mabuchi Hayato",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Tsukishima Rin",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Ōkuma Shiori",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Itō Tsuyoshi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Fukazawa Shinta",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ichijō Nagine",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nagamine Yōko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000187",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000188",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Tras la ejecución de Ōkuma Shiori, condenada por una serie de asesinatos de docentes, tres antiguos compañeros de un club universitario de cine —Sakabe Kotarō, Mabuchi Hayato y Tsukishima Rin— viajan inesperadamente siete años atrás. Allí conocen a Shiori cuando todavía está prófuga y asegura que no cometió los crímenes. Mientras intentan averiguar la verdad, los tres se ven envueltos en los asesinatos que marcaron aquel periodo.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/m4YT27RYHSPAWcDipRdhsyEOvTo.jpg",
+      "https://i.mydramalist.com/Pxq45R_4f.jpg"
+    ]
+  },
+  "activo": true
+}
