@@ -106,5 +106,16 @@
       "titulo": "VIVANT: The Movie",
       "descripcion": "La película continúa la historia tras la segunda temporada."
     }
-  ]
+  ],
+  "multimedia": {
+    "portada": [
+      "https://image.tmdb.org/t/p/original/5SSQE1FFnefWcf2TYMuAy5A43wS.jpg"
+    ],
+    "trailer": [
+      {
+        "titulo": "Tráiler",
+        "url": "https://v.mydramalist.com/a19/a19fbff55f49a023807bfe3ea9a9946e.mp4"
+      }
+    ]
+  }
 }
