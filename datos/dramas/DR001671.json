@@ -1,0 +1,42 @@
+{
+  "codigo": "DR001671",
+  "bl": false,
+  "titulo": "Kaze, Kaoru",
+  "tituloOriginal": "風、薫る",
+  "alias": [
+    "Kaze Kaoru"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 130,
+  "duracion": 15,
+  "estado": "finalizado",
+  "estreno": "2026-03-30",
+  "finalizacion": "2026-09-25",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Asadora ambientada en la era Meiji e inspirada en las vidas de dos enfermeras pioneras japonesas. A través de sus caminos paralelos, la serie retrata los comienzos de la enfermería moderna, los desafíos sociales de la época y la vocación de cuidar a los demás.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/l0bepx_4f.jpg"
+    ]
+  },
+  "activo": true
+}
