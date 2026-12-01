@@ -1,0 +1,46 @@
+{
+  "codigo": "DR001710",
+  "bl": false,
+  "titulo": "LOVED ONE",
+  "tituloOriginal": "LOVED ONE",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 56,
+  "estado": "finalizado",
+  "estreno": "2026-04-08",
+  "finalizacion": "2026-06-24",
+  "generos": [
+    "Drama",
+    "Misterio"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000181",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Un equipo de especialistas trabaja con casos relacionados con la muerte y la identificación de personas, combinando investigación, ciencia y empatía para devolver nombre e historia a quienes han quedado sin voz.",
+  "activo": true,
+  "revisado": false,
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/ml6sKuDztALVQFhRPMqQCjfgCWH.jpg",
+      "https://i.mydramalist.com/PxP35X_3f.jpg",
+      "https://i.mydramalist.com/5v24ww_3f.jpg"
+    ]
+  }
+}
