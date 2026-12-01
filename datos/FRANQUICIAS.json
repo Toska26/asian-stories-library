@@ -590,5 +590,15 @@
     "tipo": "Franquicia",
     "descripcion": "Franquicia japonesa centrada en las adaptaciones televisivas de la figura histórica del magistrado Ōoka Tadasuke. Reúne la serie clásica de TBS (1970–1999) y su especial de 2006, además de la serie moderna de NHK iniciada en 2013 y sus especiales.",
     "activo": true
+  },
+  {
+    "codigo": "FR000064",
+    "nombre": "VIVANT",
+    "pais": [
+      "JP"
+    ],
+    "tipo": "Franquicia",
+    "descripcion": "Franquicia japonesa formada por la serie televisiva VIVANT (2023–2026), sus historias derivadas Drum: VIVANT THE ORIGIN STORY y Chingis: VIVANT THE ORIGIN STORY, y la película VIVANT (2026).",
+    "activo": true
   }
 ]
