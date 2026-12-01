@@ -1,0 +1,110 @@
+{
+  "codigo": "DR001702",
+  "bl": false,
+  "titulo": "Drum: VIVANT THE ORIGIN STORY",
+  "tituloOriginal": "ドラム―VIVANT THE ORIGIN STORY―",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "WDR",
+  "franquicia": {
+    "codigo": "FR000064",
+    "orden": 2
+  },
+  "episodios": 4,
+  "duracion": 20,
+  "estado": "finalizado",
+  "estreno": "2026-07-12",
+  "finalizacion": "2026-07-22",
+  "generos": [
+    "Drama",
+    "Aventura"
+  ],
+  "personas": [
+    {
+      "nombre": "Drum",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Madi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "David",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Zaur",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shalhan",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Amira",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Marsha",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nabil",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000194",
+      "funcion": [
+        "Plataforma"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001670"
+      ],
+      "titulo": "VIVANT (2023)",
+      "descripcion": "Historia derivada centrada en el pasado y la infancia de Drum."
+    }
+  ],
+  "sinopsis": "Historia original centrada en la infancia de Drum, el compañero de Nozaki en la Seguridad Pública. A través de sus recuerdos familiares y de su vínculo con Madi, la serie revela los acontecimientos que forjaron su sentido del orgullo y la confianza, y explica cómo llegó a convertirse en el personaje que acompaña a Nozaki en VIVANT.",
+  "activo": true,
+  "revisado": false
+}
