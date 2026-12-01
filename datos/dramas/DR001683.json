@@ -1,0 +1,76 @@
+{
+  "codigo": "DR001683",
+  "bl": false,
+  "titulo": "Piece of Safe",
+  "tituloOriginal": "ぴーすおぶせーふ",
+  "alias": [
+    "Pīsu obu Sēfu"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 8,
+  "estado": "finalizado",
+  "estreno": "2026-03-10",
+  "finalizacion": "2026-05-05",
+  "generos": [
+    "Acción",
+    "Comedia",
+    "Suspense"
+  ],
+  "personas": [
+    {
+      "nombre": "Kuroshima",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Haibara",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Shiramiya",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000179",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000183",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Una ocupación armada toma por sorpresa el edificio de la Dieta japonesa. En medio de la crisis, tres desconocidos —Kuroshima, un funcionario público; Haibara, una dependienta de un establecimiento de bentō; y Shiramiya, un amo de casa— quedan atrapados en un almacén subterráneo. Los tres comparten una actitud pasiva ante los problemas y deciden sobrevivir evitando cualquier confrontación, pero los acontecimientos los arrastran cada vez más al conflicto.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/AB5Lm8_4f.jpg"
+    ]
+  },
+  "activo": true
+}
