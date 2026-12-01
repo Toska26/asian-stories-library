@@ -1958,5 +1958,31 @@
       "Productora"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000193",
+    "nombre": "TOHO",
+    "alias": [
+      "東宝株式会社",
+      "Toho Company, Limited"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora",
+      "Distribuidora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000194",
+    "nombre": "U-NEXT",
+    "alias": [
+      "ユーネクスト"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Plataforma"
+    ],
+    "activo": true
   }
 ]
