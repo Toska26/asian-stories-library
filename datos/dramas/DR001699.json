@@ -1,0 +1,198 @@
+{
+  "codigo": "DR001699",
+  "bl": false,
+  "titulo": "Reboot",
+  "tituloOriginal": "リブート",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-18",
+  "finalizacion": "2026-03-29",
+  "generos": [
+    "Drama",
+    "Crimen",
+    "Suspense"
+  ],
+  "personas": [
+    {
+      "nombre": "Hayase Riku",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Gido Ayumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hayase Natsumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kogo Ichika",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Fuyuhashi Wataru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Adachi Tsubasa",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Teramoto Eto",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kiriya Naoto",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kogo Ayaka",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Machi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yorii Shun",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hayase Takumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Rikka",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kuwabara Hitomi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kikuchi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ando",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Goroku Hinako",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Makita?",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Masakita Chikachika",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Masakita Yaichi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Gido Mayu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hayase Ryoko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Riku Hayase, un pastelero que lleva una vida tranquila junto a su familia, es acusado injustamente del asesinato de su esposa. Para encontrar al verdadero culpable y demostrar su inocencia, acepta cambiar de rostro y asumir la identidad del detective Ayumi Gido. Bajo esa nueva identidad, se introduce en una investigación que lo enfrenta a la policía y a una organización criminal, mientras intenta proteger a su familia.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/hJ7R30snF89AH5mb2muXTWF4s8f.jpg",
+      "https://i.mydramalist.com/73ROJn_3f.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
