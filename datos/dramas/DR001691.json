@@ -1,0 +1,157 @@
+{
+  "codigo": "DR001691",
+  "bl": false,
+  "titulo": "Piece of Cake",
+  "tituloOriginal": "ぴーすおぶけーき",
+  "alias": [
+    "Pīsu obu Kēki"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2022,
+  "tipo": "DR",
+  "serie": "SR001691",
+  "temporadas": 2,
+  "temporada": 1,
+  "episodios": 8,
+  "duracion": 22,
+  "estado": "finalizado",
+  "estreno": "2022-10-25",
+  "finalizacion": "2022-12-13",
+  "generos": [
+    "Comedia",
+    "Drama"
+  ],
+  "personas": [
+    {
+      "nombre": "Shimoda Kōta",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nakamura Nao",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Uehara Norisuke",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Etō Rokurō",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ichinose Nozomu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Futaba Kazuki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Miyoshi Reina",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yotsuya Sora",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Itsuki Kiyoshi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Muguruma Yoru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Naguri Tsuzura Marukichi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Gotō Tengo",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Rijichō",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000179",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000192",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "secuela",
+      "codigos": [
+        "DR001683"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Segunda entrega de la serie Piece of Cake / Piece of Safe, con el regreso del mismo trío protagonista y del equipo creativo."
+    }
+  ],
+  "sinopsis": "En un complejo residencial, tres amigos de la infancia —Shimoda Kōta, Nakamura Nao y Uehara Norisuke— pasan sus días sin grandes ambiciones. Cuando descubren que los vecinos del edificio tienen preocupaciones y problemas que no saben cómo resolver, deciden abrir una pequeña oficina de consultas. Con sus métodos disparatados y su particular manera de ver el mundo, el trío intenta ayudar a quienes los rodean y acaba convirtiéndose, a su manera, en un inesperado apoyo para la comunidad.",
+  "multimedia": {
+    "portada": []
+  },
+  "activo": true,
+  "revisado": false
+}
