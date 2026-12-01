@@ -1,0 +1,108 @@
+{
+  "codigo": "DR001689",
+  "bl": false,
+  "titulo": "Will We Become a Married Couple Again? ~Camouflage Marriage~",
+  "tituloOriginal": "もう1度夫婦になりますか？～カモフラージュ夫婦～",
+  "alias": [
+    "Camouflage Marriage",
+    "Mō Ichido Fūfu ni Narimasu ka? ~Camouflage Fūfu~"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 12,
+  "estado": "finalizado",
+  "estreno": "2026-07-06",
+  "finalizacion": "2026-09-21",
+  "generos": [
+    "Drama",
+    "Romance"
+  ],
+  "origen": {
+    "tipo": "Manga",
+    "relacion": "Adaptación",
+    "titulo": "Camouflage Marriage",
+    "tituloOriginal": "カモフラージュ夫婦",
+    "autor": "Masa Mutsuha y Hibiki Uehara",
+    "pais": "JP"
+  },
+  "personas": [
+    {
+      "nombre": "Sasajima Aiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sasajima Seiichi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Andō Ayaka",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Okada Tomoki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shigemoto Sawako",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yūki Kaede",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sasajima Akiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000179",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Aiko Sasajima creía llevar una vida matrimonial feliz hasta que descubre la infidelidad de su marido, Seiichi. Decidida a criar a su hijo y recuperar su independencia, decide empezar de nuevo por su cuenta. Seiichi, por su parte, comprende el daño que ha causado y trata de recuperar la confianza de su esposa. Entre traiciones, conflictos familiares y nuevas decisiones, ambos deberán descubrir si es posible reconstruir su relación.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/hwNCTdwXBZeqNjmywUAv9hWGgNu.jpg",
+      "https://www.themoviedb.org/t/p/w1280/ltPPug4CECgcfkgKkJVifPIUqSQ.jpg",
+      "https://www.themoviedb.org/t/p/w1280/doWNFJh5NC6YRRDqc72Wz5ECGSR.jpg"
+    ]
+  },
+  "activo": true
+}
