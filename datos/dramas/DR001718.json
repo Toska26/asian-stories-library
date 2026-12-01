@@ -1,0 +1,51 @@
+{
+  "codigo": "DR001718",
+  "bl": false,
+  "titulo": "Tokyo MPD PR Unit 2 Season 2",
+  "tituloOriginal": "東京P.D. 警視庁広報2係 season2",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "serie": "SR001706",
+  "temporadas": 2,
+  "temporada": 2,
+  "episodios": 6,
+  "duracion": 25,
+  "estado": "finalizado",
+  "estreno": "2026-04-07",
+  "finalizacion": "2026-05-19",
+  "generos": [
+    "Drama",
+    "Policial"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000111",
+      "funcion": [
+        "Plataforma"
+      ]
+    },
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Productora",
+        "Emisora"
+      ]
+    }
+  ],
+  "sinopsis": "La segunda temporada continúa la historia de la unidad de relaciones públicas de la Policía Metropolitana de Tokio. La investigación y la comunicación pública vuelven a poner en tensión a los responsables de prensa y a los detectives.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Tokyo P.D. Season 2",
+    "Tokyo P.D. Keishichō Kōhō 2-gakari Season 2"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://image.tmdb.org/t/p/original/1wpZG4Z1mraQJEPWaWQ6S3zKmEN.jpg"
+    ]
+  }
+}
