@@ -1,0 +1,197 @@
+{
+  "codigo": "DR001679",
+  "bl": false,
+  "titulo": "Yankī Gekisenku no Shitennō ga Idol Group ni Tensei Shitara?",
+  "tituloOriginal": "ヤンキー激戦区の四天王がアイドルグループに転生したら？",
+  "alias": [
+    "What If the Four Heavenly Kings of the Yankee District Reincarnated as an Idol Group?",
+    "Yankee Gekisenku no Shitennō ga Idol Group ni Tensei Shitara?"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "estado": "finalizado",
+  "estreno": "2026-06-10",
+  "finalizacion": "2026-08-12",
+  "generos": [
+    "Comedia",
+    "Fantasía"
+  ],
+  "personas": [
+    {
+      "nombre": "Aoyama Ryūna",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kohaku Mio",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Asuka Kokona",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kurono Nene",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Momose Hiyori",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shirase Iroha",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Saotome Ririna",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Amami Yozuki",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Aoyama Aoi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Karasuma Meru",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tokita Rui",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ichinose Seira",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kujō Rio",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kisaragi Makoto",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kuroe",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Mameda Jun",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yatsumagari Naoki",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000181",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Cuatro legendarias delincuentes juveniles del distrito de Seterugo son atacadas y, al despertar, descubren que han renacido como integrantes de un modesto grupo idol, Kyunbaku♡FOUR PRINCESS. Sin experiencia en el mundo del espectáculo, tendrán que abrirse camino entre rivalidades, actuaciones y las intrigas de la industria musical.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/JB406j_4f.jpg",
+      "https://media.themoviedb.org/t/p/w440_and_h660_face/3nQ18crHaq3w8vWjFbHFzYceZrd.jpg"
+    ]
+  },
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001680"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Historia original de Hulu con dos episodios adicionales, 9.5 y 10.5."
+    }
+  ],
+  "activo": true
+}
