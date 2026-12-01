@@ -1,0 +1,127 @@
+{
+  "codigo": "DR001686",
+  "bl": false,
+  "titulo": "Too Many Loves and Murders",
+  "tituloOriginal": "多すぎる恋と殺人",
+  "alias": [
+    "Ōsugiru Koi to Satsujin"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 12,
+  "estado": "finalizado",
+  "estreno": "2026-04-06",
+  "finalizacion": "2026-06-22",
+  "generos": [
+    "Comedia",
+    "Crimen",
+    "Misterio",
+    "Romance"
+  ],
+  "personas": [
+    {
+      "nombre": "Tanizaki Manami",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kuroiwa Sōma",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Toyohashi Iori",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kiyozumi Gorō",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Takamine Ayano",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kiryū Tōru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ono Yuriko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Agata Tomoya",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Iguchi Ichirō",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Emoto Ken",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kamiki Yuzuru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000189",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Tanizaki Manami, detective de la Primera División de Investigación de la Policía Metropolitana, mantiene relaciones simultáneas con cerca de cincuenta hombres, a quienes llama sus «my loves». Cuando varios de ellos se convierten en víctimas de una serie de asesinatos, Manami y su joven compañero Kuroiwa Sōma deben investigar el caso mientras intentan mantener bajo control su complicada vida sentimental. La investigación conduce hasta una figura que parece dirigir los crímenes desde las sombras.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/vpoUThcxLwgFcbbIvVLjoPbQS93.jpg"
+    ]
+  },
+  "activo": true
+}
