@@ -115,16 +115,5 @@
     ]
   },
   "activo": true,
-  "serie": "SR001691",
-  "relaciones": [
-    {
-      "tipo": "precuela",
-      "codigos": [
-        "DR001691"
-      ],
-      "titulo": "",
-      "episodios": [],
-      "descripcion": "Primera entrega de la serie Piece of Cake / Piece of Safe, protagonizada por los mismos intérpretes principales en una historia anterior."
-    }
-  ]
+  "serie": "SR001691"
 }
