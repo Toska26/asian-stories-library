@@ -1,0 +1,102 @@
+{
+  "codigo": "DR001687",
+  "bl": false,
+  "titulo": "A Moonlit Journey Through Literature",
+  "tituloOriginal": "月夜行路 ―答えは名作の中に―",
+  "alias": [
+    "Getsuyakōro: Kotae wa Meisaku no Naka ni",
+    "Getsuyakouro"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-04-08",
+  "finalizacion": "2026-06-10",
+  "generos": [
+    "Drama",
+    "Misterio",
+    "Aventura"
+  ],
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Getsuyakōro",
+    "tituloOriginal": "月夜行路",
+    "autor": "Akiyoshi Rikako",
+    "pais": "JP"
+  },
+  "personas": [
+    {
+      "nombre": "Nom iya Luna",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sawatsuji Ryōko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sawatsuji Kikuo",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nom iya Eisuke",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kominato Hiroki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tamura Tetsuya",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000190",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Sawatsuji Ryōko, una ama de casa que se siente ignorada por su familia, conoce por casualidad a Nom iya Luna, la carismática propietaria de un bar de Ginza y apasionada de la literatura. Luna descubre en una conversación las heridas y los arrepentimientos que Ryōko guarda desde hace años y la lleva a emprender un viaje en busca de un antiguo amor. Durante el recorrido, ambas se ven envueltas en misterios y crímenes que Luna resuelve recurriendo a las grandes obras de la literatura japonesa.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/6s7j5SGdcprXHfg7FqayaNih1hQ.jpg",
+      "https://www.themoviedb.org/t/p/w1280/A2WMiO1T5mhFHjTTXja732JhTsY.jpg"
+    ]
+  },
+  "activo": true
+}
