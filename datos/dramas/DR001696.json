@@ -12,211 +12,13 @@
   "temporadas": 1,
   "temporada": 1,
   "episodios": 10,
-  "duracion": 54,
+  "duracion": 64,
   "estado": "finalizado",
   "estreno": "2026-04-12",
   "finalizacion": "2026-06-14",
   "generos": [
     "Drama",
     "Deportes"
-  ],
-  "personas": [
-    {
-      "nombre": "Gotetsu Fumito",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Miyashita Ryo",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Kiriyama Hitoka",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Asatani Keijiro",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Tachikawa Natsuhiko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Taniguchi Soichi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kimishima Catherine Akiko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Bando Takuya",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Nakayama Kotaro",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Takematsu Kenji",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Li Wuchen",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Uresato Yayoi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kubota Kazunobu",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Okihira Hayato",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Munakata Sakura",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Bando Aoba",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Yasui Junta",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Oliver Bradley",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Yakushi Rei",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Takamizu Kiyoshi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Bando Yoko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Nishijin Seiko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Miyashita Kimiyo",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Miyashita Tatsuya",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Hino Masami",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Sakamoto Sora",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kunimi Akiyasu",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Sakamoto Hiroe",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    }
   ],
   "entidades": [
     {
@@ -227,7 +29,7 @@
       ]
     }
   ],
-  "sinopsis": "El brillante astrofísico Fumito Gotetsu se interesa por el rugby en silla de ruedas y se propone ayudar a los Blaze Bulls, un equipo que atraviesa una etapa difícil. Aplicando su capacidad para analizar problemas, intenta descubrir qué necesita el equipo para volver a competir al máximo nivel. En el proceso, se enfrenta a los conflictos personales de los jugadores y descubre el valor de sus talentos y de trabajar juntos.",
+  "sinopsis": "El astrofísico Fumito Gotetsu conoce la difícil situación de un equipo de rugby en silla de ruedas dirigido por su prima, Masami Hino. Fascinado por el reto de resolver problemas complejos, analiza las debilidades del equipo y concluye que necesita un jugador capaz de convertirse en su gran figura. Cuando Ryo Miyashita, el as del equipo, lo desafía, Gotetsu promete llevarlos hasta lo más alto de Japón. El encuentro transforma poco a poco la vida de los jugadores.",
   "multimedia": {
     "portada": [
       "https://www.themoviedb.org/t/p/w1280/izTAeoYtHNkT2o8MCgGHG5Zg59e.jpg",
@@ -235,5 +37,6 @@
     ]
   },
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "alias": []
 }
