@@ -1,0 +1,100 @@
+{
+  "codigo": "DR001692",
+  "bl": false,
+  "titulo": "VIVANT (2026)",
+  "tituloOriginal": "VIVANT",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "franquicia": {
+    "codigo": "FR000064",
+    "orden": 3
+  },
+  "serie": "SR001670",
+  "temporadas": 2,
+  "temporada": 2,
+  "episodios": 14,
+  "duracion": 55,
+  "estado": "finalizado",
+  "estreno": "2026-07-26",
+  "finalizacion": "2026-11-08",
+  "generos": [
+    "Drama",
+    "Acción",
+    "Aventura",
+    "Suspense"
+  ],
+  "personas": [
+    {
+      "nombre": "Nogi Yusuke",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nozaki Mamoru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Yuzuki Kaoru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kurosu Shun",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nogōn Beki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nokoru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Chingis",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Drum",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "La segunda temporada retoma la historia inmediatamente después del final de la primera. Nogi Yusuke vuelve a verse arrastrado a una operación que amenaza con envolver al mundo entero y poner a prueba los límites de la unidad secreta Beppan. Mientras se revelan nuevas conexiones del pasado de su familia y de la organización Tent, Nogi y sus aliados afrontan una nueva aventura internacional.",
+  "activo": true,
+  "revisado": false
+}
