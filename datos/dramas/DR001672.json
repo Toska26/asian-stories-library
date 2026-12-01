@@ -1,0 +1,67 @@
+{
+  "codigo": "DR001672",
+  "bl": false,
+  "titulo": "Radio Star",
+  "tituloOriginal": "ラジオスター",
+  "alias": [
+    "Rajio Sutā"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 32,
+  "duracion": 15,
+  "estado": "finalizado",
+  "estreno": "2026-03-30",
+  "finalizacion": "2026-05-21",
+  "generos": [
+    "Drama"
+  ],
+  "personas": [
+    {
+      "nombre": "Hiiragi Kanade",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Matsumoto Kōsuke",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nishikawa Makoto",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Drama original ambientado en una emisora de radio comunitaria ficticia de Noto. La joven Kanade y quienes trabajan a su alrededor mantienen viva la estación mientras acompañan a los habitantes de la región, reconstruyen vínculos y descubren el valor de escuchar y compartir sus historias.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/KpyLKD_4f.jpg"
+    ]
+  },
+  "activo": true
+}
