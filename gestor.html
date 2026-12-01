@@ -74,16 +74,16 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .tabs { display: flex; gap: 8px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
   .tab-btn {
     background: rgba(255,255,255,0.16);
     color: #fff;
     border: 1px solid rgba(255,255,255,0.28);
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 999px;
     cursor: pointer;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13px;
   }
   .tab-btn.active {
     background: #fff;
@@ -191,6 +191,8 @@
   .btn-primary:hover { background: var(--primary-dark); color: #fff; }
   .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
   .btn-ok:hover { background: #166534; color: #fff; }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+  .btn-warn:hover { background: #92400e; color: #fff; }
   .btn-sm { padding: 5px 10px; font-size: 12px; }
   table {
     width: 100%;
@@ -282,13 +284,37 @@
     border-color: var(--ok);
     background: var(--ok-bg);
   }
-  textarea#json-output {
+  textarea#json-output, textarea#maestro-json-output {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
-    min-height: 540px;
+    min-height: 460px;
     background: #1e1826;
     color: #f3e8ff;
     line-height: 1.45;
+    border: 2px solid transparent;
+    transition: border-color 0.15s;
+  }
+  textarea#json-output { min-height: 540px; }
+  textarea#json-output.json-invalido, textarea#maestro-json-output.json-invalido {
+    border-color: #ef4444;
+    background: #27151a;
+  }
+  .json-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #f3e8ff;
+    color: var(--primary-dark);
+  }
+  .json-status-bar.error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-weight: 600;
   }
   .save-feedback {
     padding: 10px 12px;
@@ -299,6 +325,7 @@
   }
   .save-feedback.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
   .save-feedback.err { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+  .save-feedback.warn { display: block; background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
   .save-feedback.info { display: block; background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #d8b4fe; }
 
   /* Vista previa de portadas */
@@ -337,7 +364,7 @@
     color: var(--danger);
   }
 
-  /* Modal rápido de Maestros */
+  /* Modales */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -353,12 +380,16 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    max-width: 520px;
+    max-width: 540px;
     width: 100%;
     padding: 20px;
     box-shadow: 0 16px 40px rgba(0,0,0,0.22);
     max-height: 90vh;
     overflow-y: auto;
+  }
+  .modal-card.modal-preview-wide {
+    max-width: 900px;
+    padding: 24px;
   }
   .modal-header {
     display: flex;
@@ -369,6 +400,175 @@
     border-bottom: 1px solid var(--border);
   }
   .modal-header h3 { margin: 0; font-size: 17px; color: var(--primary-dark); }
+
+  /* Lista de incidencias de integridad */
+  .integridad-item {
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    border: 1px solid #fca5a5;
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .integridad-item.aviso {
+    border-color: #fcd34d;
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  /* Estilos de Vista Previa de Ficha */
+  .vp-hero {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 680px) {
+    .vp-hero { grid-template-columns: 1fr; }
+  }
+  .vp-poster-wrap img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(91,37,138,0.12);
+    display: block;
+    background: #ede4f7;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+  .vp-poster-placeholder {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 12px;
+    border: 2px dashed var(--border);
+    background: #fbf8fe;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .vp-title {
+    margin: 4px 0 2px;
+    font-size: 24px;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .vp-orig-title {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .vp-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .vp-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .vp-pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .vp-pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .vp-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px 14px;
+    background: #fbf8fe;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .vp-meta-grid div strong { color: var(--muted); font-size: 11px; display: block; text-transform: uppercase; }
+  .vp-sinopsis {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre-line;
+    background: #fff;
+    border-left: 3px solid var(--primary);
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  .vp-section {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .vp-section h4 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--primary-dark);
+  }
+  .vp-cast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+  }
+  .vp-cast-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    background: #fcfaff;
+  }
+  .vp-cast-card img, .vp-cast-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .vp-cast-info {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .vp-cast-info strong {
+    display: block;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vp-cast-info span {
+    color: var(--muted);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .maestro-avatar-mini {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--primary-soft);
+    vertical-align: middle;
+  }
+  .participaciones-lista {
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 6px;
+  }
 </style>
 </head>
 <body>
@@ -383,8 +583,9 @@
       <button type="button" id="btn-borrar-token" style="display:none; background:#fee2e2; color:#b91c1c;" onclick="borrarToken()">✕</button>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" onclick="cambiarPestana('auditoria', this)">📋 Radar de Auditoría</button>
-      <button class="tab-btn" onclick="cambiarPestana('editor', this)">✏️ Editor / Alta de Ficha</button>
+      <button class="tab-btn active" onclick="cambiarPestana('auditoria', this)">📋 Auditoría</button>
+      <button class="tab-btn" onclick="cambiarPestana('editor', this)">✏️ Fichas (Dramas)</button>
+      <button class="tab-btn" onclick="cambiarPestana('maestros', this)">🗂️ Gestor de Maestros</button>
     </div>
   </div>
 </header>
@@ -446,9 +647,11 @@
           <input type="text" id="buscar-drama-editar" list="datalist-dramas" placeholder="Buscar drama existente (ej. DR000067 o título)...">
           <button class="btn" onclick="cargarDramaDesdeBuscador()">📂 Cargar JSON</button>
         </div>
+        <button type="button" id="btn-regenerar-biblioteca" class="btn btn-ok" onclick="regenerarYSubirBiblioteca()" title="Recopila todas las fichas de datos/dramas/ y actualiza datos/biblioteca.json en GitHub">🔄 Regenerar biblioteca.json</button>
       </div>
-      <datalist id="datalist-dramas"></datalist>
       <div id="editor-estado-carga" style="font-size:12px; color:var(--muted);"></div>
+      <div id="biblioteca-sync-feedback" class="save-feedback" style="margin-top:8px; margin-bottom:0;"></div>
+      <datalist id="datalist-dramas"></datalist>
     </div>
 
     <div class="editor-layout">
@@ -686,6 +889,23 @@
         <datalist id="datalist-ships"></datalist>
         <div id="lista-ships-editor"></div>
 
+        <!-- HISTORIAS (ANTOLOGÍAS / ARCOS) -->
+        <div class="section-title"><span>📖 Historias / Arcos por Episodios</span></div>
+        <div class="sub-box">
+          <div class="form-grid" style="grid-template-columns: 0.6fr 1.4fr 1.4fr;">
+            <input type="number" id="add-hist-orden" min="1" placeholder="Orden (1)">
+            <input type="text" id="add-hist-titulo" placeholder="Título de la historia">
+            <input type="text" id="add-hist-tituloOriginal" placeholder="Título original">
+          </div>
+          <div class="form-grid" style="grid-template-columns: 1.2fr 1fr 1.5fr auto;">
+            <input type="text" id="add-hist-pareja" list="datalist-ships" placeholder="Pareja / Ship (SH... o nombres)">
+            <input type="text" id="add-hist-episodios" placeholder="Episodios (ej: 1, 2, 3)">
+            <input type="text" id="add-hist-foto" placeholder="URL foto opcional">
+            <button type="button" class="btn btn-primary btn-sm" onclick="agregarHistoria()">+ Añadir</button>
+          </div>
+          <div id="lista-historias-editor"></div>
+        </div>
+
         <!-- ENTIDADES -->
         <div class="section-title">
           <span>🏢 Productoras, Emisoras y Plataformas (ENTIDADES)</span>
@@ -721,26 +941,131 @@
         </div>
       </div>
 
-      <!-- SALIDA JSON Y GUARDADO DIRECTO EN GITHUB -->
+      <!-- SALIDA JSON EDITABLE Y GUARDADO DIRECTO EN GITHUB -->
       <div class="card" style="position:sticky; top:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <strong>📄 JSON Resultante</strong>
+          <strong>📄 JSON Resultante (Editable)</strong>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button id="btn-guardar-github" class="btn btn-ok btn-sm" onclick="guardarDirectoEnGitHub()">💾 Guardar en GitHub</button>
-            <button class="btn btn-sm" onclick="copiarJson()">📋 Copiar</button>
+            <button id="btn-guardar-github" class="btn btn-ok btn-sm" onclick="guardarDirectoEnGitHub(false)">💾 Guardar</button>
+            <button id="btn-guardar-siguiente" class="btn btn-primary btn-sm" style="display:none;" onclick="guardarDirectoEnGitHub(true)">⏭️ Guardar y siguiente</button>
+            <button type="button" class="btn btn-sm" onclick="comprobarIntegridadFichaManual()" title="Comprobar si todos los códigos PR, SH, EN, FR y DR existen">🛡️ Validar códigos</button>
+            <button type="button" class="btn btn-sm" onclick="abrirModalVistaPrevia()" title="Ver cómo quedará la ficha antes de subir">👁️ Vista previa</button>
+            <button type="button" class="btn btn-sm" onclick="formatearJsonManual()" title="Indentar JSON">✨ Formatear</button>
+            <button type="button" class="btn btn-sm" onclick="copiarJson()">📋 Copiar</button>
             <a id="link-github-accion" class="btn btn-sm" href="#" target="_blank">🔗 Web GitHub</a>
           </div>
         </div>
 
+        <div id="cola-auditoria-info" style="font-size:12px; color:var(--primary-dark); margin-bottom:8px; display:none;"></div>
         <div id="save-feedback" class="save-feedback"></div>
 
-        <textarea id="json-output" readonly></textarea>
+        <div id="json-status-bar" class="json-status-bar">
+          <span id="json-status-text">✅ Sintaxis JSON válida (sincronizado con formulario)</span>
+        </div>
+
+        <textarea id="json-output" spellcheck="false" oninput="actualizarDesdeJsonManual()"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 3: GESTOR DE MAESTROS -->
+  <section id="panel-maestros" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;" id="maestros-selector-btns">
+          <button type="button" class="btn btn-primary" data-tabla="PERSONAS" onclick="seleccionarTablaMaestro('PERSONAS')">👤 PERSONAS</button>
+          <button type="button" class="btn" data-tabla="SHIPS" onclick="seleccionarTablaMaestro('SHIPS')">💞 SHIPS</button>
+          <button type="button" class="btn" data-tabla="ENTIDADES" onclick="seleccionarTablaMaestro('ENTIDADES')">🏢 ENTIDADES</button>
+          <button type="button" class="btn" data-tabla="FRANQUICIAS" onclick="seleccionarTablaMaestro('FRANQUICIAS')">🏛️ FRANQUICIAS</button>
+        </div>
+        <div style="display:flex; gap:8px; flex:1; min-width:260px; justify-content:flex-end;">
+          <input type="text" id="filtro-maestros" placeholder="Buscar por código, nombre, alias..." style="max-width:300px;" oninput="renderizarTablaMaestros()">
+          <button type="button" class="btn btn-ok" onclick="iniciarNuevoRegistroMaestro()">➕ Nuevo registro</button>
+        </div>
+      </div>
+      <div id="maestros-resumen-bar" style="font-size:12px; color:var(--muted);"></div>
+    </div>
+
+    <div class="editor-layout">
+      <!-- LISTADO DE REGISTROS MAESTROS -->
+      <div class="card">
+        <div style="overflow-x:auto; max-height:740px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr id="tabla-maestros-head"></tr>
+            </thead>
+            <tbody id="tabla-maestros-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- EDITOR DE REGISTRO MAESTRO -->
+      <div class="card" style="position:sticky; top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong id="maestro-editor-titulo">✏️ Editor de Maestro</strong>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="btn-guardar-registro-maestro" class="btn btn-ok btn-sm" onclick="guardarRegistroMaestroEnGitHub()">💾 Guardar en GitHub</button>
+            <button type="button" class="btn btn-sm" onclick="copiarJsonMaestro()">📋 Copiar JSON</button>
+          </div>
+        </div>
+
+        <div id="maestro-save-feedback" class="save-feedback"></div>
+
+        <div id="maestro-form-dinamico"></div>
+
+        <!-- PANEL DE PARTICIPACIÓN EN DRAMAS -->
+        <div class="section-title">
+          <span id="maestro-participaciones-titulo">🎬 Participación en el catálogo</span>
+          <button type="button" class="btn btn-sm" onclick="renderizarParticipacionesMaestro()">🔄 Actualizar</button>
+        </div>
+        <div id="maestro-participaciones-lista" class="participaciones-lista"></div>
+
+        <div class="section-title"><span>📄 JSON del registro (Editable)</span></div>
+        <div id="maestro-json-status" class="json-status-bar">
+          <span id="maestro-json-status-text">✅ Sintaxis JSON válida</span>
+        </div>
+        <textarea id="maestro-json-output" style="min-height:190px;" spellcheck="false" oninput="actualizarMaestroDesdeJsonManual()"></textarea>
       </div>
     </div>
   </section>
 </main>
 
-<!-- MODAL RÁPIDO PARA CREAR PERSONA / SHIP / ENTIDAD -->
+<!-- MODAL DE VALIDACIÓN DE INTEGRIDAD REFERENCIAL -->
+<div id="modal-integridad" class="modal-backdrop" onclick="if(event.target===this) cerrarModalIntegridad()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modal-integridad-titulo">🚨 Incidencias de integridad detectadas</h3>
+      <button type="button" class="btn btn-sm" onclick="cerrarModalIntegridad()">✕</button>
+    </div>
+
+    <p style="font-size:13px; color:var(--muted); margin-top:0;">
+      Se han detectado referencias a códigos que no existen en los archivos maestros o avisos en la ficha actual:
+    </p>
+
+    <div id="modal-integridad-lista" style="max-height:320px; overflow-y:auto; margin-bottom:14px;"></div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" onclick="cerrarModalIntegridad()">✏️ Volver y corregir</button>
+      <button type="button" id="btn-forzar-guardado-integridad" class="btn btn-warn" onclick="confirmarGuardadoConIncidencias()">⚠️ Guardar de todos modos</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE VISTA PREVIA EN VIVO DE LA FICHA -->
+<div id="modal-vista-previa" class="modal-backdrop" onclick="if(event.target===this) cerrarModalVistaPrevia()">
+  <div class="modal-card modal-preview-wide">
+    <div class="modal-header">
+      <h3>👁️ Vista Previa en Vivo (datos actuales en memoria)</h3>
+      <div style="display:flex; gap:8px;">
+        <a id="vp-link-ficha-real" class="btn btn-sm" href="#" target="_blank">🌐 Abrir ficha.html publicada</a>
+        <button type="button" class="btn btn-sm" onclick="cerrarModalVistaPrevia()">✕ Cerrar</button>
+      </div>
+    </div>
+    <div id="vista-previa-contenido"></div>
+  </div>
+</div>
+
+<!-- MODAL RÁPIDO PARA CREAR PERSONA / SHIP / ENTIDAD DESDE EL EDITOR DE DRAMAS -->
 <div id="modal-maestro" class="modal-backdrop" onclick="if(event.target===this) cerrarModalMaestro()">
   <div class="modal-card">
     <div class="modal-header">
@@ -750,7 +1075,6 @@
 
     <div id="modal-maestro-feedback" class="save-feedback"></div>
 
-    <!-- Formulario dinámico según tipo de maestro -->
     <div id="modal-maestro-campos"></div>
 
     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
@@ -786,6 +1110,22 @@ let categoriaActual = "fechasDesfasadas";
 let dramaActual = null;
 let esModoNuevo = false;
 let tipoMaestroModal = null;
+let colaAuditoriaActiva = null;
+let jsonEsValido = true;
+let accionPendienteIntegridad = null;
+
+// Estado de la pestaña Gestor de Maestros
+let tablaMaestroActiva = "PERSONAS";
+let registroMaestroActual = null;
+let esRegistroMaestroNuevo = false;
+let maestroJsonValido = true;
+
+const PREFIJOS_MAESTROS = {
+  PERSONAS: "PR",
+  SHIPS: "SH",
+  ENTIDADES: "EN",
+  FRANQUICIAS: "FR"
+};
 
 const ETIQUETAS_CATEGORIAS = {
   fechasDesfasadas: "⏰ Fechas desfasadas",
@@ -801,6 +1141,1128 @@ const ETIQUETAS_CATEGORIAS = {
 };
 
 const CANALES_MULTIMEDIA = ["trailer", "teaser", "pilot", "ost", "videos"];
+
+// --- VALIDADOR DE INTEGRIDAD REFERENCIAL ---
+
+function obtenerSetDramasConocidos() {
+  const codigos = new Set();
+  (maestros.BIBLIOTECA || []).forEach(d => {
+    if (d && d.codigo) codigos.add(d.codigo.toUpperCase());
+  });
+  if (reporteAuditoria && reporteAuditoria.listas) {
+    Object.values(reporteAuditoria.listas).flat().forEach(d => {
+      if (d && d.codigo) codigos.add(d.codigo.toUpperCase());
+    });
+  }
+  if (dramaActual && dramaActual.codigo) {
+    codigos.add(dramaActual.codigo.toUpperCase());
+  }
+  return codigos;
+}
+
+function validarIntegridadFicha(d) {
+  const incidencias = [];
+  if (!d) return incidencias;
+
+  const setPersonas = new Set((maestros.PERSONAS || []).map(x => (x.codigo || "").toUpperCase()));
+  const setShips = new Set((maestros.SHIPS || []).map(x => (x.codigo || "").toUpperCase()));
+  const setEntidades = new Set((maestros.ENTIDADES || []).map(x => (x.codigo || "").toUpperCase()));
+  const setFranquicias = new Set((maestros.FRANQUICIAS || []).map(x => (x.codigo || "").toUpperCase()));
+  const setUniversos = new Set((maestros.UNIVERSOS || []).map(x => (x.codigo || "").toUpperCase()));
+  const setDramas = obtenerSetDramasConocidos();
+
+  if (!d.titulo || !d.titulo.trim()) {
+    incidencias.push({ tipo: "error", campo: "Título", mensaje: "La ficha no tiene título principal asignado." });
+  }
+
+  // Validar Franquicia
+  const franqCod = d.franquicia && typeof d.franquicia === "object" ? d.franquicia.codigo : d.franquicia;
+  if (franqCod && !setFranquicias.has(String(franqCod).toUpperCase())) {
+    incidencias.push({
+      tipo: "error",
+      campo: "Franquicia",
+      mensaje: `El código de franquicia <strong>${escaparHtml(franqCod)}</strong> no existe en <code>FRANQUICIAS.json</code>.`
+    });
+  }
+
+  // Validar Universo
+  if (d.universo && !setUniversos.has(String(d.universo).toUpperCase())) {
+    incidencias.push({
+      tipo: "error",
+      campo: "Universo",
+      mensaje: `El código de universo <strong>${escaparHtml(d.universo)}</strong> no existe en <code>UNIVERSOS.json</code>.`
+    });
+  }
+
+  // Validar Remake
+  const remCod = d.remake && typeof d.remake === "object" ? d.remake.codigo : d.remake;
+  if (remCod && /^DR\d+$/i.test(String(remCod)) && setDramas.size > 0 && !setDramas.has(String(remCod).toUpperCase())) {
+    incidencias.push({
+      tipo: "error",
+      campo: "Remake",
+      mensaje: `El drama original de remake <strong>${escaparHtml(remCod)}</strong> no existe en el catálogo.`
+    });
+  }
+
+  // Validar Personas (PR...)
+  (Array.isArray(d.personas) ? d.personas : []).forEach((p, idx) => {
+    const cod = (p.persona || "").trim().toUpperCase();
+    if (!cod) {
+      incidencias.push({
+        tipo: "error",
+        campo: `Reparto #${idx + 1}`,
+        mensaje: `Falta el código de persona (${escaparHtml(p.nombre || "sin nombre")}).`
+      });
+    } else if (!setPersonas.has(cod)) {
+      incidencias.push({
+        tipo: "error",
+        campo: `Reparto #${idx + 1}`,
+        mensaje: `El código <strong>${escaparHtml(cod)}</strong> (${escaparHtml(p.nombre || "sin personaje")}) no existe en <code>PERSONAS.json</code>.`
+      });
+    }
+  });
+
+  // Validar Ships (SH...)
+  (Array.isArray(d.ships) ? d.ships : []).forEach((s, idx) => {
+    const cod = (s.ship || "").trim().toUpperCase();
+    if (cod && !setShips.has(cod)) {
+      incidencias.push({
+        tipo: "error",
+        campo: `Ships #${idx + 1}`,
+        mensaje: `El código <strong>${escaparHtml(cod)}</strong> no existe en <code>SHIPS.json</code>.`
+      });
+    }
+  });
+
+  // Validar Entidades (EN...)
+  (Array.isArray(d.entidades) ? d.entidades : []).forEach((e, idx) => {
+    const cod = (e.codigo || "").trim().toUpperCase();
+    if (!cod) {
+      incidencias.push({
+        tipo: "error",
+        campo: `Entidades #${idx + 1}`,
+        mensaje: `Falta el código de entidad.`
+      });
+    } else if (!setEntidades.has(cod)) {
+      incidencias.push({
+        tipo: "error",
+        campo: `Entidades #${idx + 1}`,
+        mensaje: `El código <strong>${escaparHtml(cod)}</strong> no existe en <code>ENTIDADES.json</code>.`
+      });
+    }
+  });
+
+  // Validar Historias si referencian SH...
+  (Array.isArray(d.historias) ? d.historias : []).forEach((h, idx) => {
+    const pareja = (h.pareja || "").trim().toUpperCase();
+    if (/^SH\d+$/i.test(pareja) && !setShips.has(pareja)) {
+      incidencias.push({
+        tipo: "error",
+        campo: `Historia #${h.orden || idx + 1}`,
+        mensaje: `El ship <strong>${escaparHtml(pareja)}</strong> referenciado en la historia no existe en <code>SHIPS.json</code>.`
+      });
+    }
+  });
+
+  // Validar Relaciones (DR...)
+  (Array.isArray(d.relaciones) ? d.relaciones : []).forEach((r, idx) => {
+    (Array.isArray(r.codigos) ? r.codigos : []).forEach(rawCod => {
+      const cod = String(rawCod || "").trim().toUpperCase();
+      if (!cod) return;
+      if (cod === (d.codigo || "").toUpperCase()) {
+        incidencias.push({
+          tipo: "error",
+          campo: `Relaciones #${idx + 1}`,
+          mensaje: `La ficha se referencia a sí misma (<strong>${escaparHtml(cod)}</strong>).`
+        });
+      } else if (/^DR\d+$/i.test(cod) && setDramas.size > 0 && !setDramas.has(cod)) {
+        incidencias.push({
+          tipo: "error",
+          campo: `Relaciones #${idx + 1} (${escaparHtml(r.tipo || "")})`,
+          mensaje: `El drama relacionado <strong>${escaparHtml(cod)}</strong> no existe en el catálogo.`
+        });
+      }
+    });
+  });
+
+  // Aviso si se marca como revisada sin portada o sin sinopsis
+  const portadas = (d.multimedia && Array.isArray(d.multimedia.portada)) ? d.multimedia.portada : [];
+  if (d.revisado === true && portadas.length === 0) {
+    incidencias.push({
+      tipo: "aviso",
+      campo: "Revisado / Portada",
+      mensaje: "Has marcado la ficha como <strong>REVISADA</strong> pero no tiene ninguna URL de portada."
+    });
+  }
+
+  return incidencias;
+}
+
+function validarIntegridadMaestro(tabla, reg) {
+  const incidencias = [];
+  if (!reg) return incidencias;
+
+  if (tabla === "SHIPS") {
+    const setPersonas = new Set((maestros.PERSONAS || []).map(x => (x.codigo || "").toUpperCase()));
+    const integrantes = Array.isArray(reg.personas) ? reg.personas : [];
+    if (integrantes.length < 2) {
+      incidencias.push({
+        tipo: "aviso",
+        campo: "Integrantes",
+        mensaje: "El ship tiene menos de 2 personas asignadas."
+      });
+    }
+    integrantes.forEach((cod, idx) => {
+      const codNorm = String(cod || "").trim().toUpperCase();
+      if (codNorm && !setPersonas.has(codNorm)) {
+        incidencias.push({
+          tipo: "error",
+          campo: `Persona ${idx + 1}`,
+          mensaje: `El código <strong>${escaparHtml(codNorm)}</strong> no existe en <code>PERSONAS.json</code>.`
+        });
+      }
+    });
+  }
+
+  return incidencias;
+}
+
+function abrirModalIntegridad(incidencias, onConfirmar) {
+  accionPendienteIntegridad = onConfirmar;
+  const modal = document.getElementById("modal-integridad");
+  const listaEl = document.getElementById("modal-integridad-lista");
+  const tituloEl = document.getElementById("modal-integridad-titulo");
+
+  const erroresCount = incidencias.filter(i => i.tipo === "error").length;
+  tituloEl.textContent = erroresCount > 0
+    ? `🚨 ${erroresCount} código(s) roto(s) o error(es) detectado(s)`
+    : `⚠️ ${incidencias.length} aviso(s) antes de guardar`;
+
+  listaEl.innerHTML = incidencias.map(inc => `
+    <div class="integridad-item ${inc.tipo === "aviso" ? "aviso" : ""}">
+      <strong>[${escaparHtml(inc.campo)}]</strong> ${inc.mensaje}
+    </div>
+  `).join("");
+
+  modal.classList.add("open");
+}
+
+function cerrarModalIntegridad() {
+  document.getElementById("modal-integridad").classList.remove("open");
+  accionPendienteIntegridad = null;
+}
+
+function confirmarGuardadoConIncidencias() {
+  const fn = accionPendienteIntegridad;
+  cerrarModalIntegridad();
+  if (typeof fn === "function") fn();
+}
+
+function comprobarIntegridadFichaManual() {
+  if (!dramaActual) return;
+  const incidencias = validarIntegridadFicha(dramaActual);
+  if (incidencias.length === 0) {
+    mostrarFeedbackGuardado("ok", "✅ Integridad verificada: todos los códigos PR, SH, EN, FR, UN y DR existen.");
+  } else {
+    abrirModalIntegridad(incidencias, () => {
+      guardarDirectoEnGitHub(false, true);
+    });
+  }
+}
+
+// --- REGENERACIÓN Y SUBIDA DE datos/biblioteca.json ---
+
+function mostrarFeedbackBiblioteca(tipo, msg) {
+  const box = document.getElementById("biblioteca-sync-feedback");
+  box.className = "save-feedback " + tipo;
+  box.innerHTML = msg;
+}
+
+function normalizarRegistroBiblioteca(d) {
+  const portadas = (d.multimedia && Array.isArray(d.multimedia.portada))
+    ? d.multimedia.portada
+    : (Array.isArray(d.portada) ? d.portada : []);
+
+  return {
+    codigo: d.codigo || null,
+    titulo: d.titulo || null,
+    tituloOriginal: d.tituloOriginal || null,
+    alias: Array.isArray(d.alias) ? d.alias : [],
+    tipo: d.tipo || null,
+    anio: d.anio ?? null,
+    pais: Array.isArray(d.pais) ? d.pais : [],
+    idioma: d.idioma || null,
+    franquicia: d.franquicia ?? null,
+    universo: d.universo ?? null,
+    serie: d.serie ?? null,
+    remake: d.remake ?? null,
+    temporadas: d.temporadas ?? null,
+    temporada: d.temporada ?? null,
+    episodios: d.episodios ?? null,
+    duracion: d.duracion ?? null,
+    estado: d.estado || null,
+    estreno: d.estreno || null,
+    finalizacion: d.finalizacion || null,
+    generos: Array.isArray(d.generos) ? d.generos : [],
+    tags: Array.isArray(d.tags) ? d.tags : [],
+    personas: Array.isArray(d.personas) ? d.personas : [],
+    ships: Array.isArray(d.ships) ? d.ships : [],
+    entidades: Array.isArray(d.entidades) ? d.entidades : [],
+    relaciones: Array.isArray(d.relaciones) ? d.relaciones : [],
+    historias: Array.isArray(d.historias) ? d.historias : [],
+    sinopsis: d.sinopsis || null,
+    portada: portadas,
+    activo: d.activo !== false,
+    revisado: d.revisado === true
+  };
+}
+
+async function regenerarYSubirBiblioteca() {
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackBiblioteca("err", "⚠️ Conecta primero tu Personal Access Token de GitHub arriba a la derecha para poder subir <code>datos/biblioteca.json</code>.");
+    document.getElementById("github-token-input").focus();
+    return;
+  }
+
+  const btn = document.getElementById("btn-regenerar-biblioteca");
+  btn.disabled = true;
+
+  try {
+    mostrarFeedbackBiblioteca("info", "⏳ Leyendo listado de archivos en <code>datos/dramas/</code>...");
+    const codigos = await obtenerListadoRealDramas();
+    if (codigos.length === 0) {
+      throw new Error("No se encontraron archivos DR*.json en datos/dramas/.");
+    }
+
+    const nuevaBiblioteca = [];
+    const errores = [];
+    const TAMANO_LOTE = 25;
+
+    for (let i = 0; i < codigos.length; i += TAMANO_LOTE) {
+      const lote = codigos.slice(i, i + TAMANO_LOTE);
+      const procesados = Math.min(i + lote.length, codigos.length);
+      mostrarFeedbackBiblioteca("info", `⏳ Descargando y consolidando fichas: <strong>${procesados} / ${codigos.length}</strong>...`);
+
+      const resultadosLote = await Promise.all(lote.map(async cod => {
+        try {
+          const ficha = await fetchJsonSinCache(`datos/dramas/${cod}.json`);
+          return normalizarRegistroBiblioteca(ficha);
+        } catch (err) {
+          errores.push(`${cod} (${err.message})`);
+          return null;
+        }
+      }));
+
+      resultadosLote.forEach(item => {
+        if (item) nuevaBiblioteca.push(item);
+      });
+    }
+
+    nuevaBiblioteca.sort((a, b) => (a.codigo || "").localeCompare(b.codigo || ""));
+
+    mostrarFeedbackBiblioteca("info", `⏳ Subiendo <code>datos/biblioteca.json</code> (${nuevaBiblioteca.length} registros) a GitHub...`);
+
+    const rutaArchivo = "datos/biblioteca.json";
+    const urlApi = `${API_BASE}/${rutaArchivo}`;
+    let shaActual = null;
+
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+
+    if (getRes.ok) {
+      const fileInfo = await getRes.json();
+      shaActual = fileInfo.sha;
+    } else if (getRes.status !== 404) {
+      throw new Error(`Error HTTP ${getRes.status} al comprobar ${rutaArchivo}`);
+    }
+
+    const contenidoBase64 = codificarBase64UTF8(JSON.stringify(nuevaBiblioteca, null, 2) + "\n");
+    const payload = {
+      message: `🔄 Regenerar biblioteca.json (${nuevaBiblioteca.length} fichas desde datos/dramas)`,
+      content: contenidoBase64,
+      branch: GITHUB_BRANCH
+    };
+    if (shaActual) payload.sha = shaActual;
+
+    const putRes = await fetch(urlApi, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const putData = await putRes.json();
+    if (!putRes.ok) {
+      throw new Error(putData.message || `Error HTTP ${putRes.status} al subir biblioteca.json`);
+    }
+
+    maestros.BIBLIOTECA = nuevaBiblioteca;
+    actualizarDatalistDramas();
+    renderizarParticipacionesMaestro();
+
+    const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
+    const avisoErrores = errores.length > 0
+      ? ` <span style="color:var(--warn);">(⚠️ ${errores.length} archivos omitidos por error: ${escaparHtml(errores.slice(0, 5).join(", "))})</span>`
+      : "";
+
+    mostrarFeedbackBiblioteca(
+      "ok",
+      `✅ <code>datos/biblioteca.json</code> actualizado con <strong>${nuevaBiblioteca.length}</strong> dramas. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>.${avisoErrores}`
+    );
+  } catch (e) {
+    mostrarFeedbackBiblioteca("err", `❌ Error al regenerar biblioteca.json: ${e.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// --- GESTOR DE MAESTROS (PESTAÑA 3) ---
+
+function seleccionarTablaMaestro(tabla) {
+  tablaMaestroActiva = tabla;
+  document.querySelectorAll("#maestros-selector-btns button").forEach(btn => {
+    const activo = btn.getAttribute("data-tabla") === tabla;
+    btn.classList.toggle("btn-primary", activo);
+  });
+  document.getElementById("filtro-maestros").value = "";
+  ocultarFeedbackMaestro();
+  renderizarTablaMaestros();
+  const lista = maestros[tabla] || [];
+  if (lista.length > 0) {
+    seleccionarRegistroMaestro(lista[0].codigo);
+  } else {
+    iniciarNuevoRegistroMaestro();
+  }
+}
+
+function mostrarFeedbackMaestro(tipo, msg) {
+  const el = document.getElementById("maestro-save-feedback");
+  el.className = "save-feedback " + tipo;
+  el.innerHTML = msg;
+}
+
+function ocultarFeedbackMaestro() {
+  const el = document.getElementById("maestro-save-feedback");
+  el.className = "save-feedback";
+  el.innerHTML = "";
+}
+
+function renderizarTablaMaestros() {
+  const tabla = tablaMaestroActiva;
+  const lista = maestros[tabla] || [];
+  const filtro = document.getElementById("filtro-maestros").value.toLowerCase().trim();
+  const thead = document.getElementById("tabla-maestros-head");
+  const tbody = document.getElementById("tabla-maestros-body");
+
+  const filtrada = filtro
+    ? lista.filter(item => JSON.stringify(item).toLowerCase().includes(filtro))
+    : lista;
+
+  document.getElementById("maestros-resumen-bar").textContent =
+    `Mostrando ${filtrada.length} de ${lista.length} registros en datos/${tabla}.json`;
+
+  if (tabla === "PERSONAS") {
+    thead.innerHTML = `<th>Foto</th><th>Código</th><th>Nombre artístico / Real</th><th>País</th><th>Acción</th>`;
+    tbody.innerHTML = filtrada.slice(0, 250).map(p => {
+      const foto = Array.isArray(p.foto) && p.foto[0] ? p.foto[0] : "";
+      const img = foto
+        ? `<img src="${escaparHtml(foto)}" class="maestro-avatar-mini" onerror="this.style.display='none'">`
+        : `<span class="badge">👤</span>`;
+      const nombre = p.nombreArtistico || p.nombre || "—";
+      const sub = (p.nombre && p.nombreArtistico && p.nombre !== p.nombreArtistico) ? `<div style="font-size:11px; color:var(--muted);">${escaparHtml(p.nombre)}</div>` : "";
+      return `
+        <tr>
+          <td>${img}</td>
+          <td><strong>${escaparHtml(p.codigo)}</strong></td>
+          <td>${escaparHtml(nombre)}${sub}</td>
+          <td>${escaparHtml(p.pais || "—")}</td>
+          <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(p.codigo)}')">✏️ Editar</button></td>
+        </tr>
+      `;
+    }).join("");
+  } else if (tabla === "SHIPS") {
+    thead.innerHTML = `<th>Código</th><th>Nombre del Ship</th><th>Integrantes</th><th>Acción</th>`;
+    tbody.innerHTML = filtrada.slice(0, 250).map(s => {
+      const integrantes = (s.personas || []).map(cod => {
+        const p = maestros.PERSONAS.find(x => x.codigo === cod);
+        return p ? `${cod} (${p.nombreArtistico || p.nombre})` : cod;
+      }).join(" · ");
+      return `
+        <tr>
+          <td><strong>${escaparHtml(s.codigo)}</strong></td>
+          <td>${escaparHtml(s.nombre || "—")}</td>
+          <td style="font-size:12px; color:var(--muted);">${escaparHtml(integrantes || "—")}</td>
+          <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(s.codigo)}')">✏️ Editar</button></td>
+        </tr>
+      `;
+    }).join("");
+  } else if (tabla === "ENTIDADES") {
+    thead.innerHTML = `<th>Código</th><th>Nombre</th><th>Tipo</th><th>País</th><th>Acción</th>`;
+    tbody.innerHTML = filtrada.slice(0, 250).map(e => `
+      <tr>
+        <td><strong>${escaparHtml(e.codigo)}</strong></td>
+        <td>${escaparHtml(e.nombre || "—")}</td>
+        <td><span class="badge">${escaparHtml((e.tipo || []).join(", ") || "—")}</span></td>
+        <td>${escaparHtml(e.pais || "—")}</td>
+        <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(e.codigo)}')">✏️ Editar</button></td>
+      </tr>
+    `).join("");
+  } else if (tabla === "FRANQUICIAS") {
+    thead.innerHTML = `<th>Código</th><th>Nombre</th><th>Descripción / Notas</th><th>Acción</th>`;
+    tbody.innerHTML = filtrada.slice(0, 250).map(f => `
+      <tr>
+        <td><strong>${escaparHtml(f.codigo)}</strong></td>
+        <td>${escaparHtml(f.nombre || "—")}</td>
+        <td style="font-size:12px; color:var(--muted);">${escaparHtml(f.descripcion || f.nombreOriginal || "—")}</td>
+        <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(f.codigo)}')">✏️ Editar</button></td>
+      </tr>
+    `).join("");
+  }
+
+  if (filtrada.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:var(--muted);">No se encontraron registros que coincidan con el filtro.</td></tr>`;
+  }
+}
+
+function seleccionarRegistroMaestro(codigo) {
+  ocultarFeedbackMaestro();
+  const lista = maestros[tablaMaestroActiva] || [];
+  const encontrado = lista.find(item => item.codigo === codigo);
+  if (!encontrado) return;
+
+  esRegistroMaestroNuevo = false;
+  registroMaestroActual = JSON.parse(JSON.stringify(encontrado));
+  document.getElementById("maestro-editor-titulo").textContent = `✏️ Editando ${codigo} (${tablaMaestroActiva}.json)`;
+  renderizarFormularioMaestro();
+  actualizarSalidaJsonMaestro();
+  renderizarParticipacionesMaestro();
+}
+
+function iniciarNuevoRegistroMaestro() {
+  ocultarFeedbackMaestro();
+  const tabla = tablaMaestroActiva;
+  const prefijo = PREFIJOS_MAESTROS[tabla];
+  const sigCod = calcularSiguienteCodigoMaestro(maestros[tabla], prefijo);
+  esRegistroMaestroNuevo = true;
+
+  if (tabla === "PERSONAS") {
+    registroMaestroActual = {
+      codigo: sigCod,
+      nombre: "",
+      nombreArtistico: "",
+      nombreNativo: null,
+      alias: [],
+      pais: null,
+      foto: [],
+      activo: true
+    };
+  } else if (tabla === "SHIPS") {
+    registroMaestroActual = {
+      codigo: sigCod,
+      nombre: "",
+      personas: [],
+      activo: true
+    };
+  } else if (tabla === "ENTIDADES") {
+    registroMaestroActual = {
+      codigo: sigCod,
+      nombre: "",
+      tipo: ["Productora"],
+      pais: null,
+      activo: true
+    };
+  } else if (tabla === "FRANQUICIAS") {
+    registroMaestroActual = {
+      codigo: sigCod,
+      nombre: "",
+      nombreOriginal: null,
+      descripcion: null,
+      activo: true
+    };
+  }
+
+  document.getElementById("maestro-editor-titulo").textContent = `✨ Nuevo registro ${sigCod} (${tabla}.json)`;
+  renderizarFormularioMaestro();
+  actualizarSalidaJsonMaestro();
+  renderizarParticipacionesMaestro();
+}
+
+function buscarParticipacionesEnCatalogo(tabla, codigo) {
+  if (!codigo || !Array.isArray(maestros.BIBLIOTECA)) return [];
+  const codNorm = codigo.trim().toUpperCase();
+  const resultados = [];
+
+  maestros.BIBLIOTECA.forEach(drama => {
+    if (!drama || !drama.codigo) return;
+
+    if (tabla === "PERSONAS") {
+      const matches = (Array.isArray(drama.personas) ? drama.personas : [])
+        .filter(p => (p.persona || "").toUpperCase() === codNorm);
+      if (matches.length > 0) {
+        const roles = matches.map(m => {
+          const funcs = Array.isArray(m.funcion) ? m.funcion.join(", ") : "";
+          return [m.nombre, funcs ? `[${funcs}]` : ""].filter(Boolean).join(" ");
+        }).filter(Boolean).join(" · ");
+        resultados.push({
+          codigo: drama.codigo,
+          titulo: drama.titulo || "(Sin título)",
+          anio: drama.anio || "",
+          detalle: roles || "Participación registrada"
+        });
+      }
+    } else if (tabla === "SHIPS") {
+      const matches = (Array.isArray(drama.ships) ? drama.ships : [])
+        .filter(s => (s.ship || "").toUpperCase() === codNorm);
+      if (matches.length > 0) {
+        const pjs = matches.map(s => Array.isArray(s.personajes) ? s.personajes.join(" & ") : "").filter(Boolean).join(" · ");
+        resultados.push({
+          codigo: drama.codigo,
+          titulo: drama.titulo || "(Sin título)",
+          anio: drama.anio || "",
+          detalle: pjs ? `Personajes: ${pjs}` : "Pareja registrada"
+        });
+      }
+    } else if (tabla === "ENTIDADES") {
+      const matches = (Array.isArray(drama.entidades) ? drama.entidades : [])
+        .filter(e => (e.codigo || "").toUpperCase() === codNorm);
+      if (matches.length > 0) {
+        const funcs = matches.map(e => Array.isArray(e.funcion) ? e.funcion.join(", ") : "").filter(Boolean).join(" · ");
+        resultados.push({
+          codigo: drama.codigo,
+          titulo: drama.titulo || "(Sin título)",
+          anio: drama.anio || "",
+          detalle: funcs || "Entidad asociada"
+        });
+      }
+    } else if (tabla === "FRANQUICIAS") {
+      const franqCod = drama.franquicia && typeof drama.franquicia === "object"
+        ? drama.franquicia.codigo
+        : drama.franquicia;
+      const franqOrd = drama.franquicia && typeof drama.franquicia === "object"
+        ? drama.franquicia.orden
+        : null;
+      if ((franqCod || "").toUpperCase() === codNorm) {
+        resultados.push({
+          codigo: drama.codigo,
+          titulo: drama.titulo || "(Sin título)",
+          anio: drama.anio || "",
+          orden: franqOrd || 999,
+          detalle: franqOrd ? `Orden #${franqOrd} en franquicia` : "Parte de la franquicia"
+        });
+      }
+    }
+  });
+
+  if (tabla === "FRANQUICIAS") {
+    resultados.sort((a, b) => (a.orden - b.orden) || a.codigo.localeCompare(b.codigo));
+  } else {
+    resultados.sort((a, b) => (b.anio || 0) - (a.anio || 0) || a.codigo.localeCompare(b.codigo));
+  }
+
+  return resultados;
+}
+
+function renderizarParticipacionesMaestro() {
+  const tituloEl = document.getElementById("maestro-participaciones-titulo");
+  const contEl = document.getElementById("maestro-participaciones-lista");
+  if (!registroMaestroActual || !registroMaestroActual.codigo) {
+    tituloEl.textContent = "🎬 Participación en el catálogo (0)";
+    contEl.innerHTML = `<div style="font-size:12px; color:var(--muted);">Selecciona un registro para ver sus apariciones.</div>`;
+    return;
+  }
+
+  const encontrados = buscarParticipacionesEnCatalogo(tablaMaestroActiva, registroMaestroActual.codigo);
+  tituloEl.textContent = `🎬 Participación en el catálogo (${encontrados.length})`;
+
+  if (encontrados.length === 0) {
+    const nota = maestros.BIBLIOTECA.length === 0
+      ? "No se pudo cargar datos/biblioteca.json para cruzar participaciones."
+      : `Ningún drama de biblioteca.json referencia actualmente a ${registroMaestroActual.codigo}.`;
+    contEl.innerHTML = `<div style="font-size:12px; color:var(--muted); padding:6px 0;">${escaparHtml(nota)}</div>`;
+    return;
+  }
+
+  contEl.innerHTML = encontrados.map(item => `
+    <div class="item-row">
+      <span>
+        <strong>${escaparHtml(item.codigo)}</strong> — ${escaparHtml(item.titulo)} ${item.anio ? `(${escaparHtml(item.anio)})` : ""}
+        <div style="font-size:11px; color:var(--muted);">${escaparHtml(item.detalle)}</div>
+      </span>
+      <button type="button" class="btn btn-sm" onclick="abrirEnEditor('${escaparHtml(item.codigo)}')">✏️ Abrir ficha</button>
+    </div>
+  `).join("");
+}
+
+function renderizarFormularioMaestro() {
+  const cont = document.getElementById("maestro-form-dinamico");
+  const r = registroMaestroActual;
+  if (!r) return;
+
+  if (tablaMaestroActiva === "PERSONAS") {
+    const fotos = Array.isArray(r.foto) ? r.foto : [];
+    const previewFoto = fotos[0]
+      ? `<div style="margin-top:8px;"><img src="${escaparHtml(fotos[0])}" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--border);" onerror="this.style.display='none'"></div>`
+      : "";
+    cont.innerHTML = `
+      <div class="form-grid">
+        <div class="field">
+          <label>Código</label>
+          <input type="text" id="mf-codigo" value="${escaparHtml(r.codigo || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>País (ej: TH, KR, JP)</label>
+          <input type="text" id="mf-pais" list="datalist-paises" value="${escaparHtml(r.pais || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Nombre artístico / principal</label>
+          <input type="text" id="mf-nombreArtistico" value="${escaparHtml(r.nombreArtistico || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>Nombre completo / real</label>
+          <input type="text" id="mf-nombre" value="${escaparHtml(r.nombre || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Nombre nativo</label>
+          <input type="text" id="mf-nombreNativo" value="${escaparHtml(r.nombreNativo || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>Alias (separados por coma)</label>
+          <input type="text" id="mf-alias" value="${escaparHtml((r.alias || []).join(", "))}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Fotos URL (una por línea)</label>
+        <textarea id="mf-foto" rows="2" oninput="actualizarMaestroDesdeFormulario()">${escaparHtml(fotos.join("\n"))}</textarea>
+        ${previewFoto}
+      </div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+        <input type="checkbox" id="mf-activo" ${r.activo !== false ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Registro activo
+      </label>
+    `;
+  } else if (tablaMaestroActiva === "SHIPS") {
+    const personas = Array.isArray(r.personas) ? r.personas : [];
+    const detallePersonas = personas.map(cod => {
+      const p = maestros.PERSONAS.find(x => x.codigo === cod);
+      return p ? `${cod} → ${p.nombreArtistico || p.nombre}` : `${cod} (no encontrado)`;
+    }).join(" | ");
+
+    cont.innerHTML = `
+      <div class="form-grid">
+        <div class="field">
+          <label>Código</label>
+          <input type="text" id="mf-codigo" value="${escaparHtml(r.codigo || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>Nombre del Ship</label>
+          <input type="text" id="mf-nombre" value="${escaparHtml(r.nombre || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Persona 1 (código PR...)</label>
+          <input type="text" id="mf-p1" list="datalist-personas" value="${escaparHtml(personas[0] || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>Persona 2 (código PR...)</label>
+          <input type="text" id="mf-p2" list="datalist-personas" value="${escaparHtml(personas[1] || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--primary-dark); margin-bottom:10px;">${escaparHtml(detallePersonas)}</div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+        <input type="checkbox" id="mf-activo" ${r.activo !== false ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Registro activo
+      </label>
+    `;
+  } else if (tablaMaestroActiva === "ENTIDADES") {
+    const tipos = Array.isArray(r.tipo) ? r.tipo : [];
+    cont.innerHTML = `
+      <div class="form-grid">
+        <div class="field">
+          <label>Código</label>
+          <input type="text" id="mf-codigo" value="${escaparHtml(r.codigo || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>País (ej: TH, KR, JP)</label>
+          <input type="text" id="mf-pais" list="datalist-paises" value="${escaparHtml(r.pais || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Nombre de la Entidad</label>
+        <input type="text" id="mf-nombre" value="${escaparHtml(r.nombre || "")}" oninput="actualizarMaestroDesdeFormulario()">
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Roles / Tipos</label>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:13px;">
+          <label><input type="checkbox" class="mf-ent-tipo" value="Productora" ${tipos.includes("Productora") ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Productora</label>
+          <label><input type="checkbox" class="mf-ent-tipo" value="Emisora" ${tipos.includes("Emisora") ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Emisora</label>
+          <label><input type="checkbox" class="mf-ent-tipo" value="Plataforma" ${tipos.includes("Plataforma") ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Plataforma</label>
+        </div>
+      </div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+        <input type="checkbox" id="mf-activo" ${r.activo !== false ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Registro activo
+      </label>
+    `;
+  } else if (tablaMaestroActiva === "FRANQUICIAS") {
+    cont.innerHTML = `
+      <div class="form-grid">
+        <div class="field">
+          <label>Código</label>
+          <input type="text" id="mf-codigo" value="${escaparHtml(r.codigo || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>Nombre de la Franquicia</label>
+          <input type="text" id="mf-nombre" value="${escaparHtml(r.nombre || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Nombre original (opcional)</label>
+        <input type="text" id="mf-nombreOriginal" value="${escaparHtml(r.nombreOriginal || "")}" oninput="actualizarMaestroDesdeFormulario()">
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Descripción / Notas (opcional)</label>
+        <textarea id="mf-descripcion" rows="2" oninput="actualizarMaestroDesdeFormulario()">${escaparHtml(r.descripcion || "")}</textarea>
+      </div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+        <input type="checkbox" id="mf-activo" ${r.activo !== false ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Registro activo
+      </label>
+    `;
+  }
+}
+
+function actualizarMaestroDesdeFormulario() {
+  if (!registroMaestroActual) return;
+  registroMaestroActual.codigo = document.getElementById("mf-codigo").value.trim().toUpperCase();
+  registroMaestroActual.activo = document.getElementById("mf-activo").checked;
+
+  if (tablaMaestroActiva === "PERSONAS") {
+    registroMaestroActual.nombreArtistico = document.getElementById("mf-nombreArtistico").value.trim();
+    registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim() || registroMaestroActual.nombreArtistico;
+    registroMaestroActual.nombreNativo = document.getElementById("mf-nombreNativo").value.trim() || null;
+    registroMaestroActual.pais = document.getElementById("mf-pais").value.trim().toUpperCase() || null;
+    registroMaestroActual.alias = splitComas(document.getElementById("mf-alias").value);
+    registroMaestroActual.foto = document.getElementById("mf-foto").value.split("\n").map(s => s.trim()).filter(Boolean);
+  } else if (tablaMaestroActiva === "SHIPS") {
+    registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim();
+    const p1 = document.getElementById("mf-p1").value.trim().toUpperCase();
+    const p2 = document.getElementById("mf-p2").value.trim().toUpperCase();
+    registroMaestroActual.personas = [p1, p2].filter(Boolean);
+  } else if (tablaMaestroActiva === "ENTIDADES") {
+    registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim();
+    registroMaestroActual.pais = document.getElementById("mf-pais").value.trim().toUpperCase() || null;
+    registroMaestroActual.tipo = Array.from(document.querySelectorAll(".mf-ent-tipo:checked")).map(cb => cb.value);
+  } else if (tablaMaestroActiva === "FRANQUICIAS") {
+    registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim();
+    registroMaestroActual.nombreOriginal = document.getElementById("mf-nombreOriginal").value.trim() || null;
+    registroMaestroActual.descripcion = document.getElementById("mf-descripcion").value.trim() || null;
+  }
+
+  actualizarSalidaJsonMaestro();
+  renderizarParticipacionesMaestro();
+}
+
+function actualizarSalidaJsonMaestro() {
+  document.getElementById("maestro-json-output").value = JSON.stringify(registroMaestroActual, null, 2);
+  marcarEstadoJsonMaestro(true, "✅ Sintaxis JSON válida");
+}
+
+function marcarEstadoJsonMaestro(valido, msg) {
+  maestroJsonValido = valido;
+  document.getElementById("maestro-json-output").classList.toggle("json-invalido", !valido);
+  document.getElementById("maestro-json-status").classList.toggle("error", !valido);
+  document.getElementById("maestro-json-status-text").textContent = msg;
+  document.getElementById("btn-guardar-registro-maestro").disabled = !valido;
+}
+
+function actualizarMaestroDesdeJsonManual() {
+  const raw = document.getElementById("maestro-json-output").value;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Debe ser un objeto JSON { ... }");
+    }
+    registroMaestroActual = parsed;
+    marcarEstadoJsonMaestro(true, "✅ Sintaxis JSON válida");
+    renderizarFormularioMaestro();
+    renderizarParticipacionesMaestro();
+  } catch (err) {
+    marcarEstadoJsonMaestro(false, `❌ Error JSON: ${err.message}`);
+  }
+}
+
+async function copiarJsonMaestro() {
+  await navigator.clipboard.writeText(document.getElementById("maestro-json-output").value);
+  mostrarFeedbackMaestro("info", "📋 JSON del registro copiado al portapapeles.");
+}
+
+async function guardarRegistroMaestroEnGitHub(omitirValidacion = false) {
+  if (!maestroJsonValido || !registroMaestroActual) {
+    mostrarFeedbackMaestro("err", "⚠️ Corrige el error de sintaxis JSON antes de guardar.");
+    return;
+  }
+
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackMaestro("err", "⚠️ Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    document.getElementById("github-token-input").focus();
+    return;
+  }
+
+  const codigo = (registroMaestroActual.codigo || "").trim().toUpperCase();
+  if (!codigo) {
+    mostrarFeedbackMaestro("err", "⚠️ El código del registro es obligatorio.");
+    return;
+  }
+
+  if (!omitirValidacion) {
+    const incidencias = validarIntegridadMaestro(tablaMaestroActiva, registroMaestroActual);
+    if (incidencias.length > 0) {
+      abrirModalIntegridad(incidencias, () => guardarRegistroMaestroEnGitHub(true));
+      return;
+    }
+  }
+
+  const tabla = tablaMaestroActiva;
+  const rutaArchivo = `datos/${tabla}.json`;
+  const urlApi = `${API_BASE}/${rutaArchivo}`;
+  const btn = document.getElementById("btn-guardar-registro-maestro");
+  btn.disabled = true;
+  mostrarFeedbackMaestro("info", `⏳ Descargando <strong>${rutaArchivo}</strong> y guardando ${codigo}...`);
+
+  try {
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    if (!getRes.ok) throw new Error(`Error HTTP ${getRes.status} al leer ${rutaArchivo}`);
+
+    const fileInfo = await getRes.json();
+    const listaActual = JSON.parse(decodificarBase64UTF8(fileInfo.content));
+    if (!Array.isArray(listaActual)) throw new Error(`${rutaArchivo} no es un array válido`);
+
+    const idx = listaActual.findIndex(x => x.codigo === codigo);
+    let accionTexto = "Actualizar";
+    if (idx !== -1) {
+      listaActual[idx] = registroMaestroActual;
+    } else {
+      listaActual.push(registroMaestroActual);
+      accionTexto = "Añadir";
+    }
+
+    const contenidoBase64 = codificarBase64UTF8(JSON.stringify(listaActual, null, 2) + "\n");
+    const nombreCommit = registroMaestroActual.nombreArtistico || registroMaestroActual.nombre || codigo;
+    const putRes = await fetch(urlApi, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `${idx !== -1 ? "✏️" : "✨"} ${accionTexto} ${codigo} (${nombreCommit}) en ${tabla}`,
+        content: contenidoBase64,
+        sha: fileInfo.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+
+    const putData = await putRes.json();
+    if (!putRes.ok) {
+      throw new Error(putData.message || `Error HTTP ${putRes.status}`);
+    }
+
+    maestros[tabla] = listaActual;
+    esRegistroMaestroNuevo = false;
+    poblarSelectsYDatalists();
+    renderizarTablaMaestros();
+
+    const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
+    mostrarFeedbackMaestro(
+      "ok",
+      `✅ <strong>${codigo}</strong> guardado en <code>${rutaArchivo}</code>. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>.`
+    );
+  } catch (e) {
+    mostrarFeedbackMaestro("err", `❌ Error al guardar: ${e.message}`);
+  } finally {
+    btn.disabled = !maestroJsonValido;
+  }
+}
+
+// --- VISTA PREVIA EN VIVO DE LA FICHA ---
+
+function escaparHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function abrirModalVistaPrevia() {
+  if (!dramaActual) return;
+  const d = dramaActual;
+  const modal = document.getElementById("modal-vista-previa");
+  const cont = document.getElementById("vista-previa-contenido");
+  const linkReal = document.getElementById("vp-link-ficha-real");
+  linkReal.href = `ficha.html?codigo=${encodeURIComponent(d.codigo || "")}`;
+
+  const estadoObj = maestros.ESTADOS.find(e => e.id === d.estado);
+  const estadoNombre = estadoObj ? estadoObj.nombre : (d.estado || "Sin estado");
+
+  const tipoObj = maestros.TIPOS.find(t => (t.id || t.codigo) === d.tipo);
+  const tipoNombre = tipoObj ? tipoObj.nombre : (d.tipo || "Drama");
+
+  const paisesNombres = (Array.isArray(d.pais) ? d.pais : []).map(cod => {
+    const p = maestros.PAISES.find(x => (x.codigo || x.id) === cod);
+    return p ? p.nombre : cod;
+  });
+
+  const uniObj = d.universo ? maestros.UNIVERSOS.find(u => u.codigo === d.universo) : null;
+  const franqCod = d.franquicia && typeof d.franquicia === "object" ? d.franquicia.codigo : d.franquicia;
+  const franqOrd = d.franquicia && typeof d.franquicia === "object" ? d.franquicia.orden : null;
+  const franqObj = franqCod ? maestros.FRANQUICIAS.find(f => f.codigo === franqCod) : null;
+
+  const portadas = (d.multimedia && Array.isArray(d.multimedia.portada)) ? d.multimedia.portada : [];
+  const portadaHtml = portadas.length > 0
+    ? `<img src="${escaparHtml(portadas[0])}" alt="Portada" onerror="this.outerHTML='<div class=\\'vp-poster-placeholder\\'>⚠️ Error al cargar imagen de portada</div>'">`
+    : `<div class="vp-poster-placeholder">🖼️ Sin portada asignada</div>`;
+
+  const personas = Array.isArray(d.personas) ? d.personas : [];
+  const repartoHtml = personas.length > 0
+    ? `<div class="vp-cast-grid">` + personas.map(p => {
+        const m = maestros.PERSONAS.find(x => x.codigo === p.persona);
+        const nombreActor = m ? (m.nombreArtistico || m.nombre) : p.persona;
+        const foto = m && Array.isArray(m.foto) && m.foto[0] ? m.foto[0] : "";
+        const avatar = foto
+          ? `<img src="${escaparHtml(foto)}" alt="${escaparHtml(nombreActor)}" onerror="this.style.display='none'">`
+          : `<div class="vp-cast-avatar">${escaparHtml((nombreActor || "?").slice(0, 2).toUpperCase())}</div>`;
+        const rol = [p.nombre, ...(p.funcion || [])].filter(Boolean).join(" · ");
+        return `
+          <div class="vp-cast-card">
+            ${avatar}
+            <div class="vp-cast-info">
+              <strong>${escaparHtml(nombreActor)} ${p.principal ? "⭐" : ""}</strong>
+              <span>${escaparHtml(rol || p.persona)}</span>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`
+    : `<p style="color:var(--muted); font-size:13px; margin:0;">Sin reparto ni equipo registrado.</p>`;
+
+  const ships = Array.isArray(d.ships) ? d.ships : [];
+  const shipsHtml = ships.length > 0
+    ? `<div class="vp-pills">` + ships.map(s => {
+        const m = maestros.SHIPS.find(x => x.codigo === s.ship);
+        const nombreShip = m ? m.nombre : (s.ship || "Ship");
+        const pjs = Array.isArray(s.personajes) && s.personajes.length ? ` (${s.personajes.join(" & ")})` : "";
+        return `<span class="vp-pill">💞 ${escaparHtml(nombreShip + pjs)}</span>`;
+      }).join("") + `</div>`
+    : "";
+
+  const entidades = Array.isArray(d.entidades) ? d.entidades : [];
+  const entidadesHtml = entidades.length > 0
+    ? `<div class="vp-pills">` + entidades.map(e => {
+        const m = maestros.ENTIDADES.find(x => x.codigo === e.codigo);
+        const nombreEnt = m ? m.nombre : e.codigo;
+        const funcs = Array.isArray(e.funcion) && e.funcion.length ? ` · ${e.funcion.join(", ")}` : "";
+        return `<span class="vp-pill">🏢 ${escaparHtml(nombreEnt + funcs)}</span>`;
+      }).join("") + `</div>`
+    : "";
+
+  const historias = Array.isArray(d.historias) ? d.historias : [];
+  const historiasHtml = historias.length > 0
+    ? `<div class="vp-section"><h4>📖 Historias / Arcos</h4>` + historias.map((h, i) => `
+        <div class="item-row">
+          <span><span class="badge">#${escaparHtml(h.orden || i + 1)}</span> <strong>${escaparHtml(h.titulo || "Sin título")}</strong> ${h.pareja ? "· 💞 " + escaparHtml(h.pareja) : ""} ${Array.isArray(h.episodios) && h.episodios.length ? "· Eps: " + escaparHtml(h.episodios.join(", ")) : ""}</span>
+        </div>
+      `).join("") + `</div>`
+    : "";
+
+  const relaciones = Array.isArray(d.relaciones) ? d.relaciones : [];
+  const relacionesHtml = relaciones.length > 0
+    ? `<div class="vp-section"><h4>🔗 Relaciones</h4>` + relaciones.map(r => {
+        const relTipoObj = maestros.TIPOS_RELACIONES.find(tr => (tr.id || tr.codigo || tr.nombre) === r.tipo);
+        const etiquetaTipo = relTipoObj ? (relTipoObj.nombre || r.tipo) : r.tipo;
+        const titulosRel = (r.codigos || []).map(cod => {
+          const bib = maestros.BIBLIOTECA.find(b => b.codigo === cod);
+          return bib && bib.titulo ? `${cod} (${bib.titulo})` : cod;
+        });
+        return `
+          <div class="item-row">
+            <span><span class="badge">${escaparHtml(etiquetaTipo)}</span> <strong>${escaparHtml(titulosRel.join(", "))}</strong> ${r.descripcion ? "— " + escaparHtml(r.descripcion) : ""}</span>
+          </div>
+        `;
+      }).join("") + `</div>`
+    : "";
+
+  const origenHtml = (d.origen && typeof d.origen === "object" && (d.origen.titulo || d.origen.tipo))
+    ? `<div class="vp-section"><h4>📚 Obra Original (${escaparHtml(d.origen.tipo || "Adaptación")})</h4>
+        <div style="font-size:13px;">
+          <strong>${escaparHtml(d.origen.titulo || "")}</strong> ${d.origen.tituloOriginal ? `(${escaparHtml(d.origen.tituloOriginal)})` : ""}
+          ${d.origen.autor ? ` · Autor/a: <strong>${escaparHtml(d.origen.autor)}</strong>` : ""}
+          ${d.origen.pais ? ` · País: ${escaparHtml(d.origen.pais)}` : ""}
+        </div>
+      </div>`
+    : "";
+
+  cont.innerHTML = `
+    <div class="vp-hero">
+      <div class="vp-poster-wrap">${portadaHtml}</div>
+      <div>
+        <div class="vp-pills">
+          <span class="vp-pill">${escaparHtml(d.codigo || "SIN CÓDIGO")}</span>
+          <span class="vp-pill">${escaparHtml(tipoNombre)}</span>
+          <span class="vp-pill ${d.estado === 'finalizado' ? 'ok' : 'warn'}">${escaparHtml(estadoNombre)}</span>
+          ${d.revisado ? `<span class="vp-pill ok">✅ Revisada</span>` : `<span class="vp-pill warn">⏳ Pendiente cierre</span>`}
+        </div>
+
+        <h2 class="vp-title">${escaparHtml(d.titulo || "(Sin título)")}</h2>
+        ${d.tituloOriginal ? `<div class="vp-orig-title">${escaparHtml(d.tituloOriginal)}</div>` : ""}
+        ${Array.isArray(d.alias) && d.alias.length ? `<div style="font-size:12px; color:var(--muted); margin-bottom:10px;"><strong>También conocida como:</strong> ${escaparHtml(d.alias.join(" · "))}</div>` : ""}
+
+        <div class="vp-meta-grid">
+          <div><strong>Año</strong>${escaparHtml(d.anio || "—")}</div>
+          <div><strong>País / Idioma</strong>${escaparHtml(paisesNombres.join(", ") || "—")} ${d.idioma ? `(${escaparHtml(d.idioma)})` : ""}</div>
+          <div><strong>Episodios</strong>${escaparHtml(d.episodios || "—")} ${d.duracion ? `(${escaparHtml(d.duracion)} min)` : ""}</div>
+          <div><strong>Temporada</strong>${escaparHtml(d.temporada || 1)} de ${escaparHtml(d.temporadas || 1)}</div>
+          <div><strong>Emisión</strong>${escaparHtml(d.estreno || "?")} → ${escaparHtml(d.finalizacion || "?")}</div>
+          ${franqCod ? `<div><strong>Franquicia</strong>${escaparHtml(franqObj ? franqObj.nombre : franqCod)} (#${escaparHtml(franqOrd || 1)})</div>` : ""}
+          ${uniObj ? `<div><strong>Universo</strong>${escaparHtml(uniObj.nombre)}</div>` : ""}
+        </div>
+
+        ${Array.isArray(d.generos) && d.generos.length ? `<div class="vp-pills">${d.generos.map(g => `<span class="vp-pill">${escaparHtml(g)}</span>`).join("")}</div>` : ""}
+        ${Array.isArray(d.tags) && d.tags.length ? `<div style="font-size:12px; color:var(--muted); margin-bottom:8px;"><strong>Tags:</strong> ${escaparHtml(d.tags.join(", "))}</div>` : ""}
+
+        <div class="vp-sinopsis">${escaparHtml(d.sinopsis || "Sin sinopsis redactada todavía.")}</div>
+      </div>
+    </div>
+
+    ${shipsHtml ? `<div class="vp-section"><h4>💞 Parejas / Ships</h4>${shipsHtml}</div>` : ""}
+    <div class="vp-section"><h4>👤 Reparto y Equipo (${personas.length})</h4>${repartoHtml}</div>
+    ${historiasHtml}
+    ${entidadesHtml ? `<div class="vp-section"><h4>🏢 Productoras, Emisoras y Plataformas</h4>${entidadesHtml}</div>` : ""}
+    ${origenHtml}
+    ${relacionesHtml}
+  `;
+
+  modal.classList.add("open");
+}
+
+function cerrarModalVistaPrevia() {
+  document.getElementById("modal-vista-previa").classList.remove("open");
+}
 
 // --- GESTIÓN DE TOKEN GITHUB ---
 
@@ -868,7 +2330,36 @@ function decodificarBase64UTF8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-async function guardarDirectoEnGitHub() {
+function actualizarUIColaAuditoria() {
+  const btnSig = document.getElementById("btn-guardar-siguiente");
+  const infoEl = document.getElementById("cola-auditoria-info");
+
+  if (!colaAuditoriaActiva || !dramaActual) {
+    btnSig.style.display = "none";
+    infoEl.style.display = "none";
+    return;
+  }
+
+  const idx = colaAuditoriaActiva.codigos.indexOf(dramaActual.codigo);
+  if (idx === -1) {
+    btnSig.style.display = "none";
+    infoEl.style.display = "none";
+    return;
+  }
+
+  const restantes = colaAuditoriaActiva.codigos.length - idx - 1;
+  btnSig.style.display = "inline-flex";
+  infoEl.style.display = "block";
+  infoEl.textContent = `📋 Cola [${ETIQUETAS_CATEGORIAS[colaAuditoriaActiva.categoria] || colaAuditoriaActiva.categoria}]: ficha ${idx + 1} de ${colaAuditoriaActiva.codigos.length} (${restantes} pendientes detrás)`;
+}
+
+async function guardarDirectoEnGitHub(cargarSiguiente = false, omitirValidacion = false) {
+  if (!jsonEsValido) {
+    mostrarFeedbackGuardado("err", "⚠️ Corrige primero el error de sintaxis en el cuadro JSON antes de guardar.");
+    document.getElementById("json-output").focus();
+    return;
+  }
+
   const token = obtenerToken();
   if (!token) {
     mostrarFeedbackGuardado("err", "⚠️ Introduce primero tu Personal Access Token de GitHub arriba a la derecha.");
@@ -881,12 +2372,22 @@ async function guardarDirectoEnGitHub() {
     return;
   }
 
+  if (!omitirValidacion) {
+    const incidencias = validarIntegridadFicha(dramaActual);
+    if (incidencias.length > 0) {
+      abrirModalIntegridad(incidencias, () => guardarDirectoEnGitHub(cargarSiguiente, true));
+      return;
+    }
+  }
+
   const codigo = dramaActual.codigo.trim();
   const rutaArchivo = `datos/dramas/${codigo}.json`;
   const urlApi = `${API_BASE}/${rutaArchivo}`;
   const btn = document.getElementById("btn-guardar-github");
+  const btnSig = document.getElementById("btn-guardar-siguiente");
 
   btn.disabled = true;
+  btnSig.disabled = true;
   mostrarFeedbackGuardado("info", `⏳ Guardando <strong>${rutaArchivo}</strong> en GitHub...`);
 
   try {
@@ -934,23 +2435,46 @@ async function guardarDirectoEnGitHub() {
 
     esModoNuevo = false;
     actualizarSalidaJson();
-    const existente = maestros.BIBLIOTECA.find(d => d.codigo === codigo);
-    if (existente) {
-      existente.titulo = dramaActual.titulo || existente.titulo;
+    const registroNormalizado = normalizarRegistroBiblioteca(dramaActual);
+    const existenteIdx = maestros.BIBLIOTECA.findIndex(d => d.codigo === codigo);
+    if (existenteIdx !== -1) {
+      maestros.BIBLIOTECA[existenteIdx] = registroNormalizado;
     } else {
-      maestros.BIBLIOTECA.push({ codigo, titulo: dramaActual.titulo || "" });
+      maestros.BIBLIOTECA.push(registroNormalizado);
     }
     actualizarDatalistDramas();
+    renderizarParticipacionesMaestro();
+
+    if (cargarSiguiente && colaAuditoriaActiva) {
+      const idxActual = colaAuditoriaActiva.codigos.indexOf(codigo);
+      const siguienteCodigo = idxActual !== -1 ? colaAuditoriaActiva.codigos[idxActual + 1] : null;
+
+      if (idxActual !== -1) {
+        colaAuditoriaActiva.codigos.splice(idxActual, 1);
+      }
+
+      if (siguienteCodigo) {
+        await cargarDrama(siguienteCodigo, true);
+        mostrarFeedbackGuardado("ok", `✅ <strong>${codigo}.json</strong> guardado. Cargado siguiente pendiente: <strong>${siguienteCodigo}</strong>.`);
+        return;
+      } else {
+        colaAuditoriaActiva = null;
+        actualizarUIColaAuditoria();
+        mostrarFeedbackGuardado("ok", `🎉 <strong>${codigo}.json</strong> guardado. ¡Has completado toda la cola de esta categoría!`);
+        return;
+      }
+    }
 
     const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
     mostrarFeedbackGuardado(
       "ok",
-      `✅ <strong>${codigo}.json</strong> guardado correctamente. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a> (tu Action regenerará los índices automáticamente).`
+      `✅ <strong>${codigo}.json</strong> guardado correctamente. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>.`
     );
   } catch (e) {
     mostrarFeedbackGuardado("err", `❌ Error al guardar en GitHub: ${e.message}`);
   } finally {
-    btn.disabled = false;
+    btn.disabled = !jsonEsValido;
+    btnSig.disabled = !jsonEsValido;
   }
 }
 
@@ -1114,6 +2638,14 @@ async function guardarNuevoMaestro() {
       mostrarFeedbackModal("err", "⚠️ El código y el nombre del ship son obligatorios.");
       return;
     }
+
+    const setPersonas = new Set((maestros.PERSONAS || []).map(x => (x.codigo || "").toUpperCase()));
+    const faltantes = [p1, p2].filter(p => p && !setPersonas.has(p));
+    if (faltantes.length > 0) {
+      mostrarFeedbackModal("err", `⚠️ Código(s) de persona inexistente(s) en PERSONAS.json: <strong>${escaparHtml(faltantes.join(", "))}</strong>.`);
+      return;
+    }
+
     nuevoRegistro = {
       codigo,
       nombre,
@@ -1154,7 +2686,6 @@ async function guardarNuevoMaestro() {
   mostrarFeedbackModal("info", `⏳ Descargando última versión de <strong>${rutaArchivo}</strong> y añadiendo ${codigo}...`);
 
   try {
-    // 1. Obtener versión fresca desde la API de GitHub (evita conflictos de SHA o datos cacheados)
     const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
       headers: {
         "Authorization": `Bearer ${token}`,
@@ -1173,7 +2704,6 @@ async function guardarNuevoMaestro() {
 
     listaActual.push(nuevoRegistro);
 
-    // 2. Subir maestro actualizado
     const contenidoBase64 = codificarBase64UTF8(JSON.stringify(listaActual, null, 2) + "\n");
     const putRes = await fetch(urlApi, {
       method: "PUT",
@@ -1195,9 +2725,9 @@ async function guardarNuevoMaestro() {
       throw new Error(errData.message || `Error HTTP ${putRes.status}`);
     }
 
-    // 3. Actualizar memoria local, datalists y autorrellenar el código en el editor del drama
     maestros[tipoMaestroModal] = listaActual;
     poblarSelectsYDatalists();
+    if (tablaMaestroActiva === tipoMaestroModal) renderizarTablaMaestros();
 
     if (tipoMaestroModal === "PERSONAS") {
       document.getElementById("add-per-codigo").value = codigo;
@@ -1238,6 +2768,7 @@ async function inicializar() {
     cargarMaestros(),
     cargarAuditoria()
   ]);
+  seleccionarTablaMaestro("PERSONAS");
   await iniciarNuevoDrama();
 }
 
@@ -1441,6 +2972,8 @@ async function calcularSiguienteCodigo() {
 
 async function iniciarNuevoDrama() {
   ocultarFeedbackGuardado();
+  colaAuditoriaActiva = null;
+  actualizarUIColaAuditoria();
   esModoNuevo = true;
   document.getElementById("editor-estado-carga").textContent = "⏳ Comprobando último archivo en datos/dramas/...";
   const nuevoCodigo = await calcularSiguienteCodigo();
@@ -1471,6 +3004,7 @@ async function iniciarNuevoDrama() {
     ships: [],
     entidades: [],
     relaciones: [],
+    historias: [],
     sinopsis: "",
     multimedia: {
       portada: [],
@@ -1488,18 +3022,32 @@ async function iniciarNuevoDrama() {
 }
 
 async function abrirEnEditor(codigo) {
+  if (reporteAuditoria && reporteAuditoria.listas && reporteAuditoria.listas[categoriaActual] &&
+      reporteAuditoria.listas[categoriaActual].some(d => d.codigo === codigo)) {
+    colaAuditoriaActiva = {
+      categoria: categoriaActual,
+      codigos: reporteAuditoria.listas[categoriaActual].map(d => d.codigo)
+    };
+  } else {
+    colaAuditoriaActiva = null;
+  }
   cambiarPestana("editor", document.querySelectorAll(".tab-btn")[1]);
   document.getElementById("buscar-drama-editar").value = codigo;
-  await cargarDrama(codigo);
+  await cargarDrama(codigo, Boolean(colaAuditoriaActiva));
 }
 
 async function cargarDramaDesdeBuscador() {
   const val = document.getElementById("buscar-drama-editar").value.trim().split(" ")[0];
-  if (val) await cargarDrama(val);
+  if (val) {
+    colaAuditoriaActiva = null;
+    await cargarDrama(val, false);
+  }
 }
 
-async function cargarDrama(codigo) {
+async function cargarDrama(codigo, mantenerCola = false) {
   ocultarFeedbackGuardado();
+  if (!mantenerCola) colaAuditoriaActiva = null;
+
   const estadoEl = document.getElementById("editor-estado-carga");
   estadoEl.textContent = `⏳ Cargando datos/dramas/${codigo}.json...`;
   try {
@@ -1509,6 +3057,7 @@ async function cargarDrama(codigo) {
     if (typeof dramaActual.revisado !== "boolean") dramaActual.revisado = false;
     estadoEl.textContent = `✅ Editando ficha existente: ${codigo} (${dramaActual.titulo || ""})`;
     volcarDramaAFormulario();
+    actualizarUIColaAuditoria();
   } catch (e) {
     estadoEl.textContent = `❌ No se encontró datos/dramas/${codigo}.json (${e.message})`;
   }
@@ -1531,7 +3080,7 @@ function renderizarVistaPreviaPortadas(urls) {
   `).join("");
 }
 
-function volcarDramaAFormulario() {
+function volcarDramaAFormulario(actualizarTextarea = true) {
   if (!dramaActual) return;
   document.getElementById("f-revisado").checked = dramaActual.revisado === true;
   document.getElementById("revisado-container").classList.toggle("checked", dramaActual.revisado === true);
@@ -1542,8 +3091,8 @@ function volcarDramaAFormulario() {
   document.getElementById("f-anio").value = dramaActual.anio || "";
   document.getElementById("f-titulo").value = dramaActual.titulo || "";
   document.getElementById("f-tituloOriginal").value = dramaActual.tituloOriginal || "";
-  document.getElementById("f-alias").value = (dramaActual.alias || []).join(", ");
-  document.getElementById("f-pais").value = (dramaActual.pais || []).join(", ");
+  document.getElementById("f-alias").value = Array.isArray(dramaActual.alias) ? dramaActual.alias.join(", ") : "";
+  document.getElementById("f-pais").value = Array.isArray(dramaActual.pais) ? dramaActual.pais.join(", ") : "";
   document.getElementById("f-idioma").value = dramaActual.idioma || "";
   document.getElementById("f-estreno").value = dramaActual.estreno || "";
   document.getElementById("f-finalizacion").value = dramaActual.finalizacion || "";
@@ -1578,8 +3127,8 @@ function volcarDramaAFormulario() {
   document.getElementById("f-origen-tituloOriginal").value = orig.tituloOriginal || "";
   document.getElementById("f-origen-autor").value = orig.autor || "";
 
-  document.getElementById("f-generos").value = (dramaActual.generos || []).join(", ");
-  document.getElementById("f-tags").value = (dramaActual.tags || []).join(", ");
+  document.getElementById("f-generos").value = Array.isArray(dramaActual.generos) ? dramaActual.generos.join(", ") : "";
+  document.getElementById("f-tags").value = Array.isArray(dramaActual.tags) ? dramaActual.tags.join(", ") : "";
   document.getElementById("f-sinopsis").value = dramaActual.sinopsis || "";
 
   const portadas = (dramaActual.multimedia && Array.isArray(dramaActual.multimedia.portada))
@@ -1596,7 +3145,11 @@ function volcarDramaAFormulario() {
   }
 
   renderizarListasEditor();
-  actualizarSalidaJson();
+  if (actualizarTextarea) {
+    actualizarSalidaJson();
+  } else {
+    actualizarEnlaceGithub();
+  }
 }
 
 function splitComas(str) {
@@ -1673,6 +3226,44 @@ function actualizarDesdeFormulario() {
   actualizarSalidaJson();
 }
 
+// --- SINCRONIZACIÓN BIDIRECCIONAL DESDE JSON MANUAL ---
+
+function marcarEstadoJson(esValido, mensaje) {
+  jsonEsValido = esValido;
+  const textarea = document.getElementById("json-output");
+  const bar = document.getElementById("json-status-bar");
+  const text = document.getElementById("json-status-text");
+  const btnGuardar = document.getElementById("btn-guardar-github");
+  const btnSig = document.getElementById("btn-guardar-siguiente");
+
+  textarea.classList.toggle("json-invalido", !esValido);
+  bar.classList.toggle("error", !esValido);
+  text.textContent = mensaje;
+  btnGuardar.disabled = !esValido;
+  btnSig.disabled = !esValido;
+}
+
+function actualizarDesdeJsonManual() {
+  const raw = document.getElementById("json-output").value;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("La raíz del JSON debe ser un objeto { ... }");
+    }
+    dramaActual = parsed;
+    marcarEstadoJson(true, "✅ Sintaxis JSON válida (sincronizado con formulario)");
+    volcarDramaAFormulario(false);
+    actualizarUIColaAuditoria();
+  } catch (err) {
+    marcarEstadoJson(false, `❌ Error de sintaxis JSON: ${err.message}`);
+  }
+}
+
+function formatearJsonManual() {
+  if (!jsonEsValido || !dramaActual) return;
+  actualizarSalidaJson();
+}
+
 function renderizarListasEditor() {
   const contMedia = document.getElementById("lista-multimedia-editor");
   const mm = dramaActual.multimedia || {};
@@ -1694,10 +3285,10 @@ function renderizarListasEditor() {
   contMedia.innerHTML = htmlMedia;
 
   const contPer = document.getElementById("lista-personas-editor");
-  const personas = dramaActual.personas || [];
+  const personas = Array.isArray(dramaActual.personas) ? dramaActual.personas : [];
   contPer.innerHTML = personas.map((p, i) => {
     const m = maestros.PERSONAS.find(x => x.codigo === p.persona);
-    const nombreReal = m ? (m.nombreArtistico || m.nombre) : p.persona;
+    const nombreReal = m ? (m.nombreArtistico || m.nombre) : "⚠️ NO EXISTE";
     return `
       <div class="item-row">
         <span><strong>${p.persona}</strong> (${nombreReal}) — <em>${p.nombre || "Sin personaje"}</em> [${(p.funcion || []).join(", ")}] ${p.principal ? "⭐" : ""}</span>
@@ -1707,10 +3298,10 @@ function renderizarListasEditor() {
   }).join("");
 
   const contShip = document.getElementById("lista-ships-editor");
-  const ships = dramaActual.ships || [];
+  const ships = Array.isArray(dramaActual.ships) ? dramaActual.ships : [];
   contShip.innerHTML = ships.map((s, i) => {
     const m = maestros.SHIPS.find(x => x.codigo === s.ship);
-    const nombreShip = m ? m.nombre : (s.ship || "Sin código");
+    const nombreShip = m ? m.nombre : (s.ship ? "⚠️ NO EXISTE" : "Sin código");
     return `
       <div class="item-row">
         <span><strong>${s.ship || "—"}</strong> (${nombreShip}) — ${(s.personajes || []).join(" & ")}</span>
@@ -1719,11 +3310,21 @@ function renderizarListasEditor() {
     `;
   }).join("");
 
+  const contHist = document.getElementById("lista-historias-editor");
+  const historias = Array.isArray(dramaActual.historias) ? dramaActual.historias : [];
+  document.getElementById("add-hist-orden").placeholder = `Orden (${historias.length + 1})`;
+  contHist.innerHTML = historias.map((h, i) => `
+    <div class="item-row">
+      <span><span class="badge">#${h.orden || i + 1}</span> <strong>${h.titulo || "(Sin título)"}</strong> ${h.pareja ? "· 💞 " + h.pareja : ""} ${Array.isArray(h.episodios) && h.episodios.length ? "· Eps: " + h.episodios.join(", ") : ""}</span>
+      <button type="button" class="btn btn-sm" onclick="eliminarItem('historias', ${i})">✕</button>
+    </div>
+  `).join("");
+
   const contEnt = document.getElementById("lista-entidades-editor");
-  const entidades = dramaActual.entidades || [];
+  const entidades = Array.isArray(dramaActual.entidades) ? dramaActual.entidades : [];
   contEnt.innerHTML = entidades.map((e, i) => {
     const m = maestros.ENTIDADES.find(x => x.codigo === e.codigo);
-    const nombreEnt = m ? m.nombre : e.codigo;
+    const nombreEnt = m ? m.nombre : "⚠️ NO EXISTE";
     return `
       <div class="item-row">
         <span><strong>${e.codigo}</strong> (${nombreEnt}) — [${(e.funcion || []).join(", ")}]</span>
@@ -1733,7 +3334,7 @@ function renderizarListasEditor() {
   }).join("");
 
   const contRel = document.getElementById("lista-relaciones-editor");
-  const relaciones = dramaActual.relaciones || [];
+  const relaciones = Array.isArray(dramaActual.relaciones) ? dramaActual.relaciones : [];
   contRel.innerHTML = relaciones.map((r, i) => `
     <div class="item-row">
       <span><span class="badge">${r.tipo}</span> <strong>${(r.codigos || []).join(", ")}</strong> ${r.descripcion ? "— " + r.descripcion : ""}</span>
@@ -1804,6 +3405,39 @@ function agregarShip() {
   actualizarSalidaJson();
 }
 
+function agregarHistoria() {
+  if (!Array.isArray(dramaActual.historias)) dramaActual.historias = [];
+  const ordenInput = parseInt(document.getElementById("add-hist-orden").value, 10);
+  const orden = Number.isFinite(ordenInput) ? ordenInput : (dramaActual.historias.length + 1);
+  const titulo = document.getElementById("add-hist-titulo").value.trim();
+  const tituloOriginal = document.getElementById("add-hist-tituloOriginal").value.trim();
+  const pareja = document.getElementById("add-hist-pareja").value.trim();
+  const episodios = splitComas(document.getElementById("add-hist-episodios").value)
+    .map(n => parseInt(n, 10))
+    .filter(n => Number.isFinite(n));
+  const foto = document.getElementById("add-hist-foto").value.trim();
+
+  if (!titulo && !pareja && episodios.length === 0) return;
+
+  dramaActual.historias.push({
+    orden,
+    titulo,
+    tituloOriginal,
+    pareja,
+    episodios,
+    foto
+  });
+
+  document.getElementById("add-hist-orden").value = "";
+  document.getElementById("add-hist-titulo").value = "";
+  document.getElementById("add-hist-tituloOriginal").value = "";
+  document.getElementById("add-hist-pareja").value = "";
+  document.getElementById("add-hist-episodios").value = "";
+  document.getElementById("add-hist-foto").value = "";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
 function agregarEntidad() {
   const codigo = document.getElementById("add-ent-codigo").value.trim();
   const funcion = document.getElementById("add-ent-funcion").value;
@@ -1836,10 +3470,7 @@ function vaciarEspecialesAntiguos() {
   actualizarSalidaJson();
 }
 
-function actualizarSalidaJson() {
-  const jsonStr = JSON.stringify(dramaActual, null, 2);
-  document.getElementById("json-output").value = jsonStr;
-
+function actualizarEnlaceGithub() {
   const cod = dramaActual.codigo || "DR000000";
   const link = document.getElementById("link-github-accion");
   if (esModoNuevo) {
@@ -1849,6 +3480,13 @@ function actualizarSalidaJson() {
     link.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/datos/dramas/${cod}.json`;
     link.textContent = `🔗 Editar en web`;
   }
+}
+
+function actualizarSalidaJson() {
+  const jsonStr = JSON.stringify(dramaActual, null, 2);
+  document.getElementById("json-output").value = jsonStr;
+  marcarEstadoJson(true, "✅ Sintaxis JSON válida (sincronizado con formulario)");
+  actualizarEnlaceGithub();
 }
 
 async function copiarJson() {
