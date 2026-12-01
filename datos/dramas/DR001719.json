@@ -1,0 +1,51 @@
+{
+  "codigo": "DR001719",
+  "bl": false,
+  "titulo": "Tokyo middle 30: 15 Years Later Sleepover",
+  "tituloOriginal": "FOD特別編『Tokyo middle 30』～15年ぶりのお泊まり会～",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "ESP",
+  "episodios": 3,
+  "duracion": 17,
+  "estado": "finalizado",
+  "estreno": "2026-09-23",
+  "finalizacion": "2026-09-23",
+  "generos": [
+    "Drama",
+    "Comedia"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000111",
+      "funcion": [
+        "Plataforma"
+      ]
+    },
+    {
+      "codigo": "EN000198",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001715"
+      ],
+      "titulo": "Tokyo middle 30",
+      "descripcion": "Especial FOD de reencuentro vinculado a la serie Tokyo middle 30."
+    }
+  ],
+  "sinopsis": "Especial de FOD que reúne a los personajes de Tokyo middle 30 en una noche de convivencia quince años después. Durante el reencuentro, las protagonistas comparten recuerdos, cambios y conversaciones pendientes.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Tokyo middle 30 FOD Special: 15 Years Later Sleepover"
+  ]
+}
