@@ -1811,5 +1811,31 @@
       "Productora"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000181",
+    "nombre": "AOI Pro.",
+    "alias": [
+      "株式会社AOI Pro.",
+      "AOI Pro"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000182",
+    "nombre": "The Works",
+    "alias": [
+      "ザ・ワークス",
+      "株式会社ザ・ワークス"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
   }
 ]
