@@ -31,14 +31,49 @@
   header {
     background: linear-gradient(135deg, #5b258a, #7d3cb5);
     color: #fff;
-    padding: 16px 24px;
+    padding: 14px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
   }
-  header h1 { margin: 0; font-size: 20px; }
+  header h1 { margin: 0; font-size: 19px; }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .token-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.14);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-size: 12px;
+  }
+  .token-bar input {
+    background: rgba(255,255,255,0.92);
+    border: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    width: 175px;
+    color: var(--text);
+  }
+  .token-bar button {
+    background: #fff;
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
   .tabs { display: flex; gap: 8px; }
   .tab-btn {
     background: rgba(255,255,255,0.16);
@@ -147,6 +182,7 @@
     gap: 6px;
   }
   .btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-primary {
     background: var(--primary);
     color: #fff;
@@ -154,6 +190,7 @@
   }
   .btn-primary:hover { background: var(--primary-dark); color: #fff; }
   .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-ok:hover { background: #166534; color: #fff; }
   .btn-sm { padding: 5px 10px; font-size: 12px; }
   table {
     width: 100%;
@@ -176,9 +213,6 @@
     background: var(--primary-soft);
     color: var(--primary-dark);
   }
-  .badge-ok { background: var(--ok-bg); color: var(--ok); }
-  .badge-warn { background: var(--warn-bg); color: var(--warn); }
-  .badge-danger { background: var(--danger-bg); color: var(--danger); }
 
   /* Editor layout */
   .editor-layout {
@@ -240,20 +274,38 @@
   textarea#json-output {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
-    min-height: 540px;
+    min-height: 510px;
     background: #1e1826;
     color: #f3e8ff;
     line-height: 1.45;
   }
+  .save-feedback {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .save-feedback.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+  .save-feedback.err { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+  .save-feedback.info { display: block; background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #d8b4fe; }
 </style>
 </head>
 <body>
 
 <header>
   <h1>📚 Gestor de Catálogo — Asian Stories Library</h1>
-  <div class="tabs">
-    <button class="tab-btn active" onclick="cambiarPestana('auditoria', this)">📋 Radar de Auditoría</button>
-    <button class="tab-btn" onclick="cambiarPestana('editor', this)">✏️ Editor / Alta de Ficha</button>
+  <div class="header-right">
+    <div class="token-bar" id="token-bar">
+      <span id="token-status">🔑 Sin token</span>
+      <input type="password" id="github-token-input" placeholder="ghp_... / github_pat_...">
+      <button type="button" onclick="guardarToken()">Conectar</button>
+      <button type="button" id="btn-borrar-token" style="display:none; background:#fee2e2; color:#b91c1c;" onclick="borrarToken()">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="cambiarPestana('auditoria', this)">📋 Radar de Auditoría</button>
+      <button class="tab-btn" onclick="cambiarPestana('editor', this)">✏️ Editor / Alta de Ficha</button>
+    </div>
   </div>
 </header>
 
@@ -487,7 +539,7 @@
         </div>
         <div id="lista-relaciones-editor"></div>
 
-        <!-- ESPECIALES ANTIGUOS (PARA MIGRAR/LIMPIAR) -->
+        <!-- ESPECIALES ANTIGUOS -->
         <div id="bloque-especiales-antiguos" style="display:none;">
           <div class="section-title" style="color:var(--warn);">⚠️ Campo antiguo "especiales" detectado</div>
           <pre id="ver-especiales-antiguos" style="background:#fffbeb; border:1px solid #fde68a; padding:10px; border-radius:8px; font-size:12px; white-space:pre-wrap;"></pre>
@@ -495,18 +547,19 @@
         </div>
       </div>
 
-      <!-- SALIDA JSON Y ENLACES GITHUB -->
+      <!-- SALIDA JSON Y GUARDADO DIRECTO EN GITHUB -->
       <div class="card" style="position:sticky; top:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <strong>📄 JSON Resultante</strong>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-ok btn-sm" onclick="copiarJson()">📋 Copiar JSON</button>
-            <a id="link-github-accion" class="btn btn-primary btn-sm" href="#" target="_blank">🚀 Abrir en GitHub</a>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="btn-guardar-github" class="btn btn-ok btn-sm" onclick="guardarDirectoEnGitHub()">💾 Guardar en GitHub</button>
+            <button class="btn btn-sm" onclick="copiarJson()">📋 Copiar</button>
+            <a id="link-github-accion" class="btn btn-sm" href="#" target="_blank">🔗 Web GitHub</a>
           </div>
         </div>
-        <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Pulsa <strong>Copiar JSON</strong>, abre el enlace en GitHub, pega con <code>Ctrl+V</code> y haz Commit.
-        </p>
+
+        <div id="save-feedback" class="save-feedback"></div>
+
         <textarea id="json-output" readonly></textarea>
       </div>
     </div>
@@ -518,6 +571,8 @@ const GITHUB_USER = "Toska26";
 const GITHUB_REPO = "asian-stories-library";
 const GITHUB_BRANCH = "main";
 const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
+const API_BASE = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents`;
+const STORAGE_TOKEN_KEY = "asl_github_token";
 
 let maestros = {
   ENTIDADES: [],
@@ -550,6 +605,153 @@ const ETIQUETAS_CATEGORIAS = {
   erroresJson: "❌ Errores JSON"
 };
 
+// --- GESTIÓN DE TOKEN GITHUB ---
+
+function obtenerToken() {
+  return localStorage.getItem(STORAGE_TOKEN_KEY) || "";
+}
+
+function actualizarUIEstadoToken() {
+  const token = obtenerToken();
+  const statusEl = document.getElementById("token-status");
+  const inputEl = document.getElementById("github-token-input");
+  const btnBorrar = document.getElementById("btn-borrar-token");
+
+  if (token) {
+    statusEl.textContent = "🟢 Token activo";
+    inputEl.value = "";
+    inputEl.placeholder = "••••••••••••••••";
+    btnBorrar.style.display = "inline-block";
+  } else {
+    statusEl.textContent = "🔑 Sin token";
+    inputEl.value = "";
+    inputEl.placeholder = "ghp_... / github_pat_...";
+    btnBorrar.style.display = "none";
+  }
+}
+
+function guardarToken() {
+  const val = document.getElementById("github-token-input").value.trim();
+  if (!val) return;
+  localStorage.setItem(STORAGE_TOKEN_KEY, val);
+  actualizarUIEstadoToken();
+  mostrarFeedbackGuardado("ok", "✅ Token guardado en este navegador. Ya puedes guardar fichas con 1 clic.");
+}
+
+function borrarToken() {
+  localStorage.removeItem(STORAGE_TOKEN_KEY);
+  actualizarUIEstadoToken();
+  mostrarFeedbackGuardado("info", "Token eliminado de este navegador.");
+}
+
+function mostrarFeedbackGuardado(tipo, mensaje) {
+  const box = document.getElementById("save-feedback");
+  box.className = "save-feedback " + tipo;
+  box.innerHTML = mensaje;
+}
+
+function ocultarFeedbackGuardado() {
+  const box = document.getElementById("save-feedback");
+  box.className = "save-feedback";
+  box.innerHTML = "";
+}
+
+function codificarBase64UTF8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+async function guardarDirectoEnGitHub() {
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackGuardado("err", "⚠️ Introduce primero tu Personal Access Token de GitHub arriba a la derecha.");
+    document.getElementById("github-token-input").focus();
+    return;
+  }
+
+  if (!dramaActual || !dramaActual.codigo) {
+    mostrarFeedbackGuardado("err", "⚠️ El drama debe tener un código válido (ej. DR001617).");
+    return;
+  }
+
+  const codigo = dramaActual.codigo.trim();
+  const rutaArchivo = `datos/dramas/${codigo}.json`;
+  const urlApi = `${API_BASE}/${rutaArchivo}`;
+  const btn = document.getElementById("btn-guardar-github");
+
+  btn.disabled = true;
+  mostrarFeedbackGuardado("info", `⏳ Guardando <strong>${rutaArchivo}</strong> en GitHub...`);
+
+  try {
+    // 1. Comprobar si el archivo ya existe para obtener su SHA actual
+    let shaActual = null;
+    const checkRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+
+    if (checkRes.ok) {
+      const fileInfo = await checkRes.json();
+      shaActual = fileInfo.sha;
+    } else if (checkRes.status !== 404) {
+      const errData = await checkRes.json().catch(() => ({}));
+      throw new Error(errData.message || `Error HTTP ${checkRes.status} al comprobar archivo`);
+    }
+
+    // 2. Preparar contenido en Base64 UTF-8
+    const contenidoJson = JSON.stringify(dramaActual, null, 2) + "\n";
+    const contenidoBase64 = codificarBase64UTF8(contenidoJson);
+
+    const accionTexto = shaActual ? "Actualizar" : "Crear";
+    const payload = {
+      message: `${shaActual ? "✏️" : "✨"} ${accionTexto} ficha ${codigo}${dramaActual.titulo ? " - " + dramaActual.titulo : ""}`,
+      content: contenidoBase64,
+      branch: GITHUB_BRANCH
+    };
+    if (shaActual) payload.sha = shaActual;
+
+    // 3. Hacer PUT a la API de GitHub
+    const putRes = await fetch(urlApi, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const putData = await putRes.json();
+    if (!putRes.ok) {
+      throw new Error(putData.message || `Error HTTP ${putRes.status} al guardar`);
+    }
+
+    // Actualizar estado interno en memoria
+    esModoNuevo = false;
+    actualizarSalidaJson();
+    if (!maestros.BIBLIOTECA.some(d => d.codigo === codigo)) {
+      maestros.BIBLIOTECA.push({ codigo, titulo: dramaActual.titulo || codigo });
+      actualizarDatalistDramas();
+    }
+
+    const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
+    mostrarFeedbackGuardado(
+      "ok",
+      `✅ <strong>${codigo}.json</strong> guardado correctamente. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a> (tu Action regenerará los índices automáticamente).`
+    );
+  } catch (e) {
+    mostrarFeedbackGuardado("err", `❌ Error al guardar en GitHub: ${e.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// --- NAVEGACIÓN Y CARGA DE DATOS ---
+
 function cambiarPestana(nombre, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
@@ -565,6 +767,7 @@ async function fetchJsonSinCache(rutaRelativa) {
 }
 
 async function inicializar() {
+  actualizarUIEstadoToken();
   await Promise.all([
     cargarMaestros(),
     cargarAuditoria()
@@ -587,53 +790,42 @@ async function cargarMaestros() {
     }
   }));
 
-  // Intentar cargar biblioteca.json si existe para sugerir dramas en relaciones y buscador
   try {
     const bib = await fetchJsonSinCache(`datos/biblioteca.json`);
     if (Array.isArray(bib)) maestros.BIBLIOTECA = bib;
-  } catch (e) {
-    // Si biblioteca es .js en vez de .json, lo poblaremos también con pendientes.json
-  }
+  } catch (e) {}
 
   poblarSelectsYDatalists();
 }
 
 function poblarSelectsYDatalists() {
-  // Estados
   const selEstado = document.getElementById("f-estado");
   selEstado.innerHTML = `<option value="">-- Seleccionar --</option>` +
     maestros.ESTADOS.map(e => `<option value="${e.id}">${e.nombre} (${e.id})</option>`).join("");
 
-  // Tipos
   const selTipo = document.getElementById("f-tipo");
   selTipo.innerHTML = `<option value="">-- Seleccionar --</option>` +
     maestros.TIPOS.map(t => `<option value="${t.id || t.codigo}">${t.nombre} (${t.id || t.codigo})</option>`).join("");
 
-  // Universos
   const selUni = document.getElementById("f-universo");
   selUni.innerHTML = `<option value="">(Ninguno)</option>` +
     maestros.UNIVERSOS.map(u => `<option value="${u.codigo}">${u.codigo} - ${u.nombre}</option>`).join("");
 
-  // Tipos de relaciones
   const selRel = document.getElementById("add-rel-tipo");
   selRel.innerHTML = maestros.TIPOS_RELACIONES.map(r => {
     const val = r.id || r.codigo || r.nombre;
     return `<option value="${val}">${r.nombre || val}</option>`;
   }).join("");
 
-  // Datalist Países
   document.getElementById("datalist-paises").innerHTML = maestros.PAISES
     .map(p => `<option value="${p.codigo || p.id}">${p.nombre}</option>`).join("");
 
-  // Datalist Personas
   document.getElementById("datalist-personas").innerHTML = maestros.PERSONAS
     .map(p => `<option value="${p.codigo}">${p.nombreArtistico || p.nombre}</option>`).join("");
 
-  // Datalist Ships
   document.getElementById("datalist-ships").innerHTML = maestros.SHIPS
     .map(s => `<option value="${s.codigo}">${s.nombre || (s.personajes || []).join(" & ")}</option>`).join("");
 
-  // Datalist Entidades
   document.getElementById("datalist-entidades").innerHTML = maestros.ENTIDADES
     .map(e => `<option value="${e.codigo}">${e.nombre}</option>`).join("");
 
@@ -672,7 +864,7 @@ async function cargarAuditoria() {
       const count = (reporteAuditoria.resumen && reporteAuditoria.resumen[clave]) || 0;
       const active = clave === categoriaActual ? "active" : "";
       return `
-        <button class="kpi-btn ${active}" onclick="seleccionarCategoria('${clave}')">
+        <button class="kpi-btn ${active}" onclick="seleccionarCategoria('${clave}', this)">
           <span class="num">${count}</span>
           <span class="lbl">${ETIQUETAS_CATEGORIAS[clave]}</span>
         </button>
@@ -687,10 +879,10 @@ async function cargarAuditoria() {
   }
 }
 
-function seleccionarCategoria(clave) {
+function seleccionarCategoria(clave, btnEl) {
   categoriaActual = clave;
   document.querySelectorAll(".kpi-btn").forEach(b => b.classList.remove("active"));
-  event.currentTarget.classList.add("active");
+  if (btnEl) btnEl.classList.add("active");
   renderizarTablaAuditoria();
 }
 
@@ -748,6 +940,7 @@ function calcularSiguienteCodigo() {
 }
 
 function iniciarNuevoDrama() {
+  ocultarFeedbackGuardado();
   esModoNuevo = true;
   const nuevoCodigo = calcularSiguienteCodigo();
   dramaActual = {
@@ -805,6 +998,7 @@ async function cargarDramaDesdeBuscador() {
 }
 
 async function cargarDrama(codigo) {
+  ocultarFeedbackGuardado();
   const estadoEl = document.getElementById("editor-estado-carga");
   estadoEl.textContent = `⏳ Cargando datos/dramas/${codigo}.json...`;
   try {
@@ -849,7 +1043,6 @@ function volcarDramaAFormulario() {
     ? dramaActual.multimedia.portada : [];
   document.getElementById("f-portadas").value = portadas.join("\n");
 
-  // Mostrar aviso si tiene campo antiguo 'especiales'
   const bloqueEsp = document.getElementById("bloque-especiales-antiguos");
   if (Array.isArray(dramaActual.especiales) && dramaActual.especiales.length > 0) {
     bloqueEsp.style.display = "block";
@@ -902,7 +1095,6 @@ function actualizarDesdeFormulario() {
 }
 
 function renderizarListasEditor() {
-  // Personas
   const contPer = document.getElementById("lista-personas-editor");
   const personas = dramaActual.personas || [];
   contPer.innerHTML = personas.map((p, i) => {
@@ -916,7 +1108,6 @@ function renderizarListasEditor() {
     `;
   }).join("");
 
-  // Ships
   const contShip = document.getElementById("lista-ships-editor");
   const ships = dramaActual.ships || [];
   contShip.innerHTML = ships.map((s, i) => {
@@ -930,7 +1121,6 @@ function renderizarListasEditor() {
     `;
   }).join("");
 
-  // Entidades
   const contEnt = document.getElementById("lista-entidades-editor");
   const entidades = dramaActual.entidades || [];
   contEnt.innerHTML = entidades.map((e, i) => {
@@ -944,7 +1134,6 @@ function renderizarListasEditor() {
     `;
   }).join("");
 
-  // Relaciones
   const contRel = document.getElementById("lista-relaciones-editor");
   const relaciones = dramaActual.relaciones || [];
   contRel.innerHTML = relaciones.map((r, i) => `
@@ -1030,17 +1219,17 @@ function actualizarSalidaJson() {
   const link = document.getElementById("link-github-accion");
   if (esModoNuevo) {
     link.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/new/${GITHUB_BRANCH}/datos/dramas?filename=${cod}.json`;
-    link.textContent = `🚀 Crear ${cod}.json en GitHub`;
+    link.textContent = `🔗 Crear en web`;
   } else {
     link.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/datos/dramas/${cod}.json`;
-    link.textContent = `🚀 Editar ${cod}.json en GitHub`;
+    link.textContent = `🔗 Editar en web`;
   }
 }
 
 async function copiarJson() {
   const texto = document.getElementById("json-output").value;
   await navigator.clipboard.writeText(texto);
-  alert("✅ JSON copiado al portapapeles. Pégalo en GitHub y guarda el commit.");
+  mostrarFeedbackGuardado("info", "📋 JSON copiado al portapapeles.");
 }
 
 inicializar();
