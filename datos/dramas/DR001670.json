@@ -96,5 +96,23 @@
   ],
   "sinopsis": "Nogi Yusuke, empleado de una gran compañía comercial japonesa, viaja a la república de Balka para recuperar una enorme transferencia enviada por error. Allí se ve envuelto en un atentado y acaba perseguido por la policía local, mientras intenta descubrir quién está detrás de la operación. Con la ayuda del agente de Seguridad Pública Nozaki y de la médica Kaoru, Nogi se adentra en una trama internacional que conecta a una organización terrorista, los servicios secretos y una misteriosa unidad japonesa.",
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "relaciones": [
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001702"
+      ],
+      "titulo": "Drum: VIVANT THE ORIGIN STORY",
+      "descripcion": "Historia derivada centrada en el pasado de Drum."
+    },
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001703"
+      ],
+      "titulo": "Chingis: VIVANT THE ORIGIN STORY",
+      "descripcion": "Historia derivada centrada en el pasado de Chingis."
+    }
+  ]
 }
