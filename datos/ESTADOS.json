@@ -28,11 +28,5 @@
     "nombre": "Cancelado",
     "abrev": "CA",
     "clase": "estado-cancelado"
-  },
-  {
-    "id": "antiguo",
-    "nombre": "Antiguo",
-    "abrev": "AT",
-    "clase": "estado-antiguo"
   }
 ]
