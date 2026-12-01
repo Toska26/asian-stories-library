@@ -1,0 +1,58 @@
+{
+  "codigo": "DR001673",
+  "bl": false,
+  "titulo": "Midnight Taxi",
+  "tituloOriginal": "ミッドナイトタクシー",
+  "alias": [
+    "Midnight Taxi (2026)",
+    "Midonaito Takushī"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "ANT",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 32,
+  "duracion": 15,
+  "estado": "finalizado",
+  "estreno": "2026-06-01",
+  "finalizacion": "2026-07-23",
+  "generos": [
+    "Drama"
+  ],
+  "personas": [
+    {
+      "nombre": "Araragi Shōko",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000169",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Drama de formato ómnibus protagonizado por Araragi Shōko, una taxista que recorre Tokio durante la noche. Cada viaje la pone en contacto con pasajeros que atraviesan momentos decisivos, y las conversaciones que surgen en el taxi revelan sus dudas, recuerdos y deseos.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/b3jOvL_4f.jpg"
+    ]
+  },
+  "activo": true
+}
