@@ -1,0 +1,167 @@
+{
+  "codigo": "DR001681",
+  "bl": false,
+  "titulo": "First Cry",
+  "tituloOriginal": "ファーストクライ 母子救命救急班",
+  "alias": [
+    "First Cry: Mother and Child Emergency Rescue Team",
+    "Fāsuto Kurai: Boshi Kyūmei Kyūkyūhan"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-07-08",
+  "finalizacion": "2026-09-09",
+  "generos": [
+    "Drama",
+    "Médico"
+  ],
+  "personas": [
+    {
+      "nombre": "Mitsui Aki",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nagasaka Kaito",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hatori Misaki",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tominaga Wataru",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Isozaki Shūichi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tominaga Kaori",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Himeshima Yoshiyasu",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Mayama Chinatsu",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Takagi Rino",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Narumiya Shinobu",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kurata Chihiro",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tōdō Naoki",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kamiya Reiko",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000182",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "En el hospital de lujo Saint Fiona, la ginecóloga Aki Mitsui es elegida para dirigir un equipo secreto de emergencias obstétricas. El proyecto atiende gratuitamente a embarazadas vulnerables que no encuentran ayuda en otros centros. Junto a un equipo multidisciplinar, Aki lucha por proteger a las madres y a sus bebés en situaciones límite.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/5Cv7PcEUua9UFAiGsPCKaryHQ4C.jpg",
+      "https://m.media-amazon.com/images/M/MV5BNjk1MzRkZmItNzc4Ny00ZDIzLWIxMjYtMjYzZTljZTA3YzljXkEyXkFqcGc@._V1_FMjpg_UX1273_.jpg",
+      "https://m.media-amazon.com/images/M/MV5BMmVmMjFjMWQtYTkyMi00MWIxLWIxOTEtYzgzOTdjZTVkMDI1XkEyXkFqcGc@._V1_FMjpg_UX900_.jpg"
+    ]
+  },
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001682"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial de Hulu ambientado tiempo después del final de la serie."
+    }
+  ],
+  "activo": true
+}
