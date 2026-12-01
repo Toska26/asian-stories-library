@@ -114,5 +114,19 @@
       "titulo": "Chingis: VIVANT THE ORIGIN STORY",
       "descripcion": "Historia derivada centrada en el pasado de Chingis."
     }
-  ]
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/aut8zs5YypvT5chQUuFhActLkHF.jpg",
+      "https://i.mydramalist.com/603exX_4f.jpg",
+      "https://i.mydramalist.com/rNkVVj_3f.jpg",
+      "https://i.mydramalist.com/vXQNNp_3f.jpg"
+    ],
+    "trailer": [
+      {
+        "titulo": "Tráiler",
+        "url": "https://v.mydramalist.com/5ba/5bab6059bee7424b474023bc64086bd1.mp4"
+      }
+    ]
+  }
 }
