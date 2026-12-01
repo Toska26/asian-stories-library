@@ -1,45 +1,48 @@
 {
-  "codigo": "DR001716",
+  "codigo": "DR001717",
   "bl": false,
-  "titulo": "Last Note",
-  "tituloOriginal": "ラストノート",
+  "titulo": "Nothing But Thirty",
+  "tituloOriginal": "三十而已",
   "pais": [
-    "JP"
+    "CN"
   ],
-  "idioma": "ja",
-  "anio": 2026,
+  "idioma": "zh",
+  "anio": 2020,
   "tipo": "DR",
-  "episodios": 11,
-  "duracion": 54,
+  "remake": {
+    "codigo": "RM001717",
+    "orden": 1
+  },
+  "episodios": 43,
+  "duracion": 45,
   "estado": "finalizado",
-  "estreno": "2026-07-09",
-  "finalizacion": "2026-09-17",
+  "estreno": "2020-07-17",
+  "finalizacion": "2020-08-09",
   "generos": [
     "Drama",
     "Romance"
   ],
   "entidades": [
     {
-      "codigo": "EN000133",
+      "codigo": "EN000199",
       "funcion": [
-        "Emisora",
         "Productora"
       ]
     }
   ],
-  "sinopsis": "Un perfumista y las personas que acuden a su taller descubren cómo los aromas pueden despertar recuerdos, revelar sentimientos y ayudar a afrontar pérdidas y nuevos comienzos. Cada fragancia conecta una historia personal con emociones que permanecían sin expresar.",
+  "sinopsis": "La historia sigue a tres mujeres que afrontan los desafíos de la vida al llegar a los treinta: una ama de casa que se enfrenta a una crisis matrimonial, una profesional ambiciosa que lucha por abrirse camino y una mujer independiente que busca estabilidad. Sus decisiones y amistades las ayudan a redefinir lo que desean para sí mismas.",
   "activo": true,
   "revisado": false,
   "alias": [
-    "Last Note (2026)"
+    "San Shi Er Yi",
+    "Thirty Only"
   ],
   "multimedia": {
     "portada": [
-      "https://www.themoviedb.org/t/p/w1280/txUpOnuRT6Jd0utC2sxSGSshNzK.jpg",
-      "https://www.themoviedb.org/t/p/w1280/2WnHysClYxI2kdKcw8Lbvrcfs4e.jpg",
-      "https://www.themoviedb.org/t/p/w1280/9OxLmNOeS9eaB2d9MQxaMNRflos.jpg",
-      "https://www.themoviedb.org/t/p/w1280/dkqCvkX65V2ai0OJ6LSIgKSp5lT.jpg",
-      "https://i.mydramalist.com/73ArnB_3f.jpg"
+      "https://i.mydramalist.com/xxq00_4f.jpg",
+      "https://i.mydramalist.com/W7EnX_3f.jpg",
+      "https://i.mydramalist.com/RXplo_3f.jpg",
+      "https://www.themoviedb.org/t/p/w1280/xGxOsXLScVPxBrnDuSy7MdkPUV8.jpg"
     ]
   }
 }
