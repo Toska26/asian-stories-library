@@ -1,0 +1,151 @@
+{
+  "codigo": "DR001688",
+  "bl": false,
+  "titulo": "25 Years of You",
+  "tituloOriginal": "告白－25年目の秘密－",
+  "alias": [
+    "Kokuhaku: 25-nenme no Himitsu"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2026-07-11",
+  "finalizacion": "2026-09-19",
+  "generos": [
+    "Drama",
+    "Romance",
+    "Suspense",
+    "Misterio"
+  ],
+  "personas": [
+    {
+      "nombre": "Yukimura Sōta",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nose Mariko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakura Taisuke",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nose Ginjirō",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nose Sayuri",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nose Akiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hatano Satoru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hashimoto Ryōko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sano Takumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shiraki Midori",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Asai Gōta",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Takeda Izumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nose Kyōko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Takeiwa Tsuyoshi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000179",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Yukimura Sōta lleva veinticinco años enamorado en secreto de su primer amor, Nose Mariko. Cuando por fin consigue acercarse a ella en la empresa de cosméticos donde ambos trabajan, una serie de asesinatos y secretos familiares amenaza con transformar esa devoción en algo mucho más oscuro. Mientras Sōta intenta proteger a Mariko, ambos descubren que los sucesos del presente están ligados a un episodio traumático ocurrido veinticinco años atrás.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/aDUl4kdFJgsks4DNb4ZlzXGOs8X.jpg",
+      "https://www.themoviedb.org/t/p/w1280/lHaOdbxwY7uMdnX5vcgjaoUB0vf.jpg",
+      "https://www.themoviedb.org/t/p/w1280/As3nzfozTrd88O7zG9VPguvgdRh.jpg"
+    ]
+  },
+  "activo": true
+}
