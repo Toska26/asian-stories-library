@@ -1,0 +1,49 @@
+{
+  "codigo": "DR001713",
+  "bl": false,
+  "titulo": "BLACK TRICK: The Lawyer Who Controls Justice",
+  "tituloOriginal": "ブラックトリック～裁きを操る弁護人～",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-07-20",
+  "finalizacion": "2026-09-28",
+  "generos": [
+    "Drama",
+    "Legal",
+    "Suspense"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000197",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Un abogado brillante emplea engaños calculados para sacar a la luz la verdad y ganar casos que parecen imposibles. Su método choca con una colega que busca defender a sus clientes sin recurrir a la mentira, mientras ambos se ven envueltos en una trama de justicia manipulada.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Black Trick: Sabaki o Ayatsuru Bengonin"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/A0cGHrGw8Ts3Ckvw21nx0T4wiCV.jpg",
+      "https://i.mydramalist.com/mOwgKb_3f.jpg"
+    ]
+  }
+}
