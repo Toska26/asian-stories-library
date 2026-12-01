@@ -1,0 +1,264 @@
+{
+  "codigo": "DR001698",
+  "bl": false,
+  "titulo": "Tsui no Hito",
+  "tituloOriginal": "終のひと",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 11,
+  "duracion": 30,
+  "estado": "finalizado",
+  "estreno": "2026-01-13",
+  "finalizacion": "2026-03-31",
+  "generos": [
+    "Drama"
+  ],
+  "origen": {
+    "tipo": "Manga",
+    "relacion": "Adaptación",
+    "titulo": "Tsui no Hito",
+    "tituloOriginal": "終のひと",
+    "autor": "Shun Shimizu",
+    "pais": "JP"
+  },
+  "personas": [
+    {
+      "nombre": "Shie Sosuke",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Soyogi Kotaro",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Mori Fumiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ken Takeo",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nagai Kazuo",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Muko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Soyogi no Oji",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Soyogi Emiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hirama Tomoyo",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hirama Kazuki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hirama Yuji",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tsutsumi Kento",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Honmachi Kaori",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yoshida Keiji",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kumazawa Taro",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kumazawa Matsuko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ranko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tsudayama Yoko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tsudayama Makoto",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shie Sogen",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tanimoto Naoko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sasakura Daisuke",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ken Kiku",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kashimada Noriko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kuji Takuma",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nakanoshima Misaki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Wakamatsu Futaba",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Teshigawara Yuria",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kiyo Baba",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shie Sakiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000176",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "El experimentado empresario funerario Sosuke Shie recibe un diagnóstico de cáncer en fase avanzada y sabe que le queda poco tiempo de vida. Tras la muerte repentina de la madre de Kotaro Soyogi, ambos se reencuentran y sus caminos quedan unidos por el trabajo funerario. A través de los encargos de la funeraria, la historia explora el duelo, las despedidas y los sentimientos de quienes se quedan.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/s5jW5qDRTbFw5p2fGBbqPHHeuUU.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
