@@ -1,0 +1,48 @@
+{
+  "codigo": "DR001708",
+  "bl": false,
+  "titulo": "Professional: Insurance Investigator Ren Amane",
+  "tituloOriginal": "プロフェッショナル 保険調査員・天音蓮",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-08",
+  "finalizacion": "2026-03-19",
+  "generos": [
+    "Drama",
+    "Misterio"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000196",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Ren Amane es un investigador de seguros que examina reclamaciones sospechosas y descubre las historias ocultas detrás de cada siniestro. Junto a sus compañeros, reconstruye hechos, detecta fraudes y busca la verdad que las pólizas y los testimonios no siempre revelan.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Professional: Hoken Chōsa-in Amane Ren"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/jmMZlm0JApy3bMWJpvX6iBEurs6.jpg",
+      "https://www.themoviedb.org/t/p/w1280/95ncugpJIsASwNkkyBPV8X7iJsC.jpg"
+    ]
+  }
+}
