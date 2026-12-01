@@ -1,0 +1,48 @@
+{
+  "codigo": "DR001709",
+  "bl": false,
+  "titulo": "Canned Mackerel Heads to Space",
+  "tituloOriginal": "サバ缶、宇宙へ行く",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-04-13",
+  "finalizacion": "2026-06-22",
+  "generos": [
+    "Drama",
+    "Juvenil"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000195",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Inspirada en una historia real, sigue a estudiantes de una escuela secundaria marítima de Fukui que, junto a sus profesores, se embarcan en el ambicioso proyecto de desarrollar comida enlatada de caballa como alimento espacial. A través de varias generaciones, persiguen un sueño científico que parecía imposible.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Saba-kan, Uchū e Iku"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/32kfRYLF9FDk4UOkeRnW34YIFYb.jpg",
+      "https://i.mydramalist.com/zBVReA_3f.jpg"
+    ]
+  }
+}
