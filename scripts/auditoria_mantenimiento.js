@@ -1,7 +1,7 @@
 /**
  * @file scripts/auditoria_mantenimiento.js
  * @description Genera informes estructurados en auditoria/ para mantenimiento diario,
- *              revisión de estados, migración de especiales y control de integridad.
+ *              respetando el campo "revisado": true para omitir fichas ya cerradas.
  */
 
 const fs = require('fs');
@@ -21,7 +21,6 @@ if (!fs.existsSync(carpetaAuditoria)) {
     fs.mkdirSync(carpetaAuditoria, { recursive: true });
 }
 
-// Cargar maestro opcional (devuelve array vacío si no existe o falla)
 function cargarMaestro(nombreArchivo) {
     const ruta = path.join(carpetaDatos, nombreArchivo);
     if (!fs.existsSync(ruta)) return [];
@@ -42,7 +41,7 @@ const setPersonas = new Set(personasMaestro.map(p => p.codigo).filter(Boolean));
 const setShips = new Set(shipsMaestro.map(s => s.codigo).filter(Boolean));
 const setEntidades = new Set(entidadesMaestro.map(e => e.codigo).filter(Boolean));
 
-const hoyISO = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+const hoyISO = new Date().toISOString().slice(0, 10);
 
 const archivos = fs.readdirSync(carpetaDramas)
     .filter(f => path.extname(f).toLowerCase() === '.json')
@@ -64,7 +63,6 @@ archivos.forEach(archivo => {
 
 const setDramas = new Set(dramas.map(d => d.codigo).filter(Boolean));
 
-// Helper para crear ficha resumida en el reporte
 function resumirDrama(d, motivoExtra = "") {
     return {
         codigo: d.codigo || d._archivo.replace('.json', ''),
@@ -73,6 +71,7 @@ function resumirDrama(d, motivoExtra = "") {
         pais: Array.isArray(d.pais) ? d.pais : [],
         anio: d.anio || null,
         estado: d.estado || "sin_estado",
+        revisado: d.revisado === true,
         estreno: d.estreno || null,
         finalizacion: d.finalizacion || null,
         episodios: d.episodios || null,
@@ -80,10 +79,14 @@ function resumirDrama(d, motivoExtra = "") {
     };
 }
 
+let totalRevisados = 0;
+
 const reporte = {
     generadoEl: new Date().toISOString(),
     fechaReferencia: hoyISO,
     totalDramas: dramas.length,
+    totalRevisados: 0,
+    pendientesDeRevision: 0,
     resumen: {},
     listas: {
         enEmision: [],
@@ -100,18 +103,21 @@ const reporte = {
 };
 
 dramas.forEach(d => {
+    const estaRevisado = d.revisado === true;
+    if (estaRevisado) totalRevisados++;
+
     const estado = (d.estado || "").toLowerCase().trim();
 
-    // 1. Estados activos
+    // 1. Estados activos (se vigilan siempre, incluso si revisado === true)
     if (estado === 'en_emision') {
-        let alerta = "";
+        let alerta = estaRevisado ? "Marcado como revisado pero sigue en emisión" : "";
         if (d.finalizacion && d.finalizacion < hoyISO) {
             alerta = `Finalización pasada (${d.finalizacion}) -> revisar si ya finalizó`;
             reporte.listas.fechasDesfasadas.push(resumirDrama(d, alerta));
         }
         reporte.listas.enEmision.push(resumirDrama(d, alerta));
     } else if (estado === 'proximo' || estado === 'anunciado') {
-        let alerta = "";
+        let alerta = estaRevisado ? "Marcado como revisado pero aún no se ha estrenado" : "";
         if (d.estreno && d.estreno <= hoyISO) {
             alerta = `Estreno alcanzado (${d.estreno}) -> revisar si pasó a en_emision/finalizado`;
             reporte.listas.fechasDesfasadas.push(resumirDrama(d, alerta));
@@ -119,31 +125,7 @@ dramas.forEach(d => {
         reporte.listas.proximosYAnunciados.push(resumirDrama(d, alerta));
     }
 
-    // 2. Campo antiguo 'especiales' pendiente de igualar/migrar a 'relaciones'
-    if (Array.isArray(d.especiales) && d.especiales.length > 0) {
-        const detalleEsp = d.especiales.map(e => typeof e === 'string' ? e : (e.titulo || JSON.stringify(e))).join(' | ');
-        reporte.listas.especialesPorMigrar.push(resumirDrama(d, `${d.especiales.length} especial(es): ${detalleEsp}`));
-    }
-
-    // 3. Huecos de información básica
-    const portadas = d.multimedia && Array.isArray(d.multimedia.portada) ? d.multimedia.portada.filter(Boolean) : [];
-    if (portadas.length === 0) {
-        reporte.listas.sinPortada.push(resumirDrama(d));
-    }
-
-    if (!d.sinopsis || String(d.sinopsis).trim() === "") {
-        reporte.listas.sinSinopsis.push(resumirDrama(d));
-    }
-
-    if (!Array.isArray(d.personas) || d.personas.length === 0) {
-        reporte.listas.sinPersonas.push(resumirDrama(d));
-    }
-
-    if (!Array.isArray(d.entidades) || d.entidades.length === 0) {
-        reporte.listas.sinEntidades.push(resumirDrama(d));
-    }
-
-    // 4. Integridad de códigos cruzados
+    // 2. Integridad de códigos cruzados (se vigila siempre por seguridad)
     const fallosCodigo = [];
 
     if (setPersonas.size > 0 && Array.isArray(d.personas)) {
@@ -185,31 +167,61 @@ dramas.forEach(d => {
     if (fallosCodigo.length > 0) {
         reporte.listas.codigosRotos.push(resumirDrama(d, fallosCodigo.join(' | ')));
     }
+
+    // 3. Si la ficha ya está marcada como revisado: true, omitimos el resto de auditoría
+    if (estaRevisado) return;
+
+    // 4. Auditoría de pendientes (solo fichas no revisadas)
+    if (Array.isArray(d.especiales) && d.especiales.length > 0) {
+        const detalleEsp = d.especiales.map(e => typeof e === 'string' ? e : (e.titulo || JSON.stringify(e))).join(' | ');
+        reporte.listas.especialesPorMigrar.push(resumirDrama(d, `${d.especiales.length} especial(es): ${detalleEsp}`));
+    }
+
+    const portadas = d.multimedia && Array.isArray(d.multimedia.portada) ? d.multimedia.portada.filter(Boolean) : [];
+    if (portadas.length === 0) {
+        reporte.listas.sinPortada.push(resumirDrama(d));
+    }
+
+    if (!d.sinopsis || String(d.sinopsis).trim() === "") {
+        reporte.listas.sinSinopsis.push(resumirDrama(d));
+    }
+
+    if (!Array.isArray(d.personas) || d.personas.length === 0) {
+        reporte.listas.sinPersonas.push(resumirDrama(d));
+    }
+
+    if (!Array.isArray(d.entidades) || d.entidades.length === 0) {
+        reporte.listas.sinEntidades.push(resumirDrama(d));
+    }
 });
 
-// Rellenar contadores resumen
+reporte.totalRevisados = totalRevisados;
+reporte.pendientesDeRevision = dramas.length - totalRevisados;
+
 Object.keys(reporte.listas).forEach(clave => {
     reporte.resumen[clave] = reporte.listas[clave].length;
 });
 
-// Guardar JSON estructurado para el futuro panel web
 const rutaJsonSalida = path.join(carpetaAuditoria, 'pendientes.json');
 fs.writeFileSync(rutaJsonSalida, JSON.stringify(reporte, null, 2), 'utf8');
 
-// Guardar resumen TXT legible directamente en GitHub
+const porcentaje = dramas.length > 0 ? ((totalRevisados / dramas.length) * 100).toFixed(1) : 0;
+
 const lineasTxt = [
     `📋 AUDITORÍA DE MANTENIMIENTO (${hoyISO})`,
     `==================================================`,
-    `Total dramas analizados: ${reporte.totalDramas}`,
+    `Progreso de revisión: ${totalRevisados} / ${reporte.totalDramas} fichas cerradas (${porcentaje}%)`,
+    `Pendientes de revisar: ${reporte.pendientesDeRevision}`,
+    `--------------------------------------------------`,
     `• En emisión: ${reporte.resumen.enEmision}`,
     `• Próximos / Anunciados: ${reporte.resumen.proximosYAnunciados}`,
     `• Alertas de fechas desfasadas: ${reporte.resumen.fechasDesfasadas}`,
-    `• Especiales por revisar/migrar: ${reporte.resumen.especialesPorMigrar}`,
-    `• Sin portada: ${reporte.resumen.sinPortada}`,
-    `• Sin sinopsis: ${reporte.resumen.sinSinopsis}`,
-    `• Sin reparto/personas: ${reporte.resumen.sinPersonas}`,
-    `• Sin entidades: ${reporte.resumen.sinEntidades}`,
-    `• Códigos rotos: ${reporte.resumen.codigosRotos}`,
+    `• Especiales por revisar/migrar (no revisados): ${reporte.resumen.especialesPorMigrar}`,
+    `• Sin portada (no revisados): ${reporte.resumen.sinPortada}`,
+    `• Sin sinopsis (no revisados): ${reporte.resumen.sinSinopsis}`,
+    `• Sin reparto/personas (no revisados): ${reporte.resumen.sinPersonas}`,
+    `• Sin entidades (no revisados): ${reporte.resumen.sinEntidades}`,
+    `• Códigos rotos (global): ${reporte.resumen.codigosRotos}`,
     `==================================================\n`
 ];
 
@@ -235,4 +247,4 @@ volcarSeccionTxt('CÓDIGOS ROTOS', reporte.listas.codigosRotos);
 const rutaTxtSalida = path.join(carpetaAuditoria, 'resumen_mantenimiento.txt');
 fs.writeFileSync(rutaTxtSalida, lineasTxt.join('\n'), 'utf8');
 
-console.log('✅ Auditoría generada en auditoria/pendientes.json y auditoria/resumen_mantenimiento.txt');
+console.log(`✅ Auditoría completada: ${totalRevisados}/${reporte.totalDramas} revisados (${porcentaje}%).`);
