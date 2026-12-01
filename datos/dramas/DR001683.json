@@ -12,8 +12,8 @@
   "idioma": "Japonés",
   "anio": 2026,
   "tipo": "DR",
-  "temporadas": 1,
-  "temporada": 1,
+  "temporadas": 2,
+  "temporada": 2,
   "episodios": 8,
   "estado": "finalizado",
   "estreno": "2026-03-10",
@@ -25,25 +25,67 @@
   ],
   "personas": [
     {
-      "nombre": "Kuroshima",
+      "nombre": "Kuroshima Yuito",
       "funcion": [
         "Actor"
       ],
       "principal": true
     },
     {
-      "nombre": "Haibara",
+      "nombre": "Haibara Megumi",
       "funcion": [
         "Actor"
       ],
       "principal": true
     },
     {
-      "nombre": "Shiramiya",
+      "nombre": "Shiramiya Kazuya",
       "funcion": [
         "Actor"
       ],
       "principal": true
+    },
+    {
+      "nombre": "Aitani Aiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Todoroki Sōri",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Haibara Midori",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tambarin Trampoline",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Konno",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Akamatsu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
     }
   ],
   "entidades": [
@@ -72,5 +114,17 @@
       "https://i.mydramalist.com/AB5Lm8_4f.jpg"
     ]
   },
-  "activo": true
+  "activo": true,
+  "serie": "SR001691",
+  "relaciones": [
+    {
+      "tipo": "precuela",
+      "codigos": [
+        "DR001691"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Primera entrega de la serie Piece of Cake / Piece of Safe, protagonizada por los mismos intérpretes principales en una historia anterior."
+    }
+  ]
 }
