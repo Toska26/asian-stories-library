@@ -971,15 +971,16 @@
   <!-- PESTAÑA 3: GESTOR DE MAESTROS -->
   <section id="panel-maestros" class="panel">
     <div class="card">
-      <div class="toolbar">
+     <div class="toolbar">
         <div style="display:flex; gap:6px; flex-wrap:wrap;" id="maestros-selector-btns">
           <button type="button" class="btn btn-primary" data-tabla="PERSONAS" onclick="seleccionarTablaMaestro('PERSONAS')">👤 PERSONAS</button>
           <button type="button" class="btn" data-tabla="SHIPS" onclick="seleccionarTablaMaestro('SHIPS')">💞 SHIPS</button>
           <button type="button" class="btn" data-tabla="ENTIDADES" onclick="seleccionarTablaMaestro('ENTIDADES')">🏢 ENTIDADES</button>
           <button type="button" class="btn" data-tabla="FRANQUICIAS" onclick="seleccionarTablaMaestro('FRANQUICIAS')">🏛️ FRANQUICIAS</button>
         </div>
-        <div style="display:flex; gap:8px; flex:1; min-width:260px; justify-content:flex-end;">
-          <input type="text" id="filtro-maestros" placeholder="Buscar por código, nombre, alias..." style="max-width:300px;" oninput="renderizarTablaMaestros()">
+        <div style="display:flex; gap:8px; flex:1; min-width:260px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" id="btn-filtro-huerfanos" class="btn" onclick="alternarFiltroHuerfanos()" title="Mostrar solo registros que no aparecen en ningún drama de biblioteca.json">👻 Huérfanos (0)</button>
+          <input type="text" id="filtro-maestros" placeholder="Buscar por código, nombre, alias..." style="max-width:260px;" oninput="renderizarTablaMaestros()">
           <button type="button" class="btn btn-ok" onclick="iniciarNuevoRegistroMaestro()">➕ Nuevo registro</button>
         </div>
       </div>
@@ -1001,10 +1002,11 @@
 
       <!-- EDITOR DE REGISTRO MAESTRO -->
       <div class="card" style="position:sticky; top:16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <strong id="maestro-editor-titulo">✏️ Editor de Maestro</strong>
-          <div style="display:flex; gap:6px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" id="btn-guardar-registro-maestro" class="btn btn-ok btn-sm" onclick="guardarRegistroMaestroEnGitHub()">💾 Guardar en GitHub</button>
+            <button type="button" id="btn-eliminar-registro-maestro" class="btn btn-sm" style="background:var(--danger-bg); color:var(--danger); border-color:#fca5a5;" onclick="eliminarRegistroMaestroEnGitHub()" disabled>🗑️ Eliminar huérfano</button>
             <button type="button" class="btn btn-sm" onclick="copiarJsonMaestro()">📋 Copiar JSON</button>
           </div>
         </div>
@@ -1119,7 +1121,8 @@ let tablaMaestroActiva = "PERSONAS";
 let registroMaestroActual = null;
 let esRegistroMaestroNuevo = false;
 let maestroJsonValido = true;
-
+let soloHuerfanosMaestro = false;
+  
 const PREFIJOS_MAESTROS = {
   PERSONAS: "PR",
   SHIPS: "SH",
@@ -1526,8 +1529,53 @@ async function regenerarYSubirBiblioteca() {
 
 // --- GESTOR DE MAESTROS (PESTAÑA 3) ---
 
+function obtenerSetCodigosUsadosEnBiblioteca(tabla) {
+  const usados = new Set();
+  if (!Array.isArray(maestros.BIBLIOTECA)) return usados;
+
+  maestros.BIBLIOTECA.forEach(drama => {
+    if (!drama) return;
+    if (tabla === "PERSONAS") {
+      (Array.isArray(drama.personas) ? drama.personas : []).forEach(p => {
+        if (p && p.persona) usados.add(String(p.persona).trim().toUpperCase());
+      });
+    } else if (tabla === "SHIPS") {
+      (Array.isArray(drama.ships) ? drama.ships : []).forEach(s => {
+        if (s && s.ship) usados.add(String(s.ship).trim().toUpperCase());
+      });
+      (Array.isArray(drama.historias) ? drama.historias : []).forEach(h => {
+        if (h && /^SH\d+$/i.test(String(h.pareja || "").trim())) {
+          usados.add(String(h.pareja).trim().toUpperCase());
+        }
+      });
+    } else if (tabla === "ENTIDADES") {
+      (Array.isArray(drama.entidades) ? drama.entidades : []).forEach(e => {
+        if (e && e.codigo) usados.add(String(e.codigo).trim().toUpperCase());
+      });
+    } else if (tabla === "FRANQUICIAS") {
+      const franqCod = drama.franquicia && typeof drama.franquicia === "object"
+        ? drama.franquicia.codigo
+        : drama.franquicia;
+      if (franqCod) usados.add(String(franqCod).trim().toUpperCase());
+    }
+  });
+
+  return usados;
+}
+
+function alternarFiltroHuerfanos() {
+  soloHuerfanosMaestro = !soloHuerfanosMaestro;
+  const btn = document.getElementById("btn-filtro-huerfanos");
+  btn.classList.toggle("btn-warn", soloHuerfanosMaestro);
+  renderizarTablaMaestros();
+}
+
 function seleccionarTablaMaestro(tabla) {
   tablaMaestroActiva = tabla;
+  soloHuerfanosMaestro = false;
+  const btnHuerf = document.getElementById("btn-filtro-huerfanos");
+  if (btnHuerf) btnHuerf.classList.remove("btn-warn");
+
   document.querySelectorAll("#maestros-selector-btns button").forEach(btn => {
     const activo = btn.getAttribute("data-tabla") === tabla;
     btn.classList.toggle("btn-primary", activo);
@@ -1543,18 +1591,6 @@ function seleccionarTablaMaestro(tabla) {
   }
 }
 
-function mostrarFeedbackMaestro(tipo, msg) {
-  const el = document.getElementById("maestro-save-feedback");
-  el.className = "save-feedback " + tipo;
-  el.innerHTML = msg;
-}
-
-function ocultarFeedbackMaestro() {
-  const el = document.getElementById("maestro-save-feedback");
-  el.className = "save-feedback";
-  el.innerHTML = "";
-}
-
 function renderizarTablaMaestros() {
   const tabla = tablaMaestroActiva;
   const lista = maestros[tabla] || [];
@@ -1562,12 +1598,36 @@ function renderizarTablaMaestros() {
   const thead = document.getElementById("tabla-maestros-head");
   const tbody = document.getElementById("tabla-maestros-body");
 
-  const filtrada = filtro
-    ? lista.filter(item => JSON.stringify(item).toLowerCase().includes(filtro))
-    : lista;
+  const usadosSet = obtenerSetCodigosUsadosEnBiblioteca(tabla);
+  const hayBiblioteca = Array.isArray(maestros.BIBLIOTECA) && maestros.BIBLIOTECA.length > 0;
+  const totalHuerfanos = hayBiblioteca
+    ? lista.filter(item => item.codigo && !usadosSet.has(item.codigo.toUpperCase())).length
+    : 0;
 
+  const btnHuerf = document.getElementById("btn-filtro-huerfanos");
+  if (btnHuerf) {
+    btnHuerf.textContent = `👻 Huérfanos (${totalHuerfanos})`;
+    btnHuerf.disabled = !hayBiblioteca;
+  }
+
+  const filtrada = lista.filter(item => {
+    if (soloHuerfanosMaestro && hayBiblioteca) {
+      const cod = (item.codigo || "").toUpperCase();
+      if (usadosSet.has(cod)) return false;
+    }
+    if (filtro && !JSON.stringify(item).toLowerCase().includes(filtro)) {
+      return false;
+    }
+    return true;
+  });
+
+  const etiquetaModo = soloHuerfanosMaestro ? " (filtro: solo huérfanos sin dramas asociados)" : "";
   document.getElementById("maestros-resumen-bar").textContent =
-    `Mostrando ${filtrada.length} de ${lista.length} registros en datos/${tabla}.json`;
+    `Mostrando ${filtrada.length} de ${lista.length} registros en datos/${tabla}.json${etiquetaModo}`;
+
+  const badgeHuerfano = (cod) => (hayBiblioteca && cod && !usadosSet.has(cod.toUpperCase()))
+    ? ` <span class="badge" style="background:var(--warn-bg); color:var(--warn);" title="Sin apariciones en biblioteca.json">👻 0</span>`
+    : "";
 
   if (tabla === "PERSONAS") {
     thead.innerHTML = `<th>Foto</th><th>Código</th><th>Nombre artístico / Real</th><th>País</th><th>Acción</th>`;
@@ -1581,7 +1641,7 @@ function renderizarTablaMaestros() {
       return `
         <tr>
           <td>${img}</td>
-          <td><strong>${escaparHtml(p.codigo)}</strong></td>
+          <td><strong>${escaparHtml(p.codigo)}</strong>${badgeHuerfano(p.codigo)}</td>
           <td>${escaparHtml(nombre)}${sub}</td>
           <td>${escaparHtml(p.pais || "—")}</td>
           <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(p.codigo)}')">✏️ Editar</button></td>
@@ -1597,7 +1657,7 @@ function renderizarTablaMaestros() {
       }).join(" · ");
       return `
         <tr>
-          <td><strong>${escaparHtml(s.codigo)}</strong></td>
+          <td><strong>${escaparHtml(s.codigo)}</strong>${badgeHuerfano(s.codigo)}</td>
           <td>${escaparHtml(s.nombre || "—")}</td>
           <td style="font-size:12px; color:var(--muted);">${escaparHtml(integrantes || "—")}</td>
           <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(s.codigo)}')">✏️ Editar</button></td>
@@ -1608,7 +1668,7 @@ function renderizarTablaMaestros() {
     thead.innerHTML = `<th>Código</th><th>Nombre</th><th>Tipo</th><th>País</th><th>Acción</th>`;
     tbody.innerHTML = filtrada.slice(0, 250).map(e => `
       <tr>
-        <td><strong>${escaparHtml(e.codigo)}</strong></td>
+        <td><strong>${escaparHtml(e.codigo)}</strong>${badgeHuerfano(e.codigo)}</td>
         <td>${escaparHtml(e.nombre || "—")}</td>
         <td><span class="badge">${escaparHtml((e.tipo || []).join(", ") || "—")}</span></td>
         <td>${escaparHtml(e.pais || "—")}</td>
@@ -1619,7 +1679,7 @@ function renderizarTablaMaestros() {
     thead.innerHTML = `<th>Código</th><th>Nombre</th><th>Descripción / Notas</th><th>Acción</th>`;
     tbody.innerHTML = filtrada.slice(0, 250).map(f => `
       <tr>
-        <td><strong>${escaparHtml(f.codigo)}</strong></td>
+        <td><strong>${escaparHtml(f.codigo)}</strong>${badgeHuerfano(f.codigo)}</td>
         <td>${escaparHtml(f.nombre || "—")}</td>
         <td style="font-size:12px; color:var(--muted);">${escaparHtml(f.descripcion || f.nombreOriginal || "—")}</td>
         <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(f.codigo)}')">✏️ Editar</button></td>
@@ -1631,6 +1691,20 @@ function renderizarTablaMaestros() {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:var(--muted);">No se encontraron registros que coincidan con el filtro.</td></tr>`;
   }
 }
+
+function mostrarFeedbackMaestro(tipo, msg) {
+  const el = document.getElementById("maestro-save-feedback");
+  el.className = "save-feedback " + tipo;
+  el.innerHTML = msg;
+}
+
+function ocultarFeedbackMaestro() {
+  const el = document.getElementById("maestro-save-feedback");
+  el.className = "save-feedback";
+  el.innerHTML = "";
+}
+
+
 
 function seleccionarRegistroMaestro(codigo) {
   ocultarFeedbackMaestro();
@@ -1799,6 +1873,7 @@ function renderizarParticipacionesMaestro() {
       <button type="button" class="btn btn-sm" onclick="abrirEnEditor('${escaparHtml(item.codigo)}')">✏️ Abrir ficha</button>
     </div>
   `).join("");
+  actualizarBotonEliminarMaestro(encontrados.length);
 }
 
 function renderizarFormularioMaestro() {
