@@ -1985,5 +1985,69 @@
       "Plataforma"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000195",
+    "nombre": "Office Crescendo",
+    "alias": [
+      "オフィスクレッシェンド",
+      "株式会社オフィスクレッシェンド"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000196",
+    "nombre": "Fine Entertainment",
+    "alias": [
+      "ファインエンターテイメント",
+      "株式会社ファインエンターテイメント"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000197",
+    "nombre": "FILM",
+    "alias": [
+      "株式会社FILM"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000198",
+    "nombre": "At Movie",
+    "alias": [
+      "アットムービー",
+      "株式会社アットムービー"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000199",
+    "nombre": "Linmon Pictures",
+    "alias": [
+      "柠萌影视",
+      "柠萌影业"
+    ],
+    "pais": "CN",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
   }
 ]
