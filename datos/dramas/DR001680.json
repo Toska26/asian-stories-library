@@ -1,0 +1,53 @@
+{
+  "codigo": "DR001680",
+  "bl": false,
+  "titulo": "Yankī Gekisenku no Shitennō ga Idol Group ni Tensei Shitara? — Hulu Original Story",
+  "tituloOriginal": "ヤンキー激戦区の四天王がアイドルグループに転生したら？ Huluオリジナルストーリー",
+  "alias": [
+    "What If the Four Heavenly Kings of the Yankee District Reincarnated as an Idol Group? Hulu Original Story",
+    "9.5話 — きゅん爆ライブ前日にグリストが豆プロにやってきた",
+    "10.5話 — 帰ってきたきゅん爆とCry×Pan"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "ESP",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 2,
+  "estado": "finalizado",
+  "estreno": "2026-08-06",
+  "finalizacion": "2026-08-13",
+  "generos": [
+    "Comedia"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000181",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Dos episodios adicionales exclusivos de Hulu que amplían la historia de la serie. En el episodio 9.5, Gleam Story visita MamePro en la víspera del concierto Kyunbaku Live; el episodio 10.5 retoma las actividades de Kyunbaku y Cry×Pan.",
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001679"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Episodios 9.5 y 10.5 de la historia adicional de Hulu."
+    }
+  ],
+  "activo": true
+}
