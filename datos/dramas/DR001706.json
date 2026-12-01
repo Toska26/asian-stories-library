@@ -1,0 +1,62 @@
+{
+  "codigo": "DR001706",
+  "bl": false,
+  "titulo": "Tokyo MPD PR Unit 2",
+  "tituloOriginal": "東京P.D. 警視庁広報2係",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "serie": "SR001706",
+  "temporadas": 2,
+  "temporada": 1,
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-13",
+  "finalizacion": "2026-04-07",
+  "generos": [
+    "Drama",
+    "Policial"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000172",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "En la unidad de relaciones públicas de la Policía Metropolitana de Tokio, funcionarios encargados de comunicar los casos al público chocan con los detectives de campo por la información que puede divulgarse. A través de investigaciones y crisis mediáticas, la serie explora la tensión entre la imagen institucional, la verdad y las víctimas.",
+  "activo": true,
+  "revisado": false,
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/4Sk6V4MK14tKQf28ZeqXIekIV0L.jpg",
+      "https://www.themoviedb.org/t/p/w1280/35fFVDEcWojMwcHNrqUwrbF9kCj.jpg",
+      "https://www.themoviedb.org/t/p/w1280/1juT5M1B1fyQAfsgm30fV2NO4ip.jpg",
+      "https://www.themoviedb.org/t/p/w1280/uB95AbZi516CwZ7OZjYAo4iDCIi.jpg",
+      "https://www.themoviedb.org/t/p/w1280/1ifRpg5Hj3ldJHQWuqXapcA39xS.jpg",
+      "https://i.mydramalist.com/yWPdR1_4f.jpg"
+    ]
+  },
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001719"
+      ],
+      "titulo": "Tokyo middle 30: 15 Years Later Sleepover",
+      "descripcion": "Especial FOD de reencuentro relacionado con la serie."
+    }
+  ]
+}
