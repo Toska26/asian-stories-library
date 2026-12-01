@@ -1,0 +1,75 @@
+{
+  "codigo": "DR001676",
+  "bl": false,
+  "titulo": "Zeikin de Katta Hon",
+  "tituloOriginal": "税金で買った本",
+  "alias": [
+    "Books Bought with Tax Money",
+    "Zeikin de Katta Hon (2026)"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "origen": {
+    "tipo": "Manga",
+    "relacion": "Adaptación",
+    "titulo": "Zeikin de Katta Hon",
+    "tituloOriginal": "税金で買った本",
+    "autor": "Zuino (ずいの), ilustración de Kei Yamama (ヤママケイ)",
+    "pais": "JP"
+  },
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 32,
+  "duracion": 15,
+  "estado": "finalizado",
+  "estreno": "2026-08-24",
+  "finalizacion": "2026-10-15",
+  "generos": [
+    "Drama",
+    "Comedia"
+  ],
+  "personas": [
+    {
+      "nombre": "Ishihira Daiken",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hayasemaru Sayaka",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000169",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Adaptación del manga sobre Daiken Ishihira, un joven que, tras una experiencia problemática en una biblioteca, empieza a trabajar allí a tiempo parcial. A través de sus tareas cotidianas y de sus encuentros con lectores y bibliotecarios, descubre el valor de los libros y el papel de la biblioteca pública.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/73Le4L_4f.jpg"
+    ]
+  },
+  "activo": true
+}
