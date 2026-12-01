@@ -1946,5 +1946,17 @@
       "Productora"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000192",
+    "nombre": "UNITED PRODUCTIONS",
+    "alias": [
+      "株式会社UNITED PRODUCTIONS"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
   }
 ]
