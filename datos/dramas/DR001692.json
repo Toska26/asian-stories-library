@@ -96,5 +96,15 @@
   ],
   "sinopsis": "La segunda temporada retoma la historia inmediatamente después del final de la primera. Nogi Yusuke vuelve a verse arrastrado a una operación que amenaza con envolver al mundo entero y poner a prueba los límites de la unidad secreta Beppan. Mientras se revelan nuevas conexiones del pasado de su familia y de la organización Tent, Nogi y sus aliados afrontan una nueva aventura internacional.",
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "relaciones": [
+    {
+      "tipo": "precuela",
+      "codigos": [
+        "DR001704"
+      ],
+      "titulo": "VIVANT: The Movie",
+      "descripcion": "La película continúa la historia tras la segunda temporada."
+    }
+  ]
 }
