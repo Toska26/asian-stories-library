@@ -1,0 +1,50 @@
+{
+  "codigo": "DR001711",
+  "bl": false,
+  "titulo": "Surname Confidential",
+  "tituloOriginal": "夫婦別姓刑事",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-04-14",
+  "finalizacion": "2026-06-23",
+  "generos": [
+    "Drama",
+    "Comedia",
+    "Policial",
+    "Misterio"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000172",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Dos detectives que son marido y mujer ocultan su matrimonio mientras trabajan como compañeros en una comisaría. Entre casos y situaciones cómicas, intentan mantener en secreto su vida privada, mientras una serie de acontecimientos amenaza con revelar una trama mayor.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Fūfu Bessei Keiji"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/qxBXNAB4J1VxJu5J8WwNO6Wu0nm.jpg",
+      "https://i.mydramalist.com/JBm3Py_3f.jpg"
+    ]
+  }
+}
