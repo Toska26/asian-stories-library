@@ -51,5 +51,15 @@
       "https://i.mydramalist.com/nOjnKQ_3f.jpg",
       "https://i.mydramalist.com/nOm8gB_3f.jpg"
     ]
-  }
+  },
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001719"
+      ],
+      "titulo": "Tokyo middle 30: 15 Years Later Sleepover",
+      "descripcion": "Especial FOD de reencuentro relacionado con la serie Tokyo middle 30."
+    }
+  ]
 }
