@@ -63,5 +63,10 @@
   ],
   "sinopsis": "Historia original centrada en la infancia de Chingis, el futuro policía de Balka que persigue a Nogi en la primera temporada de VIVANT. La historia revela los acontecimientos que marcaron su vida, su deseo de proteger a los más débiles y el encuentro con Nogōn Beki que cambiaría su destino.",
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/5xOMIxhneGGbeyUHN9CPYH0SWKY.jpg"
+    ]
+  }
 }
