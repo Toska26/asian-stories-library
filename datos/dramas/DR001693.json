@@ -1,0 +1,126 @@
+{
+  "codigo": "DR001693",
+  "bl": false,
+  "titulo": "Kimi no Suki wa Muteki",
+  "tituloOriginal": "君の好きは無敵",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 57,
+  "estado": "finalizado",
+  "estreno": "2026-07-14",
+  "finalizacion": "2026-09-15",
+  "generos": [
+    "Drama",
+    "Comedia",
+    "Romance"
+  ],
+  "personas": [
+    {
+      "nombre": "Kusakabe Anna",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Seo Mizuki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sasaoka Suzuka",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Koitabashi Mugi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Fuchinobe Ren",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kawasaki Rena",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kominami Noriko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hirose Takaaki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sakoda Tsutomu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Oshima Takumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Mondo Mariko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000195",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Kusakabe Anna, que no comprende bien qué significa lo «mono» ni cómo expresar sus propios gustos, comienza a trabajar con el peculiar diseñador de personajes Seo Mizuki. Juntos se proponen crear un personaje capaz de triunfar en el competitivo negocio de las mascotas y los productos de personajes. Mientras colaboran, ambos se enfrentan a sus propias ideas sobre el gusto, el afecto y aquello que hace que algo resulte especial.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/tjh1nFPblRHefYdIRi4ZIfrkKkM.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
