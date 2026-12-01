@@ -1,0 +1,49 @@
+{
+  "codigo": "DR001714",
+  "bl": false,
+  "titulo": "Goodbye Noir",
+  "tituloOriginal": "さよならノワール",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-07-07",
+  "finalizacion": "2026-09-15",
+  "generos": [
+    "Drama",
+    "Misterio",
+    "Suspense"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000196",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Una mujer marcada por un pasado oscuro intenta romper con la vida que la ha perseguido. Cuando una serie de acontecimientos la obliga a enfrentarse a viejas heridas y secretos, descubre que despedirse de su antigua identidad no será sencillo.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Sayonara Noir"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/t2wn948CR72Z9eIkvHct8fF0xBt.jpg",
+      "https://www.themoviedb.org/t/p/w1280/mzYtQxYPSvfD1mT4lsX3Yulhjq3.jpg"
+    ]
+  }
+}
