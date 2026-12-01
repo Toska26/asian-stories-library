@@ -14,7 +14,6 @@
     "orden": 2
   },
   "episodios": 4,
-  "duracion": 20,
   "estado": "finalizado",
   "estreno": "2026-07-12",
   "finalizacion": "2026-07-22",
@@ -29,55 +28,6 @@
         "Actor"
       ],
       "principal": true
-    },
-    {
-      "nombre": "Madi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "David",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Zaur",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Shalhan",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Amira",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Marsha",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Nabil",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
     }
   ],
   "entidades": [
