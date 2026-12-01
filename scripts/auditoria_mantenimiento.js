@@ -33,9 +33,9 @@ function cargarMaestro(nombreArchivo) {
     }
 }
 
-const personasMaestro = cargarMaestro('personas.json');
-const shipsMaestro = cargarMaestro('ships.json');
-const entidadesMaestro = cargarMaestro('entidades.json');
+const personasMaestro = cargarMaestro('PERSONAS.json');
+const shipsMaestro = cargarMaestro('SHIPS.json');
+const entidadesMaestro = cargarMaestro('ENTIDADES.json');
 
 const setPersonas = new Set(personasMaestro.map(p => p.codigo).filter(Boolean));
 const setShips = new Set(shipsMaestro.map(s => s.codigo).filter(Boolean));
