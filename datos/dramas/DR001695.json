@@ -1,7 +1,7 @@
 {
   "codigo": "DR001695",
   "bl": false,
-  "titulo": "Tagusari Brothers",
+  "titulo": "TAGUSARI bros.",
   "tituloOriginal": "田鎖ブラザーズ",
   "pais": [
     "JP"
@@ -12,7 +12,7 @@
   "temporadas": 1,
   "temporada": 1,
   "episodios": 10,
-  "duracion": 54,
+  "duracion": 62,
   "estado": "finalizado",
   "estreno": "2026-04-17",
   "finalizacion": "2026-06-19",
@@ -21,22 +21,6 @@
     "Crimen",
     "Suspense"
   ],
-  "personas": [
-    {
-      "nombre": "Tagusari Makoto",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Tagusari Minoru",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    }
-  ],
   "entidades": [
     {
       "codigo": "EN000170",
@@ -44,15 +28,9 @@
         "Emisora",
         "Productora"
       ]
-    },
-    {
-      "codigo": "EN000195",
-      "funcion": [
-        "Productora"
-      ]
     }
   ],
-  "sinopsis": "Los hermanos Tagusari, Makoto y Minoru, se convierten en policía y forense para investigar el asesinato de sus padres, un crimen cuya prescripción llegó apenas dos días antes de que se aboliera el plazo para los delitos de homicidio. Mientras trabajan en los casos que se presentan ante ellos, continúan persiguiendo la verdad de aquella tragedia ocurrida treinta y un años atrás.",
+  "sinopsis": "En abril de 2010, el asesinato de los padres de los hermanos Tagusari queda fuera del alcance de la justicia porque el plazo de prescripción vence justo antes de su abolición. Decidido a descubrir al responsable, el hermano mayor, Makoto, se convierte en detective y el menor, Minoru, en médico forense. Desde dentro de la organización policial, ambos continúan investigando el crimen ocurrido treinta y un años atrás mientras resuelven otros casos.",
   "multimedia": {
     "portada": [
       "https://www.themoviedb.org/t/p/w1280/69MPQL5lEcmI3x82tgCSVUZGha.jpg",
@@ -61,5 +39,8 @@
     ]
   },
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "alias": [
+    "Tagusari Brothers"
+  ]
 }
