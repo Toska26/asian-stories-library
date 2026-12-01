@@ -1,0 +1,112 @@
+{
+  "codigo": "DR001684",
+  "bl": false,
+  "titulo": "The House Where the Demon Woman Lives",
+  "tituloOriginal": "鬼女の棲む家",
+  "alias": [
+    "Kijo no Sumu Ie"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 30,
+  "estado": "finalizado",
+  "estreno": "2026-04-01",
+  "finalizacion": "2026-06-03",
+  "generos": [
+    "Drama",
+    "Suspense",
+    "Thriller psicológico",
+    "Terror"
+  ],
+  "personas": [
+    {
+      "nombre": "Hoshino Akari",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hoshino Sakura",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hoshino Ayumu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hoshino Tōru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kanai Shizuka",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Wakamiya Kazuki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Satonaka Moe",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000184",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000185",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000186",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Akari Hoshino parece llevar una vida familiar perfecta, pero en internet actúa como una temida investigadora anónima que identifica a personas a partir de pequeños rastros en las redes y las expone hasta provocar su cancelación pública. Cuando recibe un mensaje de alguien que se hace llamar Hiiragi y le pide que señale a una nueva víctima, su doble vida comienza a amenazar a su propia familia.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/NdqVpv_4f.jpg"
+    ]
+  },
+  "activo": true
+}
