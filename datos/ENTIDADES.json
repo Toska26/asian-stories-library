@@ -1622,5 +1622,31 @@
       "Productora"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000179",
+    "nombre": "AX-ON",
+    "alias": [
+      "日テレアックスオン",
+      "株式会社日テレアックスオン",
+      "Nippon Television AX-ON"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000180",
+    "nombre": "Office Ash",
+    "alias": [
+      "オフィスアッシュ"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
   }
 ]
