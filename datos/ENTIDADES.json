@@ -1984,18 +1984,5 @@
       "Plataforma"
     ],
     "activo": true
-  },
-  {
-    "codigo": "EN000195",
-    "nombre": "TBS Sparkle",
-    "alias": [
-      "株式会社ＴＢＳスパークル",
-      "TBS Sparkle, Inc."
-    ],
-    "pais": "JP",
-    "tipos": [
-      "Productora"
-    ],
-    "activo": true
   }
 ]
