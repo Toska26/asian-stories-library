@@ -1,0 +1,52 @@
+{
+  "codigo": "DR001707",
+  "bl": false,
+  "titulo": "Soda Master",
+  "tituloOriginal": "ラムネモンキー",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-14",
+  "finalizacion": "2026-03-25",
+  "generos": [
+    "Drama",
+    "Comedia"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000197",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Tres hombres de mediana edad se reencuentran y rememoran su juventud, cuando compartían sueños, amistades y aventuras. Al volver sobre los lugares y recuerdos de su adolescencia, descubren que aún pueden cambiar el rumbo de sus vidas.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Ramune Monkey"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/ld7CgESRMjltlUbuJga6AUVltd9.jpg",
+      "https://i.mydramalist.com/LwKRJ5_4f.jpg",
+      "https://i.mydramalist.com/zBqJXA_3f.jpg",
+      "https://i.mydramalist.com/KpeLOv_3f.jpg",
+      "https://i.mydramalist.com/5vDVOL_3f.jpg",
+      "https://i.mydramalist.com/81vLON_3f.jpg"
+    ]
+  }
+}
