@@ -1,0 +1,68 @@
+{
+  "codigo": "DR001703",
+  "bl": false,
+  "titulo": "Chingis: VIVANT THE ORIGIN STORY",
+  "tituloOriginal": "チンギス―VIVANT THE ORIGIN STORY―",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "WDR",
+  "franquicia": {
+    "codigo": "FR000064",
+    "orden": 4
+  },
+  "episodios": 4,
+  "duracion": 20,
+  "estado": "finalizado",
+  "estreno": "2026-09-20",
+  "finalizacion": "2026-09-30",
+  "generos": [
+    "Drama",
+    "Crimen"
+  ],
+  "personas": [
+    {
+      "nombre": "Chingis",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nogōn Beki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000194",
+      "funcion": [
+        "Plataforma"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001670"
+      ],
+      "titulo": "VIVANT (2023)",
+      "descripcion": "Historia derivada centrada en el pasado de Chingis y en su encuentro con Nogōn Beki."
+    }
+  ],
+  "sinopsis": "Historia original centrada en la infancia de Chingis, el futuro policía de Balka que persigue a Nogi en la primera temporada de VIVANT. La historia revela los acontecimientos que marcaron su vida, su deseo de proteger a los más débiles y el encuentro con Nogōn Beki que cambiaría su destino.",
+  "activo": true,
+  "revisado": false
+}
