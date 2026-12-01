@@ -56,5 +56,10 @@
   ],
   "sinopsis": "Historia original centrada en la infancia de Drum, el compañero de Nozaki en la Seguridad Pública. A través de sus recuerdos familiares y de su vínculo con Madi, la serie revela los acontecimientos que forjaron su sentido del orgullo y la confianza, y explica cómo llegó a convertirse en el personaje que acompaña a Nozaki en VIVANT.",
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/n4DrUi871TG43tcW6KFHoDtLifh.jpg"
+    ]
+  }
 }
