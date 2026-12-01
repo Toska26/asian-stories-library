@@ -1,0 +1,52 @@
+{
+  "codigo": "DR001704",
+  "bl": false,
+  "titulo": "VIVANT: The Movie",
+  "tituloOriginal": "VIVANT",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "PEL",
+  "franquicia": {
+    "codigo": "FR000064",
+    "orden": 5
+  },
+  "estado": "proximo",
+  "estreno": "2026-12-04",
+  "generos": [
+    "Drama",
+    "Acción",
+    "Aventura",
+    "Suspense"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000193",
+      "funcion": [
+        "Productora",
+        "Distribuidora"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "secuela",
+      "codigos": [
+        "DR001692"
+      ],
+      "titulo": "VIVANT (2026)",
+      "descripcion": "Continuación cinematográfica de la historia tras la segunda temporada."
+    }
+  ],
+  "sinopsis": "La película reúne de nuevo a los personajes de VIVANT para una nueva aventura que lleva a la pantalla grande la historia iniciada en la serie. TBS la presenta como la culminación de la historia y el cierre de los misterios que han acompañado a Nogi y a sus aliados.",
+  "activo": true,
+  "revisado": false
+}
