@@ -12,148 +12,13 @@
   "temporadas": 1,
   "temporada": 1,
   "episodios": 9,
-  "duracion": 54,
+  "duracion": 68,
   "estado": "finalizado",
   "estreno": "2026-01-16",
   "finalizacion": "2026-03-13",
   "generos": [
     "Drama",
     "Música"
-  ],
-  "personas": [
-    {
-      "nombre": "Azuma Jun",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Endo Minase",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": true
-    },
-    {
-      "nombre": "Nam Ha-yoon",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kaisei",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Yungi",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Ato",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Turn",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Yuya",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kimgon",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Dohyun",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Ryo",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Yeonu",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Aiku",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Iro",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Nick",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Kaji Keiko",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Komari",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Park Ji-soo",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    },
-    {
-      "nombre": "Choi Gi-young",
-      "funcion": [
-        "Actor"
-      ],
-      "principal": false
-    }
   ],
   "entidades": [
     {
@@ -164,7 +29,7 @@
       ]
     }
   ],
-  "sinopsis": "Jun Azuma, un antiguo productor musical expulsado de la industria del K-pop, conoce a NAZE, un grupo masculino con dificultades para abrirse camino, y vuelve a encontrar una razón para trabajar en la música. Junto a su antigua pareja, Ha-yoon, intenta ayudar a los jóvenes artistas a superar los obstáculos del sector y alcanzar sus sueños, mientras se enfrentan a la competencia de otros grupos.",
+  "sinopsis": "Jun Azuma fue un productor musical de enorme talento, pero un escándalo lo apartó de la industria y le hizo renunciar a sus sueños. Su camino se cruza con NAZE, un grupo de siete jóvenes artistas que lucha por abrirse paso desde una pequeña agencia coreana. Aunque al principio considera temerario su deseo de triunfar en el competitivo mundo del K-pop, la determinación de los integrantes le devuelve a Jun las ganas de perseguir un gran sueño.",
   "multimedia": {
     "portada": [
       "https://www.themoviedb.org/t/p/w1280/6KkjaNvng1cvqXpwVjRJjmY199n.jpg",
@@ -174,5 +39,6 @@
     ]
   },
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "alias": []
 }
