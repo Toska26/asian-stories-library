@@ -1,0 +1,125 @@
+{
+  "codigo": "DR001690",
+  "bl": false,
+  "titulo": "Merry Berry Love",
+  "tituloOriginal": "メリー ベリー ラブ",
+  "alias": [
+    "Merry Berry Love"
+  ],
+  "pais": [
+    "JP",
+    "KR"
+  ],
+  "idioma": "Japonés y coreano",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "en_emision",
+  "estreno": "2026-10-07",
+  "generos": [
+    "Comedia",
+    "Drama",
+    "Romance"
+  ],
+  "personas": [
+    {
+      "nombre": "Lee Yubin",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Shirahama Karin",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Park Gunam",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Mizuno Mari",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kim Bonsu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Han Sia",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Lee Gyeongsu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shirahama Kenichi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kurokawa Masato",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000191",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Lee Yubin, un planificador de espacios que pierde todo de la noche a la mañana, llega a una isla rural japonesa donde conoce a Shirahama Karin, una joven dedicada al cultivo de fresas. Sus personalidades y orígenes son muy distintos, pero las circunstancias los llevan a convivir y colaborar. Entre diferencias culturales, nuevos vínculos y dificultades para sacar adelante la comunidad, ambos comienzan a acercarse mientras una trama de intrigas amenaza la tranquilidad de la isla.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/zvOOKP_4f.jpg",
+      "https://www.themoviedb.org/t/p/w1280/7jW5Pr7ayQHRsURiRf0IT2aEeNn.jpg",
+      "https://www.themoviedb.org/t/p/w1280/8uUhGgQG1sTC6P1mrKC9M8H8n1w.jpg",
+      "https://www.themoviedb.org/t/p/w1280/b8kAYMIn9gf5ia9ADWauGMwcI8Y.jpg",
+      "https://i.mydramalist.com/5Qee3L_3f.jpg",
+      "https://i.mydramalist.com/JBddYl_3f.jpg",
+      "https://i.mydramalist.com/NdeKxE_3f.jpg",
+      "https://i.mydramalist.com/3oV02j_3f.jpg",
+      "https://i.mydramalist.com/YYPPZz_3f.jpg"
+    ],
+    "videos": [
+      {
+        "titulo": "Vídeo promocional",
+        "url": "https://v.mydramalist.com/eee/eee76daa77ca90b16bece599650c7ce0.mp4"
+      }
+    ]
+  },
+  "activo": true
+}
