@@ -1,0 +1,172 @@
+{
+  "codigo": "DR001700",
+  "bl": false,
+  "titulo": "Mirai no Musuko",
+  "tituloOriginal": "未来のムスコ",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 57,
+  "estado": "finalizado",
+  "estreno": "2026-01-13",
+  "finalizacion": "2026-03-24",
+  "generos": [
+    "Drama",
+    "Comedia",
+    "Romance",
+    "Fantasía"
+  ],
+  "origen": {
+    "tipo": "Manga",
+    "relacion": "Adaptación",
+    "titulo": "Mirai no Musuko: Koibito inai rekireki 10-nen no watashi ni musuko ga futtekita!",
+    "tituloOriginal": "未来のムスコ～恋人いない歴10年の私に息子が降ってきた！",
+    "autor": "Kumiko Aso; Hachime Kuromugi",
+    "pais": "JP"
+  },
+  "personas": [
+    {
+      "nombre": "Shikawa Mirai",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Yoshizawa Masaki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Matsuoka Yuta",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yano Makoto",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shikawa Sota",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nishimura Taichi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Suzuki Riko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Akutagawa Kei",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tanaka Masakazu",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Niiyama Sakurako",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shiratori Moe",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kitayama Wataru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Umebayashi Takako",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Imai Saori",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Matsuoka Yoshizumi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shikawa Naomi",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000195",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Mirai Shikawa es una actriz que atraviesa una etapa complicada de su vida profesional y personal. Una noche aparece ante ella un niño llamado Sota, que afirma ser su hijo y haber viajado desde el futuro. Su llegada trastoca la vida de Mirai, que comienza a convivir con él mientras intenta descubrir quién es el padre al que el pequeño llama «Mā-kun» y qué futuro les espera.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/tnDoCTWfSGsWmRMsmpOMQEVNNR1.jpg",
+      "https://i.mydramalist.com/NdydJA_3f.jpg",
+      "https://www.themoviedb.org/t/p/w1280/zD5AaXobtR5XTTdyKNdDRggvdwQ.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
