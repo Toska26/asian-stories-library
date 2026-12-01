@@ -1,0 +1,53 @@
+{
+  "codigo": "DR001682",
+  "bl": false,
+  "titulo": "First Cry: Hulu Original Story",
+  "tituloOriginal": "ファーストクライ 母子救命救急班 Huluオリジナルストーリー",
+  "alias": [
+    "First Cry: After Story"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "ESP",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 33,
+  "estado": "finalizado",
+  "estreno": "2026-09-09",
+  "finalizacion": "2026-09-09",
+  "generos": [
+    "Drama",
+    "Comedia"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000182",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Historia posterior al desenlace de la serie, ambientada en el hospital Saint Fiona. Aki Mitsui y sus compañeros se reúnen para ayudar a Masaki Yoshinori a elegir el nombre del bebé que tuvo con su difunta pareja, Misaki Hatori, dando lugar a una entrañable reunión del equipo.",
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001681"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Historia posterior al final de First Cry, distribuida como especial original de Hulu."
+    }
+  ],
+  "activo": true
+}
