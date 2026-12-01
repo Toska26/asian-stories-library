@@ -1,0 +1,55 @@
+{
+  "codigo": "DR001715",
+  "bl": false,
+  "titulo": "Tokyo middle 30",
+  "tituloOriginal": "Tokyo middle 30",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "remake": {
+    "codigo": "RM001717",
+    "orden": 2
+  },
+  "episodios": 10,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-07-22",
+  "finalizacion": "2026-09-23",
+  "generos": [
+    "Drama",
+    "Comedia"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000198",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Tres mujeres que rondan los treinta atraviesan cambios personales, profesionales y familiares mientras intentan encontrar su propio equilibrio. Sus caminos se cruzan y, entre desencuentros y apoyo mutuo, revisan las decisiones que las han llevado hasta el presente.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Tokyo middle 30 (Japanese remake)"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/uLhwiJrzzkaExv4CKFOj1sWd6sD.jpg",
+      "https://www.themoviedb.org/t/p/w1280/vcxUamAFM4FbCKDEnQlIOUcAkPO.jpg",
+      "https://www.themoviedb.org/t/p/w1280/p4DnkidUiPC7THj0YOcsIN62uBg.jpg",
+      "https://i.mydramalist.com/nOjnKQ_3f.jpg",
+      "https://i.mydramalist.com/nOm8gB_3f.jpg"
+    ]
+  }
+}
