@@ -1,0 +1,43 @@
+{
+  "codigo": "DR001675",
+  "bl": false,
+  "titulo": "Tezuka Osamu no Sensō",
+  "tituloOriginal": "手塚治虫の戦争",
+  "alias": [
+    "Tezuka Osamu no Senso",
+    "Osamu Tezuka's War"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "ESP",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 1,
+  "duracion": 73,
+  "estado": "finalizado",
+  "estreno": "2026-08-12",
+  "finalizacion": "2026-08-12",
+  "generos": [
+    "Drama",
+    "Histórico"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000168",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Especial dramatizado que aborda la experiencia de la guerra a través de dos obras manga de Osamu Tezuka, «Kami no Toride» y «Godfather no Musuko». La producción adapta sus historias al formato televisivo y explora las huellas de la guerra en la vida de las personas.",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/ABlWzZ_4f.jpg"
+    ]
+  },
+  "activo": true
+}
