@@ -1,0 +1,124 @@
+{
+  "codigo": "DR001694",
+  "bl": false,
+  "titulo": "T-shirt ga Kawaku made",
+  "tituloOriginal": "Ｔシャツが乾くまで",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-07-10",
+  "finalizacion": "2026-09-11",
+  "generos": [
+    "Drama"
+  ],
+  "personas": [
+    {
+      "nombre": "Seo Sakiko",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sonoda Itsuki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Yano Naoto",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sonoda Miki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Araki Takuma",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Satake Kazuaki",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sonoda Sho",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sonoda Azusa",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Oida Chizuru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Miyauchi Koji",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Seo Mitsuru",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000170",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000189",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Sakiko Seo intenta mantener el equilibrio de su vida mientras las relaciones entre ella, Itsuki Sonoda, Naoto Yano, Miki Sonoda y Mitsuru Seo se vuelven cada vez más complejas. Un drama original sobre los vínculos afectivos, las contradicciones y los cambios que pueden surgir en la vida cotidiana.",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/xVZvNASRqY91hD09g1cXHpErhGX.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
