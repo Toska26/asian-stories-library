@@ -1,0 +1,42 @@
+{
+  "codigo": "DR001712",
+  "bl": false,
+  "titulo": "The Secret Kitchen",
+  "tituloOriginal": "今夜、秘密のキッチンで",
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "episodios": 11,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-04-09",
+  "finalizacion": "2026-06-18",
+  "generos": [
+    "Drama",
+    "Romance"
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "Una mujer atrapada en una vida doméstica difícil encuentra un espacio de libertad y consuelo en una cocina donde puede cocinar en secreto. A través de los encuentros y platos que prepara, comienza a recuperar su voz y a replantearse sus relaciones.",
+  "activo": true,
+  "revisado": false,
+  "alias": [
+    "Konya, Himitsu no Kitchen de"
+  ],
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/rgfGSWukbKKorAAjaXdo3W6JZ3i.jpg",
+      "https://i.mydramalist.com/YYpJLW_3f.jpg"
+    ]
+  }
+}
