@@ -25,6 +25,7 @@ Este procedimiento recoge los acuerdos de trabajo para buscar, revisar y prepara
    - Título original en su escritura nativa.
    - Alias y títulos alternativos.
    - Romanizaciones y variantes de escritura.
+   - Para productoras, emisoras, plataformas y demás entidades, comparar tanto el campo `nombre` como todos los valores del array `alias` en `datos/ENTIDADES.json`. La búsqueda debe contemplar variantes de escritura, nombres oficiales, denominaciones legales y abreviaturas verificadas.
 5. Consultar tanto el índice activo como el índice de registros inactivos:
    - `informacion/indice_dramas_alfabetico.csv`
    - `informacion/indice_dramas_activo_false.csv`
@@ -83,16 +84,16 @@ Orden de investigación:
 - Si no se puede confirmar una pareja, dejar `ships` sin completar; no emparejar automáticamente a los protagonistas.
 - En esta fase, las parejas se guardan con nombres de personajes, sin códigos SH ni enlaces a actores.
 
-### Actores, equipo técnico y entidades: trabajo pospuesto
+### Actores, equipo técnico y entidades
 
 Durante la preparación mensual:
 
-- No investigar actores y actrices.
-- No añadir directores, guionistas ni otros miembros del equipo técnico.
-- No investigar productoras, cadenas, plataformas ni otras entidades.
-- No asignar códigos PR, SH o EN.
-
-Este trabajo se realizará globalmente al terminar la incorporación anual, para evitar búsquedas repetidas y poder unificar personas y entidades que aparezcan en varios dramas.
+- No investigar actores y actrices ni añadir directores, guionistas u otros miembros del equipo técnico. Este trabajo se mantiene para la revisión global al terminar la incorporación anual.
+- En los bloques de investigación de países con un volumen elevado de producciones (Japón, Corea del Sur, Tailandia y Taiwán), investigar e incorporar también las productoras, emisoras, plataformas y demás entidades verificadas que intervengan en las obras del lote.
+- Antes de crear una entidad, comprobar posibles duplicados en `datos/ENTIDADES.json` comparando el nombre principal (`nombre`) y cada variante del array `alias`.
+- En las entidades nuevas, incluir `alias` como array de cadenas. Añadir únicamente variantes verificadas y útiles (nombre en escritura original, denominación legal, nombre internacional, abreviaturas o formas alternativas documentadas). Si todavía no se conocen variantes, utilizar `"alias": []`.
+- En las entidades existentes, conservar los alias ya registrados y completar el campo `alias` con un array vacío cuando aún no exista; enriquecerlo progresivamente solo con variantes verificadas.
+- No asignar códigos PR o SH durante esta fase. Los códigos EN se asignarán al incorporar entidades nuevas aprobadas.
 
 ## 5. Fase 4: preparación de las fichas JSON
 
@@ -141,7 +142,7 @@ Una vez incorporados los dramas del año, realizar las tareas que se han pospues
 2. **Actualización de fichas:** enlazar cada personaje con su actor o actriz correspondiente.
 3. **Equipo técnico:** investigar directores, guionistas y otros profesionales; comparar con `PERSONAS.json` y completar las altas necesarias.
 4. **Ships oficiales:** revisar las parejas que deban tener un registro SH. Solo las parejas oficiales tendrán código SH y entrada en `SHIPS.json`.
-5. **Entidades:** investigar productoras, cadenas, plataformas y otras entidades; unificar las repetidas y asignar códigos EN cuando corresponda.
+5. **Entidades:** realizar una auditoría global de `ENTIDADES.json`; detectar duplicados, revisar y completar alias verificados, y comprobar que las entidades estén correctamente enlazadas desde las fichas.
 6. **Auditoría:** revisar las relaciones y los enlaces entre dramas, personas, ships y entidades.
 
 Orden de mantenimiento acordado: **PERSONAS → SHIPS → ENTIDADES**.
@@ -159,6 +160,7 @@ Orden de mantenimiento acordado: **PERSONAS → SHIPS → ENTIDADES**.
 - No descartar un drama por no tener romance.
 - Añadir una pareja solo cuando la relación romántica sea clara y esté respaldada; si no, dejarla fuera.
 - No investigar actores durante el trabajo mensual: esa revisión se hará de forma global al cierre del año.
+- En los bloques de Japón, Corea del Sur, Tailandia y Taiwán, investigar e incorporar las entidades verificadas junto con las fichas; comprobar duplicados mediante `nombre` y `alias`.
 - Los personajes sí se investigan y registran ahora, incluidos los secundarios identificables.
 - Origen, especiales, relaciones de temporadas/remakes/franquicias/universos y vídeos multimedia se investigan ahora; no se posponen.
 - En la fase de investigación se recopilan los enlaces de vídeos sin verificarlos. La comprobación de reproducción se reserva para la revisión de los dramas, momento en que se eliminan los enlaces que no funcionen o no sean visibles.
