@@ -1837,5 +1837,114 @@
       "Productora"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000183",
+    "nombre": "unicos",
+    "alias": [],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000184",
+    "nombre": "Chukyo Television",
+    "alias": [
+      "中京テレビ",
+      "中京テレビ放送株式会社"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Emisora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000185",
+    "nombre": "CTV MID ENJIN",
+    "alias": [],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000186",
+    "nombre": "Watanabe Entertainment",
+    "alias": [
+      "ワタナベエンターテインメント",
+      "株式会社ワタナベエンターテインメント"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000187",
+    "nombre": "Yomiuri Telecasting Corporation",
+    "alias": [
+      "読売テレビ",
+      "読売テレビ放送株式会社",
+      "ytv"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Emisora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000188",
+    "nombre": "Horipro",
+    "alias": [
+      "ホリプロ",
+      "株式会社ホリプロ"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000189",
+    "nombre": "K Factory",
+    "alias": [
+      "ケイファクトリー",
+      "株式会社ケイファクトリー"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000190",
+    "nombre": "Total Media Communication",
+    "alias": [
+      "トータルメディアコミュニケーション",
+      "株式会社トータルメディアコミュニケーション"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000191",
+    "nombre": "CJ ENM",
+    "alias": [],
+    "pais": "KR",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
   }
 ]
