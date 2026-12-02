@@ -276,29 +276,29 @@ async function eliminarRegistroMaestro(tipo, codigo) {
   const urlApi = `${API_BASE}/${ruta}`;
 
   try {
-    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
-      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
-    });
-    if (!getRes.ok) throw new Error(`HTTP ${getRes.status} leyendo ${ruta}`);
-    const info = await getRes.json();
-    const rawJson = JSON.parse(decodeBase64Unicode(info.content));
-
-    let eliminado = false;
-    if (Array.isArray(rawJson)) {
-      const antes = rawJson.length;
-      const filtrados = rawJson.filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
-      eliminado = filtrados.length < antes;
-      rawJson.length = 0;
-      rawJson.push(...filtrados);
-    } else if (rawJson && typeof rawJson === "object") {
-      const claveArr = Object.keys(rawJson).find(k => Array.isArray(rawJson[k]));
-      if (!claveArr) throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
-      const antes = rawJson[claveArr].length;
-      rawJson[claveArr] = rawJson[claveArr].filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
-      eliminado = rawJson[claveArr].length < antes;
-    } else {
-      throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
-    }
+      const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+        headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+      });
+      if (!getRes.ok) throw new Error(`HTTP ${getRes.status} leyendo ${ruta}`);
+      const info = await getRes.json();
+      const rawJson = JSON.parse(decodeBase64Unicode(info.content));
+  
+      let eliminado = false;
+      if (Array.isArray(rawJson)) {
+        const antes = rawJson.length;
+        const filtrados = rawJson.filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+        eliminado = filtrados.length < antes;
+        rawJson.length = 0;
+        rawJson.push(...filtrados);
+      } else if (rawJson && typeof rawJson === "object") {
+        const claveArr = Object.keys(rawJson).find(k => Array.isArray(rawJson[k]));
+        if (!claveArr) throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
+        const antes = rawJson[claveArr].length;
+        rawJson[claveArr] = rawJson[claveArr].filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+        eliminado = rawJson[claveArr].length < antes;
+      } else {
+        throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
+      }
 
     if (!eliminado) {
       throw new Error(`No se encontró ${codNorm} en ${ruta}`);
@@ -319,7 +319,9 @@ async function eliminarRegistroMaestro(tipo, codigo) {
       })
     });
 
-    if (!putRes.ok) throw new Error(`HTTP ${putRes.status} guardando ${ruta}`);
+   if (!putRes.ok) {
+      throw new Error(await formatearErrorGitHub(putRes, `Guardando ${ruta}`));
+    }
 
     maestros[tipoNorm] = (maestros[tipoNorm] || []).filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
     poblarSelectsMaestros();
@@ -667,10 +669,12 @@ async function guardarNuevoRegistroMaestro() {
   });
   
   try {
-    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+   const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
       headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
     });
-    if (!getRes.ok) throw new Error(`HTTP ${getRes.status} leyendo ${ruta}`);
+    if (!getRes.ok) {
+      throw new Error(await formatearErrorGitHub(getRes, `Leyendo ${ruta}`));
+    }
     const info = await getRes.json();
     const rawJson = JSON.parse(decodeBase64Unicode(info.content));
 
@@ -683,8 +687,7 @@ async function guardarNuevoRegistroMaestro() {
     } else {
       throw new Error("Formato de maestro no reconocido");
     }
-
-    const mensajeCommit = esEdicion
+const mensajeCommit = esEdicion
       ? `✏️ Editar ${cod} (${nombre}) en ${tipoMaestroModal}`
       : `✨ Añadir ${cod} (${nombre}) en ${tipoMaestroModal}`;
 
@@ -703,7 +706,9 @@ async function guardarNuevoRegistroMaestro() {
       })
     });
 
-    if (!putRes.ok) throw new Error(`HTTP ${putRes.status} guardando ${ruta}`);
+    if (!putRes.ok) {
+      throw new Error(await formatearErrorGitHub(putRes, `Guardando ${ruta}`));
+    }
 
     upsertEnArrayMaestro(maestros[tipoMaestroModal], nuevoObj, codigoEdicionMaestro);
     poblarSelectsMaestros();
@@ -763,4 +768,31 @@ function obtenerBotonesCerrarModalMaestro(btnGuardarExcluido = null) {
       txt === "×"
     );
   });
+}
+
+async function formatearErrorGitHub(res, contexto = "") {
+  let detalleApi = "";
+  try {
+    const data = await res.clone().json();
+    if (data && data.message) detalleApi = ` (${data.message})`;
+  } catch (_) {
+    try {
+      const txt = await res.clone().text();
+      if (txt && txt.trim().length < 220) detalleApi = ` (${txt.trim()})`;
+    } catch (_) {}
+  }
+
+  const prefijo = contexto ? `${contexto}: ` : "";
+
+  if (res.status === 401) {
+    return `${prefijo}Token de GitHub no válido o caducado (HTTP 401)${detalleApi}. Revisa y vuelve a conectar tu token arriba a la derecha.`;
+  }
+  if (res.status === 403) {
+    return `${prefijo}Acceso denegado o límite de peticiones alcanzado (HTTP 403)${detalleApi}. Verifica que el token tenga permiso de escritura (Contents: Read and write) en el repositorio.`;
+  }
+  if (res.status === 409) {
+    return `${prefijo}Conflicto de versión en el archivo (HTTP 409)${detalleApi}. Otra edición o commit modificó el archivo mientras guardabas; recarga los datos y vuelve a intentarlo.`;
+  }
+
+  return `${prefijo}Error HTTP ${res.status}${detalleApi}`;
 }
