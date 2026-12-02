@@ -30,7 +30,7 @@ async function cargarMaestros() {
     { key: "SHIPS", ruta: "datos/SHIPS.json", claves: ["ships", "items"] },
     { key: "UNIVERSOS", ruta: "datos/UNIVERSOS.json", claves: ["universos", "items"] },
     { key: "PAISES", ruta: "datos/PAISES.json", claves: ["paises", "items"] },
-    { key: "GENEROS", ruta: "datos/GENEROS.json", claves: ["generos", "items"] },
+    { key: "GENEROS", ruta: "datos/TIPOS.json", claves: ["generos", "items"] },
     { key: "BIBLIOTECA", ruta: "datos/biblioteca.js", claves: ["dramas", "items", "biblioteca"] }
   ];
 
