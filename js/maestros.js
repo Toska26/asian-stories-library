@@ -528,6 +528,8 @@ function renderizarChipsModalMaestro() {
 }
 
 function cerrarModalMaestro() {
+  const btnGuardar = obtenerBotonGuardarModalMaestro();
+  if (btnGuardar && btnGuardar.disabled) return;
   codigoEdicionMaestro = null;
   document.getElementById("modal-maestro").classList.remove("open");
 }
@@ -651,7 +653,19 @@ async function guardarNuevoRegistroMaestro() {
   fb.className = "alert-box alert-info";
   fb.textContent = `⏳ ${esEdicion ? "Actualizando" : "Guardando"} en ${ruta}...`;
   fb.classList.remove("hidden");
+  
+ const btnGuardar = obtenerBotonGuardarModalMaestro();
+  const botonesCerrar = obtenerBotonesCerrarModalMaestro(btnGuardar);
+  const textoOriginalBtn = btnGuardar ? btnGuardar.textContent : "";
 
+  if (btnGuardar) {
+    btnGuardar.disabled = true;
+    btnGuardar.textContent = "⏳ Guardando...";
+  }
+  botonesCerrar.forEach(btn => {
+    btn.disabled = true;
+  });
+  
   try {
     const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
       headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
@@ -694,8 +708,10 @@ async function guardarNuevoRegistroMaestro() {
     upsertEnArrayMaestro(maestros[tipoMaestroModal], nuevoObj, codigoEdicionMaestro);
     poblarSelectsMaestros();
     renderizarTablaMaestro();
+
+    if (btnGuardar) btnGuardar.textContent = "🔍 Sincronizando...";
     await sincronizarAuditoriaTrasCambioMaestro(fb);
-    cerrarModalMaestro();
+    //cerrarModalMaestro();
 
     if (tipoMaestroModal === "PERSONAS") {
       seleccionarPersonaBuscador(cod, nuevoObj.nombreArtistico || nuevoObj.nombre);
@@ -711,5 +727,40 @@ async function guardarNuevoRegistroMaestro() {
   } catch (e) {
     fb.className = "alert-box alert-err";
     fb.textContent = `❌ Error: ${e.message}`;
+  } finally {
+    if (btnGuardar) {
+      btnGuardar.disabled = false;
+      if (textoOriginalBtn) btnGuardar.textContent = textoOriginalBtn;
+    }
+    botonesCerrar.forEach(btn => {
+      btn.disabled = false;
+    });
   }
+}
+function obtenerBotonGuardarModalMaestro() {
+  return (
+    document.getElementById("btn-guardar-modal-maestro") ||
+    document.querySelector("#modal-maestro button.btn-ok") ||
+    document.querySelector("#modal-maestro .modal-card button:last-child")
+  );
+}
+
+function obtenerBotonesCerrarModalMaestro(btnGuardarExcluido = null) {
+  const modal = document.getElementById("modal-maestro");
+  if (!modal) return [];
+
+  return [...modal.querySelectorAll("button")].filter(btn => {
+    if (btn === btnGuardarExcluido) return false;
+    const onclickAttr = String(btn.getAttribute("onclick") || "");
+    const idAttr = String(btn.id || "").toLowerCase();
+    const txt = String(btn.textContent || "").trim().toLowerCase();
+    return (
+      onclickAttr.includes("cerrarModalMaestro") ||
+      idAttr.includes("cancel") ||
+      idAttr.includes("cerrar") ||
+      txt === "cancelar" ||
+      txt === "cerrar" ||
+      txt === "×"
+    );
+  });
 }
