@@ -24,14 +24,14 @@ function cambiarPestana(nombre) {
 
 async function cargarMaestros() {
   const archivos = [
-    { key: "PERSONAS", ruta: "datos/maestros/PERSONAS.json", claves: ["personas", "items"] },
-    { key: "ENTIDADES", ruta: "datos/maestros/ENTIDADES.json", claves: ["entidades", "items"] },
-    { key: "FRANQUICIAS", ruta: "datos/maestros/FRANQUICIAS.json", claves: ["franquicias", "items"] },
-    { key: "SHIPS", ruta: "datos/maestros/SHIPS.json", claves: ["ships", "items"] },
-    { key: "UNIVERSOS", ruta: "datos/maestros/UNIVERSOS.json", claves: ["universos", "items"] },
-    { key: "PAISES", ruta: "datos/maestros/PAISES.json", claves: ["paises", "items"] },
-    { key: "GENEROS", ruta: "datos/maestros/GENEROS.json", claves: ["generos", "items"] },
-    { key: "BIBLIOTECA", ruta: "datos/biblioteca.json", claves: ["dramas", "items", "biblioteca"] }
+    { key: "PERSONAS", ruta: "datos/PERSONAS.json", claves: ["personas", "items"] },
+    { key: "ENTIDADES", ruta: "datos/ENTIDADES.json", claves: ["entidades", "items"] },
+    { key: "FRANQUICIAS", ruta: "datos/FRANQUICIAS.json", claves: ["franquicias", "items"] },
+    { key: "SHIPS", ruta: "datos/SHIPS.json", claves: ["ships", "items"] },
+    { key: "UNIVERSOS", ruta: "datos/UNIVERSOS.json", claves: ["universos", "items"] },
+    { key: "PAISES", ruta: "datos/PAISES.json", claves: ["paises", "items"] },
+    { key: "GENEROS", ruta: "datos/GENEROS.json", claves: ["generos", "items"] },
+    { key: "BIBLIOTECA", ruta: "datos/biblioteca.js", claves: ["dramas", "items", "biblioteca"] }
   ];
 
   await Promise.all(archivos.map(async a => {
