@@ -5228,20 +5228,40 @@ function renderizarTablaAuditoria() {
 // --- LECTURA DIRECTA DE CARPETA Y LÓGICA DEL EDITOR ---
 
 async function obtenerListadoRealDramas() {
+  const codigos = new Set();
+
+  // 1. Incluir siempre los códigos ya cargados en biblioteca.json como base segura
+  (maestros.BIBLIOTECA || []).forEach(d => {
+    if (d && /^DR\d+$/i.test(String(d.codigo || "").trim())) {
+      codigos.add(d.codigo.trim().toUpperCase());
+    }
+  });
+
+  // 2. Consultar Git Trees API recursiva (soporta hasta 100.000 archivos, sin el límite de 1.000 de /contents)
   const token = obtenerToken();
   const headers = { "Accept": "application/vnd.github+json" };
   if (token) headers["Authorization"] = `Bearer ${token}`;
 
-  const res = await fetch(`${API_BASE}/datos/dramas?ref=${GITHUB_BRANCH}&t=${Date.now()}`, { headers });
-  if (!res.ok) throw new Error(`HTTP ${res.status} al leer datos/dramas`);
-  const archivos = await res.json();
+  try {
+    const treeUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1&t=${Date.now()}`;
+    const res = await fetch(treeUrl, { headers });
 
-  if (!Array.isArray(archivos)) return [];
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.tree)) {
+        data.tree.forEach(item => {
+          if (item.type === "blob" && typeof item.path === "string") {
+            const m = item.path.match(/^datos\/dramas\/(DR\d+)\.json$/i);
+            if (m) codigos.add(m[1].toUpperCase());
+          }
+        });
+      }
+    }
+  } catch (e) {
+    console.warn("No se pudo leer el árbol completo vía Git Trees API, usando biblioteca.json:", e);
+  }
 
-  return archivos
-    .filter(item => item.type === "file" && /^DR\d+\.json$/i.test(item.name))
-    .map(item => item.name.replace(/\.json$/i, "").toUpperCase())
-    .sort();
+  return Array.from(codigos).sort((a, b) => a.localeCompare(b));
 }
 
 async function calcularSiguienteCodigo() {
