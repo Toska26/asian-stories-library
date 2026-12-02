@@ -1,0 +1,100 @@
+{
+  "codigo": "DR001725",
+  "bl": false,
+  "titulo": "Saikai (2012)",
+  "tituloOriginal": "再会",
+  "alias": [
+    "Saikai",
+    "Reunion"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2012,
+  "tipo": "ESP",
+  "episodios": 1,
+  "estado": "finalizado",
+  "estreno": "2012-12-08",
+  "finalizacion": "2012-12-08",
+  "generos": [
+    "Drama",
+    "Misterio",
+    "Crimen"
+  ],
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Saikai",
+    "tituloOriginal": "再会",
+    "autor": "Yokozeki Dai (横関大)",
+    "pais": "JP"
+  },
+  "personas": [
+    {
+      "nombre": "Tobina Junichi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Iwamoto Makiko",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kiyohara Keisuke",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakuma Naoto",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000133",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000172",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "adaptacion",
+      "codigos": [
+        "DR001721"
+      ],
+      "titulo": "Silent Truth",
+      "episodios": [],
+      "descripcion": "Adaptación televisiva anterior de la misma novela; ambas versiones adaptan la obra original de manera independiente."
+    }
+  ],
+  "sinopsis": "四人の幼なじみが小学生時代に事件に巻き込まれ、拳銃を隠す秘密を共有した。年月を経て刑事となった飛奈淳一が故郷に戻り、殺人事件を通じてかつての仲間たちと再会する。過去の秘密と現在の事件が交錯するミステリードラマ。",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/44WDdf.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
