@@ -1,0 +1,100 @@
+{
+  "codigo": "DR001720",
+  "bl": false,
+  "titulo": "One in a Million: Tax Squad",
+  "tituloOriginal": "おコメの女－国税局資料調査課・雑国室－",
+  "alias": [
+    "Okome no Onna"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 9,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-08",
+  "finalizacion": "2026-03-05",
+  "generos": [
+    "Drama",
+    "Comedia"
+  ],
+  "personas": [
+    {
+      "nombre": "Yoneda Seiko",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sasano Koichi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Tawara Yuka",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Furumachi Toyosaku",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Iijima Sakuko",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "especiales": [
+    {
+      "titulo": "おコメの休日 — 飯島作久子編",
+      "estreno": "2026-01-29"
+    },
+    {
+      "titulo": "おコメの休日 — 笹野耕一編"
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000051",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000200",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "米田正子は東京国税局資料調査課に新部署「ザッコク」を創設。個性豊かな調査官たちとともに、通常の部署では扱いにくい複雑な脱税案件を調査し、悪質な脱税者の隠し財産や不正を追及していく。",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/ua0IAwxi5hzRMCY0fUDOjzvJnMd.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
