@@ -1,0 +1,883 @@
+let dramaActual = null;
+let esModoNuevo = true;
+let jsonEsValido = true;
+
+function obtenerIdiomasSugeridosPorPaises(codigosPais) {
+  const sugeridos = [];
+  const vistos = new Set();
+
+  (codigosPais || []).forEach(codP => {
+    const infoPais = (maestros.PAISES || []).find(p =>
+      typeof p === "object" && String(p.codigo || "").toUpperCase() === String(codP || "").toUpperCase()
+    );
+    if (!infoPais) return;
+
+    const listaIdiomas = Array.isArray(infoPais.idioma)
+      ? infoPais.idioma
+      : (infoPais.idioma ? [infoPais.idioma] : []);
+
+    listaIdiomas.forEach(codId => {
+      const limpio = String(codId || "").trim().toLowerCase();
+      if (!limpio) return;
+      const clave = `${infoPais.codigo}:${limpio}`;
+      if (!vistos.has(clave)) {
+        vistos.add(clave);
+        sugeridos.push({
+          paisCodigo: infoPais.codigo,
+          paisNombre: infoPais.nombre || infoPais.codigo,
+          bandera: infoPais.bandera || "🌐",
+          idioma: limpio
+        });
+      }
+    });
+  });
+
+  return sugeridos;
+}
+
+function actualizarOpcionesSelectIdioma(idiomaActual = "") {
+  const selIdioma = document.getElementById("f-idioma");
+  if (!selIdioma) return;
+
+  const mapa = new Map();
+  IDIOMAS_CATALOGO.forEach(item => mapa.set(item.codigo, item.nombre));
+
+  (maestros.PAISES || []).forEach(p => {
+    if (!p || typeof p !== "object") return;
+    const arr = Array.isArray(p.idioma) ? p.idioma : (p.idioma ? [p.idioma] : []);
+    arr.forEach(cod => {
+      const c = String(cod || "").trim().toLowerCase();
+      if (c && !mapa.has(c)) mapa.set(c, `${c.toUpperCase()} (${c})`);
+    });
+  });
+
+  const actualNorm = String(idiomaActual || "").trim().toLowerCase();
+  if (actualNorm && !mapa.has(actualNorm)) {
+    mapa.set(actualNorm, `${actualNorm.toUpperCase()} (${actualNorm})`);
+  }
+
+  selIdioma.innerHTML = `<option value="">-- Seleccionar idioma --</option>` +
+    Array.from(mapa.entries()).map(([cod, label]) =>
+      `<option value="${escaparHtml(cod)}">${escaparHtml(label)}</option>`
+    ).join("");
+
+  if (actualNorm) selIdioma.value = actualNorm;
+}
+
+function renderizarIdiomasSugeridosPorPais() {
+  const cont = document.getElementById("idiomas-sugeridos-pais");
+  if (!cont || !dramaActual) return;
+
+  const sugeridos = obtenerIdiomasSugeridosPorPaises(dramaActual.pais || []);
+  const idiomaSeleccionado = String(dramaActual.idioma || "").trim().toLowerCase();
+
+  if (sugeridos.length === 0) {
+    cont.innerHTML = `<span style="font-size:11px; color:var(--muted);">Selecciona un país para ver sus idiomas asociados.</span>`;
+    return;
+  }
+
+  cont.innerHTML = `<span style="font-size:11px; color:var(--muted); margin-right:4px;">Idiomas del país:</span>` +
+    sugeridos.map(s => {
+      const activo = s.idioma === idiomaSeleccionado ? "active" : "";
+      return `
+        <button type="button" class="lang-suggest-chip ${activo}"
+                title="Idioma asociado a ${escaparHtml(s.paisNombre)}"
+                onclick="seleccionarIdiomaSugerido('${escaparHtml(s.idioma)}')">
+          ${escaparHtml(s.bandera)} ${escaparHtml(s.idioma)}
+        </button>
+      `;
+    }).join("");
+}
+
+function seleccionarIdiomaSugerido(codIdioma) {
+  actualizarOpcionesSelectIdioma(codIdioma);
+  document.getElementById("f-idioma").value = codIdioma;
+  sincronizarFormularioADrama();
+  renderizarIdiomasSugeridosPorPais();
+}
+
+async function iniciarNuevoDrama() {
+  esModoNuevo = true;
+  const banner = document.getElementById("editor-status-banner");
+  banner.className = "alert-box alert-info";
+  banner.textContent = "⏳ Calculando siguiente código libre real en GitHub...";
+
+  const nuevoCodigo = await obtenerSiguienteCodigoDramaLibre();
+
+  dramaActual = {
+    codigo: nuevoCodigo,
+    bl: false,
+    titulo: "",
+    tituloOriginal: "",
+    alias: [],
+    pais: [],
+    idioma: "",
+    anio: new Date().getFullYear(),
+    tipo: "DR",
+    franquicia: null,
+    serie: "",
+    temporadas: 1,
+    temporada: 1,
+    episodios: null,
+    duracion: null,
+    estado: "finalizado",
+    estreno: "",
+    finalizacion: "",
+    generos: [],
+    personas: [],
+    entidades: [],
+    sinopsis: "",
+    activo: true,
+    revisado: false,
+    relaciones: [],
+    remake: null,
+    multimedia: { portada: [], trailer: [] }
+  };
+
+  banner.textContent = `✨ Creando ficha nueva con código libre verificado: ${nuevoCodigo}`;
+  volcarDramaAFormulario();
+  actualizarBotonEliminarDrama();
+}
+
+async function cargarDrama(codigo, mantenerCola = false) {
+  const codLim = String(codigo || "").trim().toUpperCase();
+  if (!codLim) return;
+  if (!mantenerCola) cerrarColaRevision();
+
+  const banner = document.getElementById("editor-status-banner");
+  banner.className = "alert-box alert-info";
+  banner.textContent = `⏳ Cargando datos/dramas/${codLim}.json...`;
+
+  try {
+    const data = await fetchJsonSinCache(`datos/dramas/${codLim}.json`);
+    dramaActual = data;
+    if (!dramaActual.multimedia) dramaActual.multimedia = { portada: [], trailer: [] };
+    if (!Array.isArray(dramaActual.multimedia.portada)) dramaActual.multimedia.portada = [];
+    if (!Array.isArray(dramaActual.multimedia.trailer)) dramaActual.multimedia.trailer = [];
+    if (!Array.isArray(dramaActual.personas)) dramaActual.personas = [];
+    if (!Array.isArray(dramaActual.entidades)) dramaActual.entidades = [];
+    if (!Array.isArray(dramaActual.relaciones)) dramaActual.relaciones = [];
+    if (!Array.isArray(dramaActual.generos)) dramaActual.generos = [];
+    if (!Array.isArray(dramaActual.pais)) dramaActual.pais = dramaActual.pais ? [dramaActual.pais] : [];
+    if (!Array.isArray(dramaActual.alias)) dramaActual.alias = [];
+
+    esModoNuevo = false;
+    banner.className = "alert-box alert-ok";
+    banner.textContent = `✏️ Editando ficha existente: ${codLim} — ${dramaActual.titulo || ""}`;
+    volcarDramaAFormulario();
+    actualizarBotonEliminarDrama();
+  } catch (e) {
+    banner.className = "alert-box alert-err";
+    banner.textContent = `❌ No se pudo cargar datos/dramas/${codLim}.json: ${e.message}`;
+  }
+}
+
+function recargarFichaActualDesdeGitHub() {
+  if (dramaActual && dramaActual.codigo) {
+    cargarDrama(dramaActual.codigo, colaRevision.length > 0);
+  }
+}
+
+function volcarDramaAFormulario() {
+  if (!dramaActual) return;
+
+  document.getElementById("f-codigo").value = dramaActual.codigo || "";
+  document.getElementById("f-tipo").value = dramaActual.tipo || "DR";
+  document.getElementById("f-bl").value = String(Boolean(dramaActual.bl));
+  document.getElementById("f-activo").value = String(dramaActual.activo !== false);
+  document.getElementById("f-revisado").checked = Boolean(dramaActual.revisado);
+
+  document.getElementById("f-titulo").value = dramaActual.titulo || "";
+  document.getElementById("f-tituloOriginal").value = dramaActual.tituloOriginal || "";
+
+  actualizarOpcionesSelectIdioma(dramaActual.idioma || "");
+  document.getElementById("f-idioma").value = dramaActual.idioma || "";
+
+  document.getElementById("f-anio").value = dramaActual.anio ?? "";
+  document.getElementById("f-estado").value = dramaActual.estado || "finalizado";
+  document.getElementById("f-estreno").value = dramaActual.estreno || "";
+  document.getElementById("f-finalizacion").value = dramaActual.finalizacion || "";
+
+  document.getElementById("f-episodios").value = dramaActual.episodios ?? "";
+  document.getElementById("f-duracion").value = dramaActual.duracion ?? "";
+  document.getElementById("f-temporada").value = dramaActual.temporada ?? "";
+  document.getElementById("f-temporadas").value = dramaActual.temporadas ?? "";
+
+  document.getElementById("f-serie").value = dramaActual.serie || "";
+  actualizarInfoSerieHelper();
+
+  const franCod = dramaActual.franquicia && typeof dramaActual.franquicia === "object"
+    ? dramaActual.franquicia.codigo
+    : (typeof dramaActual.franquicia === "string" ? dramaActual.franquicia : "");
+  const franOrd = dramaActual.franquicia && typeof dramaActual.franquicia === "object"
+    ? (dramaActual.franquicia.orden ?? "")
+    : "";
+  document.getElementById("f-franquicia").value = franCod || "";
+  document.getElementById("f-franquicia-orden").value = franOrd;
+
+  const remCod = dramaActual.remake && typeof dramaActual.remake === "object"
+    ? dramaActual.remake.codigo
+    : (typeof dramaActual.remake === "string" ? dramaActual.remake : "");
+  const remOrd = dramaActual.remake && typeof dramaActual.remake === "object"
+    ? (dramaActual.remake.orden ?? "")
+    : "";
+  document.getElementById("f-remake-codigo").value = remCod || "";
+  document.getElementById("f-remake-orden").value = remOrd;
+
+  document.getElementById("f-sinopsis").value = dramaActual.sinopsis || "";
+
+  renderizarChipsEditor();
+  renderizarIdiomasSugeridosPorPais();
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function sincronizarFormularioADrama() {
+  if (!dramaActual) return;
+
+  dramaActual.codigo = document.getElementById("f-codigo").value.trim().toUpperCase();
+  dramaActual.tipo = document.getElementById("f-tipo").value;
+  dramaActual.bl = document.getElementById("f-bl").value === "true";
+  dramaActual.activo = document.getElementById("f-activo").value === "true";
+  dramaActual.revisado = document.getElementById("f-revisado").checked;
+
+  dramaActual.titulo = document.getElementById("f-titulo").value;
+  dramaActual.tituloOriginal = document.getElementById("f-tituloOriginal").value;
+  dramaActual.idioma = document.getElementById("f-idioma").value;
+
+  const anioVal = document.getElementById("f-anio").value;
+  dramaActual.anio = anioVal !== "" ? Number(anioVal) : null;
+  dramaActual.estado = document.getElementById("f-estado").value;
+  dramaActual.estreno = document.getElementById("f-estreno").value;
+  dramaActual.finalizacion = document.getElementById("f-finalizacion").value;
+
+  const epVal = document.getElementById("f-episodios").value;
+  const durVal = document.getElementById("f-duracion").value;
+  const tempVal = document.getElementById("f-temporada").value;
+  const tempsVal = document.getElementById("f-temporadas").value;
+  dramaActual.episodios = epVal !== "" ? Number(epVal) : null;
+  dramaActual.duracion = durVal !== "" ? Number(durVal) : null;
+  dramaActual.temporada = tempVal !== "" ? Number(tempVal) : null;
+  dramaActual.temporadas = tempsVal !== "" ? Number(tempsVal) : null;
+
+  dramaActual.serie = document.getElementById("f-serie").value.trim().toUpperCase();
+  actualizarInfoSerieHelper();
+
+  const franCod = document.getElementById("f-franquicia").value.trim();
+  const franOrd = document.getElementById("f-franquicia-orden").value;
+  if (franCod) {
+    dramaActual.franquicia = {
+      codigo: franCod,
+      ...(franOrd !== "" ? { orden: Number(franOrd) } : {})
+    };
+  } else {
+    delete dramaActual.franquicia;
+  }
+
+  const remCod = document.getElementById("f-remake-codigo").value.trim().toUpperCase();
+  const remOrd = document.getElementById("f-remake-orden").value;
+  if (remCod) {
+    dramaActual.remake = {
+      codigo: remCod,
+      ...(remOrd !== "" ? { orden: Number(remOrd) } : {})
+    };
+  } else {
+    delete dramaActual.remake;
+  }
+
+  dramaActual.sinopsis = document.getElementById("f-sinopsis").value;
+
+  renderizarIdiomasSugeridosPorPais();
+  actualizarSalidaJson();
+}
+
+function agregarPais() {
+  const val = document.getElementById("sel-pais").value;
+  if (!val || !dramaActual) return;
+  if (!Array.isArray(dramaActual.pais)) dramaActual.pais = [];
+  if (!dramaActual.pais.includes(val)) {
+    dramaActual.pais.push(val);
+    const selIdioma = document.getElementById("f-idioma");
+    if (!selIdioma.value) {
+      const sugeridos = obtenerIdiomasSugeridosPorPaises([val]);
+      if (sugeridos.length > 0) {
+        actualizarOpcionesSelectIdioma(sugeridos[0].idioma);
+        selIdioma.value = sugeridos[0].idioma;
+        dramaActual.idioma = sugeridos[0].idioma;
+      }
+    }
+  }
+  document.getElementById("sel-pais").value = "";
+  renderizarChipsEditor();
+  renderizarIdiomasSugeridosPorPais();
+  actualizarSalidaJson();
+}
+
+function quitarPais(idx) {
+  dramaActual.pais.splice(idx, 1);
+  renderizarChipsEditor();
+  renderizarIdiomasSugeridosPorPais();
+  actualizarSalidaJson();
+}
+
+function agregarGenero() {
+  const val = document.getElementById("sel-genero").value;
+  if (!val || !dramaActual) return;
+  if (!Array.isArray(dramaActual.generos)) dramaActual.generos = [];
+  if (!dramaActual.generos.includes(val)) dramaActual.generos.push(val);
+  document.getElementById("sel-genero").value = "";
+  renderizarChipsEditor();
+  actualizarSalidaJson();
+}
+
+function quitarGenero(idx) {
+  dramaActual.generos.splice(idx, 1);
+  renderizarChipsEditor();
+  actualizarSalidaJson();
+}
+
+function agregarAlias() {
+  const inp = document.getElementById("in-alias");
+  const val = inp.value.trim();
+  if (!val || !dramaActual) return;
+  if (!Array.isArray(dramaActual.alias)) dramaActual.alias = [];
+  if (!dramaActual.alias.includes(val)) dramaActual.alias.push(val);
+  inp.value = "";
+  renderizarChipsEditor();
+  actualizarSalidaJson();
+}
+
+function quitarAlias(idx) {
+  dramaActual.alias.splice(idx, 1);
+  renderizarChipsEditor();
+  actualizarSalidaJson();
+}
+
+function renderizarChipsEditor() {
+  document.getElementById("chips-pais").innerHTML = (dramaActual.pais || []).map((c, i) => {
+    const pObj = (maestros.PAISES || []).find(p => typeof p === "object" && p.codigo === c);
+    const etiqueta = pObj ? `${pObj.bandera || ""} ${pObj.nombre} (${c})` : c;
+    return `<span class="chip">${escaparHtml(etiqueta)} <button type="button" onclick="quitarPais(${i})">×</button></span>`;
+  }).join("");
+
+  document.getElementById("chips-generos").innerHTML = (dramaActual.generos || []).map((g, i) =>
+    `<span class="chip">${escaparHtml(g)} <button type="button" onclick="quitarGenero(${i})">×</button></span>`
+  ).join("");
+
+  document.getElementById("chips-alias").innerHTML = (dramaActual.alias || []).map((a, i) =>
+    `<span class="chip">${escaparHtml(a)} <button type="button" onclick="quitarAlias(${i})">×</button></span>`
+  ).join("");
+}
+
+function agregarPersona() {
+  const cod = document.getElementById("in-persona-codigo").value.trim().toUpperCase();
+  const personaje = document.getElementById("in-persona-personaje").value.trim();
+  const func = document.getElementById("in-persona-funcion").value;
+  const principal = document.getElementById("in-persona-principal").checked;
+
+  if (!cod && !personaje) return;
+
+  dramaActual.personas.push({
+    ...(cod ? { persona: cod } : {}),
+    nombre: personaje,
+    funcion: [func],
+    principal
+  });
+
+  document.getElementById("in-persona-search").value = "";
+  document.getElementById("in-persona-codigo").value = "";
+  document.getElementById("in-persona-personaje").value = "";
+  document.getElementById("in-persona-principal").checked = false;
+
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function asignarPersonaInline(idx, codigoPr) {
+  if (!dramaActual || !Array.isArray(dramaActual.personas) || !dramaActual.personas[idx]) return;
+  const actual = dramaActual.personas[idx];
+  dramaActual.personas[idx] = {
+    persona: codigoPr.toUpperCase(),
+    nombre: actual.nombre || "",
+    funcion: Array.isArray(actual.funcion) ? actual.funcion : ["Actor"],
+    principal: Boolean(actual.principal)
+  };
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function desvincularPersonaFila(idx) {
+  if (!dramaActual || !Array.isArray(dramaActual.personas) || !dramaActual.personas[idx]) return;
+  dramaActual.personas[idx].persona = "";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function agregarEntidad() {
+  const cod = document.getElementById("in-entidad-codigo").value;
+  const func = document.getElementById("in-entidad-funcion").value;
+  if (!cod) return;
+
+  const existente = dramaActual.entidades.find(e => e.codigo === cod);
+  if (existente) {
+    if (!existente.funcion.includes(func)) existente.funcion.push(func);
+  } else {
+    dramaActual.entidades.push({ codigo: cod, funcion: [func] });
+  }
+  document.getElementById("in-entidad-codigo").value = "";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function agregarRelacion() {
+  const tipo = document.getElementById("in-rel-tipo").value;
+  const cod = document.getElementById("in-rel-codigo").value.trim().toUpperCase();
+  const titulo = document.getElementById("in-rel-titulo").value.trim();
+  const desc = document.getElementById("in-rel-desc").value.trim();
+
+  if (!cod && !titulo) return;
+
+  dramaActual.relaciones.push({
+    tipo,
+    codigos: cod ? [cod] : [],
+    titulo: titulo || cod,
+    ...(desc ? { descripcion: desc } : {})
+  });
+
+  document.getElementById("in-rel-search").value = "";
+  document.getElementById("in-rel-codigo").value = "";
+  document.getElementById("in-rel-titulo").value = "";
+  document.getElementById("in-rel-desc").value = "";
+
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function agregarPortada() {
+  const inp = document.getElementById("in-portada-url");
+  const url = inp.value.trim();
+  if (!url) return;
+  dramaActual.multimedia.portada.push(url);
+  inp.value = "";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function agregarTrailer() {
+  const tit = document.getElementById("in-trailer-titulo").value.trim() || "Tráiler";
+  const url = document.getElementById("in-trailer-url").value.trim();
+  if (!url) return;
+  dramaActual.multimedia.trailer.push({ titulo: tit, url });
+  document.getElementById("in-trailer-titulo").value = "";
+  document.getElementById("in-trailer-url").value = "";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function eliminarItemLista(campo, idx) {
+  if (campo === "portada") dramaActual.multimedia.portada.splice(idx, 1);
+  else if (campo === "trailer") dramaActual.multimedia.trailer.splice(idx, 1);
+  else dramaActual[campo].splice(idx, 1);
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function renderizarListasEditor() {
+  const contPer = document.getElementById("lista-personas-editor");
+  contPer.innerHTML = (dramaActual.personas || []).map((p, i) => {
+    const codLim = String(p.persona || "").trim().toUpperCase();
+    const sinPr = !codLim || codLim === "PR000000";
+    const m = !sinPr ? maestros.PERSONAS.find(x => x.codigo === codLim) : null;
+
+    let bloqueCodigo = "";
+    if (sinPr) {
+      bloqueCodigo = `
+        <span class="badge" style="background:var(--warn-bg); color:var(--warn);">⚠️ Sin PR</span>
+        <div class="inline-pr-picker search-picker-wrap">
+          <input type="text" id="inline-pr-input-${i}" autocomplete="off"
+                 placeholder="Buscar actor/director para ${escaparHtml(p.nombre || "este rol")}..."
+                 onfocus="filtrarBuscadorPersonaInline(${i})"
+                 oninput="filtrarBuscadorPersonaInline(${i})">
+          <div id="inline-pr-dropdown-${i}" class="search-results-dropdown"></div>
+        </div>
+      `;
+    } else {
+      const nombreReal = m ? (m.nombreArtistico || m.nombre) : "⚠️ Código no encontrado en PERSONAS.json";
+      bloqueCodigo = `<strong>${escaparHtml(codLim)}</strong> (${escaparHtml(nombreReal)})`;
+    }
+
+    return `
+      <div class="item-row">
+        <span>
+          ${bloqueCodigo}
+          · <em>${escaparHtml(p.nombre || "Sin personaje")}</em>
+          · <span class="badge">${escaparHtml((p.funcion || []).join(", "))}</span>
+          ${p.principal ? "⭐" : ""}
+        </span>
+        <div style="display:flex; gap:5px;">
+          ${!sinPr ? `<button type="button" class="btn btn-sm" title="Desvincular código PR para cambiarlo" onclick="desvincularPersonaFila(${i})">🔄</button>` : ""}
+          <button type="button" class="btn btn-sm" onclick="eliminarItemLista('personas', ${i})">✕</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("lista-entidades-editor").innerHTML = (dramaActual.entidades || []).map((e, i) => {
+    const m = maestros.ENTIDADES.find(x => x.codigo === e.codigo);
+    return `
+      <div class="item-row">
+        <span><strong>${escaparHtml(e.codigo)}</strong> (${escaparHtml(m ? m.nombre : "No encontrada")}) · <span class="badge">${escaparHtml((e.funcion || []).join(", "))}</span></span>
+        <button type="button" class="btn btn-sm" onclick="eliminarItemLista('entidades', ${i})">✕</button>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("lista-relaciones-editor").innerHTML = (dramaActual.relaciones || []).map((r, i) => `
+    <div class="item-row">
+      <span><span class="badge">${escaparHtml(r.tipo)}</span> <strong>${escaparHtml((r.codigos || []).join(", "))}</strong> · ${escaparHtml(r.titulo || "")}</span>
+      <button type="button" class="btn btn-sm" onclick="eliminarItemLista('relaciones', ${i})">✕</button>
+    </div>
+  `).join("");
+
+  document.getElementById("lista-portadas-editor").innerHTML = (dramaActual.multimedia.portada || []).map((u, i) => `
+    <div class="item-row">
+      <span style="word-break:break-all; font-size:12px;">${escaparHtml(u)}</span>
+      <button type="button" class="btn btn-sm" onclick="eliminarItemLista('portada', ${i})">✕</button>
+    </div>
+  `).join("");
+
+  document.getElementById("lista-trailers-editor").innerHTML = (dramaActual.multimedia.trailer || []).map((t, i) => `
+    <div class="item-row">
+      <span style="word-break:break-all; font-size:12px;"><strong>${escaparHtml(t.titulo)}:</strong> ${escaparHtml(t.url)}</span>
+      <button type="button" class="btn btn-sm" onclick="eliminarItemLista('trailer', ${i})">✕</button>
+    </div>
+  `).join("");
+}
+
+async function abrirModalNuevaRelacion(tituloInicial) {
+  cerrarTodosLosDropdowns();
+  const sigCod = await obtenerSiguienteCodigoDramaLibre();
+  document.getElementById("nr-codigo").value = sigCod;
+  document.getElementById("nr-titulo").value = tituloInicial || "";
+  document.getElementById("nr-tipo").value = "ES";
+  document.getElementById("modal-nueva-relacion").classList.add("open");
+}
+
+function cerrarModalNuevaRelacion() {
+  document.getElementById("modal-nueva-relacion").classList.remove("open");
+}
+
+async function confirmarCrearFichaRelacionada() {
+  const nuevoCod = document.getElementById("nr-codigo").value.trim().toUpperCase();
+  const nuevoTit = document.getElementById("nr-titulo").value.trim();
+  const nuevoTipo = document.getElementById("nr-tipo").value;
+  const relDirecta = document.getElementById("nr-rel-directa").value;
+  const relInversa = document.getElementById("nr-rel-inversa").value;
+  const guardarActual = document.getElementById("nr-guardar-actual").checked;
+
+  if (!nuevoCod || !nuevoTit) {
+    alert("Indica código y título para la nueva ficha.");
+    return;
+  }
+
+  const origenCod = dramaActual.codigo;
+  const origenTit = dramaActual.titulo || origenCod;
+  const paisesHeredados = [...(dramaActual.pais || [])];
+  const idiomaHeredado = dramaActual.idioma || "";
+  const entidadesHeredadas = JSON.parse(JSON.stringify(dramaActual.entidades || []));
+
+  dramaActual.relaciones.push({
+    tipo: relDirecta,
+    codigos: [nuevoCod],
+    titulo: nuevoTit
+  });
+  renderizarListasEditor();
+  actualizarSalidaJson();
+  cerrarModalNuevaRelacion();
+
+  if (guardarActual && obtenerToken()) {
+    await guardarDirectoEnGitHub();
+  }
+
+  esModoNuevo = true;
+  dramaActual = {
+    codigo: nuevoCod,
+    bl: Boolean(dramaActual.bl),
+    titulo: nuevoTit,
+    tituloOriginal: "",
+    alias: [],
+    pais: paisesHeredados,
+    idioma: idiomaHeredado,
+    anio: new Date().getFullYear(),
+    tipo: nuevoTipo,
+    serie: "",
+    episodios: 1,
+    duracion: null,
+    estado: "finalizado",
+    estreno: "",
+    finalizacion: "",
+    generos: [],
+    personas: [],
+    entidades: entidadesHeredadas,
+    sinopsis: "",
+    activo: true,
+    revisado: false,
+    relaciones: [{ tipo: relInversa, codigos: [origenCod], titulo: origenTit }],
+    multimedia: { portada: [], trailer: [] }
+  };
+
+  const banner = document.getElementById("editor-status-banner");
+  banner.className = "alert-box alert-info";
+  banner.textContent = `✨ Nueva ficha relacionada ${nuevoCod} vinculada con ${origenCod}`;
+  volcarDramaAFormulario();
+  actualizarBotonEliminarDrama();
+}
+
+function actualizarSalidaJson() {
+  const out = document.getElementById("json-output");
+  out.value = JSON.stringify(dramaActual, null, 2);
+  validarJsonTexto(out.value);
+
+  const link = document.getElementById("link-github-file");
+  if (dramaActual && dramaActual.codigo) {
+    link.href = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/blob/${GITHUB_BRANCH}/datos/dramas/${dramaActual.codigo}.json`;
+  }
+}
+
+function onEditarJsonManual() {
+  const raw = document.getElementById("json-output").value;
+  if (validarJsonTexto(raw)) {
+    dramaActual = JSON.parse(raw);
+  }
+}
+
+function validarJsonTexto(raw) {
+  const box = document.getElementById("json-validacion-box");
+  const btn = document.getElementById("btn-guardar-github");
+  try {
+    const obj = JSON.parse(raw);
+    if (!obj.codigo || !/^DR\d+$/i.test(obj.codigo)) {
+      throw new Error("El campo 'codigo' debe tener formato DR000000.");
+    }
+    jsonEsValido = true;
+    box.className = "alert-box alert-ok";
+    box.textContent = "✅ JSON válido y listo para guardar";
+    btn.disabled = false;
+    return true;
+  } catch (e) {
+    jsonEsValido = false;
+    box.className = "alert-box alert-err";
+    box.textContent = `❌ Error de sintaxis JSON: ${e.message}`;
+    btn.disabled = true;
+    return false;
+  }
+}
+
+function copiarJsonPortapapeles() {
+  navigator.clipboard.writeText(document.getElementById("json-output").value);
+  mostrarFeedbackGuardado("ok", "📋 JSON copiado al portapapeles.");
+}
+
+function mostrarFeedbackGuardado(tipo, html) {
+  const box = document.getElementById("save-feedback-box");
+  box.className = `alert-box alert-${tipo}`;
+  box.innerHTML = html;
+  box.classList.remove("hidden");
+}
+
+async function guardarDirectoEnGitHub() {
+  const raw = document.getElementById("json-output").value;
+  if (!validarJsonTexto(raw)) return false;
+
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackGuardado("err", "⚠️ Conecta primero tu Personal Access Token arriba a la derecha.");
+    document.getElementById("github-token-input").focus();
+    return false;
+  }
+
+  const obj = JSON.parse(raw);
+  const codigo = obj.codigo.trim().toUpperCase();
+  const rutaArchivo = `datos/dramas/${codigo}.json`;
+  const urlApi = `${API_BASE}/${rutaArchivo}`;
+  const btnGuardar = document.getElementById("btn-guardar-github");
+
+  btnGuardar.disabled = true;
+  mostrarFeedbackGuardado("info", `⏳ Guardando <strong>${escaparHtml(rutaArchivo)}</strong> en GitHub...`);
+
+  try {
+    let shaExistente = null;
+    const checkRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+    });
+    if (checkRes.ok) {
+      const info = await checkRes.json();
+      shaExistente = info.sha;
+    }
+
+    const contenidoFormateado = JSON.stringify(obj, null, 2) + "\n";
+    const putRes = await fetch(urlApi, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `${shaExistente ? "✏️ Actualizar" : "✨ Crear"} ficha ${codigo} (${obj.titulo || ""})`,
+        content: encodeBase64Unicode(contenidoFormateado),
+        branch: GITHUB_BRANCH,
+        ...(shaExistente ? { sha: shaExistente } : {})
+      })
+    });
+
+    const putData = await putRes.json().catch(() => ({}));
+    if (!putRes.ok) throw new Error(putData.message || `Error HTTP ${putRes.status}`);
+
+    const idxBib = maestros.BIBLIOTECA.findIndex(d => String(d.codigo || "").toUpperCase() === codigo);
+    if (idxBib >= 0) maestros.BIBLIOTECA[idxBib] = obj;
+    else maestros.BIBLIOTECA.push(obj);
+
+    esModoNuevo = false;
+    actualizarBotonEliminarDrama();
+
+    const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
+    mostrarFeedbackGuardado(
+      "ok",
+      `✅ Guardado correctamente en GitHub. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>`
+    );
+    return true;
+  } catch (e) {
+    mostrarFeedbackGuardado("err", `❌ Error al guardar: ${e.message}`);
+    return false;
+  } finally {
+    btnGuardar.disabled = !jsonEsValido;
+  }
+}
+
+function actualizarBotonEliminarDrama() {
+  const btn = document.getElementById("btn-eliminar-drama");
+  if (!btn) return;
+  const esExistente = !esModoNuevo && dramaActual && /^DR\d+$/i.test(String(dramaActual.codigo || "").trim());
+  btn.style.display = esExistente ? "inline-flex" : "none";
+}
+
+function buscarReferenciasAlDramaEnCatalogo(codigoObjetivo) {
+  const codNorm = String(codigoObjetivo || "").trim().toUpperCase();
+  const referencias = [];
+
+  (maestros.BIBLIOTECA || []).forEach(d => {
+    if (!d || !d.codigo || d.codigo.toUpperCase() === codNorm) return;
+    const motivos = [];
+
+    (Array.isArray(d.relaciones) ? d.relaciones : []).forEach(r => {
+      if (Array.isArray(r.codigos) && r.codigos.some(c => String(c).toUpperCase() === codNorm)) {
+        motivos.push(`Relación (${r.tipo || "vinculada"})`);
+      }
+    });
+
+    const remCod = d.remake && typeof d.remake === "object" ? d.remake.codigo : d.remake;
+    if (String(remCod || "").toUpperCase() === codNorm) motivos.push("Remake");
+
+    const seriePropia = `SR${codNorm.replace(/^DR/i, "")}`;
+    if (String(d.serie || "").toUpperCase() === seriePropia) motivos.push(`Comparte serie (${seriePropia})`);
+
+    if (motivos.length > 0) {
+      referencias.push({
+        codigo: d.codigo,
+        titulo: d.titulo || "(Sin título)",
+        motivos: motivos.join(", ")
+      });
+    }
+  });
+
+  return referencias;
+}
+
+async function eliminarDramaEnGitHub() {
+  if (!dramaActual || !dramaActual.codigo || esModoNuevo) {
+    mostrarFeedbackGuardado("err", "⚠️ Solo puedes eliminar fichas que ya estén guardadas en el repositorio.");
+    return;
+  }
+
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackGuardado("err", "⚠️ Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    document.getElementById("github-token-input").focus();
+    return;
+  }
+
+  const codigo = dramaActual.codigo.trim().toUpperCase();
+  const titulo = dramaActual.titulo || "(Sin título)";
+
+  const refs = buscarReferenciasAlDramaEnCatalogo(codigo);
+  if (refs.length > 0) {
+    const detalleRefs = refs
+      .map(r => `• <strong>${escaparHtml(r.codigo)}</strong> (${escaparHtml(r.titulo)}) → ${escaparHtml(r.motivos)}`)
+      .join("<br>");
+    mostrarFeedbackGuardado(
+      "err",
+      `🚨 <strong>Borrado bloqueado por seguridad:</strong> Hay ${refs.length} ficha(s) que todavía apuntan a <strong>${escaparHtml(codigo)}</strong>:<br>${detalleRefs}<br>Desvincula primero esas referencias antes de eliminar la ficha.`
+    );
+    return;
+  }
+
+  if (!confirm(`⚠️ ATENCIÓN: Vas a eliminar definitivamente datos/dramas/${codigo}.json (${titulo}) en GitHub.\n\n¿Deseas continuar?`)) {
+    return;
+  }
+
+  const confirmacionTexto = prompt(`Para confirmar el borrado irreversible de "${titulo}", escribe exactamente su código (${codigo}):`);
+  if (confirmacionTexto === null) return;
+  if (confirmacionTexto.trim().toUpperCase() !== codigo) {
+    mostrarFeedbackGuardado("warn", `❎ Borrado cancelado: el código introducido no coincide con <strong>${escaparHtml(codigo)}</strong>.`);
+    return;
+  }
+
+  const rutaArchivo = `datos/dramas/${codigo}.json`;
+  const urlApi = `${API_BASE}/${rutaArchivo}`;
+  const btnEliminar = document.getElementById("btn-eliminar-drama");
+  const btnGuardar = document.getElementById("btn-guardar-github");
+
+  btnEliminar.disabled = true;
+  btnGuardar.disabled = true;
+  mostrarFeedbackGuardado("info", `⏳ Eliminando <strong>${escaparHtml(rutaArchivo)}</strong> en GitHub...`);
+
+  try {
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+    });
+    if (!getRes.ok) throw new Error(`Error HTTP ${getRes.status} al leer ${rutaArchivo}`);
+    const fileInfo = await getRes.json();
+
+    const delRes = await fetch(urlApi, {
+      method: "DELETE",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `🗑️ Eliminar ficha ${codigo} (${titulo})`,
+        sha: fileInfo.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+
+    const delData = await delRes.json().catch(() => ({}));
+    if (!delRes.ok) throw new Error(delData.message || `Error HTTP ${delRes.status}`);
+
+    maestros.BIBLIOTECA = (maestros.BIBLIOTECA || []).filter(d => String(d.codigo || "").toUpperCase() !== codigo);
+
+    const commitUrl = delData.commit && delData.commit.html_url ? delData.commit.html_url : "#";
+    await iniciarNuevoDrama();
+    mostrarFeedbackGuardado(
+      "ok",
+      `🗑️ <strong>${escaparHtml(codigo)}.json</strong> eliminado de GitHub. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>.`
+    );
+  } catch (e) {
+    mostrarFeedbackGuardado("err", `❌ Error al eliminar ${codigo}.json: ${e.message}`);
+  } finally {
+    btnEliminar.disabled = false;
+    btnGuardar.disabled = !jsonEsValido;
+  }
+}
