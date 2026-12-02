@@ -2049,5 +2049,58 @@
       "Productora"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000200",
+    "nombre": "Media Mix Japan (MMJ)",
+    "alias": [
+      "メディアミックス・ジャパン",
+      "株式会社メディアミックス・ジャパン",
+      "MMJ"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000201",
+    "nombre": "Storm Labels",
+    "alias": [
+      "ストームレーベルズ",
+      "株式会社ストームレーベルズ"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000202",
+    "nombre": "Socket",
+    "alias": [
+      "ソケット",
+      "株式会社ソケット"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000203",
+    "nombre": "TELASA",
+    "alias": [
+      "テラサ",
+      "TELASA株式会社"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Plataforma"
+    ],
+    "activo": true
   }
 ]
