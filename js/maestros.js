@@ -19,15 +19,13 @@ function renderizarTablaMaestro() {
   const filtro = normalizarTextoBusqueda(document.getElementById("maestro-filter-input").value);
   const lista = maestros[tablaMaestroActual] || [];
 
-  const esPersonas = tablaMaestroActual === "PERSONAS";
-
   thead.innerHTML = `
     <tr>
       <th>Código</th>
       <th>Nombre / Artístico</th>
       <th>Original / Nativo</th>
       <th>País / Extra</th>
-      ${esPersonas ? "<th>Acciones</th>" : ""}
+      <th>Acciones</th>
     </tr>
   `;
 
@@ -37,24 +35,22 @@ function renderizarTablaMaestro() {
 
   tbody.innerHTML = filtrada.map(item => {
     const cod = item.codigo || "";
-    const accionesPersona = esPersonas
-      ? `
-        <td style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" onclick="editarPersonaMaestro('${escaparHtml(cod)}')">✏️ Editar</button>
-          <button type="button" class="btn btn-sm"
-                  style="background:var(--danger-bg); color:var(--danger); border-color:#fca5a5;"
-                  onclick="eliminarPersonaMaestro('${escaparHtml(cod)}')">🗑️ Eliminar</button>
-        </td>
-      `
-      : "";
+    const extraTexto = Array.isArray(item.pais)
+      ? item.pais.join(", ")
+      : (item.pais || item.tipo || "");
 
     return `
       <tr>
         <td><strong>${escaparHtml(cod || "—")}</strong></td>
         <td>${escaparHtml(item.nombreArtistico || item.nombre || "—")}</td>
         <td>${escaparHtml(item.nombreOriginal || item.nombreNativo || "—")}</td>
-        <td>${escaparHtml(Array.isArray(item.pais) ? item.pais.join(", ") : (item.pais || item.tipo || ""))}</td>
-        ${accionesPersona}
+        <td>${escaparHtml(extraTexto)}</td>
+        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="editarRegistroMaestro('${escaparHtml(tablaMaestroActual)}', '${escaparHtml(cod)}')">✏️ Editar</button>
+          <button type="button" class="btn btn-sm"
+                  style="background:var(--danger-bg); color:var(--danger); border-color:#fca5a5;"
+                  onclick="eliminarRegistroMaestro('${escaparHtml(tablaMaestroActual)}', '${escaparHtml(cod)}')">🗑️ Eliminar</button>
+        </td>
       </tr>
     `;
   }).join("");
@@ -82,14 +78,15 @@ function abrirModalMaestroConTexto(tipo, textoInicial) {
   abrirModalMaestro(tipo, textoInicial, null);
 }
 
-function editarPersonaMaestro(codigo) {
+function editarRegistroMaestro(tipo, codigo) {
+  const tipoNorm = String(tipo || tablaMaestroActual || "PERSONAS").toUpperCase();
   const codNorm = String(codigo || "").trim().toUpperCase();
-  const persona = (maestros.PERSONAS || []).find(p => String(p.codigo || "").toUpperCase() === codNorm);
-  if (!persona) {
-    alert(`No se encontró la persona ${codNorm} en PERSONAS.json.`);
+  const registro = (maestros[tipoNorm] || []).find(r => String(r.codigo || "").toUpperCase() === codNorm);
+  if (!registro) {
+    alert(`No se encontró ${codNorm} en ${tipoNorm}.json.`);
     return;
   }
-  abrirModalMaestro("PERSONAS", "", persona);
+  abrirModalMaestro(tipoNorm, "", registro);
 }
 
 function buscarUsoPersonaEnDramas(codigoPr) {
@@ -148,41 +145,119 @@ function buscarUsoPersonaEnShips(codigoPr) {
   return usos;
 }
 
-async function eliminarPersonaMaestro(codigo) {
+function comprobarReferenciasMaestro(tipo, codigo) {
+  const tipoNorm = String(tipo || "").toUpperCase();
+  const codNorm = String(codigo || "").trim().toUpperCase();
+  const bloques = [];
+
+  if (tipoNorm === "PERSONAS") {
+    const dramas = buscarUsoPersonaEnDramas(codNorm);
+    if (dramas.length > 0) {
+      bloques.push(
+        `Dramas (${dramas.length}):\n` +
+        dramas.slice(0, 8).map(u => `• ${u.codigo} — ${u.titulo}`).join("\n") +
+        (dramas.length > 8 ? `\n...y ${dramas.length - 8} ficha(s) más.` : "")
+      );
+    }
+    const ships = buscarUsoPersonaEnShips(codNorm);
+    if (ships.length > 0) {
+      bloques.push(
+        `Ships (${ships.length}):\n` +
+        ships.slice(0, 8).map(s => `• ${s.codigo} — ${s.nombre}`).join("\n") +
+        (ships.length > 8 ? `\n...y ${ships.length - 8} ship(s) más.` : "")
+      );
+    }
+    return bloques;
+  }
+
+  if (tipoNorm === "ENTIDADES") {
+    const dramas = (maestros.BIBLIOTECA || []).filter(d =>
+      Array.isArray(d.entidades) && d.entidades.some(e => String((e && e.codigo) || e || "").toUpperCase() === codNorm)
+    );
+    if (dramas.length > 0) {
+      bloques.push(
+        `Dramas (${dramas.length}):\n` +
+        dramas.slice(0, 8).map(d => `• ${d.codigo || "DR??????"} — ${d.titulo || "(Sin título)"}`).join("\n") +
+        (dramas.length > 8 ? `\n...y ${dramas.length - 8} ficha(s) más.` : "")
+      );
+    }
+    return bloques;
+  }
+
+  if (tipoNorm === "FRANQUICIAS") {
+    const dramas = (maestros.BIBLIOTECA || []).filter(d => {
+      if (!d) return false;
+      const fCod = d.franquicia && typeof d.franquicia === "object" ? d.franquicia.codigo : d.franquicia;
+      return String(fCod || "").toUpperCase() === codNorm;
+    });
+    if (dramas.length > 0) {
+      bloques.push(
+        `Dramas (${dramas.length}):\n` +
+        dramas.slice(0, 8).map(d => `• ${d.codigo || "DR??????"} — ${d.titulo || "(Sin título)"}`).join("\n") +
+        (dramas.length > 8 ? `\n...y ${dramas.length - 8} ficha(s) más.` : "")
+      );
+    }
+    return bloques;
+  }
+
+  if (tipoNorm === "SHIPS") {
+    const dramas = (maestros.BIBLIOTECA || []).filter(d =>
+      JSON.stringify(d || {}).toUpperCase().includes(`"${codNorm}"`)
+    );
+    if (dramas.length > 0) {
+      bloques.push(
+        `Dramas (${dramas.length}):\n` +
+        dramas.slice(0, 8).map(d => `• ${d.codigo || "DR??????"} — ${d.titulo || "(Sin título)"}`).join("\n") +
+        (dramas.length > 8 ? `\n...y ${dramas.length - 8} ficha(s) más.` : "")
+      );
+    }
+    return bloques;
+  }
+
+  if (tipoNorm === "UNIVERSOS") {
+    const dramas = (maestros.BIBLIOTECA || []).filter(d => {
+      if (!d) return false;
+      const uCod = d.universo && typeof d.universo === "object" ? d.universo.codigo : d.universo;
+      return String(uCod || "").toUpperCase() === codNorm || JSON.stringify(d).toUpperCase().includes(`"${codNorm}"`);
+    });
+    const franquicias = (maestros.FRANQUICIAS || []).filter(f => {
+      if (!f) return false;
+      const uCod = f.universo && typeof f.universo === "object" ? f.universo.codigo : f.universo;
+      return String(uCod || "").toUpperCase() === codNorm;
+    });
+    if (dramas.length > 0) {
+      bloques.push(
+        `Dramas (${dramas.length}):\n` +
+        dramas.slice(0, 8).map(d => `• ${d.codigo || "DR??????"} — ${d.titulo || "(Sin título)"}`).join("\n") +
+        (dramas.length > 8 ? `\n...y ${dramas.length - 8} ficha(s) más.` : "")
+      );
+    }
+    if (franquicias.length > 0) {
+      bloques.push(
+        `Franquicias (${franquicias.length}):\n` +
+        franquicias.slice(0, 8).map(f => `• ${f.codigo || "FR??????"} — ${f.nombre || "(Sin nombre)"}`).join("\n")
+      );
+    }
+    return bloques;
+  }
+
+  return bloques;
+}
+
+async function eliminarRegistroMaestro(tipo, codigo) {
+  const tipoNorm = String(tipo || tablaMaestroActual || "PERSONAS").toUpperCase();
   const codNorm = String(codigo || "").trim().toUpperCase();
   if (!codNorm) return;
 
-  const persona = (maestros.PERSONAS || []).find(p => String(p.codigo || "").toUpperCase() === codNorm);
-  const nombreMostrar = persona ? (persona.nombreArtistico || persona.nombre || codNorm) : codNorm;
+  const registro = (maestros[tipoNorm] || []).find(r => String(r.codigo || "").toUpperCase() === codNorm);
+  const nombreMostrar = registro ? (registro.nombreArtistico || registro.nombre || codNorm) : codNorm;
 
-  const usosEnDramas = buscarUsoPersonaEnDramas(codNorm);
-  const usosEnShips = buscarUsoPersonaEnShips(codNorm);
-
-  if (usosEnDramas.length > 0 || usosEnShips.length > 0) {
-    const bloques = [];
-
-    if (usosEnDramas.length > 0) {
-      const resumenDramas = usosEnDramas
-        .slice(0, 8)
-        .map(u => `• ${u.codigo} — ${u.titulo}`)
-        .join("\n");
-      const extraDramas = usosEnDramas.length > 8 ? `\n...y ${usosEnDramas.length - 8} ficha(s) más.` : "";
-      bloques.push(`Dramas (${usosEnDramas.length}):\n${resumenDramas}${extraDramas}`);
-    }
-
-    if (usosEnShips.length > 0) {
-      const resumenShips = usosEnShips
-        .slice(0, 8)
-        .map(s => `• ${s.codigo} — ${s.nombre}`)
-        .join("\n");
-      const extraShips = usosEnShips.length > 8 ? `\n...y ${usosEnShips.length - 8} ship(s) más.` : "";
-      bloques.push(`Ships (${usosEnShips.length}):\n${resumenShips}${extraShips}`);
-    }
-
+  const bloquesUso = comprobarReferenciasMaestro(tipoNorm, codNorm);
+  if (bloquesUso.length > 0) {
     alert(
-      `⚠️ No se puede eliminar a ${nombreMostrar} (${codNorm}).\n\n` +
-      `Aparece referenciado en:\n\n${bloques.join("\n\n")}\n\n` +
-      `Desvincula antes ese código PR antes de eliminarlo.`
+      `⚠️ No se puede eliminar ${nombreMostrar} (${codNorm}) de ${tipoNorm}.\n\n` +
+      `Aparece referenciado en:\n\n${bloquesUso.join("\n\n")}\n\n` +
+      `Desvincula antes ese código antes de eliminarlo.`
     );
     return;
   }
@@ -193,11 +268,11 @@ async function eliminarPersonaMaestro(codigo) {
     return;
   }
 
-  if (!confirm(`¿Eliminar definitivamente a "${nombreMostrar}" (${codNorm}) de datos/maestros/PERSONAS.json en GitHub?`)) {
+  const ruta = `datos/maestros/${tipoNorm}.json`;
+  if (!confirm(`¿Eliminar definitivamente "${nombreMostrar}" (${codNorm}) de ${ruta} en GitHub?`)) {
     return;
   }
 
-  const ruta = "datos/maestros/PERSONAS.json";
   const urlApi = `${API_BASE}/${ruta}`;
 
   try {
@@ -217,12 +292,12 @@ async function eliminarPersonaMaestro(codigo) {
       rawJson.push(...filtrados);
     } else if (rawJson && typeof rawJson === "object") {
       const claveArr = Object.keys(rawJson).find(k => Array.isArray(rawJson[k]));
-      if (!claveArr) throw new Error("Formato de PERSONAS.json no reconocido");
+      if (!claveArr) throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
       const antes = rawJson[claveArr].length;
       rawJson[claveArr] = rawJson[claveArr].filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
       eliminado = rawJson[claveArr].length < antes;
     } else {
-      throw new Error("Formato de PERSONAS.json no reconocido");
+      throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
     }
 
     if (!eliminado) {
@@ -237,7 +312,7 @@ async function eliminarPersonaMaestro(codigo) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        message: `🗑️ Eliminar ${codNorm} (${nombreMostrar}) de PERSONAS`,
+        message: `🗑️ Eliminar ${codNorm} (${nombreMostrar}) de ${tipoNorm}`,
         content: encodeBase64Unicode(JSON.stringify(rawJson, null, 2) + "\n"),
         sha: info.sha,
         branch: GITHUB_BRANCH
@@ -246,7 +321,7 @@ async function eliminarPersonaMaestro(codigo) {
 
     if (!putRes.ok) throw new Error(`HTTP ${putRes.status} guardando ${ruta}`);
 
-    maestros.PERSONAS = (maestros.PERSONAS || []).filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+    maestros[tipoNorm] = (maestros[tipoNorm] || []).filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
     poblarSelectsMaestros();
     renderizarTablaMaestro();
 
@@ -259,17 +334,17 @@ async function eliminarPersonaMaestro(codigo) {
 }
 
 function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
-  tipoMaestroModal = tipo;
+  tipoMaestroModal = String(tipo || "PERSONAS").toUpperCase();
   const esEdicion = Boolean(registroExistente && registroExistente.codigo);
   codigoEdicionMaestro = esEdicion ? String(registroExistente.codigo).trim().toUpperCase() : null;
 
-  const sigCod = esEdicion ? codigoEdicionMaestro : obtenerSiguienteCodigoMaestro(tipo);
+  const sigCod = esEdicion ? codigoEdicionMaestro : obtenerSiguienteCodigoMaestro(tipoMaestroModal);
   document.getElementById("modal-maestro-titulo").textContent = esEdicion
-    ? `Editar en ${tipo} (${sigCod})`
-    : `Nuevo registro en ${tipo}`;
+    ? `Editar en ${tipoMaestroModal} (${sigCod})`
+    : `Nuevo registro en ${tipoMaestroModal}`;
   document.getElementById("modal-maestro-feedback").classList.add("hidden");
 
-  if (tipo === "PERSONAS") {
+  if (tipoMaestroModal === "PERSONAS") {
     aliasMaestroTemp = esEdicion && Array.isArray(registroExistente.alias)
       ? [...registroExistente.alias]
       : [];
@@ -372,26 +447,33 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     paisesMaestroTemp = [];
     profesionesMaestroTemp = [];
 
+    const nomVal = esEdicion ? (registroExistente.nombre || registroExistente.titulo || "") : textoInicial;
+    const artVal = esEdicion ? (registroExistente.nombreArtistico || "") : "";
+    const natVal = esEdicion ? (registroExistente.nombreOriginal || registroExistente.nombreNativo || "") : "";
+    const paisVal = esEdicion
+      ? (Array.isArray(registroExistente.pais) ? registroExistente.pais.join(", ") : (registroExistente.pais || ""))
+      : "";
+
     document.getElementById("modal-maestro-campos").innerHTML = `
       <div class="form-group">
         <label>Código *</label>
-        <input type="text" id="mm-codigo" value="${escaparHtml(sigCod)}" />
+        <input type="text" id="mm-codigo" value="${escaparHtml(sigCod)}" ${esEdicion ? "readonly" : ""} />
       </div>
       <div class="form-group">
         <label>País (código ISO, ej: TH, JP, KR)</label>
-        <input type="text" id="mm-pais" placeholder="JP" />
+        <input type="text" id="mm-pais" value="${escaparHtml(paisVal)}" placeholder="JP" />
       </div>
       <div class="form-group full">
         <label>Nombre completo / principal *</label>
-        <input type="text" id="mm-nombre" value="${escaparHtml(textoInicial)}" />
+        <input type="text" id="mm-nombre" value="${escaparHtml(nomVal)}" />
       </div>
       <div class="form-group">
         <label>Nombre artístico / corto (opcional)</label>
-        <input type="text" id="mm-artistico" />
+        <input type="text" id="mm-artistico" value="${escaparHtml(artVal)}" />
       </div>
       <div class="form-group">
         <label>Nombre original / nativo</label>
-        <input type="text" id="mm-nativo" />
+        <input type="text" id="mm-nativo" value="${escaparHtml(natVal)}" />
       </div>
     `;
   }
@@ -517,16 +599,24 @@ async function guardarNuevoRegistroMaestro() {
   } else {
     const artistico = document.getElementById("mm-artistico").value.trim();
     const nativo = document.getElementById("mm-nativo").value.trim();
-    const pais = document.getElementById("mm-pais").value.trim().toUpperCase();
+    const paisRaw = document.getElementById("mm-pais").value.trim().toUpperCase();
+    const paisArr = paisRaw
+      ? paisRaw.split(",").map(s => s.trim()).filter(Boolean)
+      : [];
 
     nuevoObj = {
+      ...(existentePrevio || {}),
       codigo: cod,
       nombre,
       ...(artistico ? { nombreArtistico: artistico } : {}),
       ...(nativo ? { nombreOriginal: nativo } : {}),
-      ...(pais ? { pais: [pais] } : {}),
-      activo: true
+      ...(paisArr.length > 0 ? { pais: paisArr } : {}),
+      activo: existentePrevio && typeof existentePrevio.activo === "boolean" ? existentePrevio.activo : true
     };
+
+    if (!artistico) delete nuevoObj.nombreArtistico;
+    if (!nativo) delete nuevoObj.nombreOriginal;
+    if (paisArr.length === 0) delete nuevoObj.pais;
   }
 
   const ruta = `datos/maestros/${tipoMaestroModal}.json`;
@@ -582,9 +672,9 @@ async function guardarNuevoRegistroMaestro() {
 
     if (tipoMaestroModal === "PERSONAS") {
       seleccionarPersonaBuscador(cod, nuevoObj.nombreArtistico || nuevoObj.nombre);
-      if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
-        renderizarListasEditor();
-      }
+    }
+    if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
+      renderizarListasEditor();
     }
   } catch (e) {
     fb.className = "alert-box alert-err";
