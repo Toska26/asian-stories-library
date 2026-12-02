@@ -25,7 +25,7 @@
   ],
   "personas": [
     {
-      "nombre": "Yoneda Masako",
+      "nombre": "Yoneda Seiko",
       "persona": "",
       "funcion": [
         "Actor"
@@ -69,7 +69,7 @@
     {
       "titulo": "おコメの休日",
       "plataforma": "TELASA",
-      "descripcion": "Spin-off oficial distribuido en streaming, centrado en miembros del equipo."
+      "descripcion": "Spin-off oficial de la serie, centrado en historias complementarias de los miembros del equipo Zakkoku."
     }
   ],
   "entidades": [
@@ -87,7 +87,7 @@
       ]
     }
   ],
-  "sinopsis": "米田正子は東京国税局資料調査課に新部署「ザッコク」を創設。個性豊かな調査官たちとともに、通常の部署では扱いにくい複雑な脱税案件を調査し、悪質な脱税者の隠し財産や不正を追及していく。",
+  "sinopsis": "Yoneda Seiko, una investigadora de la Agencia Tributaria de Tokio, crea una nueva unidad llamada Zakkoku para ocuparse de los casos de evasión fiscal complejos que otros departamentos no pueden resolver. Junto a un equipo de investigadores con habilidades y personalidades muy distintas, persigue a defraudadores que ocultan sus bienes y utilizan diversos métodos para eludir sus obligaciones tributarias.",
   "multimedia": {
     "portada": [
       "https://www.themoviedb.org/t/p/w1280/ua0IAwxi5hzRMCY0fUDOjzvJnMd.jpg"
