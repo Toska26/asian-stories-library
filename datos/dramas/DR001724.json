@@ -1,10 +1,12 @@
 {
   "codigo": "DR001724",
   "bl": false,
-  "titulo": "Silent Truth: Another Truth",
+  "titulo": "Saikai: Another Truth",
   "tituloOriginal": "再会～Another Truth～",
   "alias": [
-    "Saikai: Another Truth"
+    "Saikai: Another Truth",
+    "Silent Truth: Another Truth",
+    "Saikai～Another Truth～"
   ],
   "pais": [
     "JP"
@@ -45,7 +47,7 @@
       "descripcion": "Spin-off oficial distribuido en dos partes, con una historia paralela y escenas complementarias de los personajes."
     }
   ],
-  "sinopsis": "Spin-off de 再会～Silent Truth～ que desarrolla una historia paralela y escenas complementarias de los personajes, no mostradas en la serie principal.",
+  "sinopsis": "Spin-off de Saikai～Silent Truth～ que presenta una historia paralela no mostrada en la serie principal. Se centra en acontecimientos posteriores a la confesión de Naoto y sigue a Junichi, Michiya, Naoto, Makiko y Rikako mientras salen a la luz detalles adicionales de la investigación y de sus relaciones.",
   "multimedia": {
     "portada": [
       "https://i.mydramalist.com/5v6eV4_4f.jpg"
