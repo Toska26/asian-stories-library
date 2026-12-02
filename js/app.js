@@ -1,0 +1,333 @@
+function escaparHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function normalizarTextoBusqueda(txt) {
+  return String(txt || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+function cambiarPestana(nombre) {
+  ["auditoria", "editor", "maestros"].forEach(p => {
+    document.getElementById(`panel-${p}`).classList.toggle("hidden", p !== nombre);
+    document.getElementById(`tab-${p}`).classList.toggle("active", p === nombre);
+  });
+}
+
+async function cargarMaestros() {
+  const archivos = [
+    { key: "PERSONAS", ruta: "datos/maestros/PERSONAS.json", claves: ["personas", "items"] },
+    { key: "ENTIDADES", ruta: "datos/maestros/ENTIDADES.json", claves: ["entidades", "items"] },
+    { key: "FRANQUICIAS", ruta: "datos/maestros/FRANQUICIAS.json", claves: ["franquicias", "items"] },
+    { key: "SHIPS", ruta: "datos/maestros/SHIPS.json", claves: ["ships", "items"] },
+    { key: "UNIVERSOS", ruta: "datos/maestros/UNIVERSOS.json", claves: ["universos", "items"] },
+    { key: "PAISES", ruta: "datos/maestros/PAISES.json", claves: ["paises", "items"] },
+    { key: "GENEROS", ruta: "datos/maestros/GENEROS.json", claves: ["generos", "items"] },
+    { key: "BIBLIOTECA", ruta: "datos/biblioteca.json", claves: ["dramas", "items", "biblioteca"] }
+  ];
+
+  await Promise.all(archivos.map(async a => {
+    try {
+      const raw = await fetchJsonSinCache(a.ruta);
+      maestros[a.key] = extraerArrayDeJson(raw, a.claves);
+    } catch (e) {
+      console.warn(`No se pudo cargar ${a.ruta}:`, e);
+      maestros[a.key] = [];
+    }
+  }));
+
+  poblarSelectsMaestros();
+}
+
+function poblarSelectsMaestros() {
+  const selPais = document.getElementById("sel-pais");
+  selPais.innerHTML = `<option value="">-- Seleccionar país --</option>` +
+    (maestros.PAISES || []).map(p => {
+      const cod = typeof p === "string" ? p : p.codigo;
+      const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
+      return `<option value="${escaparHtml(cod)}">${escaparHtml(nom)}</option>`;
+    }).join("");
+
+  actualizarOpcionesSelectIdioma(dramaActual ? dramaActual.idioma : "");
+
+  const selGen = document.getElementById("sel-genero");
+  selGen.innerHTML = `<option value="">-- Seleccionar género --</option>` +
+    (maestros.GENEROS || []).map(g => {
+      const val = typeof g === "string" ? g : (g.nombre || g.codigo);
+      return `<option value="${escaparHtml(val)}">${escaparHtml(val)}</option>`;
+    }).join("");
+
+  const selFran = document.getElementById("f-franquicia");
+  selFran.innerHTML = `<option value="">(Sin franquicia)</option>` +
+    (maestros.FRANQUICIAS || []).map(f =>
+      `<option value="${escaparHtml(f.codigo)}">${escaparHtml(f.codigo)} · ${escaparHtml(f.nombre || "")}</option>`
+    ).join("");
+
+  const selEnt = document.getElementById("in-entidad-codigo");
+  selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
+    (maestros.ENTIDADES || []).map(e =>
+      `<option value="${escaparHtml(e.codigo)}">${escaparHtml(e.codigo)} · ${escaparHtml(e.nombre || "")}</option>`
+    ).join("");
+}
+
+function buscarEnBiblioteca(texto, max = 18) {
+  const q = normalizarTextoBusqueda(texto);
+  const lista = maestros.BIBLIOTECA || [];
+  if (!q) return lista.slice(0, max);
+  return lista.filter(d => {
+    const campos = [
+      d.codigo, d.titulo, d.tituloOriginal, d.serie,
+      ...(Array.isArray(d.alias) ? d.alias : [])
+    ].map(normalizarTextoBusqueda);
+    return campos.some(c => c.includes(q));
+  }).slice(0, max);
+}
+
+function filtrarBuscadorDramas() {
+  const inp = document.getElementById("drama-search-input");
+  const dd = document.getElementById("drama-search-dropdown");
+  const res = buscarEnBiblioteca(inp.value, 20);
+
+  dd.innerHTML = res.length
+    ? res.map(d => `
+        <div class="search-result-item" onmousedown="event.preventDefault(); cargarDrama('${escaparHtml(d.codigo)}'); cerrarTodosLosDropdowns();">
+          <div>
+            <div><strong>${escaparHtml(d.titulo || d.codigo)}</strong> <span class="badge">${escaparHtml(d.codigo)}</span></div>
+            <div class="search-result-meta">${escaparHtml(d.tituloOriginal || "")} · ${escaparHtml(d.anio || "—")} · ${escaparHtml(d.tipo || "DR")}</div>
+          </div>
+        </div>
+      `).join("")
+    : `<div class="search-empty-action">Sin coincidencias en biblioteca.json</div>`;
+  dd.classList.add("open");
+}
+
+function filtrarBuscadorSerie() {
+  const inp = document.getElementById("f-serie");
+  const dd = document.getElementById("serie-search-dropdown");
+  const res = buscarEnBiblioteca(inp.value, 15);
+  const codActual = dramaActual && dramaActual.codigo ? dramaActual.codigo.toUpperCase() : "";
+  const srPropio = codActual ? `SR${codActual.replace(/^DR/i, "")}` : "";
+
+  let html = "";
+  if (srPropio) {
+    html += `
+      <div class="search-result-item" style="background:#f0fdf4;" onmousedown="event.preventDefault(); seleccionarCodigoSerie('${srPropio}')">
+        <div>
+          <div><strong>✨ Usar código de serie propia: ${srPropio}</strong></div>
+          <div class="search-result-meta">Para temporada 1 o serie independiente</div>
+        </div>
+      </div>
+    `;
+  }
+
+  html += res.map(d => {
+    const sr = d.serie || `SR${String(d.codigo || "").replace(/^DR/i, "")}`;
+    return `
+      <div class="search-result-item" onmousedown="event.preventDefault(); seleccionarCodigoSerie('${escaparHtml(sr)}')">
+        <div>
+          <div><strong>${escaparHtml(sr)}</strong> — ${escaparHtml(d.titulo || d.codigo)}</div>
+          <div class="search-result-meta">Ficha ${escaparHtml(d.codigo)} · Temp. ${escaparHtml(d.temporada || 1)}/${escaparHtml(d.temporadas || 1)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  dd.innerHTML = html;
+  dd.classList.add("open");
+}
+
+function seleccionarCodigoSerie(sr) {
+  document.getElementById("f-serie").value = sr;
+  sincronizarFormularioADrama();
+  cerrarTodosLosDropdowns();
+}
+
+function actualizarInfoSerieHelper() {
+  const helper = document.getElementById("serie-info-helper");
+  const sr = document.getElementById("f-serie").value.trim().toUpperCase();
+  if (!sr) {
+    helper.textContent = "";
+    return;
+  }
+  const vinculados = (maestros.BIBLIOTECA || []).filter(d => String(d.serie || "").toUpperCase() === sr);
+  helper.textContent = vinculados.length
+    ? `Temporadas vinculadas a ${sr}: ${vinculados.map(v => `${v.codigo} (${v.titulo})`).join(" · ")}`
+    : `Serie nueva o sin otras temporadas indexadas aún (${sr}).`;
+}
+
+function filtrarBuscadorRemake() {
+  const inp = document.getElementById("f-remake-codigo");
+  const dd = document.getElementById("remake-search-dropdown");
+  const res = buscarEnBiblioteca(inp.value, 15);
+
+  dd.innerHTML = res.length
+    ? res.map(d => `
+        <div class="search-result-item" onmousedown="event.preventDefault(); seleccionarRemake('${escaparHtml(d.codigo)}')">
+          <div>
+            <div><strong>${escaparHtml(d.titulo || d.codigo)}</strong> <span class="badge">${escaparHtml(d.codigo)}</span></div>
+            <div class="search-result-meta">${escaparHtml((d.pais || []).join(", "))} · ${escaparHtml(d.anio || "—")}</div>
+          </div>
+        </div>
+      `).join("")
+    : `<div class="search-empty-action">Sin coincidencias</div>`;
+  dd.classList.add("open");
+}
+
+function seleccionarRemake(cod) {
+  document.getElementById("f-remake-codigo").value = cod;
+  if (!document.getElementById("f-remake-orden").value) {
+    document.getElementById("f-remake-orden").value = "1";
+  }
+  sincronizarFormularioADrama();
+  cerrarTodosLosDropdowns();
+}
+
+function filtrarBuscadorPersonas() {
+  const inp = document.getElementById("in-persona-search");
+  const dd = document.getElementById("persona-search-dropdown");
+  const q = normalizarTextoBusqueda(inp.value);
+  const lista = maestros.PERSONAS || [];
+
+  const res = q
+    ? lista.filter(p => [
+        p.codigo, p.nombre, p.nombreArtistico, p.nombreOriginal, p.nombreNativo,
+        ...(Array.isArray(p.alias) ? p.alias : [])
+      ].map(normalizarTextoBusqueda).some(c => c.includes(q))).slice(0, 15)
+    : lista.slice(0, 15);
+
+  let html = res.map(p => {
+    const principal = p.nombreArtistico || p.nombre || p.codigo;
+    const extras = [p.nombre !== principal ? p.nombre : "", p.nombreOriginal || p.nombreNativo || ""].filter(Boolean).join(" · ");
+    return `
+      <div class="search-result-item" onmousedown="event.preventDefault(); seleccionarPersonaBuscador('${escaparHtml(p.codigo)}', '${escaparHtml(principal)}')">
+        <div>
+          <div><strong>${escaparHtml(principal)}</strong> <span class="badge">${escaparHtml(p.codigo)}</span></div>
+          ${extras ? `<div class="search-result-meta">${escaparHtml(extras)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const txt = inp.value.trim();
+  html += `
+    <div class="search-empty-action">
+      <span>¿No existe en PERSONAS.json?</span>
+      <button type="button" class="btn btn-primary btn-sm" onmousedown="event.preventDefault(); abrirModalMaestroConTexto('PERSONAS', '${escaparHtml(txt)}')">✨ Crear${txt ? ` "${escaparHtml(txt)}"` : ""}</button>
+    </div>
+  `;
+
+  dd.innerHTML = html;
+  dd.classList.add("open");
+}
+
+function filtrarBuscadorPersonaInline(idx) {
+  const input = document.getElementById(`inline-pr-input-${idx}`);
+  const dropdown = document.getElementById(`inline-pr-dropdown-${idx}`);
+  if (!input || !dropdown) return;
+
+  const q = normalizarTextoBusqueda(input.value);
+  const lista = maestros.PERSONAS || [];
+  const coincidencias = q
+    ? lista.filter(p => [
+        p.codigo, p.nombre, p.nombreArtistico, p.nombreOriginal, p.nombreNativo,
+        ...(Array.isArray(p.alias) ? p.alias : [])
+      ].map(normalizarTextoBusqueda).some(c => c.includes(q))).slice(0, 15)
+    : lista.slice(0, 15);
+
+  let html = coincidencias.map(p => {
+    const principal = p.nombreArtistico || p.nombre || p.codigo;
+    const extras = [
+      p.nombre && p.nombre !== principal ? p.nombre : "",
+      p.nombreOriginal || p.nombreNativo || ""
+    ].filter(Boolean).join(" · ");
+
+    return `
+      <div class="search-result-item" onmousedown="event.preventDefault(); asignarPersonaInline(${idx}, '${escaparHtml(p.codigo)}')">
+        <div>
+          <div><strong>${escaparHtml(principal)}</strong> <span class="badge">${escaparHtml(p.codigo)}</span></div>
+          ${extras ? `<div class="search-result-meta">${escaparHtml(extras)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const txt = input.value.trim();
+  html += `
+    <div class="search-empty-action">
+      <span>¿No existe todavía?</span>
+      <button type="button" class="btn btn-primary btn-sm" onmousedown="event.preventDefault(); abrirModalMaestroConTexto('PERSONAS', '${escaparHtml(txt)}')">✨ Crear${txt ? ` "${escaparHtml(txt)}"` : ""}</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+}
+
+function seleccionarPersonaBuscador(cod, nombre) {
+  document.getElementById("in-persona-codigo").value = cod;
+  document.getElementById("in-persona-search").value = `${cod} · ${nombre}`;
+  cerrarTodosLosDropdowns();
+}
+
+function filtrarBuscadorRelaciones() {
+  const inp = document.getElementById("in-rel-search");
+  const dd = document.getElementById("rel-search-dropdown");
+  const txt = inp.value.trim();
+  const res = buscarEnBiblioteca(txt, 15);
+
+  let html = res.map(d => `
+    <div class="search-result-item" onmousedown="event.preventDefault(); seleccionarRelacionExistente('${escaparHtml(d.codigo)}', '${escaparHtml(d.titulo || d.codigo)}')">
+      <div>
+        <div><strong>${escaparHtml(d.titulo || d.codigo)}</strong> <span class="badge">${escaparHtml(d.codigo)}</span></div>
+        <div class="search-result-meta">${escaparHtml(d.tipo || "DR")} · ${escaparHtml(d.anio || "—")}</div>
+      </div>
+    </div>
+  `).join("");
+
+  html += `
+    <div class="search-empty-action">
+      <span>¿Aún no tiene ficha?</span>
+      <button type="button" class="btn btn-primary btn-sm" onmousedown="event.preventDefault(); abrirModalNuevaRelacion('${escaparHtml(txt)}')">✨ Crear ficha${txt ? ` "${escaparHtml(txt)}"` : ""}</button>
+    </div>
+  `;
+
+  dd.innerHTML = html;
+  dd.classList.add("open");
+}
+
+function seleccionarRelacionExistente(cod, tit) {
+  document.getElementById("in-rel-codigo").value = cod;
+  document.getElementById("in-rel-search").value = `${cod} · ${tit}`;
+  if (!document.getElementById("in-rel-titulo").value) {
+    document.getElementById("in-rel-titulo").value = tit;
+  }
+  cerrarTodosLosDropdowns();
+}
+
+function cerrarTodosLosDropdowns() {
+  document.querySelectorAll(".search-results-dropdown.open").forEach(el => el.classList.remove("open"));
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".search-picker-wrap")) {
+    cerrarTodosLosDropdowns();
+  }
+});
+
+async function inicializar() {
+  actualizarUIEstadoToken();
+  await cargarMaestros();
+  await cargarAuditoria();
+  seleccionarTablaMaestro("PERSONAS");
+  await iniciarNuevoDrama();
+}
+
+window.addEventListener("DOMContentLoaded", inicializar);
