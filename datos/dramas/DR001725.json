@@ -62,6 +62,62 @@
         "Actor"
       ],
       "principal": true
+    },
+    {
+      "nombre": "Matsumoto Hiromi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nara Ryo",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Morita Shoji",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Iwamoto Masaki",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Aoki Kotono",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sakuma Hideyuki",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kosugi Fusanori",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
     }
   ],
   "entidades": [
@@ -89,7 +145,7 @@
       "descripcion": "Adaptación televisiva anterior de la misma novela; ambas versiones adaptan la obra original de manera independiente."
     }
   ],
-  "sinopsis": "四人の幼なじみが小学生時代に事件に巻き込まれ、拳銃を隠す秘密を共有した。年月を経て刑事となった飛奈淳一が故郷に戻り、殺人事件を通じてかつての仲間たちと再会する。過去の秘密と現在の事件が交錯するミステリードラマ。",
+  "sinopsis": "Cuatro amigos de la infancia —Tobina Junichi, Iwamoto Makiko, Kiyohara Keisuke y Sakuma Naoto— compartieron un secreto después de verse involucrados en un incidente cuando estaban en sexto curso. Veintisiete años después, Junichi, convertido en policía, regresa a su ciudad natal y vuelve a encontrarse con sus antiguos amigos cuando un asesinato despierta los recuerdos de aquel suceso. La investigación revela verdades dolorosas y obliga a los cuatro a enfrentarse al pasado que intentaron dejar atrás.",
   "multimedia": {
     "portada": [
       "https://i.mydramalist.com/44WDdf.jpg"
