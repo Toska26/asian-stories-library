@@ -1,5 +1,6 @@
 let tablaMaestroActual = "PERSONAS";
 let tipoMaestroModal = "PERSONAS";
+let codigoEdicionMaestro = null; // null = crear nuevo, string = código a editar
 let aliasMaestroTemp = [];
 let paisesMaestroTemp = [];
 let profesionesMaestroTemp = [];
@@ -18,12 +19,15 @@ function renderizarTablaMaestro() {
   const filtro = normalizarTextoBusqueda(document.getElementById("maestro-filter-input").value);
   const lista = maestros[tablaMaestroActual] || [];
 
+  const esPersonas = tablaMaestroActual === "PERSONAS";
+
   thead.innerHTML = `
     <tr>
       <th>Código</th>
       <th>Nombre / Artístico</th>
       <th>Original / Nativo</th>
       <th>País / Extra</th>
+      ${esPersonas ? "<th>Acciones</th>" : ""}
     </tr>
   `;
 
@@ -31,14 +35,22 @@ function renderizarTablaMaestro() {
     ? lista.filter(x => JSON.stringify(x).toLowerCase().includes(filtro)).slice(0, 150)
     : lista.slice(0, 150);
 
-  tbody.innerHTML = filtrada.map(item => `
-    <tr>
-      <td><strong>${escaparHtml(item.codigo || "—")}</strong></td>
-      <td>${escaparHtml(item.nombreArtistico || item.nombre || "—")}</td>
-      <td>${escaparHtml(item.nombreOriginal || item.nombreNativo || "—")}</td>
-      <td>${escaparHtml(Array.isArray(item.pais) ? item.pais.join(", ") : (item.pais || item.tipo || ""))}</td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = filtrada.map(item => {
+    const cod = item.codigo || "";
+    const accionEditar = esPersonas
+      ? `<td><button type="button" class="btn btn-sm" onclick="editarPersonaMaestro('${escaparHtml(cod)}')">✏️ Editar</button></td>`
+      : "";
+
+    return `
+      <tr>
+        <td><strong>${escaparHtml(cod || "—")}</strong></td>
+        <td>${escaparHtml(item.nombreArtistico || item.nombre || "—")}</td>
+        <td>${escaparHtml(item.nombreOriginal || item.nombreNativo || "—")}</td>
+        <td>${escaparHtml(Array.isArray(item.pais) ? item.pais.join(", ") : (item.pais || item.tipo || ""))}</td>
+        ${accionEditar}
+      </tr>
+    `;
+  }).join("");
 }
 
 function obtenerSiguienteCodigoMaestro(tipo) {
@@ -60,63 +72,89 @@ function obtenerSiguienteCodigoMaestro(tipo) {
 
 function abrirModalMaestroConTexto(tipo, textoInicial) {
   cerrarTodosLosDropdowns();
-  abrirModalMaestro(tipo, textoInicial);
+  abrirModalMaestro(tipo, textoInicial, null);
 }
 
-function abrirModalMaestro(tipo, textoInicial = "") {
+function editarPersonaMaestro(codigo) {
+  const codNorm = String(codigo || "").trim().toUpperCase();
+  const persona = (maestros.PERSONAS || []).find(p => String(p.codigo || "").toUpperCase() === codNorm);
+  if (!persona) {
+    alert(`No se encontró la persona ${codNorm} en PERSONAS.json.`);
+    return;
+  }
+  abrirModalMaestro("PERSONAS", "", persona);
+}
+
+function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
   tipoMaestroModal = tipo;
-  const sigCod = obtenerSiguienteCodigoMaestro(tipo);
-  document.getElementById("modal-maestro-titulo").textContent = `Nuevo registro en ${tipo}`;
+  const esEdicion = Boolean(registroExistente && registroExistente.codigo);
+  codigoEdicionMaestro = esEdicion ? String(registroExistente.codigo).trim().toUpperCase() : null;
+
+  const sigCod = esEdicion ? codigoEdicionMaestro : obtenerSiguienteCodigoMaestro(tipo);
+  document.getElementById("modal-maestro-titulo").textContent = esEdicion
+    ? `Editar en ${tipo} (${sigCod})`
+    : `Nuevo registro en ${tipo}`;
   document.getElementById("modal-maestro-feedback").classList.add("hidden");
 
-  aliasMaestroTemp = [];
-  paisesMaestroTemp = [];
-  profesionesMaestroTemp = tipo === "PERSONAS" ? ["Actor"] : [];
-
-  const campos = document.getElementById("modal-maestro-campos");
-
   if (tipo === "PERSONAS") {
+    aliasMaestroTemp = esEdicion && Array.isArray(registroExistente.alias)
+      ? [...registroExistente.alias]
+      : [];
+    paisesMaestroTemp = esEdicion && Array.isArray(registroExistente.pais)
+      ? [...registroExistente.pais]
+      : [];
+    profesionesMaestroTemp = esEdicion && Array.isArray(registroExistente.profesion)
+      ? [...registroExistente.profesion]
+      : ["Actor"];
+
     const opcionesPais = (maestros.PAISES || []).map(p => {
       const cod = typeof p === "string" ? p : p.codigo;
       const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
       return `<option value="${escaparHtml(cod)}">${escaparHtml(nom)}</option>`;
     }).join("");
 
-    campos.innerHTML = `
+    const genVal = esEdicion ? (registroExistente.genero || "") : "M";
+    const nomVal = esEdicion ? (registroExistente.nombre || "") : textoInicial;
+    const artVal = esEdicion ? (registroExistente.nombreArtistico || "") : "";
+    const natVal = esEdicion ? (registroExistente.nombreNativo || registroExistente.nombreOriginal || "") : "";
+    const nacVal = esEdicion ? (registroExistente.nacimiento || "") : "";
+    const actVal = esEdicion ? String(registroExistente.activo !== false) : "true";
+
+    document.getElementById("modal-maestro-campos").innerHTML = `
       <div class="form-group">
         <label>Código *</label>
-        <input type="text" id="mm-codigo" value="${escaparHtml(sigCod)}" />
+        <input type="text" id="mm-codigo" value="${escaparHtml(sigCod)}" ${esEdicion ? "readonly" : ""} />
       </div>
       <div class="form-group">
         <label>Género</label>
         <select id="mm-genero">
-          <option value="M">Masculino (M)</option>
-          <option value="F">Femenino (F)</option>
-          <option value="NB">No binario (NB)</option>
-          <option value="">No especificado</option>
+          <option value="M" ${genVal === "M" ? "selected" : ""}>Masculino (M)</option>
+          <option value="F" ${genVal === "F" ? "selected" : ""}>Femenino (F)</option>
+          <option value="NB" ${genVal === "NB" ? "selected" : ""}>No binario (NB)</option>
+          <option value="" ${genVal === "" ? "selected" : ""}>No especificado</option>
         </select>
       </div>
       <div class="form-group full">
         <label>Nombre completo / real *</label>
-        <input type="text" id="mm-nombre" value="${escaparHtml(textoInicial)}" placeholder="Ej: Sakai Masato" />
+        <input type="text" id="mm-nombre" value="${escaparHtml(nomVal)}" placeholder="Ej: Sakai Masato" />
       </div>
       <div class="form-group">
         <label>Nombre artístico (opcional)</label>
-        <input type="text" id="mm-artistico" placeholder="Si difiere del nombre real" />
+        <input type="text" id="mm-artistico" value="${escaparHtml(artVal)}" placeholder="Si difiere del nombre real" />
       </div>
       <div class="form-group">
         <label>Nombre nativo</label>
-        <input type="text" id="mm-nativo" placeholder="Ej: 堺雅人" />
+        <input type="text" id="mm-nativo" value="${escaparHtml(natVal)}" placeholder="Ej: 堺雅人" />
       </div>
       <div class="form-group">
         <label>Fecha de nacimiento</label>
-        <input type="date" id="mm-nacimiento" />
+        <input type="date" id="mm-nacimiento" value="${escaparHtml(nacVal)}" />
       </div>
       <div class="form-group">
         <label>Estado</label>
         <select id="mm-activo">
-          <option value="true">Activo (true)</option>
-          <option value="false">Inactivo (false)</option>
+          <option value="true" ${actVal === "true" ? "selected" : ""}>Activo (true)</option>
+          <option value="false" ${actVal === "false" ? "selected" : ""}>Inactivo (false)</option>
         </select>
       </div>
       <div class="form-group full">
@@ -157,7 +195,11 @@ function abrirModalMaestro(tipo, textoInicial = "") {
     `;
     renderizarChipsModalMaestro();
   } else {
-    campos.innerHTML = `
+    aliasMaestroTemp = [];
+    paisesMaestroTemp = [];
+    profesionesMaestroTemp = [];
+
+    document.getElementById("modal-maestro-campos").innerHTML = `
       <div class="form-group">
         <label>Código *</label>
         <input type="text" id="mm-codigo" value="${escaparHtml(sigCod)}" />
@@ -230,7 +272,20 @@ function renderizarChipsModalMaestro() {
 }
 
 function cerrarModalMaestro() {
+  codigoEdicionMaestro = null;
   document.getElementById("modal-maestro").classList.remove("open");
+}
+
+function upsertEnArrayMaestro(arr, nuevoObj, codigoObjetivo) {
+  if (codigoObjetivo) {
+    const idx = arr.findIndex(item => String(item.codigo || "").toUpperCase() === codigoObjetivo);
+    if (idx >= 0) {
+      arr[idx] = nuevoObj;
+      return "actualizado";
+    }
+  }
+  arr.push(nuevoObj);
+  return "creado";
 }
 
 async function guardarNuevoRegistroMaestro() {
@@ -253,6 +308,11 @@ async function guardarNuevoRegistroMaestro() {
     return;
   }
 
+  const esEdicion = Boolean(codigoEdicionMaestro);
+  const existentePrevio = esEdicion
+    ? (maestros[tipoMaestroModal] || []).find(x => String(x.codigo || "").toUpperCase() === codigoEdicionMaestro)
+    : null;
+
   let nuevoObj;
 
   if (tipoMaestroModal === "PERSONAS") {
@@ -263,17 +323,24 @@ async function guardarNuevoRegistroMaestro() {
     const activo = document.getElementById("mm-activo").value === "true";
 
     nuevoObj = {
+      ...(existentePrevio || {}),
       codigo: cod,
       nombre,
-      ...(artistico ? { nombreArtistico: artistico } : {}),
-      ...(nativo ? { nombreNativo: nativo } : {}),
-      ...(aliasMaestroTemp.length > 0 ? { alias: [...aliasMaestroTemp] } : {}),
-      ...(genero ? { genero } : {}),
-      ...(nacimiento ? { nacimiento } : {}),
+      nombreArtistico: artistico || "",
+      nombreNativo: nativo || "",
+      alias: [...aliasMaestroTemp],
+      genero: genero || "",
+      nacimiento: nacimiento || "",
       pais: [...paisesMaestroTemp],
       profesion: profesionesMaestroTemp.length > 0 ? [...profesionesMaestroTemp] : ["Actor"],
       activo
     };
+
+    if (!artistico) delete nuevoObj.nombreArtistico;
+    if (!nativo) delete nuevoObj.nombreNativo;
+    if (aliasMaestroTemp.length === 0) delete nuevoObj.alias;
+    if (!genero) delete nuevoObj.genero;
+    if (!nacimiento) delete nuevoObj.nacimiento;
   } else {
     const artistico = document.getElementById("mm-artistico").value.trim();
     const nativo = document.getElementById("mm-nativo").value.trim();
@@ -293,7 +360,7 @@ async function guardarNuevoRegistroMaestro() {
   const urlApi = `${API_BASE}/${ruta}`;
 
   fb.className = "alert-box alert-info";
-  fb.textContent = `⏳ Guardando en ${ruta}...`;
+  fb.textContent = `⏳ ${esEdicion ? "Actualizando" : "Guardando"} en ${ruta}...`;
   fb.classList.remove("hidden");
 
   try {
@@ -305,12 +372,18 @@ async function guardarNuevoRegistroMaestro() {
     const rawJson = JSON.parse(decodeBase64Unicode(info.content));
 
     if (Array.isArray(rawJson)) {
-      rawJson.push(nuevoObj);
-    } else {
+      upsertEnArrayMaestro(rawJson, nuevoObj, codigoEdicionMaestro);
+    } else if (rawJson && typeof rawJson === "object") {
       const claveArr = Object.keys(rawJson).find(k => Array.isArray(rawJson[k]));
-      if (claveArr) rawJson[claveArr].push(nuevoObj);
+      if (claveArr) upsertEnArrayMaestro(rawJson[claveArr], nuevoObj, codigoEdicionMaestro);
       else throw new Error("Formato de maestro no reconocido");
+    } else {
+      throw new Error("Formato de maestro no reconocido");
     }
+
+    const mensajeCommit = esEdicion
+      ? `✏️ Editar ${cod} (${nombre}) en ${tipoMaestroModal}`
+      : `✨ Añadir ${cod} (${nombre}) en ${tipoMaestroModal}`;
 
     const putRes = await fetch(urlApi, {
       method: "PUT",
@@ -320,7 +393,7 @@ async function guardarNuevoRegistroMaestro() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        message: `✨ Añadir ${cod} (${nombre}) en ${tipoMaestroModal}`,
+        message: mensajeCommit,
         content: encodeBase64Unicode(JSON.stringify(rawJson, null, 2) + "\n"),
         sha: info.sha,
         branch: GITHUB_BRANCH
@@ -329,13 +402,16 @@ async function guardarNuevoRegistroMaestro() {
 
     if (!putRes.ok) throw new Error(`HTTP ${putRes.status} guardando ${ruta}`);
 
-    maestros[tipoMaestroModal].push(nuevoObj);
+    upsertEnArrayMaestro(maestros[tipoMaestroModal], nuevoObj, codigoEdicionMaestro);
     poblarSelectsMaestros();
     renderizarTablaMaestro();
     cerrarModalMaestro();
 
     if (tipoMaestroModal === "PERSONAS") {
       seleccionarPersonaBuscador(cod, nuevoObj.nombreArtistico || nuevoObj.nombre);
+      if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
+        renderizarListasEditor();
+      }
     }
   } catch (e) {
     fb.className = "alert-box alert-err";
