@@ -1,0 +1,146 @@
+{
+  "codigo": "DR001721",
+  "bl": false,
+  "titulo": "Silent Truth",
+  "tituloOriginal": "再会～Silent Truth～",
+  "alias": [
+    "Saikai",
+    "Saikai: Silent Truth"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 9,
+  "duracion": 54,
+  "estado": "finalizado",
+  "estreno": "2026-01-13",
+  "finalizacion": "2026-03-17",
+  "generos": [
+    "Drama",
+    "Misterio",
+    "Crimen",
+    "Romance"
+  ],
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "Saikai",
+    "tituloOriginal": "再会",
+    "autor": "Yokozeki Dai (横関大)",
+    "pais": "JP"
+  },
+  "personas": [
+    {
+      "nombre": "Tobina Junichi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Iwamoto Makiko",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kiyohara Keisuke",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakuma Naoto",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Nagai Michiya",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Naira Rikako",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Imai Hiromi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "ships": [
+    {
+      "personajes": [
+        "Tobina Junichi",
+        "Iwamoto Makiko"
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "adaptacion",
+      "codigos": [
+        "DR001725"
+      ],
+      "titulo": "Saikai (2012)",
+      "episodios": [],
+      "descripcion": "Versión televisiva anterior basada en la misma novela; ambas adaptaciones son independientes."
+    },
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001724"
+      ],
+      "titulo": "Silent Truth: Another Truth",
+      "episodios": [],
+      "descripcion": "Spin-off oficial con acontecimientos paralelos no incluidos en la serie principal."
+    }
+  ],
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/VXPvWE_4f.jpg"
+    ]
+  },
+  "entidades": [
+    {
+      "codigo": "EN000051",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000182",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "刑事の飛奈淳一は故郷で殺人事件を捜査する中、23年前に秘密を共有した幼なじみで初恋の相手・岩本万季子と再会する。事件に使われた拳銃は、かつて同級生たちが埋めたはずのものだった。過去の秘密と現在の事件が交錯するヒューマンラブミステリー。",
+  "activo": true,
+  "revisado": false
+}
