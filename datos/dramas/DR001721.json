@@ -90,6 +90,14 @@
         "Actor"
       ],
       "principal": false
+    },
+    {
+      "nombre": "Kosugi Fusanori",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
     }
   ],
   "ships": [
@@ -141,7 +149,7 @@
       ]
     }
   ],
-  "sinopsis": "刑事の飛奈淳一は故郷で殺人事件を捜査する中、23年前に秘密を共有した幼なじみで初恋の相手・岩本万季子と再会する。事件に使われた拳銃は、かつて同級生たちが埋めたはずのものだった。過去の秘密と現在の事件が交錯するヒューマンラブミステリー。",
+  "sinopsis": "El detective Tobina Junichi regresa a su ciudad natal y vuelve a encontrarse con Iwamoto Makiko, su primer amor, con quien compartió un secreto junto a otros compañeros de infancia hace 23 años. Cuando comienza a investigar un asesinato, descubre que el arma utilizada es la misma pistola que creían haber enterrado entonces. Los secretos del pasado y la investigación actual se entrelazan en un misterio marcado por la culpa, los vínculos y la verdad.",
   "activo": true,
   "revisado": false
 }
