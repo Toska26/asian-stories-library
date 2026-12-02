@@ -324,6 +324,7 @@ async function eliminarRegistroMaestro(tipo, codigo) {
     maestros[tipoNorm] = (maestros[tipoNorm] || []).filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
     poblarSelectsMaestros();
     renderizarTablaMaestro();
+    await sincronizarAuditoriaTrasCambioMaestro();
 
     if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
       renderizarListasEditor();
@@ -543,6 +544,19 @@ function upsertEnArrayMaestro(arr, nuevoObj, codigoObjetivo) {
   return "creado";
 }
 
+async function sincronizarAuditoriaTrasCambioMaestro(fbEl = null) {
+  if (typeof recalcularYGuardarPendientesAuditoria !== "function") return;
+  try {
+    await recalcularYGuardarPendientesAuditoria();
+  } catch (errAuditoria) {
+    console.warn("No se pudo actualizar auditoria/pendientes.json automáticamente:", errAuditoria);
+    if (fbEl) {
+      fbEl.className = "alert-box alert-warn";
+      fbEl.textContent = `✅ Guardado en maestro, pero falló la auditoría automática: ${errAuditoria.message}`;
+      fbEl.classList.remove("hidden");
+    }
+  }
+}
 async function guardarNuevoRegistroMaestro() {
   const token = obtenerToken();
   const fb = document.getElementById("modal-maestro-feedback");
@@ -668,6 +682,7 @@ async function guardarNuevoRegistroMaestro() {
     upsertEnArrayMaestro(maestros[tipoMaestroModal], nuevoObj, codigoEdicionMaestro);
     poblarSelectsMaestros();
     renderizarTablaMaestro();
+    await sincronizarAuditoriaTrasCambioMaestro(fb);
     cerrarModalMaestro();
 
     if (tipoMaestroModal === "PERSONAS") {
