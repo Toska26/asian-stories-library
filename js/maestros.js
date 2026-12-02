@@ -546,13 +546,25 @@ function upsertEnArrayMaestro(arr, nuevoObj, codigoObjetivo) {
 
 async function sincronizarAuditoriaTrasCambioMaestro(fbEl = null) {
   if (typeof recalcularYGuardarPendientesAuditoria !== "function") return;
+
+  if (fbEl) {
+    fbEl.className = "alert-box alert-info";
+    fbEl.textContent = "🔍 Sincronizando auditoria/pendientes.json en GitHub...";
+    fbEl.classList.remove("hidden");
+  }
+
   try {
     await recalcularYGuardarPendientesAuditoria();
+    if (fbEl) {
+      fbEl.className = "alert-box alert-ok";
+      fbEl.textContent = "✅ Maestro guardado y auditoria/pendientes.json sincronizado.";
+      fbEl.classList.remove("hidden");
+    }
   } catch (errAuditoria) {
     console.warn("No se pudo actualizar auditoria/pendientes.json automáticamente:", errAuditoria);
     if (fbEl) {
       fbEl.className = "alert-box alert-warn";
-      fbEl.textContent = `✅ Guardado en maestro, pero falló la auditoría automática: ${errAuditoria.message}`;
+      fbEl.textContent = `✅ Guardado en maestro, pero falló la sincronización de auditoria/pendientes.json: ${errAuditoria.message}`;
       fbEl.classList.remove("hidden");
     }
   }
@@ -691,6 +703,11 @@ async function guardarNuevoRegistroMaestro() {
     if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
       renderizarListasEditor();
     }
+    setTimeout(() => {
+      if (document.getElementById("modal-maestro")?.classList.contains("open")) {
+        cerrarModalMaestro();
+      }
+    }, 650);
   } catch (e) {
     fb.className = "alert-box alert-err";
     fb.textContent = `❌ Error: ${e.message}`;
