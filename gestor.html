@@ -705,7 +705,7 @@
         </div>
          <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a class="btn" href="https://github.com/Toska26/asian-stories-library/actions" target="_blank">⚙️ Lanzar Action en GitHub</a>
-          <button class="btn" onclick="detectarRepartoSinVincularDesdeBiblioteca()">🎭 Detectar reparto sin PR</button>
+          <button class="btn" onclick="detectarRepartoSinVincularDesdeBiblioteca(true, true)">🎭 Detectar reparto sin PR</button>
           <button class="btn btn-primary" onclick="cargarAuditoria()">🔄 Recargar informe</button>
         </div>
       </div>
@@ -1122,6 +1122,7 @@
             <button type="button" class="btn btn-sm" onclick="abrirModalVistaPrevia()" title="Ver cómo quedará la ficha antes de subir">👁️ Vista previa</button>
             <button type="button" class="btn btn-sm" onclick="formatearJsonManual()" title="Indentar JSON">✨ Formatear</button>
             <button type="button" class="btn btn-sm" onclick="copiarJson()">📋 Copiar</button>
+            <button type="button" id="btn-eliminar-drama" class="btn btn-sm" style="background:var(--danger-bg); color:var(--danger); border-color:#fca5a5; display:none;" onclick="eliminarDramaEnGitHub()" title="Eliminar definitivamente esta ficha de datos/dramas/ en GitHub">🗑️ Eliminar</button>
             <a id="link-github-accion" class="btn btn-sm" href="#" target="_blank">🔗 Web GitHub</a>
           </div>
         </div>
@@ -4319,7 +4320,169 @@ function actualizarUIColaAuditoria() {
   infoEl.style.display = "block";
   infoEl.textContent = `📋 Cola [${ETIQUETAS_CATEGORIAS[colaAuditoriaActiva.categoria] || colaAuditoriaActiva.categoria}]: ficha ${idx + 1} de ${colaAuditoriaActiva.codigos.length} (${restantes} pendientes detrás)`;
 }
+function actualizarBotonEliminarDrama() {
+  const btn = document.getElementById("btn-eliminar-drama");
+  if (!btn) return;
+  const esExistente = !esModoNuevo && dramaActual && /^DR\d+$/i.test(String(dramaActual.codigo || "").trim());
+  btn.style.display = esExistente ? "inline-flex" : "none";
+}
 
+function buscarReferenciasAlDramaEnCatalogo(codigoObjetivo) {
+  const codNorm = String(codigoObjetivo || "").trim().toUpperCase();
+  const referencias = [];
+
+  (maestros.BIBLIOTECA || []).forEach(d => {
+    if (!d || !d.codigo || d.codigo.toUpperCase() === codNorm) return;
+
+    const motivos = [];
+
+    // 1. Relaciones (secuelas, precuelas, spin-offs...)
+    (Array.isArray(d.relaciones) ? d.relaciones : []).forEach(r => {
+      if (Array.isArray(r.codigos) && r.codigos.some(c => String(c).toUpperCase() === codNorm)) {
+        motivos.push(`Relación (${r.tipo || "vinculada"})`);
+      }
+    });
+
+    // 2. Remake
+    const remCod = d.remake && typeof d.remake === "object" ? d.remake.codigo : d.remake;
+    if (String(remCod || "").toUpperCase() === codNorm) {
+      motivos.push("Remake");
+    }
+
+    // 3. Serie compartida (SR + número del drama)
+    const seriePropia = `SR${codNorm.replace(/^DR/i, "")}`;
+    if (String(d.serie || "").toUpperCase() === seriePropia) {
+      motivos.push(`Comparte serie (${seriePropia})`);
+    }
+
+    if (motivos.length > 0) {
+      referencias.push({
+        codigo: d.codigo,
+        titulo: d.titulo || "(Sin título)",
+        motivos: motivos.join(", ")
+      });
+    }
+  });
+
+  return referencias;
+}
+
+async function eliminarDramaEnGitHub() {
+  if (!dramaActual || !dramaActual.codigo || esModoNuevo) {
+    mostrarFeedbackGuardado("err", "⚠️ Solo puedes eliminar fichas que ya estén guardadas en el repositorio.");
+    return;
+  }
+
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackGuardado("err", "⚠️ Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    document.getElementById("github-token-input").focus();
+    return;
+  }
+
+  const codigo = dramaActual.codigo.trim().toUpperCase();
+  const titulo = dramaActual.titulo || "(Sin título)";
+
+  // 1. Comprobación de seguridad: ¿otros dramas apuntan a esta ficha?
+  const refs = buscarReferenciasAlDramaEnCatalogo(codigo);
+  if (refs.length > 0) {
+    const detalleRefs = refs
+      .map(r => `• <strong>${escaparHtml(r.codigo)}</strong> (${escaparHtml(r.titulo)}) → ${escaparHtml(r.motivos)}`)
+      .join("<br>");
+    mostrarFeedbackGuardado(
+      "err",
+      `🚨 <strong>Borrado bloqueado por seguridad:</strong> Hay ${refs.length} ficha(s) que todavía apuntan a <strong>${escaparHtml(codigo)}</strong>:<br>${detalleRefs}<br>Desvincula primero esas referencias antes de eliminar la ficha.`
+    );
+    return;
+  }
+
+  // 2. Primera confirmación estándar
+  const paso1 = confirm(
+    `⚠️ ATENCIÓN: Vas a eliminar definitivamente el archivo datos/dramas/${codigo}.json (${titulo}) del repositorio en GitHub.\n\n¿Deseas continuar?`
+  );
+  if (!paso1) return;
+
+  // 3. Segunda confirmación escribiendo el código exacto
+  const confirmacionTexto = prompt(
+    `Para confirmar el borrado irreversible de "${titulo}", escribe exactamente su código (${codigo}):`
+  );
+  if (confirmacionTexto === null) return;
+  if (confirmacionTexto.trim().toUpperCase() !== codigo) {
+    mostrarFeedbackGuardado("warn", `❎ Borrado cancelado: el código introducido no coincide con <strong>${escaparHtml(codigo)}</strong>.`);
+    return;
+  }
+
+  const rutaArchivo = `datos/dramas/${codigo}.json`;
+  const urlApi = `${API_BASE}/${rutaArchivo}`;
+  const btnEliminar = document.getElementById("btn-eliminar-drama");
+  const btnGuardar = document.getElementById("btn-guardar-github");
+
+  btnEliminar.disabled = true;
+  btnGuardar.disabled = true;
+  mostrarFeedbackGuardado("info", `⏳ Localizando SHA y eliminando <strong>${escaparHtml(rutaArchivo)}</strong> en GitHub...`);
+
+  try {
+    // Obtener SHA actual del archivo en GitHub
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+
+    if (getRes.status === 404) {
+      throw new Error(`El archivo ${rutaArchivo} ya no existe en GitHub.`);
+    }
+    if (!getRes.ok) {
+      throw new Error(`Error HTTP ${getRes.status} al consultar ${rutaArchivo}`);
+    }
+
+    const fileInfo = await getRes.json();
+
+    // Ejecutar DELETE en la API de GitHub
+    const delRes = await fetch(urlApi, {
+      method: "DELETE",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `🗑️ Eliminar ficha ${codigo} (${titulo})`,
+        sha: fileInfo.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+
+    const delData = await delRes.json().catch(() => ({}));
+    if (!delRes.ok) {
+      throw new Error(delData.message || `Error HTTP ${delRes.status} al eliminar el archivo`);
+    }
+
+    // Limpiar del índice en memoria y datalist
+    maestros.BIBLIOTECA = (maestros.BIBLIOTECA || []).filter(
+      d => (d.codigo || "").toUpperCase() !== codigo
+    );
+    actualizarDatalistDramas();
+    if (typeof renderizarParticipacionesMaestro === "function") {
+      renderizarParticipacionesMaestro();
+    }
+
+    const commitUrl = delData.commit && delData.commit.html_url ? delData.commit.html_url : "#";
+
+    // Cargar una ficha nueva limpia y mostrar aviso de sincronización
+    await iniciarNuevoDrama();
+    mostrarFeedbackGuardado(
+      "ok",
+      `🗑️ <strong>${escaparHtml(codigo)}.json</strong> eliminado de GitHub. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>. Pulsa <strong>🔄 Regenerar biblioteca.json</strong> arriba si quieres actualizar el catálogo público.`
+    );
+  } catch (e) {
+    mostrarFeedbackGuardado("err", `❌ Error al eliminar ${codigo}.json: ${e.message}`);
+  } finally {
+    btnEliminar.disabled = false;
+    btnGuardar.disabled = !jsonEsValido;
+  }
+}
 async function guardarDirectoEnGitHub(cargarSiguiente = false, omitirValidacion = false) {
   if (!jsonEsValido) {
     mostrarFeedbackGuardado("err", "⚠️ Corrige primero el error de sintaxis en el cuadro JSON antes de guardar.");
@@ -4808,10 +4971,8 @@ async function fetchJsonSinCache(rutaRelativa) {
 
 async function inicializar() {
   actualizarUIEstadoToken();
-  await Promise.all([
-    cargarMaestros(),
-    cargarAuditoria()
-  ]);
+  await cargarMaestros();     // Primero cargamos maestros y biblioteca.json
+  await cargarAuditoria();    // Después cargamos auditoría y calculamos contadores
   seleccionarTablaMaestro("PERSONAS");
   await iniciarNuevoDrama();
 }
@@ -4883,7 +5044,7 @@ function actualizarDatalistDramas() {
     .map(([cod, tit]) => `<option value="${cod}">${tit ? cod + " - " + tit : cod}</option>`).join("");
 }
 
-  function detectarRepartoSinVincularDesdeBiblioteca(seleccionarDespues = true) {
+ async function detectarRepartoSinVincularDesdeBiblioteca(seleccionarDespues = true, escaneoProfundo = false) {
   if (!reporteAuditoria) {
     reporteAuditoria = {
       fechaReferencia: new Date().toISOString().slice(0, 10),
@@ -4897,29 +5058,66 @@ function actualizarDatalistDramas() {
   if (!reporteAuditoria.resumen) reporteAuditoria.resumen = {};
   if (!reporteAuditoria.listas) reporteAuditoria.listas = {};
 
+  const metaEl = document.getElementById("audit-meta");
   const detectados = [];
 
+  // 1. Revisión rápida sobre maestros.BIBLIOTECA
+  const analizarDrama = (d) => {
+    if (!d || !Array.isArray(d.personas) || d.personas.length === 0) return null;
+    const sinCodigo = d.personas.filter(p => {
+      if (!p || typeof p !== "object") return false;
+      const cod = String(p.persona || "").trim();
+      return cod === "" || cod === "PR000000";
+    });
+    if (sinCodigo.length === 0) return null;
+
+    const ejemplos = sinCodigo
+      .slice(0, 4)
+      .map(p => p.nombre || "(Sin personaje)")
+      .join(", ");
+    const extra = sinCodigo.length > 4 ? ` (+${sinCodigo.length - 4} más)` : "";
+
+    return {
+      codigo: d.codigo,
+      archivo: `${d.codigo}.json`,
+      titulo: d.titulo || "(Sin título)",
+      anio: d.anio || null,
+      estado: d.estado || "—",
+      motivo: `${sinCodigo.length} de ${d.personas.length} sin código PR: ${ejemplos}${extra}`
+    };
+  };
+
   (maestros.BIBLIOTECA || []).forEach(d => {
-    if (!d || !Array.isArray(d.personas) || d.personas.length === 0) return;
-
-    const sinCodigo = d.personas.filter(p => !p || !String(p.persona || "").trim());
-    if (sinCodigo.length > 0) {
-      const ejemplos = sinCodigo
-        .slice(0, 4)
-        .map(p => p.nombre || "(Sin personaje)")
-        .join(", ");
-      const extra = sinCodigo.length > 4 ? ` (+${sinCodigo.length - 4} más)` : "";
-
-      detectados.push({
-        codigo: d.codigo,
-        archivo: `${d.codigo}.json`,
-        titulo: d.titulo || "(Sin título)",
-        anio: d.anio || null,
-        estado: d.estado || "—",
-        motivo: `${sinCodigo.length} de ${d.personas.length} sin código PR: ${ejemplos}${extra}`
-      });
-    }
+    const res = analizarDrama(d);
+    if (res) detectados.push(res);
   });
+
+  // 2. Si biblioteca.json no incluye objetos de personas sin código (p.ej. solo guarda PR vinculados)
+  // o el usuario pulsa manualmente el botón, escanear datos/dramas/
+  if (escaneoProfundo && detectados.length === 0) {
+    try {
+      const codigos = await obtenerListadoRealDramas();
+      const TAMANO_LOTE = 30;
+      for (let i = 0; i < codigos.length; i += TAMANO_LOTE) {
+        const lote = codigos.slice(i, i + TAMANO_LOTE);
+        if (metaEl) {
+          metaEl.textContent = `⏳ Escaneando fichas individuales en busca de reparto sin PR: ${Math.min(i + lote.length, codigos.length)} / ${codigos.length}...`;
+        }
+        const fichas = await Promise.all(
+          lote.map(cod => fetchJsonSinCache(`datos/dramas/${cod}.json`).catch(() => null))
+        );
+        fichas.forEach(f => {
+          const res = analizarDrama(f);
+          if (res) detectados.push(res);
+        });
+      }
+      if (metaEl && reporteAuditoria.fechaReferencia) {
+        metaEl.textContent = `Última auditoría: ${reporteAuditoria.fechaReferencia} · Escaneo profundo completado (${detectados.length} encontrados)`;
+      }
+    } catch (e) {
+      console.warn("Error en escaneo profundo:", e);
+    }
+  }
 
   detectados.sort((a, b) => (a.codigo || "").localeCompare(b.codigo || ""));
   reporteAuditoria.resumen.repartoSinVincular = detectados.length;
