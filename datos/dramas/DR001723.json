@@ -14,7 +14,7 @@
   "tipo": "DR",
   "temporadas": 1,
   "temporada": 1,
-  "episodios": 10,
+  "episodios": 9,
   "duracion": 23,
   "estado": "finalizado",
   "estreno": "2026-01-10",
@@ -100,13 +100,10 @@
   ],
   "especiales": [
     {
-      "titulo": "ぜんぶ、幸子のためだから — 前編",
-      "estreno": "2026-02-07",
-      "duracion": 14
-    },
-    {
-      "titulo": "ぜんぶ、幸子のためだから — 後編",
-      "estreno": "2026-02-28"
+      "titulo": "ぜんぶ、幸子のためだから",
+      "plataforma": "TELASA",
+      "episodios": 2,
+      "descripcion": "Spin-off oficial en dos partes que cuenta, desde la perspectiva de la gata Sachiko, cómo Sakuraba llegó a conocerla y cómo se desarrolla su relación. La segunda parte también incluye a Kazuomi."
     }
   ],
   "entidades": [
@@ -130,7 +127,7 @@
       ]
     }
   ],
-  "sinopsis": "結婚披露宴で新婦の林田沙也香が毒を盛られて倒れる。新郎の林田和臣は、式に出席していたカメラマンの桜庭蒼玉と犯人探しを始める。参列者たちの偽善や沙也香の隠された過去が次々と明らかになり、愛と疑念が渦巻くラブサスペンス。",
+  "sinopsis": "Durante el banquete de bodas, Sayaka, la novia, cae enferma después de que alguien manipule su bebida. Su marido, Kazuomi, comienza a investigar lo sucedido junto al fotógrafo Sakuraba. Al interrogar a los invitados, salen a la luz secretos, rencores y aspectos ocultos del pasado de Sayaka, mientras la celebración se transforma en una búsqueda de la verdad.",
   "multimedia": {
     "portada": [
       "https://www.themoviedb.org/t/p/w1280/mRLL9hYERZOO5O5riVfXqetlvf5.jpg"
