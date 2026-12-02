@@ -661,6 +661,18 @@
     overflow-y: auto;
     margin-top: 6px;
   }
+
+  .inline-pr-picker {
+    position: relative;
+    display: inline-block;
+    min-width: 240px;
+  }
+  .inline-pr-picker input {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-color: var(--warn);
+    background: #fffbeb;
+  }
 </style>
 </head>
 <body>
@@ -691,8 +703,9 @@
           <strong style="font-size:16px;">Estado de Revisión del Catálogo</strong>
           <div id="audit-meta" style="font-size:12px; color:var(--muted); margin-top:2px;">Cargando auditoria/pendientes.json...</div>
         </div>
-        <div style="display:flex; gap:8px;">
+         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a class="btn" href="https://github.com/Toska26/asian-stories-library/actions" target="_blank">⚙️ Lanzar Action en GitHub</a>
+          <button class="btn" onclick="detectarRepartoSinVincularDesdeBiblioteca()">🎭 Detectar reparto sin PR</button>
           <button class="btn btn-primary" onclick="cargarAuditoria()">🔄 Recargar informe</button>
         </div>
       </div>
@@ -1406,6 +1419,7 @@ const ETIQUETAS_CATEGORIAS = {
   enEmision: "📡 En emisión",
   proximosYAnunciados: "🗓️ Próximos / Anunciados",
   especialesPorMigrar: "🔄 Especiales por migrar",
+  repartoSinVincular: "🎭 Reparto sin PR",
   sinPortada: "🖼️ Sin portada",
   sinSinopsis: "📝 Sin sinopsis",
   sinPersonas: "👤 Sin reparto",
@@ -4869,9 +4883,76 @@ function actualizarDatalistDramas() {
     .map(([cod, tit]) => `<option value="${cod}">${tit ? cod + " - " + tit : cod}</option>`).join("");
 }
 
+  function detectarRepartoSinVincularDesdeBiblioteca(seleccionarDespues = true) {
+  if (!reporteAuditoria) {
+    reporteAuditoria = {
+      fechaReferencia: new Date().toISOString().slice(0, 10),
+      totalDramas: maestros.BIBLIOTECA.length,
+      totalRevisados: maestros.BIBLIOTECA.filter(d => d.revisado === true).length,
+      pendientesDeRevision: maestros.BIBLIOTECA.filter(d => d.revisado !== true).length,
+      resumen: {},
+      listas: {}
+    };
+  }
+  if (!reporteAuditoria.resumen) reporteAuditoria.resumen = {};
+  if (!reporteAuditoria.listas) reporteAuditoria.listas = {};
+
+  const detectados = [];
+
+  (maestros.BIBLIOTECA || []).forEach(d => {
+    if (!d || !Array.isArray(d.personas) || d.personas.length === 0) return;
+
+    const sinCodigo = d.personas.filter(p => !p || !String(p.persona || "").trim());
+    if (sinCodigo.length > 0) {
+      const ejemplos = sinCodigo
+        .slice(0, 4)
+        .map(p => p.nombre || "(Sin personaje)")
+        .join(", ");
+      const extra = sinCodigo.length > 4 ? ` (+${sinCodigo.length - 4} más)` : "";
+
+      detectados.push({
+        codigo: d.codigo,
+        archivo: `${d.codigo}.json`,
+        titulo: d.titulo || "(Sin título)",
+        anio: d.anio || null,
+        estado: d.estado || "—",
+        motivo: `${sinCodigo.length} de ${d.personas.length} sin código PR: ${ejemplos}${extra}`
+      });
+    }
+  });
+
+  detectados.sort((a, b) => (a.codigo || "").localeCompare(b.codigo || ""));
+  reporteAuditoria.resumen.repartoSinVincular = detectados.length;
+  reporteAuditoria.listas.repartoSinVincular = detectados;
+
+  renderizarKpisAuditoria();
+  if (seleccionarDespues) {
+    categoriaActual = "repartoSinVincular";
+    renderizarKpisAuditoria();
+    renderizarTablaAuditoria();
+  }
+}
+
+function renderizarKpisAuditoria() {
+  const kpiCont = document.getElementById("kpi-container");
+  if (!kpiCont || !reporteAuditoria) return;
+
+  kpiCont.innerHTML = Object.keys(ETIQUETAS_CATEGORIAS).map(clave => {
+    const count = (reporteAuditoria.resumen && reporteAuditoria.resumen[clave]) || 0;
+    const active = clave === categoriaActual ? "active" : "";
+    return `
+      <button class="kpi-btn ${active}" onclick="seleccionarCategoria('${clave}', this)">
+        <span class="num">${count}</span>
+        <span class="lbl">${ETIQUETAS_CATEGORIAS[clave]}</span>
+      </button>
+    `;
+  }).join("");
+}
 async function cargarAuditoria() {
   try {
     reporteAuditoria = await fetchJsonSinCache("auditoria/pendientes.json");
+
+    detectarRepartoSinVincularDesdeBiblioteca(false);
     const total = reporteAuditoria.totalDramas || 0;
     const rev = reporteAuditoria.totalRevisados || 0;
     const pct = total > 0 ? ((rev / total) * 100).toFixed(1) : 0;
@@ -5320,14 +5401,40 @@ function renderizarListasEditor() {
   });
   contMedia.innerHTML = htmlMedia;
 
-  const contPer = document.getElementById("lista-personas-editor");
+ const contPer = document.getElementById("lista-personas-editor");
   contPer.innerHTML = (dramaActual.personas || []).map((p, i) => {
-    const m = maestros.PERSONAS.find(x => x.codigo === p.persona);
-    const nombreReal = m ? (m.nombreArtistico || m.nombre) : "⚠️ Código no encontrado";
+    const codLim = String(p.persona || "").trim();
+    const m = codLim ? maestros.PERSONAS.find(x => x.codigo === codLim) : null;
+
+    let bloqueCodigo = "";
+    if (!codLim) {
+      bloqueCodigo = `
+        <span class="badge" style="background:var(--warn-bg); color:var(--warn);">⚠️ Sin PR</span>
+        <div class="inline-pr-picker search-picker-wrap">
+          <input type="text" id="inline-pr-input-${i}" autocomplete="off"
+                 placeholder="Buscar actor/director para ${escaparHtml(p.nombre || "este rol")}..."
+                 onfocus="filtrarBuscadorPersonaInline(${i})"
+                 oninput="filtrarBuscadorPersonaInline(${i})">
+          <div id="inline-pr-dropdown-${i}" class="search-results-dropdown"></div>
+        </div>
+      `;
+    } else {
+      const nombreReal = m ? (m.nombreArtistico || m.nombre) : "⚠️ Código no encontrado en PERSONAS.json";
+      bloqueCodigo = `<strong>${escaparHtml(codLim)}</strong> (${escaparHtml(nombreReal)})`;
+    }
+
     return `
       <div class="item-row">
-        <span><strong>${escaparHtml(p.persona)}</strong> (${escaparHtml(nombreReal)}) · <em>${escaparHtml(p.nombre || "Sin personaje")}</em> · <span class="badge">${escaparHtml((p.funcion || []).join(", "))}</span> ${p.principal ? "⭐" : ""}</span>
-        <button type="button" class="btn btn-sm" onclick="eliminarItemLista('personas', ${i})">✕</button>
+        <span>
+          ${bloqueCodigo}
+          · <em>${escaparHtml(p.nombre || "Sin personaje")}</em>
+          · <span class="badge">${escaparHtml((p.funcion || []).join(", "))}</span>
+          ${p.principal ? "⭐" : ""}
+        </span>
+        <div style="display:flex; gap:5px;">
+          ${codLim ? `<button type="button" class="btn btn-sm" title="Desvincular código PR para cambiarlo" onclick="desvincularPersonaFila(${i})">🔄</button>` : ""}
+          <button type="button" class="btn btn-sm" onclick="eliminarItemLista('personas', ${i})">✕</button>
+        </div>
       </div>
     `;
   }).join("");
@@ -5450,7 +5557,70 @@ function agregarPersona() {
   renderizarListasEditor();
   actualizarSalidaJson();
 }
+function filtrarBuscadorPersonaInline(idx) {
+  const input = document.getElementById(`inline-pr-input-${idx}`);
+  const dropdown = document.getElementById(`inline-pr-dropdown-${idx}`);
+  if (!input || !dropdown) return;
 
+  const q = normalizarTextoBusqueda(input.value);
+  const lista = maestros.PERSONAS || [];
+  const coincidencias = q
+    ? lista.filter(p => [
+        p.codigo, p.nombre, p.nombreArtistico, p.nombreOriginal, p.nombreNativo,
+        ...(Array.isArray(p.alias) ? p.alias : [])
+      ].map(normalizarTextoBusqueda).some(c => c.includes(q))).slice(0, 15)
+    : lista.slice(0, 15);
+
+  let html = coincidencias.map(p => {
+    const principal = p.nombreArtistico || p.nombre || p.codigo;
+    const extras = [
+      p.nombre && p.nombre !== principal ? p.nombre : "",
+      p.nombreOriginal || p.nombreNativo || ""
+    ].filter(Boolean).join(" · ");
+
+    return `
+      <div class="search-result-item" onmousedown="event.preventDefault(); asignarPersonaInline(${idx}, '${escaparHtml(p.codigo)}')">
+        <div>
+          <div><strong>${escaparHtml(principal)}</strong> <span class="badge">${escaparHtml(p.codigo)}</span></div>
+          ${extras ? `<div class="search-result-meta">${escaparHtml(extras)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const txt = input.value.trim();
+  html += `
+    <div class="search-empty-action">
+      <span>¿No existe todavía?</span>
+      <button type="button" class="btn btn-primary btn-sm" onmousedown="event.preventDefault(); abrirModalMaestroConTexto('PERSONAS', '${escaparHtml(txt)}')">✨ Crear${txt ? ` "${escaparHtml(txt)}"` : ""}</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+}
+
+function asignarPersonaInline(idx, codigoPr) {
+  if (!dramaActual || !Array.isArray(dramaActual.personas) || !dramaActual.personas[idx]) return;
+
+  const actual = dramaActual.personas[idx];
+  dramaActual.personas[idx] = {
+    persona: codigoPr.toUpperCase(),
+    nombre: actual.nombre || "",
+    funcion: Array.isArray(actual.funcion) ? actual.funcion : ["Actor"],
+    principal: Boolean(actual.principal)
+  };
+
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function desvincularPersonaFila(idx) {
+  if (!dramaActual || !Array.isArray(dramaActual.personas) || !dramaActual.personas[idx]) return;
+  dramaActual.personas[idx].persona = "";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
 function agregarShip() {
   const rawInput = document.getElementById("add-ship-codigo").value.trim();
   let cod = rawInput.split(" ")[0].toUpperCase();
