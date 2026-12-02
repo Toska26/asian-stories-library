@@ -25,7 +25,7 @@
   ],
   "personas": [
     {
-      "nombre": "Yoneda Seiko",
+      "nombre": "Yoneda Masako",
       "persona": "",
       "funcion": [
         "Actor"
@@ -67,11 +67,9 @@
   ],
   "especiales": [
     {
-      "titulo": "おコメの休日 — 飯島作久子編",
-      "estreno": "2026-01-29"
-    },
-    {
-      "titulo": "おコメの休日 — 笹野耕一編"
+      "titulo": "おコメの休日",
+      "plataforma": "TELASA",
+      "descripcion": "Spin-off oficial distribuido en streaming, centrado en miembros del equipo."
     }
   ],
   "entidades": [
