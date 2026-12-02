@@ -40,6 +40,102 @@
         "Actor"
       ],
       "principal": true
+    },
+    {
+      "nombre": "Shimizu Toshinori",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Muromachi Kei",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Minami Kasumi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Mike",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Anayama Kosuke",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yaegashi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nishiyama Brothers",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kita Yukari",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tagami Taiyo",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tobizaru",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ichinose Emi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Shunto Keitaro",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
     }
   ],
   "entidades": [
@@ -56,7 +152,7 @@
       ]
     }
   ],
-  "sinopsis": "一ノ瀬洋輔は廃業した実家の温泉宿「ゆらぎや」で暮らす探偵兼発明家。行方不明の父の探偵業を引き継ぎ、温泉街の奇妙な依頼を解決しながら、負の感情をエネルギーに変える発明を研究する。",
+  "sinopsis": "Ichinose Yosuke vive en la antigua posada termal de su familia y trabaja como detective e inventor, continuando el oficio de su padre desaparecido. Mientras atiende los extraños encargos de los habitantes de la localidad, se enfrenta a misterios insólitos y desarrolla inventos poco convencionales. Sus investigaciones convierten la vida cotidiana de la pequeña comunidad termal en una sucesión de aventuras imprevisibles.",
   "multimedia": {
     "portada": [
       "https://i.mydramalist.com/zBqmgz_4f.jpg"
