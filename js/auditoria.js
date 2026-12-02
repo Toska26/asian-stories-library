@@ -207,3 +207,281 @@ function cerrarColaRevision() {
   indiceCola = -1;
   actualizarBarraCola();
 }
+
+function construirPendientesAuditoria() {
+  const ahoraIso = new Date().toISOString();
+  const biblioteca = Array.isArray(maestros?.BIBLIOTECA) ? maestros.BIBLIOTECA : [];
+  const personas = Array.isArray(maestros?.PERSONAS) ? maestros.PERSONAS : [];
+  const entidades = Array.isArray(maestros?.ENTIDADES) ? maestros.ENTIDADES : [];
+  const franquicias = Array.isArray(maestros?.FRANQUICIAS) ? maestros.FRANQUICIAS : [];
+  const ships = Array.isArray(maestros?.SHIPS) ? maestros.SHIPS : [];
+  const universos = Array.isArray(maestros?.UNIVERSOS) ? maestros.UNIVERSOS : [];
+
+  const codigosPersonas = new Set(personas.map(p => String(p?.codigo || "").trim().toUpperCase()).filter(Boolean));
+  const codigosEntidades = new Set(entidades.map(e => String(e?.codigo || "").trim().toUpperCase()).filter(Boolean));
+  const codigosFranquicias = new Set(franquicias.map(f => String(f?.codigo || "").trim().toUpperCase()).filter(Boolean));
+  const codigosShips = new Set(ships.map(s => String(s?.codigo || "").trim().toUpperCase()).filter(Boolean));
+  const codigosUniversos = new Set(universos.map(u => String(u?.codigo || "").trim().toUpperCase()).filter(Boolean));
+
+  const items = [];
+
+  const agregarItem = (item) => {
+    items.push({
+      id: item.id,
+      tipo: item.tipo,
+      severidad: item.severidad || "media",
+      entidadTipo: item.entidadTipo || "DRAMA",
+      codigo: item.codigo || "",
+      titulo: item.titulo || "",
+      detalle: item.detalle || "",
+      resuelto: false,
+      detectadoEn: ahoraIso
+    });
+  };
+
+  biblioteca.forEach(drama => {
+    if (!drama || typeof drama !== "object") return;
+    const drCod = String(drama.codigo || "").trim().toUpperCase() || "DR??????";
+    const drTit = drama.titulo || "(Sin título)";
+
+    if (!drama.titulo || !String(drama.titulo).trim()) {
+      agregarItem({
+        id: `${drCod}__SIN_TITULO`,
+        tipo: "DATO_FALTANTE",
+        severidad: "alta",
+        entidadTipo: "DRAMA",
+        codigo: drCod,
+        titulo: drTit,
+        detalle: "La ficha del drama no tiene título definido."
+      });
+    }
+
+    if (!Array.isArray(drama.personas) || drama.personas.length === 0) {
+      agregarItem({
+        id: `${drCod}__SIN_PERSONAS`,
+        tipo: "REPARTO_VACIO",
+        severidad: "media",
+        entidadTipo: "DRAMA",
+        codigo: drCod,
+        titulo: drTit,
+        detalle: "La ficha no tiene personas (reparto/equipo) asociadas."
+      });
+    } else {
+      drama.personas.forEach((p, idx) => {
+        const prCod = String((p && typeof p === "object" ? p.persona : p) || "").trim().toUpperCase();
+        if (!prCod) {
+          agregarItem({
+            id: `${drCod}__PERSONA_VACIA_${idx}`,
+            tipo: "REFERENCIA_VACIA",
+            severidad: "alta",
+            entidadTipo: "DRAMA",
+            codigo: drCod,
+            titulo: drTit,
+            detalle: `Entrada de persona #${idx + 1} sin código PR.`
+          });
+        } else if (!codigosPersonas.has(prCod)) {
+          agregarItem({
+            id: `${drCod}__PR_HUERFANO_${prCod}`,
+            tipo: "REFERENCIA_ROTA",
+            severidad: "alta",
+            entidadTipo: "DRAMA",
+            codigo: drCod,
+            titulo: drTit,
+            detalle: `Referencia a persona inexistente (${prCod}) en PERSONAS.json.`
+          });
+        }
+      });
+    }
+
+    if (Array.isArray(drama.entidades)) {
+      drama.entidades.forEach(ent => {
+        const enCod = String((ent && typeof ent === "object" ? ent.codigo : ent) || "").trim().toUpperCase();
+        if (enCod && !codigosEntidades.has(enCod)) {
+          agregarItem({
+            id: `${drCod}__EN_HUERFANO_${enCod}`,
+            tipo: "REFERENCIA_ROTA",
+            severidad: "media",
+            entidadTipo: "DRAMA",
+            codigo: drCod,
+            titulo: drTit,
+            detalle: `Referencia a entidad inexistente (${enCod}) en ENTIDADES.json.`
+          });
+        }
+      });
+    }
+
+    const frCod = String(
+      (drama.franquicia && typeof drama.franquicia === "object" ? drama.franquicia.codigo : drama.franquicia) || ""
+    ).trim().toUpperCase();
+    if (frCod && !codigosFranquicias.has(frCod)) {
+      agregarItem({
+        id: `${drCod}__FR_HUERFANO_${frCod}`,
+        tipo: "REFERENCIA_ROTA",
+        severidad: "media",
+        entidadTipo: "DRAMA",
+        codigo: drCod,
+        titulo: drTit,
+        detalle: `Referencia a franquicia inexistente (${frCod}) en FRANQUICIAS.json.`
+      });
+    }
+
+    const unCod = String(
+      (drama.universo && typeof drama.universo === "object" ? drama.universo.codigo : drama.universo) || ""
+    ).trim().toUpperCase();
+    if (unCod && !codigosUniversos.has(unCod)) {
+      agregarItem({
+        id: `${drCod}__UN_HUERFANO_${unCod}`,
+        tipo: "REFERENCIA_ROTA",
+        severidad: "media",
+        entidadTipo: "DRAMA",
+        codigo: drCod,
+        titulo: drTit,
+        detalle: `Referencia a universo inexistente (${unCod}) en UNIVERSOS.json.`
+      });
+    }
+
+    const textoDrama = JSON.stringify(drama).toUpperCase();
+    const matchesSh = textoDrama.match(/\bSH\d{4,}\b/g) || [];
+    [...new Set(matchesSh)].forEach(shCod => {
+      if (!codigosShips.has(shCod)) {
+        agregarItem({
+          id: `${drCod}__SH_HUERFANO_${shCod}`,
+          tipo: "REFERENCIA_ROTA",
+          severidad: "baja",
+          entidadTipo: "DRAMA",
+          codigo: drCod,
+          titulo: drTit,
+          detalle: `Referencia a ship inexistente (${shCod}) en SHIPS.json.`
+        });
+      }
+    });
+  });
+
+  personas.forEach(per => {
+    if (!per || typeof per !== "object") return;
+    const prCod = String(per.codigo || "").trim().toUpperCase() || "PR??????";
+    const nombre = per.nombreArtistico || per.nombre || "(Sin nombre)";
+    if (!per.nombre || !String(per.nombre).trim()) {
+      agregarItem({
+        id: `${prCod}__SIN_NOMBRE`,
+        tipo: "DATO_FALTANTE",
+        severidad: "media",
+        entidadTipo: "PERSONAS",
+        codigo: prCod,
+        titulo: nombre,
+        detalle: "El registro en PERSONAS.json no tiene campo 'nombre'."
+      });
+    }
+  });
+
+  return {
+    actualizadoEn: ahoraIso,
+    totalPendientes: items.length,
+    pendientes: items
+  };
+}
+
+async function recalcularYGuardarPendientesAuditoria() {
+  const token = typeof obtenerToken === "function" ? obtenerToken() : "";
+  const fbEl = document.getElementById("auditoria-feedback") || document.getElementById("modal-maestro-feedback");
+
+  const mostrarEstado = (clase, texto) => {
+    if (fbEl) {
+      fbEl.className = `alert-box ${clase}`;
+      fbEl.textContent = texto;
+      fbEl.classList.remove("hidden");
+    } else {
+      alert(texto);
+    }
+  };
+
+  if (!token) {
+    mostrarEstado("alert-err", "Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    return;
+  }
+
+  const ruta = "auditoria/pendientes.json";
+  const urlApi = `${API_BASE}/${ruta}`;
+  const nuevoContenidoObj = construirPendientesAuditoria();
+
+  mostrarEstado("alert-info", `⏳ Recalculando y guardando ${ruta} (${nuevoContenidoObj.totalPendientes} pendiente(s))...`);
+
+  try {
+    let shaActual = null;
+    let esquemaExistente = null;
+
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+
+    if (getRes.ok) {
+      const info = await getRes.json();
+      shaActual = info.sha;
+      try {
+        esquemaExistente = JSON.parse(decodeBase64Unicode(info.content));
+      } catch (_) {
+        esquemaExistente = null;
+      }
+    } else if (getRes.status !== 404) {
+      throw new Error(`HTTP ${getRes.status} leyendo ${ruta}`);
+    }
+
+    let payloadFinal = nuevoContenidoObj;
+    if (Array.isArray(esquemaExistente)) {
+      payloadFinal = nuevoContenidoObj.pendientes;
+    } else if (esquemaExistente && typeof esquemaExistente === "object") {
+      if (Array.isArray(esquemaExistente.items)) {
+        payloadFinal = {
+          ...esquemaExistente,
+          actualizadoEn: nuevoContenidoObj.actualizadoEn,
+          totalPendientes: nuevoContenidoObj.totalPendientes,
+          items: nuevoContenidoObj.pendientes
+        };
+      } else if (Array.isArray(esquemaExistente.pendientes)) {
+        payloadFinal = {
+          ...esquemaExistente,
+          actualizadoEn: nuevoContenidoObj.actualizadoEn,
+          totalPendientes: nuevoContenidoObj.totalPendientes,
+          pendientes: nuevoContenidoObj.pendientes
+        };
+      }
+    }
+
+    const bodyPut = {
+      message: `🔍 Recalcular ${ruta} (${nuevoContenidoObj.totalPendientes} pendientes)`,
+      content: encodeBase64Unicode(JSON.stringify(payloadFinal, null, 2) + "\n"),
+      branch: GITHUB_BRANCH
+    };
+    if (shaActual) {
+      bodyPut.sha = shaActual;
+    }
+
+    const putRes = await fetch(urlApi, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(bodyPut)
+    });
+
+    if (!putRes.ok) {
+      throw new Error(`HTTP ${putRes.status} guardando ${ruta}`);
+    }
+
+    if (typeof maestros === "object" && maestros) {
+      maestros.PENDIENTES_AUDITORIA = payloadFinal;
+    }
+    if (typeof renderizarAuditoria === "function") {
+      renderizarAuditoria();
+    }
+
+    mostrarEstado("alert-ok", `✅ ${ruta} actualizado en GitHub (${nuevoContenidoObj.totalPendientes} pendiente(s)).`);
+  } catch (e) {
+    mostrarEstado("alert-err", `❌ Error al guardar ${ruta}: ${e.message}`);
+  }
+}
