@@ -37,8 +37,15 @@ function renderizarTablaMaestro() {
 
   tbody.innerHTML = filtrada.map(item => {
     const cod = item.codigo || "";
-    const accionEditar = esPersonas
-      ? `<td><button type="button" class="btn btn-sm" onclick="editarPersonaMaestro('${escaparHtml(cod)}')">✏️ Editar</button></td>`
+    const accionesPersona = esPersonas
+      ? `
+        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="editarPersonaMaestro('${escaparHtml(cod)}')">✏️ Editar</button>
+          <button type="button" class="btn btn-sm"
+                  style="background:var(--danger-bg); color:var(--danger); border-color:#fca5a5;"
+                  onclick="eliminarPersonaMaestro('${escaparHtml(cod)}')">🗑️ Eliminar</button>
+        </td>
+      `
       : "";
 
     return `
@@ -47,7 +54,7 @@ function renderizarTablaMaestro() {
         <td>${escaparHtml(item.nombreArtistico || item.nombre || "—")}</td>
         <td>${escaparHtml(item.nombreOriginal || item.nombreNativo || "—")}</td>
         <td>${escaparHtml(Array.isArray(item.pais) ? item.pais.join(", ") : (item.pais || item.tipo || ""))}</td>
-        ${accionEditar}
+        ${accionesPersona}
       </tr>
     `;
   }).join("");
@@ -83,6 +90,120 @@ function editarPersonaMaestro(codigo) {
     return;
   }
   abrirModalMaestro("PERSONAS", "", persona);
+}
+
+function buscarUsoPersonaEnDramas(codigoPr) {
+  const codNorm = String(codigoPr || "").trim().toUpperCase();
+  const usos = [];
+
+  (maestros.BIBLIOTECA || []).forEach(drama => {
+    if (!drama || !Array.isArray(drama.personas)) return;
+    const coincide = drama.personas.some(p => {
+      if (!p || typeof p !== "object") return false;
+      return String(p.persona || "").trim().toUpperCase() === codNorm;
+    });
+    if (coincide) {
+      usos.push({
+        codigo: drama.codigo || "DR??????",
+        titulo: drama.titulo || "(Sin título)"
+      });
+    }
+  });
+
+  return usos;
+}
+
+async function eliminarPersonaMaestro(codigo) {
+  const codNorm = String(codigo || "").trim().toUpperCase();
+  if (!codNorm) return;
+
+  const persona = (maestros.PERSONAS || []).find(p => String(p.codigo || "").toUpperCase() === codNorm);
+  const nombreMostrar = persona ? (persona.nombreArtistico || persona.nombre || codNorm) : codNorm;
+
+  const usosEnDramas = buscarUsoPersonaEnDramas(codNorm);
+  if (usosEnDramas.length > 0) {
+    const resumenUsos = usosEnDramas
+      .slice(0, 8)
+      .map(u => `• ${u.codigo} — ${u.titulo}`)
+      .join("\n");
+    const extra = usosEnDramas.length > 8 ? `\n...y ${usosEnDramas.length - 8} ficha(s) más.` : "";
+    alert(
+      `⚠️ No se puede eliminar a ${nombreMostrar} (${codNorm}).\n\n` +
+      `Aparece en el reparto de ${usosEnDramas.length} ficha(s):\n${resumenUsos}${extra}\n\n` +
+      `Desvincula antes ese código PR en los dramas correspondientes.`
+    );
+    return;
+  }
+
+  const token = obtenerToken();
+  if (!token) {
+    alert("Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    return;
+  }
+
+  if (!confirm(`¿Eliminar definitivamente a "${nombreMostrar}" (${codNorm}) de datos/maestros/PERSONAS.json en GitHub?`)) {
+    return;
+  }
+
+  const ruta = "datos/maestros/PERSONAS.json";
+  const urlApi = `${API_BASE}/${ruta}`;
+
+  try {
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+    });
+    if (!getRes.ok) throw new Error(`HTTP ${getRes.status} leyendo ${ruta}`);
+    const info = await getRes.json();
+    const rawJson = JSON.parse(decodeBase64Unicode(info.content));
+
+    let eliminado = false;
+    if (Array.isArray(rawJson)) {
+      const antes = rawJson.length;
+      const filtrados = rawJson.filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+      eliminado = filtrados.length < antes;
+      rawJson.length = 0;
+      rawJson.push(...filtrados);
+    } else if (rawJson && typeof rawJson === "object") {
+      const claveArr = Object.keys(rawJson).find(k => Array.isArray(rawJson[k]));
+      if (!claveArr) throw new Error("Formato de PERSONAS.json no reconocido");
+      const antes = rawJson[claveArr].length;
+      rawJson[claveArr] = rawJson[claveArr].filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+      eliminado = rawJson[claveArr].length < antes;
+    } else {
+      throw new Error("Formato de PERSONAS.json no reconocido");
+    }
+
+    if (!eliminado) {
+      throw new Error(`No se encontró ${codNorm} en ${ruta}`);
+    }
+
+    const putRes = await fetch(urlApi, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `🗑️ Eliminar ${codNorm} (${nombreMostrar}) de PERSONAS`,
+        content: encodeBase64Unicode(JSON.stringify(rawJson, null, 2) + "\n"),
+        sha: info.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+
+    if (!putRes.ok) throw new Error(`HTTP ${putRes.status} guardando ${ruta}`);
+
+    maestros.PERSONAS = (maestros.PERSONAS || []).filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+    poblarSelectsMaestros();
+    renderizarTablaMaestro();
+
+    if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
+      renderizarListasEditor();
+    }
+  } catch (e) {
+    alert(`❌ Error al eliminar ${codNorm}: ${e.message}`);
+  }
 }
 
 function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
