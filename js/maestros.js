@@ -113,6 +113,41 @@ function buscarUsoPersonaEnDramas(codigoPr) {
   return usos;
 }
 
+function buscarUsoPersonaEnShips(codigoPr) {
+  const codNorm = String(codigoPr || "").trim().toUpperCase();
+  const usos = [];
+
+  const contieneCodigo = (val) => {
+    if (!val) return false;
+    if (typeof val === "string") return val.trim().toUpperCase() === codNorm;
+    if (Array.isArray(val)) return val.some(contieneCodigo);
+    if (typeof val === "object") {
+      return [val.codigo, val.persona, val.id].some(contieneCodigo);
+    }
+    return false;
+  };
+
+  (maestros.SHIPS || []).forEach(ship => {
+    if (!ship || typeof ship !== "object") return;
+    const coincide =
+      contieneCodigo(ship.personas) ||
+      contieneCodigo(ship.miembros) ||
+      contieneCodigo(ship.codigos) ||
+      contieneCodigo(ship.persona1) ||
+      contieneCodigo(ship.persona2) ||
+      JSON.stringify(ship).toUpperCase().includes(`"${codNorm}"`);
+
+    if (coincide) {
+      usos.push({
+        codigo: ship.codigo || "SH??????",
+        nombre: ship.nombre || ship.titulo || "(Sin nombre)"
+      });
+    }
+  });
+
+  return usos;
+}
+
 async function eliminarPersonaMaestro(codigo) {
   const codNorm = String(codigo || "").trim().toUpperCase();
   if (!codNorm) return;
@@ -121,16 +156,33 @@ async function eliminarPersonaMaestro(codigo) {
   const nombreMostrar = persona ? (persona.nombreArtistico || persona.nombre || codNorm) : codNorm;
 
   const usosEnDramas = buscarUsoPersonaEnDramas(codNorm);
-  if (usosEnDramas.length > 0) {
-    const resumenUsos = usosEnDramas
-      .slice(0, 8)
-      .map(u => `• ${u.codigo} — ${u.titulo}`)
-      .join("\n");
-    const extra = usosEnDramas.length > 8 ? `\n...y ${usosEnDramas.length - 8} ficha(s) más.` : "";
+  const usosEnShips = buscarUsoPersonaEnShips(codNorm);
+
+  if (usosEnDramas.length > 0 || usosEnShips.length > 0) {
+    const bloques = [];
+
+    if (usosEnDramas.length > 0) {
+      const resumenDramas = usosEnDramas
+        .slice(0, 8)
+        .map(u => `• ${u.codigo} — ${u.titulo}`)
+        .join("\n");
+      const extraDramas = usosEnDramas.length > 8 ? `\n...y ${usosEnDramas.length - 8} ficha(s) más.` : "";
+      bloques.push(`Dramas (${usosEnDramas.length}):\n${resumenDramas}${extraDramas}`);
+    }
+
+    if (usosEnShips.length > 0) {
+      const resumenShips = usosEnShips
+        .slice(0, 8)
+        .map(s => `• ${s.codigo} — ${s.nombre}`)
+        .join("\n");
+      const extraShips = usosEnShips.length > 8 ? `\n...y ${usosEnShips.length - 8} ship(s) más.` : "";
+      bloques.push(`Ships (${usosEnShips.length}):\n${resumenShips}${extraShips}`);
+    }
+
     alert(
       `⚠️ No se puede eliminar a ${nombreMostrar} (${codNorm}).\n\n` +
-      `Aparece en el reparto de ${usosEnDramas.length} ficha(s):\n${resumenUsos}${extra}\n\n` +
-      `Desvincula antes ese código PR en los dramas correspondientes.`
+      `Aparece referenciado en:\n\n${bloques.join("\n\n")}\n\n` +
+      `Desvincula antes ese código PR antes de eliminarlo.`
     );
     return;
   }
