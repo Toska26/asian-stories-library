@@ -1,0 +1,141 @@
+{
+  "codigo": "DR001723",
+  "bl": false,
+  "titulo": "Because It’s All For You",
+  "tituloOriginal": "ぜんぶ、あなたのためだから",
+  "alias": [
+    "Zenbu, Anata no Tame Dakara"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 10,
+  "duracion": 23,
+  "estado": "finalizado",
+  "estreno": "2026-01-10",
+  "finalizacion": "2026-03-14",
+  "generos": [
+    "Drama",
+    "Suspense",
+    "Misterio",
+    "Romance"
+  ],
+  "origen": {
+    "tipo": "Novela",
+    "relacion": "Adaptación",
+    "titulo": "ぜんぶ、あなたのためだから",
+    "autor": "Natsuhara Eiji (夏原エヰジ)",
+    "pais": "JP"
+  },
+  "personas": [
+    {
+      "nombre": "Hayashida Kazuomi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakuraba Sogyoku",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hayashida Sayaka",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Ozaki Airi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hashimoto Chie",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ueno Honoka",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Wakamatsu Kaori",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    }
+  ],
+  "ships": [
+    {
+      "personajes": [
+        "Hayashida Kazuomi",
+        "Hayashida Sayaka"
+      ]
+    }
+  ],
+  "especiales": [
+    {
+      "titulo": "ぜんぶ、幸子のためだから — 前編",
+      "estreno": "2026-02-07",
+      "duracion": 14
+    },
+    {
+      "titulo": "ぜんぶ、幸子のためだから — 後編",
+      "estreno": "2026-02-28"
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000051",
+      "funcion": [
+        "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000201",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000202",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "結婚披露宴で新婦の林田沙也香が毒を盛られて倒れる。新郎の林田和臣は、式に出席していたカメラマンの桜庭蒼玉と犯人探しを始める。参列者たちの偽善や沙也香の隠された過去が次々と明らかになり、愛と疑念が渦巻くラブサスペンス。",
+  "multimedia": {
+    "portada": [
+      "https://www.themoviedb.org/t/p/w1280/mRLL9hYERZOO5O5riVfXqetlvf5.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
