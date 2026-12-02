@@ -90,7 +90,7 @@
     color: var(--primary-dark);
   }
   main {
-    max-width: 1240px;
+    max-width: 1260px;
     margin: 20px auto;
     padding: 0 16px 40px;
   }
@@ -219,7 +219,7 @@
   /* Editor layout */
   .editor-layout {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1.38fr 1fr;
     gap: 18px;
     align-items: start;
   }
@@ -268,8 +268,9 @@
     border-radius: 8px;
     margin-bottom: 6px;
     font-size: 13px;
+    flex-wrap: wrap;
   }
-  .item-row span { flex: 1; word-break: break-word; }
+  .item-row span { flex: 1; word-break: break-word; min-width: 180px; }
   .revisado-box {
     display: flex;
     align-items: center;
@@ -284,6 +285,97 @@
     border-color: var(--ok);
     background: var(--ok-bg);
   }
+
+  /* Buscadores multicampo con resultados desplegables */
+  .search-picker-wrap,
+  .search-select-wrap {
+    position: relative;
+  }
+  .search-results-dropdown,
+  .search-select-dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: #fff;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(36, 23, 52, 0.16);
+    max-height: 270px;
+    overflow-y: auto;
+    z-index: 60;
+    display: none;
+  }
+  .search-results-dropdown.open,
+  .search-select-dropdown.open { display: block; }
+  .search-result-item,
+  .search-select-item {
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 9px;
+  }
+  .search-result-item:last-child,
+  .search-select-item:last-child { border-bottom: none; }
+  .search-result-item:hover,
+  .search-select-item:hover { background: var(--primary-soft); }
+  .search-result-meta,
+  .search-select-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .search-select-alias {
+    font-size: 11px;
+    color: var(--primary-dark);
+    margin-top: 2px;
+  }
+  .search-select-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .search-select-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .search-select-thumb {
+    width: 30px;
+    height: 42px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #ede4f7;
+  }
+  .search-select-thumb-placeholder {
+    width: 30px;
+    height: 42px;
+    border-radius: 4px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .search-empty-action,
+  .search-select-empty {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #fbf8fe;
+    flex-wrap: wrap;
+  }
+
   textarea#json-output, textarea#maestro-json-output {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
@@ -380,7 +472,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    max-width: 540px;
+    max-width: 560px;
     width: 100%;
     padding: 20px;
     box-shadow: 0 16px 40px rgba(0,0,0,0.22);
@@ -644,7 +736,13 @@
       <div class="toolbar">
         <button class="btn btn-primary" onclick="iniciarNuevoDrama()">➕ Nuevo Drama (Siguiente código libre)</button>
         <div style="display:flex; gap:6px; flex:1; min-width:260px;">
-          <input type="text" id="buscar-drama-editar" list="datalist-dramas" placeholder="Buscar drama existente (ej. DR000067 o título)...">
+          <div class="search-select-wrap" style="flex:1;">
+            <input type="text" id="buscar-drama-editar" autocomplete="off"
+                   placeholder="Buscar drama existente por código, título, original o alias..."
+                   onfocus="buscarDramaEditarTiempoReal()"
+                   oninput="buscarDramaEditarTiempoReal()">
+            <div id="resultados-busqueda-editar" class="search-select-dropdown"></div>
+          </div>
           <button class="btn" onclick="cargarDramaDesdeBuscador()">📂 Cargar JSON</button>
         </div>
         <button type="button" id="btn-regenerar-biblioteca" class="btn btn-ok" onclick="regenerarYSubirBiblioteca()" title="Recopila todas las fichas de datos/dramas/ y actualiza datos/biblioteca.json en GitHub">🔄 Regenerar biblioteca.json</button>
@@ -706,7 +804,7 @@
             <datalist id="datalist-paises"></datalist>
           </div>
           <div class="field">
-            <label>Idioma (ej: th, ko, ja, zh)</label>
+            <label>Idioma (ej: th, ko, ja)</label>
             <input type="text" id="f-idioma" oninput="actualizarDesdeFormulario()">
           </div>
         </div>
@@ -730,44 +828,81 @@
           </div>
         </div>
 
-        <div class="form-grid">
+        <div class="form-grid" style="grid-template-columns: 0.7fr 0.7fr 1.6fr 1.6fr;">
           <div class="field">
             <label>Temporadas (total)</label>
             <input type="number" id="f-temporadas" oninput="actualizarDesdeFormulario()">
           </div>
           <div class="field">
-            <label>Temporada (esta ficha)</label>
+            <label>Temporada (ficha)</label>
             <input type="number" id="f-temporada" oninput="actualizarDesdeFormulario()">
           </div>
           <div class="field">
-            <label>Serie (código SR...)</label>
-            <input type="text" id="f-serie" oninput="actualizarDesdeFormulario()">
+            <label>Serie (agrupación de temporadas)</label>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <div class="search-select-wrap" style="flex:1;">
+                <input type="text" id="f-serie" autocomplete="off"
+                       placeholder="SR... o busca drama..."
+                       onfocus="buscarSerieTiempoReal()"
+                       oninput="buscarSerieTiempoReal(); actualizarDesdeFormulario();">
+                <div id="resultados-busqueda-serie" class="search-select-dropdown"></div>
+              </div>
+              <button type="button" class="btn btn-sm" title="Asignar serie propia (SR + código)" onclick="restaurarSeriePropia()">🔄</button>
+              <button type="button" class="btn btn-sm" title="Quitar serie" onclick="limpiarSerieSeleccionada()">✕</button>
+            </div>
+            <div id="serie-seleccionada-info" style="font-size:11px; color:var(--primary-dark); margin-top:3px;"></div>
           </div>
           <div class="field">
-            <label>Universo</label>
-            <select id="f-universo" onchange="actualizarDesdeFormulario()"></select>
+            <label>Universo (UN...)</label>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <div class="search-select-wrap" style="flex:1;">
+                <input type="text" id="f-universo" autocomplete="off"
+                       placeholder="Buscar universo..."
+                       onfocus="buscarUniversoTiempoReal()"
+                       oninput="buscarUniversoTiempoReal(); actualizarDesdeFormulario();">
+                <div id="resultados-busqueda-universo" class="search-select-dropdown"></div>
+              </div>
+              <button type="button" class="btn btn-sm" title="Crear Universo nuevo" onclick="abrirModalMaestro('UNIVERSOS')">✨</button>
+              <button type="button" class="btn btn-sm" title="Quitar universo" onclick="limpiarUniversoSeleccionado()">✕</button>
+            </div>
+            <div id="universo-seleccionado-info" style="font-size:11px; color:var(--primary-dark); margin-top:3px;"></div>
           </div>
         </div>
 
         <!-- FRANQUICIA Y REMAKE -->
         <div class="section-title"><span>🏛️ Franquicia y Remake</span></div>
-        <div class="form-grid" style="grid-template-columns: 1.5fr 0.7fr 1.5fr 0.7fr;">
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr; align-items: start;">
           <div class="field">
             <label>Franquicia (FR...)</label>
-            <input type="text" id="f-franquicia-codigo" list="datalist-franquicias" placeholder="Ej. FR000001" oninput="actualizarDesdeFormulario()">
-            <datalist id="datalist-franquicias"></datalist>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <div class="search-select-wrap" style="flex:1;">
+                <input type="text" id="f-franquicia-codigo" autocomplete="off"
+                       placeholder="Buscar franquicia por nombre, original o FR..."
+                       onfocus="buscarFranquiciaTiempoReal()"
+                       oninput="buscarFranquiciaTiempoReal(); actualizarDesdeFormulario();">
+                <div id="resultados-busqueda-franquicia" class="search-select-dropdown"></div>
+              </div>
+              <input type="number" id="f-franquicia-orden" min="1" placeholder="Ord." style="width:66px;" oninput="actualizarDesdeFormulario()">
+              <button type="button" class="btn btn-sm" title="Crear Franquicia nueva" onclick="abrirModalMaestro('FRANQUICIAS')">✨</button>
+              <button type="button" class="btn btn-sm" title="Quitar franquicia" onclick="limpiarFranquiciaSeleccionada()">✕</button>
+            </div>
+            <div id="franquicia-seleccionada-info" style="font-size:12px; color:var(--primary-dark); margin-top:4px;"></div>
           </div>
+
           <div class="field">
-            <label>Orden Franq.</label>
-            <input type="number" id="f-franquicia-orden" min="1" placeholder="1" oninput="actualizarDesdeFormulario()">
-          </div>
-          <div class="field">
-            <label>Remake de (DR... / RM...)</label>
-            <input type="text" id="f-remake-codigo" list="datalist-dramas" placeholder="Ej. DR000120" oninput="actualizarDesdeFormulario()">
-          </div>
-          <div class="field">
-            <label>Orden Remake</label>
-            <input type="number" id="f-remake-orden" min="1" placeholder="1" oninput="actualizarDesdeFormulario()">
+            <label>Remake (drama base o versión)</label>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <div class="search-select-wrap" style="flex:1;">
+                <input type="text" id="f-remake-codigo" autocomplete="off"
+                       placeholder="Buscar drama por código, título, original o alias..."
+                       onfocus="buscarRemakeTiempoReal()"
+                       oninput="buscarRemakeTiempoReal(); actualizarDesdeFormulario();">
+                <div id="resultados-busqueda-remake" class="search-select-dropdown"></div>
+              </div>
+              <input type="number" id="f-remake-orden" min="1" placeholder="Ord." style="width:66px;" oninput="actualizarDesdeFormulario()">
+              <button type="button" class="btn btn-sm" title="Quitar remake" onclick="limpiarRemakeSeleccionado()">✕</button>
+            </div>
+            <div id="remake-seleccionado-info" style="font-size:12px; color:var(--primary-dark); margin-top:4px;"></div>
           </div>
         </div>
 
@@ -855,38 +990,46 @@
           <div id="lista-multimedia-editor"></div>
         </div>
 
-        <!-- PERSONAS -->
+        <!-- PERSONAS CON BÚSQUEDA INTELIGENTE MULTICAMPO -->
         <div class="section-title">
           <span>👤 Reparto y Equipo (PERSONAS)</span>
           <button type="button" class="btn btn-sm" onclick="abrirModalMaestro('PERSONAS')">✨ Crear Persona nueva</button>
         </div>
-        <div class="form-grid" style="grid-template-columns: 1.4fr 1.2fr 1fr auto auto;">
-          <input type="text" id="add-per-codigo" list="datalist-personas" placeholder="Buscar persona (PR...)">
+        <div class="form-grid" style="grid-template-columns: 1.5fr 1.1fr 1fr auto auto; align-items: start;">
+          <div class="search-picker-wrap">
+            <input type="text" id="add-per-codigo" placeholder="Buscar por nombre, alias, nativo o PR..." autocomplete="off"
+                   oninput="filtrarBuscadorPersona()" onfocus="filtrarBuscadorPersona()">
+            <div id="dropdown-personas-picker" class="search-results-dropdown"></div>
+          </div>
           <input type="text" id="add-per-nombre" placeholder="Personaje (si es actor)">
           <select id="add-per-funcion">
             <option value="Actor">Actor</option>
             <option value="Director">Director</option>
             <option value="Guionista">Guionista</option>
           </select>
-          <label style="display:flex; align-items:center; gap:4px; font-size:12px; margin:0;">
+          <label style="display:flex; align-items:center; gap:4px; font-size:12px; margin-top:8px;">
             <input type="checkbox" id="add-per-principal" checked> Principal
           </label>
-          <button type="button" class="btn btn-primary btn-sm" onclick="agregarPersona()">+ Añadir</button>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:2px;" onclick="agregarPersona()">+ Añadir</button>
         </div>
-        <datalist id="datalist-personas"></datalist>
+        <div id="per-seleccionada-info" style="font-size:12px; color:var(--primary-dark); margin:-6px 0 8px;"></div>
         <div id="lista-personas-editor"></div>
 
-        <!-- SHIPS -->
+        <!-- SHIPS CON BÚSQUEDA INTELIGENTE MULTICAMPO -->
         <div class="section-title">
           <span>💞 Parejas / Ships (SHIPS)</span>
           <button type="button" class="btn btn-sm" onclick="abrirModalMaestro('SHIPS')">✨ Crear Ship nuevo</button>
         </div>
-        <div class="form-grid" style="grid-template-columns: 1.5fr 1.5fr auto;">
-          <input type="text" id="add-ship-codigo" list="datalist-ships" placeholder="Buscar ship (SH...)">
+        <div class="form-grid" style="grid-template-columns: 1.5fr 1.5fr auto; align-items: start;">
+          <div class="search-picker-wrap">
+            <input type="text" id="add-ship-codigo" placeholder="Buscar por ship, actores o SH..." autocomplete="off"
+                   oninput="filtrarBuscadorShip()" onfocus="filtrarBuscadorShip()">
+            <div id="dropdown-ships-picker" class="search-results-dropdown"></div>
+          </div>
           <input type="text" id="add-ship-personajes" placeholder="Personajes (ej: Gun, Cher)">
-          <button type="button" class="btn btn-primary btn-sm" onclick="agregarShip()">+ Añadir</button>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:2px;" onclick="agregarShip()">+ Añadir</button>
         </div>
-        <datalist id="datalist-ships"></datalist>
+        <div id="ship-seleccionado-info" style="font-size:12px; color:var(--primary-dark); margin:-6px 0 8px;"></div>
         <div id="lista-ships-editor"></div>
 
         <!-- HISTORIAS (ANTOLOGÍAS / ARCOS) -->
@@ -906,30 +1049,44 @@
           <div id="lista-historias-editor"></div>
         </div>
 
-        <!-- ENTIDADES -->
+        <!-- ENTIDADES CON BÚSQUEDA INTELIGENTE MULTICAMPO -->
         <div class="section-title">
           <span>🏢 Productoras, Emisoras y Plataformas (ENTIDADES)</span>
           <button type="button" class="btn btn-sm" onclick="abrirModalMaestro('ENTIDADES')">✨ Crear Entidad nueva</button>
         </div>
-        <div class="form-grid" style="grid-template-columns: 1.6fr 1.2fr auto;">
-          <input type="text" id="add-ent-codigo" list="datalist-entidades" placeholder="Buscar entidad (EN...)">
+        <div class="form-grid" style="grid-template-columns: 1.6fr 1.2fr auto; align-items: start;">
+          <div class="search-picker-wrap">
+            <input type="text" id="add-ent-codigo" placeholder="Buscar por nombre, alias o EN..." autocomplete="off"
+                   oninput="filtrarBuscadorEntidad()" onfocus="filtrarBuscadorEntidad()">
+            <div id="dropdown-entidades-picker" class="search-results-dropdown"></div>
+          </div>
           <select id="add-ent-funcion">
             <option value="Productora">Productora</option>
             <option value="Emisora">Emisora</option>
             <option value="Plataforma">Plataforma</option>
           </select>
-          <button type="button" class="btn btn-primary btn-sm" onclick="agregarEntidad()">+ Añadir</button>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:2px;" onclick="agregarEntidad()">+ Añadir</button>
         </div>
-        <datalist id="datalist-entidades"></datalist>
+        <div id="ent-seleccionada-info" style="font-size:12px; color:var(--primary-dark); margin:-6px 0 8px;"></div>
         <div id="lista-entidades-editor"></div>
 
-        <!-- RELACIONES -->
-        <div class="section-title"><span>🔗 Relaciones (Precuelas, Secuelas, Especiales, Spin-offs)</span></div>
-        <div class="form-grid" style="grid-template-columns: 1.2fr 1.5fr 1.2fr auto;">
+        <!-- RELACIONES + BUSCADOR MULTICAMPO + BOTÓN RÁPIDO NUEVO DRAMA + INVERSA -->
+        <div class="section-title">
+          <span>🔗 Relaciones (Precuelas, Secuelas, Especiales, Spin-offs)</span>
+          <button type="button" class="btn btn-sm" onclick="abrirModalNuevaFichaRelacionada()" title="Crea un código DR nuevo, lo vincula en esta relación y te permite abrir su ficha nueva">✨ Nueva ficha relacionada</button>
+        </div>
+        <div class="form-grid" style="grid-template-columns: 1.1fr 1.8fr 1.2fr auto; align-items: start;">
           <select id="add-rel-tipo"></select>
-          <input type="text" id="add-rel-codigos" list="datalist-dramas" placeholder="Código drama (DR00...)">
+          <div class="search-select-wrap">
+            <input type="text" id="add-rel-codigos" autocomplete="off"
+                   placeholder="Buscar drama por código, título, original o alias..."
+                   onfocus="buscarRelacionTiempoReal()"
+                   oninput="buscarRelacionTiempoReal()">
+            <div id="resultados-busqueda-relacion" class="search-select-dropdown"></div>
+            <div id="rel-seleccionada-info" style="font-size:12px; color:var(--primary-dark); margin-top:4px;"></div>
+          </div>
           <input type="text" id="add-rel-desc" placeholder="Descripción opcional">
-          <button type="button" class="btn btn-primary btn-sm" onclick="agregarRelacion()">+ Añadir</button>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:2px;" onclick="agregarRelacion()">+ Añadir</button>
         </div>
         <div id="lista-relaciones-editor"></div>
 
@@ -948,7 +1105,7 @@
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button id="btn-guardar-github" class="btn btn-ok btn-sm" onclick="guardarDirectoEnGitHub(false)">💾 Guardar</button>
             <button id="btn-guardar-siguiente" class="btn btn-primary btn-sm" style="display:none;" onclick="guardarDirectoEnGitHub(true)">⏭️ Guardar y siguiente</button>
-            <button type="button" class="btn btn-sm" onclick="comprobarIntegridadFichaManual()" title="Comprobar si todos los códigos PR, SH, EN, FR y DR existen">🛡️ Validar códigos</button>
+            <button type="button" class="btn btn-sm" onclick="comprobarIntegridadFichaManual()" title="Comprobar si todos los códigos PR, SH, EN, FR, UN y DR existen">🛡️ Validar códigos</button>
             <button type="button" class="btn btn-sm" onclick="abrirModalVistaPrevia()" title="Ver cómo quedará la ficha antes de subir">👁️ Vista previa</button>
             <button type="button" class="btn btn-sm" onclick="formatearJsonManual()" title="Indentar JSON">✨ Formatear</button>
             <button type="button" class="btn btn-sm" onclick="copiarJson()">📋 Copiar</button>
@@ -971,16 +1128,18 @@
   <!-- PESTAÑA 3: GESTOR DE MAESTROS -->
   <section id="panel-maestros" class="panel">
     <div class="card">
-     <div class="toolbar">
+      <div class="toolbar">
         <div style="display:flex; gap:6px; flex-wrap:wrap;" id="maestros-selector-btns">
           <button type="button" class="btn btn-primary" data-tabla="PERSONAS" onclick="seleccionarTablaMaestro('PERSONAS')">👤 PERSONAS</button>
           <button type="button" class="btn" data-tabla="SHIPS" onclick="seleccionarTablaMaestro('SHIPS')">💞 SHIPS</button>
           <button type="button" class="btn" data-tabla="ENTIDADES" onclick="seleccionarTablaMaestro('ENTIDADES')">🏢 ENTIDADES</button>
           <button type="button" class="btn" data-tabla="FRANQUICIAS" onclick="seleccionarTablaMaestro('FRANQUICIAS')">🏛️ FRANQUICIAS</button>
+          <button type="button" class="btn" data-tabla="UNIVERSOS" onclick="seleccionarTablaMaestro('UNIVERSOS')">🌌 UNIVERSOS</button>
         </div>
         <div style="display:flex; gap:8px; flex:1; min-width:260px; justify-content:flex-end; flex-wrap:wrap;">
           <button type="button" id="btn-filtro-huerfanos" class="btn" onclick="alternarFiltroHuerfanos()" title="Mostrar solo registros que no aparecen en ningún drama de biblioteca.json">👻 Huérfanos (0)</button>
-          <input type="text" id="filtro-maestros" placeholder="Buscar por código, nombre, alias..." style="max-width:260px;" oninput="renderizarTablaMaestros()">
+          <button type="button" id="btn-filtro-duplicados" class="btn" onclick="alternarFiltroDuplicados()" title="Detectar registros con nombres idénticos, alias coincidentes o mismas parejas">👯 Duplicados (0)</button>
+          <input type="text" id="filtro-maestros" placeholder="Buscar por código, nombre, alias..." style="max-width:240px;" oninput="renderizarTablaMaestros()">
           <button type="button" class="btn btn-ok" onclick="iniciarNuevoRegistroMaestro()">➕ Nuevo registro</button>
         </div>
       </div>
@@ -1002,10 +1161,11 @@
 
       <!-- EDITOR DE REGISTRO MAESTRO -->
       <div class="card" style="position:sticky; top:16px;">
-       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <strong id="maestro-editor-titulo">✏️ Editor de Maestro</strong>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" id="btn-guardar-registro-maestro" class="btn btn-ok btn-sm" onclick="guardarRegistroMaestroEnGitHub()">💾 Guardar en GitHub</button>
+            <button type="button" id="btn-fusionar-registro-maestro" class="btn btn-warn btn-sm" onclick="abrirModalFusionMaestro()" title="Reemplaza este código duplicado por otro principal en todos los dramas y lo elimina">🔀 Fusionar en otro...</button>
             <button type="button" id="btn-eliminar-registro-maestro" class="btn btn-sm" style="background:var(--danger-bg); color:var(--danger); border-color:#fca5a5;" onclick="eliminarRegistroMaestroEnGitHub()" disabled>🗑️ Eliminar huérfano</button>
             <button type="button" class="btn btn-sm" onclick="copiarJsonMaestro()">📋 Copiar JSON</button>
           </div>
@@ -1031,6 +1191,77 @@
     </div>
   </section>
 </main>
+
+<!-- DATALISTS DE APOYO -->
+<datalist id="datalist-personas"></datalist>
+<datalist id="datalist-ships"></datalist>
+<datalist id="datalist-entidades"></datalist>
+
+<!-- MODAL PARA CREAR NUEVA FICHA RELACIONADA AL INSTANTE -->
+<div id="modal-nueva-relacionada" class="modal-backdrop" onclick="if(event.target===this) cerrarModalNuevaFichaRelacionada()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>✨ Crear nueva ficha relacionada</h3>
+      <button type="button" class="btn btn-sm" onclick="cerrarModalNuevaFichaRelacionada()">✕</button>
+    </div>
+
+    <div id="modal-rel-feedback" class="save-feedback"></div>
+
+    <p style="font-size:13px; color:var(--muted); margin-top:0;">
+      Genera automáticamente el siguiente código libre en <code>datos/dramas/</code>, vincula esta ficha en tus relaciones y opcionalmente abre la nueva ficha lista para editar con la relación inversa ya creada.
+    </p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Código nuevo verificado</label>
+        <input type="text" id="nr-codigo" placeholder="DR00...">
+      </div>
+      <div class="field">
+        <label>Tipo de relación desde la ficha actual</label>
+        <select id="nr-tipo-relacion"></select>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Título de la nueva ficha *</label>
+        <input type="text" id="nr-titulo" placeholder="Ej. Título de la secuela o especial">
+      </div>
+      <div class="field">
+        <label>Año (opcional)</label>
+        <input type="number" id="nr-anio" placeholder="2026">
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Tipo de producción</label>
+        <select id="nr-tipo-drama"></select>
+      </div>
+      <div class="field">
+        <label>Estado inicial</label>
+        <select id="nr-estado"></select>
+      </div>
+    </div>
+
+    <div style="margin-top:8px; font-size:13px;">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:6px;">
+        <input type="checkbox" id="nr-heredar-datos" checked>
+        Heredar país, idioma, franquicia, universo y entidades de la ficha actual
+      </label>
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+        <input type="checkbox" id="nr-guardar-actual-primero" checked>
+        Guardar primero la ficha actual en GitHub antes de abrir la nueva
+      </label>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px; flex-wrap:wrap;">
+      <button type="button" class="btn" onclick="cerrarModalNuevaFichaRelacionada()">Cancelar</button>
+      <button type="button" id="btn-nr-solo-vincular" class="btn btn-primary" onclick="confirmarNuevaFichaRelacionada(false)">🔗 Solo vincular código</button>
+      <button type="button" id="btn-nr-crear-abrir" class="btn btn-ok" onclick="confirmarNuevaFichaRelacionada(true)">🚀 Vincular y abrir nueva ficha</button>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL DE VALIDACIÓN DE INTEGRIDAD REFERENCIAL -->
 <div id="modal-integridad" class="modal-backdrop" onclick="if(event.target===this) cerrarModalIntegridad()">
@@ -1067,7 +1298,7 @@
   </div>
 </div>
 
-<!-- MODAL RÁPIDO PARA CREAR PERSONA / SHIP / ENTIDAD DESDE EL EDITOR DE DRAMAS -->
+<!-- MODAL RÁPIDO PARA CREAR REGISTRO MAESTRO DESDE EL EDITOR DE DRAMAS -->
 <div id="modal-maestro" class="modal-backdrop" onclick="if(event.target===this) cerrarModalMaestro()">
   <div class="modal-card">
     <div class="modal-header">
@@ -1082,6 +1313,43 @@
     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
       <button type="button" class="btn" onclick="cerrarModalMaestro()">Cancelar</button>
       <button type="button" id="btn-guardar-maestro" class="btn btn-ok" onclick="guardarNuevoMaestro()">💾 Guardar en Maestro</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE FUSIÓN DE REGISTROS DUPLICADOS EN MAESTROS -->
+<div id="modal-fusion-maestro" class="modal-backdrop" onclick="if(event.target===this) cerrarModalFusionMaestro()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modal-fusion-titulo">🔀 Fusionar registro duplicado</h3>
+      <button type="button" class="btn btn-sm" onclick="cerrarModalFusionMaestro()">✕</button>
+    </div>
+
+    <div id="modal-fusion-feedback" class="save-feedback"></div>
+
+    <div id="modal-fusion-resumen" style="font-size:13px; background:#fbf8fe; border:1px solid var(--border); padding:10px 12px; border-radius:8px; margin-bottom:12px;"></div>
+
+    <div class="field" style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <label style="margin:0;">Código principal destino (se conservará este registro)</label>
+        <button type="button" class="btn btn-sm" onclick="invertirOrigenDestinoFusion()" title="Intercambiar código origen y destino">🔄 Invertir origen y destino</button>
+      </div>
+      <input type="text" id="fusion-codigo-destino" list="datalist-fusion-destino" placeholder="Ej. PR000001">
+      <datalist id="datalist-fusion-destino"></datalist>
+    </div>
+
+    <div style="font-size:12px; color:var(--muted); margin-bottom:14px;">
+      <strong>Qué hará este proceso en GitHub:</strong>
+      <ol style="margin:6px 0 0; padding-left:18px;">
+        <li>Reemplazará el código duplicado por el destino en cada ficha de <code>datos/dramas/</code> afectada (sin duplicar entradas si ambos ya aparecían en el mismo drama).</li>
+        <li>Si es una persona (<code>PR...</code>), actualizará también sus referencias en <code>datos/SHIPS.json</code>.</li>
+        <li>Eliminará el registro duplicado de <code>datos/<span id="fusion-tabla-nombre"></span>.json</code>.</li>
+      </ol>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" class="btn" onclick="cerrarModalFusionMaestro()">Cancelar</button>
+      <button type="button" id="btn-ejecutar-fusion" class="btn btn-warn" onclick="ejecutarFusionMaestro()">🔀 Ejecutar fusión</button>
     </div>
   </div>
 </div>
@@ -1122,12 +1390,15 @@ let registroMaestroActual = null;
 let esRegistroMaestroNuevo = false;
 let maestroJsonValido = true;
 let soloHuerfanosMaestro = false;
-  
+let soloDuplicadosMaestro = false;
+let fusionCodigoOrigenActual = "";
+
 const PREFIJOS_MAESTROS = {
   PERSONAS: "PR",
   SHIPS: "SH",
   ENTIDADES: "EN",
-  FRANQUICIAS: "FR"
+  FRANQUICIAS: "FR",
+  UNIVERSOS: "UN"
 };
 
 const ETIQUETAS_CATEGORIAS = {
@@ -1144,6 +1415,874 @@ const ETIQUETAS_CATEGORIAS = {
 };
 
 const CANALES_MULTIMEDIA = ["trailer", "teaser", "pilot", "ost", "videos"];
+
+// --- HELPERS DE COMPATIBILIDAD CON ESQUEMAS DE PERSONAS Y ENTIDADES ---
+
+function obtenerFotosPersona(p) {
+  if (!p) return [];
+  if (p.multimedia && Array.isArray(p.multimedia.foto)) return p.multimedia.foto;
+  if (Array.isArray(p.foto)) return p.foto;
+  return [];
+}
+
+function obtenerProfesionesPersona(p) {
+  if (!p) return [];
+  if (Array.isArray(p.profesiones)) return p.profesiones;
+  if (Array.isArray(p.profesion)) return p.profesion;
+  return [];
+}
+
+function obtenerTiposEntidad(e) {
+  if (!e) return [];
+  if (Array.isArray(e.tipos)) return e.tipos;
+  if (Array.isArray(e.tipo)) return e.tipo;
+  return [];
+}
+
+// --- BUSCADORES INTELIGENTES MULTICAMPO EN EDITOR DE FICHAS ---
+
+function normalizarTextoBusqueda(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+// Cierra los desplegables si se hace clic fuera
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".search-picker-wrap") && !e.target.closest(".search-select-wrap")) {
+    document.querySelectorAll(".search-results-dropdown, .search-select-dropdown").forEach(el => el.classList.remove("open"));
+  }
+});
+
+// 1. Buscador de Personas
+function filtrarBuscadorPersona() {
+  const input = document.getElementById("add-per-codigo");
+  const dropdown = document.getElementById("dropdown-personas-picker");
+  const q = normalizarTextoBusqueda(input.value);
+
+  if (!q) {
+    dropdown.classList.remove("open");
+    return;
+  }
+
+  const coincidencias = (maestros.PERSONAS || []).filter(p => {
+    const campos = [
+      p.codigo,
+      p.nombre,
+      p.nombreArtistico,
+      p.nombreOriginal,
+      p.nombreNativo,
+      ...(Array.isArray(p.alias) ? p.alias : [])
+    ].map(normalizarTextoBusqueda);
+    return campos.some(c => c.includes(q));
+  }).slice(0, 18);
+
+  let html = coincidencias.map(p => {
+    const principal = p.nombreArtistico || p.nombre || p.codigo;
+    const extras = [
+      p.nombre && p.nombre !== principal ? p.nombre : "",
+      p.nombreOriginal || p.nombreNativo || "",
+      Array.isArray(p.alias) && p.alias.length ? `Alias: ${p.alias.join(", ")}` : ""
+    ].filter(Boolean).join(" · ");
+    const profs = obtenerProfesionesPersona(p);
+    const profsTexto = profs.length ? profs.join(", ") : "Sin profesión";
+
+    return `
+      <div class="search-result-item" onclick="seleccionarPersonaDesdeBuscador('${escaparHtml(p.codigo)}')">
+        <div>
+          <div><strong>${escaparHtml(principal)}</strong> <span class="badge">${escaparHtml(p.codigo)}</span> ${p.pais ? `<span style="font-size:11px; color:var(--muted);">(${escaparHtml(p.pais)})</span>` : ""}</div>
+          ${extras ? `<div class="search-result-meta">${escaparHtml(extras)}</div>` : ""}
+        </div>
+        <span class="badge" style="background:var(--ok-bg); color:var(--ok);">${escaparHtml(profsTexto)}</span>
+      </div>
+    `;
+  }).join("");
+
+  html += `
+    <div class="search-empty-action">
+      <span>${coincidencias.length === 0 ? "No existe ninguna persona con ese nombre." : "¿No es ninguno de estos?"}</span>
+      <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalMaestroConTexto('PERSONAS', '${escaparHtml(input.value.trim())}')">✨ Crear "${escaparHtml(input.value.trim())}"</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+}
+
+function seleccionarPersonaDesdeBuscador(codigo) {
+  const persona = (maestros.PERSONAS || []).find(p => (p.codigo || "").toUpperCase() === codigo.toUpperCase());
+  document.getElementById("add-per-codigo").value = codigo;
+  document.getElementById("dropdown-personas-picker").classList.remove("open");
+
+  const selFuncion = document.getElementById("add-per-funcion");
+  const infoEl = document.getElementById("per-seleccionada-info");
+  const todasFunciones = ["Actor", "Director", "Guionista"];
+
+  if (persona) {
+    const profs = obtenerProfesionesPersona(persona);
+    const opcionesOrdenadas = profs.length > 0
+      ? [...profs, ...todasFunciones.filter(f => !profs.includes(f))]
+      : todasFunciones;
+
+    selFuncion.innerHTML = opcionesOrdenadas.map(f => {
+      const marca = profs.includes(f) ? " ★" : "";
+      return `<option value="${escaparHtml(f)}">${escaparHtml(f + marca)}</option>`;
+    }).join("");
+    selFuncion.value = opcionesOrdenadas[0];
+
+    const nombreMostrar = persona.nombreArtistico || persona.nombre || codigo;
+    const rolAviso = profs.length > 1
+      ? `Profesiones registradas: <strong>${escaparHtml(profs.join(", "))}</strong> (elige la que corresponda en esta ficha)`
+      : (profs.length === 1 ? `Profesión preseleccionada: <strong>${escaparHtml(profs[0])}</strong>` : "Sin profesión predefinida en maestro");
+    infoEl.innerHTML = `✅ Seleccionado: <strong>${escaparHtml(nombreMostrar)}</strong> — ${rolAviso}`;
+  } else {
+    infoEl.innerHTML = "";
+  }
+}
+
+// 2. Buscador de Ships
+function filtrarBuscadorShip() {
+  const input = document.getElementById("add-ship-codigo");
+  const dropdown = document.getElementById("dropdown-ships-picker");
+  const q = normalizarTextoBusqueda(input.value);
+
+  if (!q) {
+    dropdown.classList.remove("open");
+    return;
+  }
+
+  const coincidencias = (maestros.SHIPS || []).filter(s => {
+    const nombresIntegrantes = (s.personas || []).map(cod => {
+      const p = (maestros.PERSONAS || []).find(x => x.codigo === cod);
+      return p ? [p.nombre, p.nombreArtistico, ...(p.alias || [])].join(" ") : cod;
+    }).join(" ");
+
+    const campos = [
+      s.codigo,
+      s.nombre,
+      ...(Array.isArray(s.alias) ? s.alias : []),
+      nombresIntegrantes
+    ].map(normalizarTextoBusqueda);
+
+    return campos.some(c => c.includes(q));
+  }).slice(0, 18);
+
+  let html = coincidencias.map(s => {
+    const integrantes = (s.personas || []).map(cod => {
+      const p = (maestros.PERSONAS || []).find(x => x.codigo === cod);
+      return p ? (p.nombreArtistico || p.nombre) : cod;
+    }).join(" & ");
+
+    return `
+      <div class="search-result-item" onclick="seleccionarShipDesdeBuscador('${escaparHtml(s.codigo)}')">
+        <div>
+          <div><strong>${escaparHtml(s.nombre || s.codigo)}</strong> <span class="badge">${escaparHtml(s.codigo)}</span></div>
+          <div class="search-result-meta">Integrantes: ${escaparHtml(integrantes || "Sin asignar")}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  html += `
+    <div class="search-empty-action">
+      <span>${coincidencias.length === 0 ? "No existe ningún ship con ese nombre o integrantes." : "¿No es ninguno de estos?"}</span>
+      <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalMaestroConTexto('SHIPS', '${escaparHtml(input.value.trim())}')">✨ Crear "${escaparHtml(input.value.trim())}"</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+}
+
+function seleccionarShipDesdeBuscador(codigo) {
+  const ship = (maestros.SHIPS || []).find(s => (s.codigo || "").toUpperCase() === codigo.toUpperCase());
+  document.getElementById("add-ship-codigo").value = codigo;
+  document.getElementById("dropdown-ships-picker").classList.remove("open");
+
+  const infoEl = document.getElementById("ship-seleccionado-info");
+  if (ship) {
+    const integrantes = (ship.personas || []).map(cod => {
+      const p = (maestros.PERSONAS || []).find(x => x.codigo === cod);
+      return p ? (p.nombreArtistico || p.nombre) : cod;
+    }).join(" & ");
+    infoEl.innerHTML = `✅ Ship seleccionado: <strong>${escaparHtml(ship.nombre || codigo)}</strong> (${escaparHtml(integrantes)})`;
+  } else {
+    infoEl.innerHTML = "";
+  }
+}
+
+// 3. Buscador de Entidades
+function filtrarBuscadorEntidad() {
+  const input = document.getElementById("add-ent-codigo");
+  const dropdown = document.getElementById("dropdown-entidades-picker");
+  const q = normalizarTextoBusqueda(input.value);
+
+  if (!q) {
+    dropdown.classList.remove("open");
+    return;
+  }
+
+  const coincidencias = (maestros.ENTIDADES || []).filter(e => {
+    const campos = [
+      e.codigo,
+      e.nombre,
+      e.nombreOriginal,
+      ...(Array.isArray(e.alias) ? e.alias : [])
+    ].map(normalizarTextoBusqueda);
+    return campos.some(c => c.includes(q));
+  }).slice(0, 18);
+
+  let html = coincidencias.map(e => {
+    const aliasTxt = Array.isArray(e.alias) && e.alias.length ? `Alias: ${e.alias.join(", ")}` : "";
+    const tipos = obtenerTiposEntidad(e);
+    const tiposTexto = tipos.length ? tipos.join(", ") : "Sin tipo";
+
+    return `
+      <div class="search-result-item" onclick="seleccionarEntidadDesdeBuscador('${escaparHtml(e.codigo)}')">
+        <div>
+          <div><strong>${escaparHtml(e.nombre || e.codigo)}</strong> <span class="badge">${escaparHtml(e.codigo)}</span> ${e.pais ? `<span style="font-size:11px; color:var(--muted);">(${escaparHtml(e.pais)})</span>` : ""}</div>
+          ${aliasTxt ? `<div class="search-result-meta">${escaparHtml(aliasTxt)}</div>` : ""}
+        </div>
+        <span class="badge" style="background:var(--ok-bg); color:var(--ok);">${escaparHtml(tiposTexto)}</span>
+      </div>
+    `;
+  }).join("");
+
+  html += `
+    <div class="search-empty-action">
+      <span>${coincidencias.length === 0 ? "No existe ninguna entidad con ese nombre o alias." : "¿No es ninguna de estas?"}</span>
+      <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalMaestroConTexto('ENTIDADES', '${escaparHtml(input.value.trim())}')">✨ Crear "${escaparHtml(input.value.trim())}"</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+}
+
+function seleccionarEntidadDesdeBuscador(codigo) {
+  const entidad = (maestros.ENTIDADES || []).find(e => (e.codigo || "").toUpperCase() === codigo.toUpperCase());
+  document.getElementById("add-ent-codigo").value = codigo;
+  document.getElementById("dropdown-entidades-picker").classList.remove("open");
+
+  const selFuncion = document.getElementById("add-ent-funcion");
+  const infoEl = document.getElementById("ent-seleccionada-info");
+  const todasFunciones = ["Productora", "Emisora", "Plataforma"];
+
+  if (entidad) {
+    const tipos = obtenerTiposEntidad(entidad);
+    const opcionesOrdenadas = tipos.length > 0
+      ? [...tipos, ...todasFunciones.filter(f => !tipos.includes(f))]
+      : todasFunciones;
+
+    selFuncion.innerHTML = opcionesOrdenadas.map(f => {
+      const marca = tipos.includes(f) ? " ★" : "";
+      return `<option value="${escaparHtml(f)}">${escaparHtml(f + marca)}</option>`;
+    }).join("");
+    selFuncion.value = opcionesOrdenadas[0];
+
+    const rolAviso = tipos.length > 1
+      ? `Roles habituales: <strong>${escaparHtml(tipos.join(", "))}</strong> (elige el rol en este drama)`
+      : (tipos.length === 1 ? `Rol preseleccionado: <strong>${escaparHtml(tipos[0])}</strong>` : "Sin rol predefinido en maestro");
+    infoEl.innerHTML = `✅ Seleccionada: <strong>${escaparHtml(entidad.nombre || codigo)}</strong> — ${rolAviso}`;
+  } else {
+    infoEl.innerHTML = "";
+  }
+}
+
+// 4. Buscador de Franquicias
+function buscarFranquiciaTiempoReal() {
+  const input = document.getElementById("f-franquicia-codigo");
+  const dropdown = document.getElementById("resultados-busqueda-franquicia");
+  if (!input || !dropdown) return;
+
+  const q = normalizarTextoBusqueda(input.value);
+  const lista = maestros.FRANQUICIAS || [];
+  const coincidencias = q
+    ? lista.filter(f => [f.codigo, f.nombre, f.nombreOriginal, f.descripcion].map(normalizarTextoBusqueda).some(c => c.includes(q))).slice(0, 20)
+    : lista.slice(0, 20);
+
+  let html = coincidencias.map(f => `
+    <div class="search-select-item" onmousedown="event.preventDefault(); seleccionarFranquiciaDesdeBuscador('${escaparHtml(f.codigo)}')">
+      <div class="search-select-body">
+        <div class="search-select-title"><strong>${escaparHtml(f.codigo)}</strong> — ${escaparHtml(f.nombre || "Sin nombre")}</div>
+        ${(f.nombreOriginal || f.descripcion) ? `<div class="search-select-sub">${escaparHtml(f.nombreOriginal || f.descripcion)}</div>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  const textoBtn = input.value.trim();
+  html += `
+    <div class="search-empty-action">
+      <span>${coincidencias.length === 0 ? "No existe esa franquicia." : "¿Nueva franquicia?"}</span>
+      <button type="button" class="btn btn-primary btn-sm" onmousedown="event.preventDefault(); abrirModalMaestroConTexto('FRANQUICIAS', '${escaparHtml(textoBtn)}')">✨ Crear${textoBtn ? ` "${escaparHtml(textoBtn)}"` : ""}</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+}
+
+function seleccionarFranquiciaDesdeBuscador(codigo) {
+  document.getElementById("f-franquicia-codigo").value = codigo.toUpperCase();
+  if (!document.getElementById("f-franquicia-orden").value) {
+    document.getElementById("f-franquicia-orden").value = "1";
+  }
+  document.getElementById("resultados-busqueda-franquicia").classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function limpiarFranquiciaSeleccionada() {
+  document.getElementById("f-franquicia-codigo").value = "";
+  document.getElementById("f-franquicia-orden").value = "";
+  document.getElementById("resultados-busqueda-franquicia").classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function actualizarInfoFranquiciaSeleccionada() {
+  const infoEl = document.getElementById("franquicia-seleccionada-info");
+  if (!infoEl) return;
+  const cod = document.getElementById("f-franquicia-codigo").value.trim().split(" ")[0].toUpperCase();
+  if (!cod) {
+    infoEl.innerHTML = "";
+    return;
+  }
+  const f = (maestros.FRANQUICIAS || []).find(x => (x.codigo || "").toUpperCase() === cod);
+  infoEl.innerHTML = f
+    ? `✅ <strong>${escaparHtml(f.codigo)}</strong>: ${escaparHtml(f.nombre || "")}`
+    : `<span style="color:var(--warn);">⚠️ ${escaparHtml(cod)} no existe en FRANQUICIAS.json</span>`;
+}
+
+// 5. Buscador de Universos
+function buscarUniversoTiempoReal() {
+  const input = document.getElementById("f-universo");
+  const dropdown = document.getElementById("resultados-busqueda-universo");
+  if (!input || !dropdown) return;
+
+  const q = normalizarTextoBusqueda(input.value);
+  const lista = maestros.UNIVERSOS || [];
+  const coincidencias = q
+    ? lista.filter(u => [u.codigo, u.nombre, u.nombreOriginal, u.descripcion].map(normalizarTextoBusqueda).some(c => c.includes(q))).slice(0, 20)
+    : lista.slice(0, 20);
+
+  let html = coincidencias.map(u => `
+    <div class="search-select-item" onmousedown="event.preventDefault(); seleccionarUniversoDesdeBuscador('${escaparHtml(u.codigo)}')">
+      <div class="search-select-body">
+        <div class="search-select-title"><strong>${escaparHtml(u.codigo)}</strong> — ${escaparHtml(u.nombre || "Sin nombre")}</div>
+        ${(u.nombreOriginal || u.descripcion) ? `<div class="search-select-sub">${escaparHtml(u.nombreOriginal || u.descripcion)}</div>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  const textoBtn = input.value.trim();
+  html += `
+    <div class="search-empty-action">
+      <span>${coincidencias.length === 0 ? "No existe ese universo." : "¿Nuevo universo?"}</span>
+      <button type="button" class="btn btn-primary btn-sm" onmousedown="event.preventDefault(); abrirModalMaestroConTexto('UNIVERSOS', '${escaparHtml(textoBtn)}')">✨ Crear${textoBtn ? ` "${escaparHtml(textoBtn)}"` : ""}</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+}
+
+function seleccionarUniversoDesdeBuscador(codigo) {
+  document.getElementById("f-universo").value = codigo.toUpperCase();
+  document.getElementById("resultados-busqueda-universo").classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function limpiarUniversoSeleccionado() {
+  document.getElementById("f-universo").value = "";
+  document.getElementById("resultados-busqueda-universo").classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function actualizarInfoUniversoSeleccionado() {
+  const infoEl = document.getElementById("universo-seleccionado-info");
+  if (!infoEl) return;
+  const cod = document.getElementById("f-universo").value.trim().split(" ")[0].toUpperCase();
+  if (!cod) {
+    infoEl.innerHTML = "";
+    return;
+  }
+  const u = (maestros.UNIVERSOS || []).find(x => (x.codigo || "").toUpperCase() === cod);
+  infoEl.innerHTML = u
+    ? `✅ <strong>${escaparHtml(u.codigo)}</strong>: ${escaparHtml(u.nombre || "")}`
+    : `<span style="color:var(--warn);">⚠️ ${escaparHtml(cod)} no existe en UNIVERSOS.json</span>`;
+}
+
+// 6. Buscador multicampo compartido para Dramas (Cargar Ficha, Series, Remake, Relaciones)
+function buscarDramasMulticampo(terminoRaw, incluirActual = false) {
+  const tokens = normalizarTextoBusqueda(terminoRaw).split(/\s+/).filter(Boolean);
+  const listaDramas = Array.isArray(maestros.BIBLIOTECA) ? maestros.BIBLIOTECA : [];
+  const codActual = (dramaActual && dramaActual.codigo ? dramaActual.codigo : "").toUpperCase();
+
+  const candidatos = incluirActual
+    ? listaDramas.filter(d => d && d.codigo)
+    : listaDramas.filter(d => d && d.codigo && d.codigo.toUpperCase() !== codActual);
+
+  if (tokens.length === 0) {
+    return candidatos.slice(0, 25);
+  }
+
+  return candidatos
+    .map(d => {
+      const cod = normalizarTextoBusqueda(d.codigo);
+      const ser = normalizarTextoBusqueda(d.serie);
+      const tit = normalizarTextoBusqueda(d.titulo);
+      const titOrig = normalizarTextoBusqueda(d.tituloOriginal);
+      const aliasArr = Array.isArray(d.alias) ? d.alias.map(normalizarTextoBusqueda) : [];
+      const anioStr = String(d.anio || "");
+      const blob = [cod, ser, tit, titOrig, anioStr, ...aliasArr].join(" ");
+
+      if (!tokens.every(t => blob.includes(t))) return null;
+
+      let score = 0;
+      const qFull = tokens.join(" ");
+      if (cod === qFull || ser === qFull || tit === qFull) score += 100;
+      if (cod.startsWith(qFull) || ser.startsWith(qFull) || tit.startsWith(qFull)) score += 40;
+      if (aliasArr.some(a => a === qFull || a.startsWith(qFull))) score += 30;
+      if (titOrig.includes(qFull)) score += 20;
+
+      return { drama: d, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || (b.drama.anio || 0) - (a.drama.anio || 0) || a.drama.codigo.localeCompare(b.drama.codigo))
+    .slice(0, 25)
+    .map(x => x.drama);
+}
+
+function renderizarOpcionesDropdownDramas(resultados, fnSeleccionarNombre, mostrarSerie = false) {
+  if (resultados.length === 0) {
+    return `<div class="search-select-empty">No se encontraron dramas en biblioteca.json</div>`;
+  }
+
+  return resultados.map(d => {
+    const portadas = Array.isArray(d.portada) ? d.portada : [];
+    const thumb = portadas[0]
+      ? `<img src="${escaparHtml(portadas[0])}" class="search-select-thumb" onerror="this.style.display='none'">`
+      : `<div class="search-select-thumb-placeholder">🎬</div>`;
+
+    const serieCodigo = d.serie || `SR${String(d.codigo || "").replace(/^DR/i, "")}`;
+    const meta = [
+      mostrarSerie ? `Serie: ${serieCodigo}` : "",
+      d.anio ? String(d.anio) : "",
+      d.tipo || "",
+      Array.isArray(d.pais) && d.pais.length ? d.pais.join("/") : ""
+    ].filter(Boolean).join(" · ");
+
+    const aliasTxt = Array.isArray(d.alias) && d.alias.length
+      ? `Alias: ${d.alias.slice(0, 3).join(", ")}`
+      : "";
+
+    const valorSeleccion = mostrarSerie ? serieCodigo : d.codigo;
+
+    return `
+      <div class="search-select-item" onmousedown="event.preventDefault(); ${fnSeleccionarNombre}('${escaparHtml(valorSeleccion)}')">
+        ${thumb}
+        <div class="search-select-body">
+          <div class="search-select-title">
+            <strong>${escaparHtml(d.codigo)}</strong> — ${escaparHtml(d.titulo || "(Sin título)")}
+          </div>
+          <div class="search-select-sub">
+            ${d.tituloOriginal ? escaparHtml(d.tituloOriginal) + (meta ? " · " : "") : ""}${escaparHtml(meta)}
+          </div>
+          ${aliasTxt ? `<div class="search-select-alias">${escaparHtml(aliasTxt)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// Buscador superior de Cargar Ficha
+function buscarDramaEditarTiempoReal() {
+  const input = document.getElementById("buscar-drama-editar");
+  const dropdown = document.getElementById("resultados-busqueda-editar");
+  if (!input || !dropdown) return;
+
+  const resultados = buscarDramasMulticampo(input.value, true);
+  dropdown.innerHTML = renderizarOpcionesDropdownDramas(resultados, "seleccionarDramaEditarDesdeBuscador", false);
+  dropdown.classList.add("open");
+}
+
+function seleccionarDramaEditarDesdeBuscador(codigo) {
+  document.getElementById("buscar-drama-editar").value = codigo;
+  document.getElementById("resultados-busqueda-editar").classList.remove("open");
+  colaAuditoriaActiva = null;
+  cargarDrama(codigo, false);
+}
+
+// Buscador de Series
+function buscarSerieTiempoReal() {
+  const input = document.getElementById("f-serie");
+  const dropdown = document.getElementById("resultados-busqueda-serie");
+  if (!input || !dropdown) return;
+
+  const resultados = buscarDramasMulticampo(input.value, false);
+  dropdown.innerHTML = renderizarOpcionesDropdownDramas(resultados, "seleccionarSerieDesdeBuscador", true);
+  dropdown.classList.add("open");
+}
+
+function seleccionarSerieDesdeBuscador(codigoSerie) {
+  const input = document.getElementById("f-serie");
+  const dropdown = document.getElementById("resultados-busqueda-serie");
+  input.value = codigoSerie.toUpperCase();
+  dropdown.classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function restaurarSeriePropia() {
+  if (!dramaActual || !dramaActual.codigo) return;
+  const num = String(dramaActual.codigo).replace(/^DR/i, "");
+  document.getElementById("f-serie").value = `SR${num}`;
+  document.getElementById("resultados-busqueda-serie").classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function limpiarSerieSeleccionada() {
+  document.getElementById("f-serie").value = "";
+  document.getElementById("resultados-busqueda-serie").classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function actualizarInfoSerieSeleccionada() {
+  const infoEl = document.getElementById("serie-seleccionada-info");
+  if (!infoEl) return;
+
+  const ser = document.getElementById("f-serie").value.trim().toUpperCase();
+  if (!ser) {
+    infoEl.innerHTML = "";
+    return;
+  }
+
+  const miembros = (maestros.BIBLIOTECA || []).filter(d => (d.serie || "").toUpperCase() === ser);
+  if (miembros.length > 0) {
+    const nombres = miembros
+      .sort((a, b) => (a.temporada || 1) - (b.temporada || 1) || (a.anio || 0) - (b.anio || 0))
+      .map(d => `${d.codigo} (${d.titulo || "Sin título"} · T${d.temporada || 1})`)
+      .join(" · ");
+    infoEl.innerHTML = `📺 <strong>${escaparHtml(ser)}</strong>: ${escaparHtml(nombres)}`;
+  } else {
+    infoEl.innerHTML = `📺 Serie propia: <strong>${escaparHtml(ser)}</strong>`;
+  }
+}
+
+// Buscador de Remake
+function buscarRemakeTiempoReal() {
+  const input = document.getElementById("f-remake-codigo");
+  const dropdown = document.getElementById("resultados-busqueda-remake");
+  if (!input || !dropdown) return;
+
+  const resultados = buscarDramasMulticampo(input.value, false);
+  dropdown.innerHTML = renderizarOpcionesDropdownDramas(resultados, "seleccionarRemakeDesdeBuscador", false);
+  dropdown.classList.add("open");
+}
+
+function seleccionarRemakeDesdeBuscador(codigo) {
+  const input = document.getElementById("f-remake-codigo");
+  const dropdown = document.getElementById("resultados-busqueda-remake");
+  const ordenInput = document.getElementById("f-remake-orden");
+
+  input.value = codigo.toUpperCase();
+  if (!ordenInput.value) ordenInput.value = "1";
+  dropdown.classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function limpiarRemakeSeleccionado() {
+  document.getElementById("f-remake-codigo").value = "";
+  document.getElementById("f-remake-orden").value = "";
+  document.getElementById("resultados-busqueda-remake").classList.remove("open");
+  actualizarDesdeFormulario();
+}
+
+function actualizarInfoRemakeSeleccionado() {
+  const infoEl = document.getElementById("remake-seleccionado-info");
+  if (!infoEl) return;
+
+  const cod = document.getElementById("f-remake-codigo").value.trim().split(" ")[0].toUpperCase();
+  if (!cod) {
+    infoEl.innerHTML = "";
+    return;
+  }
+  const d = (maestros.BIBLIOTECA || []).find(x => (x.codigo || "").toUpperCase() === cod);
+  if (d) {
+    infoEl.innerHTML = `✅ <strong>${escaparHtml(d.codigo)}</strong>: ${escaparHtml(d.titulo || "")}${d.anio ? ` (${escaparHtml(d.anio)})` : ""}`;
+  } else {
+    infoEl.innerHTML = `<span style="color:var(--warn);">⚠️ ${escaparHtml(cod)} no aparece en biblioteca.json</span>`;
+  }
+}
+
+// Buscador de Relaciones + Acción rápida para crear ficha nueva si no existe
+function buscarRelacionTiempoReal() {
+  const input = document.getElementById("add-rel-codigos");
+  const dropdown = document.getElementById("resultados-busqueda-relacion");
+  if (!input || !dropdown) return;
+
+  const partes = input.value.split(",");
+  const fragmentoActual = partes[partes.length - 1].trim();
+  const resultados = buscarDramasMulticampo(fragmentoActual, false);
+
+  let html = renderizarOpcionesDropdownDramas(resultados, "seleccionarRelacionDesdeBuscador", false);
+  html += `
+    <div class="search-empty-action">
+      <span>¿El drama relacionado todavía no tiene ficha?</span>
+      <button type="button" class="btn btn-primary btn-sm" onmousedown="event.preventDefault(); abrirModalNuevaFichaRelacionada('${escaparHtml(fragmentoActual)}')">✨ Crear ficha${fragmentoActual ? ` "${escaparHtml(fragmentoActual)}"` : " nueva"}</button>
+    </div>
+  `;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add("open");
+  actualizarInfoRelacionSeleccionada();
+}
+
+function seleccionarRelacionDesdeBuscador(codigo) {
+  const input = document.getElementById("add-rel-codigos");
+  const dropdown = document.getElementById("resultados-busqueda-relacion");
+
+  const partes = input.value.split(",").map(s => s.trim());
+  partes[partes.length - 1] = codigo.toUpperCase();
+  const unicos = Array.from(new Set(partes.filter(Boolean)));
+
+  input.value = unicos.join(", ");
+  dropdown.classList.remove("open");
+  actualizarInfoRelacionSeleccionada();
+}
+
+function actualizarInfoRelacionSeleccionada() {
+  const infoEl = document.getElementById("rel-seleccionada-info");
+  const input = document.getElementById("add-rel-codigos");
+  if (!infoEl || !input) return;
+
+  const codigos = splitComas(input.value).map(c => c.split(" ")[0].toUpperCase());
+  if (codigos.length === 0) {
+    infoEl.innerHTML = "";
+    return;
+  }
+
+  infoEl.innerHTML = codigos.map(cod => {
+    const d = (maestros.BIBLIOTECA || []).find(x => (x.codigo || "").toUpperCase() === cod);
+    return d
+      ? `✅ <strong>${escaparHtml(cod)}</strong> (${escaparHtml(d.titulo || "Sin título")})`
+      : `⚠️ ${escaparHtml(cod)}`;
+  }).join(" · ");
+}
+
+function abrirModalMaestroConTexto(tipo, textoInicial) {
+  document.querySelectorAll(".search-results-dropdown, .search-select-dropdown").forEach(el => el.classList.remove("open"));
+  abrirModalMaestro(tipo);
+  if (!textoInicial) return;
+  if (tipo === "PERSONAS") {
+    const inp = document.getElementById("mm-nombreArtistico");
+    if (inp) inp.value = textoInicial;
+  } else if (["SHIPS", "ENTIDADES", "FRANQUICIAS", "UNIVERSOS"].includes(tipo)) {
+    const inp = document.getElementById("mm-nombre");
+    if (inp) inp.value = textoInicial;
+  }
+}
+
+// --- MODAL PARA CREAR NUEVA FICHA RELACIONADA AL INSTANTE ---
+
+async function abrirModalNuevaFichaRelacionada(tituloSugerido = "") {
+  document.querySelectorAll(".search-results-dropdown, .search-select-dropdown").forEach(el => el.classList.remove("open"));
+
+  const modal = document.getElementById("modal-nueva-relacionada");
+  const fb = document.getElementById("modal-rel-feedback");
+  fb.className = "save-feedback";
+  fb.innerHTML = "";
+
+  // Copiar opciones de tipos de relación, tipos de drama y estados
+  const selTipoRel = document.getElementById("nr-tipo-relacion");
+  selTipoRel.innerHTML = document.getElementById("add-rel-tipo").innerHTML;
+  selTipoRel.value = document.getElementById("add-rel-tipo").value;
+
+  const selTipoDrama = document.getElementById("nr-tipo-drama");
+  selTipoDrama.innerHTML = document.getElementById("f-tipo").innerHTML;
+  selTipoDrama.value = (dramaActual && dramaActual.tipo) ? dramaActual.tipo : "DR";
+
+  const selEstado = document.getElementById("nr-estado");
+  selEstado.innerHTML = document.getElementById("f-estado").innerHTML;
+  selEstado.value = "proximo";
+
+  const textoActualInput = document.getElementById("add-rel-codigos").value.split(",").pop().trim();
+  const tituloFinal = (tituloSugerido || textoActualInput || "").replace(/^DR\d+$/i, "").trim();
+  document.getElementById("nr-titulo").value = tituloFinal;
+  document.getElementById("nr-anio").value = (dramaActual && dramaActual.anio) ? dramaActual.anio : new Date().getFullYear();
+
+  const inpCod = document.getElementById("nr-codigo");
+  inpCod.value = "Calculando...";
+  modal.classList.add("open");
+
+  let sigCodigo = await calcularSiguienteCodigo();
+  if (dramaActual && sigCodigo.toUpperCase() === (dramaActual.codigo || "").toUpperCase()) {
+    const num = parseInt(sigCodigo.replace(/^DR/i, ""), 10) || 0;
+    sigCodigo = `DR${String(num + 1).padStart(6, "0")}`;
+  }
+  inpCod.value = sigCodigo;
+}
+
+function cerrarModalNuevaFichaRelacionada() {
+  document.getElementById("modal-nueva-relacionada").classList.remove("open");
+}
+
+function mostrarFeedbackModalRelacionada(tipo, msg) {
+  const fb = document.getElementById("modal-rel-feedback");
+  fb.className = "save-feedback " + tipo;
+  fb.innerHTML = msg;
+}
+
+async function confirmarNuevaFichaRelacionada(abrirNuevaDespues) {
+  if (!dramaActual) return;
+
+  const nuevoCod = document.getElementById("nr-codigo").value.trim().toUpperCase();
+  const tipoRel = document.getElementById("nr-tipo-relacion").value;
+  const nuevoTitulo = document.getElementById("nr-titulo").value.trim();
+  const nuevoAnio = parseInt(document.getElementById("nr-anio").value, 10) || null;
+  const nuevoTipoDrama = document.getElementById("nr-tipo-drama").value || "DR";
+  const nuevoEstado = document.getElementById("nr-estado").value || "proximo";
+  const heredarDatos = document.getElementById("nr-heredar-datos").checked;
+  const guardarActualPrimero = document.getElementById("nr-guardar-actual-primero").checked;
+  const descRel = document.getElementById("add-rel-desc").value.trim();
+
+  if (!nuevoCod || !/^DR\d+$/i.test(nuevoCod)) {
+    mostrarFeedbackModalRelacionada("err", "⚠️ Introduce un código válido (ej. DR001620).");
+    return;
+  }
+  if (nuevoCod === (dramaActual.codigo || "").toUpperCase()) {
+    mostrarFeedbackModalRelacionada("err", "⚠️ El código de la nueva ficha no puede ser igual al de la ficha actual.");
+    return;
+  }
+  if (abrirNuevaDespues && !nuevoTitulo) {
+    mostrarFeedbackModalRelacionada("err", "⚠️ Introduce al menos el título de la nueva ficha.");
+    return;
+  }
+
+  // 1. Añadir relación en la ficha actual
+  if (!Array.isArray(dramaActual.relaciones)) dramaActual.relaciones = [];
+  const idxMismoTipo = dramaActual.relaciones.findIndex(r =>
+    normalizarTextoBusqueda(r.tipo) === normalizarTextoBusqueda(tipoRel)
+  );
+  if (idxMismoTipo !== -1 && Array.isArray(dramaActual.relaciones[idxMismoTipo].codigos)) {
+    if (!dramaActual.relaciones[idxMismoTipo].codigos.includes(nuevoCod)) {
+      dramaActual.relaciones[idxMismoTipo].codigos.push(nuevoCod);
+    }
+  } else {
+    dramaActual.relaciones.push({
+      tipo: tipoRel,
+      codigos: [nuevoCod],
+      titulo: nuevoTitulo,
+      episodios: [],
+      descripcion: descRel
+    });
+  }
+
+  // Registrar provisionalmente en BIBLIOTECA en memoria para que el validador no lo marque como código roto
+  if (!maestros.BIBLIOTECA.some(b => (b.codigo || "").toUpperCase() === nuevoCod)) {
+    maestros.BIBLIOTECA.push({
+      codigo: nuevoCod,
+      titulo: nuevoTitulo || "(Nueva ficha pendiente)",
+      anio: nuevoAnio,
+      tipo: nuevoTipoDrama,
+      estado: nuevoEstado
+    });
+    actualizarDatalistDramas();
+  }
+
+  document.getElementById("add-rel-codigos").value = "";
+  document.getElementById("add-rel-desc").value = "";
+  document.getElementById("rel-seleccionada-info").innerHTML = "";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+
+  if (!abrirNuevaDespues) {
+    cerrarModalNuevaFichaRelacionada();
+    mostrarFeedbackGuardado("ok", `🔗 Código <strong>${nuevoCod}</strong> añadido a las relaciones de <strong>${dramaActual.codigo}</strong>.`);
+    return;
+  }
+
+  // Guardar snapshot de la ficha actual antes de cambiar de ficha
+  const fichaOrigenSnapshot = JSON.parse(JSON.stringify(dramaActual));
+  const tipoInverso = obtenerTipoRelacionInversa(tipoRel);
+
+  if (guardarActualPrimero) {
+    const token = obtenerToken();
+    if (!token) {
+      mostrarFeedbackModalRelacionada("err", "⚠️ Conecta primero tu token de GitHub arriba o desmarca 'Guardar primero la ficha actual'.");
+      return;
+    }
+    const btnCrear = document.getElementById("btn-nr-crear-abrir");
+    btnCrear.disabled = true;
+    mostrarFeedbackModalRelacionada("info", `⏳ Guardando <strong>${fichaOrigenSnapshot.codigo}.json</strong> en GitHub antes de abrir <strong>${nuevoCod}</strong>...`);
+    try {
+      await guardarDirectoEnGitHub(false, true);
+    } finally {
+      btnCrear.disabled = false;
+    }
+  }
+
+  // 2. Construir la nueva ficha en memoria con relación inversa pre-rellenada
+  cerrarModalNuevaFichaRelacionada();
+  colaAuditoriaActiva = null;
+  actualizarUIColaAuditoria();
+  esModoNuevo = true;
+
+  dramaActual = {
+    codigo: nuevoCod,
+    titulo: nuevoTitulo,
+    tituloOriginal: "",
+    alias: [],
+    tipo: nuevoTipoDrama,
+    anio: nuevoAnio,
+    pais: heredarDatos && Array.isArray(fichaOrigenSnapshot.pais) ? [...fichaOrigenSnapshot.pais] : [],
+    idioma: heredarDatos ? (fichaOrigenSnapshot.idioma || "") : "",
+    franquicia: heredarDatos && fichaOrigenSnapshot.franquicia ? JSON.parse(JSON.stringify(fichaOrigenSnapshot.franquicia)) : null,
+    universo: heredarDatos ? (fichaOrigenSnapshot.universo || null) : null,
+    serie: `SR${nuevoCod.slice(2)}`,
+    remake: null,
+    origen: null,
+    temporadas: 1,
+    temporada: 1,
+    episodios: null,
+    duracion: null,
+    estado: nuevoEstado,
+    estreno: null,
+    finalizacion: null,
+    generos: heredarDatos && Array.isArray(fichaOrigenSnapshot.generos) ? [...fichaOrigenSnapshot.generos] : [],
+    tags: [],
+    personas: [],
+    ships: [],
+    entidades: heredarDatos && Array.isArray(fichaOrigenSnapshot.entidades) ? JSON.parse(JSON.stringify(fichaOrigenSnapshot.entidades)) : [],
+    relaciones: fichaOrigenSnapshot.codigo ? [{
+      tipo: tipoInverso,
+      codigos: [fichaOrigenSnapshot.codigo],
+      titulo: fichaOrigenSnapshot.titulo || "",
+      episodios: [],
+      descripcion: descRel
+    }] : [],
+    historias: [],
+    sinopsis: "",
+    multimedia: {
+      portada: [],
+      trailer: [],
+      teaser: [],
+      pilot: [],
+      ost: [],
+      videos: []
+    },
+    activo: true,
+    revisado: false
+  };
+
+  document.getElementById("editor-estado-carga").textContent =
+    `✨ Editando nueva ficha relacionada: ${nuevoCod} (vinculada con ${fichaOrigenSnapshot.codigo} como ${tipoInverso})`;
+  volcarDramaAFormulario();
+  mostrarFeedbackGuardado(
+    "ok",
+    `✨ Ficha nueva <strong>${nuevoCod}</strong> lista en el editor con relación inversa (<strong>${escaparHtml(tipoInverso)}</strong> → ${escaparHtml(fichaOrigenSnapshot.codigo)}) ya cargada.`
+  );
+}
 
 // --- VALIDADOR DE INTEGRIDAD REFERENCIAL ---
 
@@ -1178,7 +2317,6 @@ function validarIntegridadFicha(d) {
     incidencias.push({ tipo: "error", campo: "Título", mensaje: "La ficha no tiene título principal asignado." });
   }
 
-  // Validar Franquicia
   const franqCod = d.franquicia && typeof d.franquicia === "object" ? d.franquicia.codigo : d.franquicia;
   if (franqCod && !setFranquicias.has(String(franqCod).toUpperCase())) {
     incidencias.push({
@@ -1188,7 +2326,6 @@ function validarIntegridadFicha(d) {
     });
   }
 
-  // Validar Universo
   if (d.universo && !setUniversos.has(String(d.universo).toUpperCase())) {
     incidencias.push({
       tipo: "error",
@@ -1197,7 +2334,6 @@ function validarIntegridadFicha(d) {
     });
   }
 
-  // Validar Remake
   const remCod = d.remake && typeof d.remake === "object" ? d.remake.codigo : d.remake;
   if (remCod && /^DR\d+$/i.test(String(remCod)) && setDramas.size > 0 && !setDramas.has(String(remCod).toUpperCase())) {
     incidencias.push({
@@ -1207,7 +2343,6 @@ function validarIntegridadFicha(d) {
     });
   }
 
-  // Validar Personas (PR...)
   (Array.isArray(d.personas) ? d.personas : []).forEach((p, idx) => {
     const cod = (p.persona || "").trim().toUpperCase();
     if (!cod) {
@@ -1225,7 +2360,6 @@ function validarIntegridadFicha(d) {
     }
   });
 
-  // Validar Ships (SH...)
   (Array.isArray(d.ships) ? d.ships : []).forEach((s, idx) => {
     const cod = (s.ship || "").trim().toUpperCase();
     if (cod && !setShips.has(cod)) {
@@ -1237,7 +2371,6 @@ function validarIntegridadFicha(d) {
     }
   });
 
-  // Validar Entidades (EN...)
   (Array.isArray(d.entidades) ? d.entidades : []).forEach((e, idx) => {
     const cod = (e.codigo || "").trim().toUpperCase();
     if (!cod) {
@@ -1255,7 +2388,6 @@ function validarIntegridadFicha(d) {
     }
   });
 
-  // Validar Historias si referencian SH...
   (Array.isArray(d.historias) ? d.historias : []).forEach((h, idx) => {
     const pareja = (h.pareja || "").trim().toUpperCase();
     if (/^SH\d+$/i.test(pareja) && !setShips.has(pareja)) {
@@ -1267,7 +2399,6 @@ function validarIntegridadFicha(d) {
     }
   });
 
-  // Validar Relaciones (DR...)
   (Array.isArray(d.relaciones) ? d.relaciones : []).forEach((r, idx) => {
     (Array.isArray(r.codigos) ? r.codigos : []).forEach(rawCod => {
       const cod = String(rawCod || "").trim().toUpperCase();
@@ -1288,7 +2419,6 @@ function validarIntegridadFicha(d) {
     });
   });
 
-  // Aviso si se marca como revisada sin portada o sin sinopsis
   const portadas = (d.multimedia && Array.isArray(d.multimedia.portada)) ? d.multimedia.portada : [];
   if (d.revisado === true && portadas.length === 0) {
     incidencias.push({
@@ -1370,6 +2500,130 @@ function comprobarIntegridadFichaManual() {
     abrirModalIntegridad(incidencias, () => {
       guardarDirectoEnGitHub(false, true);
     });
+  }
+}
+
+// --- RELACIÓN INVERSA AUTOMÁTICA ---
+
+function obtenerTipoRelacionInversa(tipoOrigen) {
+  const norm = normalizarTextoBusqueda(tipoOrigen);
+  const objEnMaestro = (maestros.TIPOS_RELACIONES || []).find(tr =>
+    normalizarTextoBusqueda(tr.id || tr.codigo || tr.nombre) === norm
+  );
+  if (objEnMaestro && (objEnMaestro.inversa || objEnMaestro.inverso)) {
+    return objEnMaestro.inversa || objEnMaestro.inverso;
+  }
+
+  const mapaFallback = {
+    "precuela": "Secuela",
+    "secuela": "Precuela",
+    "historia principal": "Spin-off",
+    "spin-off": "Historia principal",
+    "spinoff": "Historia principal",
+    "especial": "Historia principal",
+    "resumen": "Historia principal",
+    "version alternativa": "Versión alternativa",
+    "versión alternativa": "Versión alternativa",
+    "relacionada": "Relacionada",
+    "relacionado": "Relacionada"
+  };
+
+  if (mapaFallback[norm]) {
+    const candidato = mapaFallback[norm];
+    const matchMaestro = (maestros.TIPOS_RELACIONES || []).find(tr =>
+      normalizarTextoBusqueda(tr.nombre) === normalizarTextoBusqueda(candidato) ||
+      normalizarTextoBusqueda(tr.id || tr.codigo) === normalizarTextoBusqueda(candidato)
+    );
+    return matchMaestro ? (matchMaestro.id || matchMaestro.codigo || matchMaestro.nombre) : candidato;
+  }
+
+  return tipoOrigen;
+}
+
+async function sincronizarRelacionInversa(codDestino, tipoOrigen, descripcion = "") {
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackGuardado("err", "⚠️ Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    return;
+  }
+  if (!dramaActual || !dramaActual.codigo) return;
+
+  const codActual = dramaActual.codigo.trim().toUpperCase();
+  const codTarget = codDestino.trim().toUpperCase();
+  const tipoInverso = obtenerTipoRelacionInversa(tipoOrigen);
+
+  mostrarFeedbackGuardado("info", `⏳ Sincronizando relación inversa (<strong>${escaparHtml(tipoInverso)}</strong> → ${codActual}) en <code>${codTarget}.json</code>...`);
+
+  try {
+    const rutaDrama = `datos/dramas/${codTarget}.json`;
+    const urlDrama = `${API_BASE}/${rutaDrama}`;
+    const getRes = await fetch(`${urlDrama}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    if (!getRes.ok) throw new Error(`No se encontró ${rutaDrama} en GitHub (HTTP ${getRes.status})`);
+
+    const fileInfo = await getRes.json();
+    const fichaDestino = JSON.parse(decodificarBase64UTF8(fileInfo.content));
+    if (!Array.isArray(fichaDestino.relaciones)) fichaDestino.relaciones = [];
+
+    const yaExiste = fichaDestino.relaciones.some(r =>
+      Array.isArray(r.codigos) && r.codigos.some(c => String(c).toUpperCase() === codActual)
+    );
+
+    if (yaExiste) {
+      mostrarFeedbackGuardado("info", `ℹ️ <strong>${codTarget}.json</strong> ya tenía vinculada la ficha <strong>${codActual}</strong> en sus relaciones.`);
+      return;
+    }
+
+    const mismoTipoIdx = fichaDestino.relaciones.findIndex(r =>
+      normalizarTextoBusqueda(r.tipo) === normalizarTextoBusqueda(tipoInverso)
+    );
+
+    if (mismoTipoIdx !== -1 && Array.isArray(fichaDestino.relaciones[mismoTipoIdx].codigos)) {
+      fichaDestino.relaciones[mismoTipoIdx].codigos.push(codActual);
+    } else {
+      fichaDestino.relaciones.push({
+        tipo: tipoInverso,
+        codigos: [codActual],
+        titulo: dramaActual.titulo || "",
+        episodios: [],
+        descripcion: descripcion || ""
+      });
+    }
+
+    const putRes = await fetch(urlDrama, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `🔗 Añadir relación inversa (${tipoInverso}: ${codActual}) en ${codTarget}`,
+        content: codificarBase64UTF8(JSON.stringify(fichaDestino, null, 2) + "\n"),
+        sha: fileInfo.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+
+    const putData = await putRes.json();
+    if (!putRes.ok) throw new Error(putData.message || `Error HTTP ${putRes.status}`);
+
+    const idxBib = maestros.BIBLIOTECA.findIndex(b => b.codigo === codTarget);
+    if (idxBib !== -1) {
+      maestros.BIBLIOTECA[idxBib] = normalizarRegistroBiblioteca(fichaDestino);
+    }
+
+    const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
+    mostrarFeedbackGuardado(
+      "ok",
+      `✅ Relación inversa (<strong>${escaparHtml(tipoInverso)}</strong>: ${codActual}) añadida automáticamente en <strong>${codTarget}.json</strong>. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>.`
+    );
+  } catch (e) {
+    mostrarFeedbackGuardado("err", `❌ Error al sincronizar relación inversa en ${codTarget}: ${e.message}`);
   }
 }
 
@@ -1527,7 +2781,7 @@ async function regenerarYSubirBiblioteca() {
   }
 }
 
-// --- GESTOR DE MAESTROS (PESTAÑA 3) ---
+// --- GESTOR DE MAESTROS (PESTAÑA 3: PERSONAS, SHIPS, ENTIDADES, FRANQUICIAS, UNIVERSOS) ---
 
 function obtenerSetCodigosUsadosEnBiblioteca(tabla) {
   const usados = new Set();
@@ -1557,24 +2811,110 @@ function obtenerSetCodigosUsadosEnBiblioteca(tabla) {
         ? drama.franquicia.codigo
         : drama.franquicia;
       if (franqCod) usados.add(String(franqCod).trim().toUpperCase());
+    } else if (tabla === "UNIVERSOS") {
+      if (drama.universo) usados.add(String(drama.universo).trim().toUpperCase());
     }
   });
 
   return usados;
 }
 
+function normalizarTextoDuplicados(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FAF\uAC00-\uD7AF]+/g, "")
+    .trim();
+}
+
+function obtenerMapaDuplicadosMaestro(tabla) {
+  const lista = maestros[tabla] || [];
+  const gruposPorClave = new Map();
+
+  const registrarClave = (clave, codigo) => {
+    if (!clave || clave.length < 2) return;
+    if (!gruposPorClave.has(clave)) gruposPorClave.set(clave, new Set());
+    gruposPorClave.get(clave).add(codigo);
+  };
+
+  lista.forEach(item => {
+    const cod = (item.codigo || "").toUpperCase();
+    if (!cod) return;
+
+    if (tabla === "PERSONAS") {
+      registrarClave(normalizarTextoDuplicados(item.nombreArtistico), cod);
+      registrarClave(normalizarTextoDuplicados(item.nombre), cod);
+      (Array.isArray(item.alias) ? item.alias : []).forEach(a => {
+        registrarClave(normalizarTextoDuplicados(a), cod);
+      });
+    } else if (tabla === "SHIPS") {
+      registrarClave(normalizarTextoDuplicados(item.nombre), cod);
+      if (Array.isArray(item.personas) && item.personas.length >= 2) {
+        const parOrdenado = item.personas.map(p => String(p).toUpperCase()).sort().join("+");
+        registrarClave(`PAR:${parOrdenado}`, cod);
+      }
+    } else if (tabla === "ENTIDADES") {
+      registrarClave(normalizarTextoDuplicados(item.nombre), cod);
+      (Array.isArray(item.alias) ? item.alias : []).forEach(a => {
+        registrarClave(normalizarTextoDuplicados(a), cod);
+      });
+    } else if (tabla === "FRANQUICIAS" || tabla === "UNIVERSOS") {
+      registrarClave(normalizarTextoDuplicados(item.nombre), cod);
+      if (item.nombreOriginal) {
+        registrarClave(normalizarTextoDuplicados(item.nombreOriginal), cod);
+      }
+    }
+  });
+
+  const duplicadosMap = new Map();
+  gruposPorClave.forEach((codigosSet, clave) => {
+    if (codigosSet.size > 1) {
+      const arr = Array.from(codigosSet).sort();
+      arr.forEach(cod => {
+        const otros = arr.filter(c => c !== cod);
+        const previo = duplicadosMap.get(cod);
+        if (previo) {
+          const unidos = Array.from(new Set([...previo.pares, ...otros]));
+          duplicadosMap.set(cod, { grupoClave: previo.grupoClave, pares: unidos });
+        } else {
+          duplicadosMap.set(cod, { grupoClave: clave, pares: otros });
+        }
+      });
+    }
+  });
+
+  return duplicadosMap;
+}
+
 function alternarFiltroHuerfanos() {
   soloHuerfanosMaestro = !soloHuerfanosMaestro;
-  const btn = document.getElementById("btn-filtro-huerfanos");
-  btn.classList.toggle("btn-warn", soloHuerfanosMaestro);
+  if (soloHuerfanosMaestro) {
+    soloDuplicadosMaestro = false;
+    document.getElementById("btn-filtro-duplicados").classList.remove("btn-warn");
+  }
+  document.getElementById("btn-filtro-huerfanos").classList.toggle("btn-warn", soloHuerfanosMaestro);
+  renderizarTablaMaestros();
+}
+
+function alternarFiltroDuplicados() {
+  soloDuplicadosMaestro = !soloDuplicadosMaestro;
+  if (soloDuplicadosMaestro) {
+    soloHuerfanosMaestro = false;
+    document.getElementById("btn-filtro-huerfanos").classList.remove("btn-warn");
+  }
+  document.getElementById("btn-filtro-duplicados").classList.toggle("btn-warn", soloDuplicadosMaestro);
   renderizarTablaMaestros();
 }
 
 function seleccionarTablaMaestro(tabla) {
   tablaMaestroActiva = tabla;
   soloHuerfanosMaestro = false;
+  soloDuplicadosMaestro = false;
   const btnHuerf = document.getElementById("btn-filtro-huerfanos");
+  const btnDup = document.getElementById("btn-filtro-duplicados");
   if (btnHuerf) btnHuerf.classList.remove("btn-warn");
+  if (btnDup) btnDup.classList.remove("btn-warn");
 
   document.querySelectorAll("#maestros-selector-btns button").forEach(btn => {
     const activo = btn.getAttribute("data-tabla") === tabla;
@@ -1591,6 +2931,18 @@ function seleccionarTablaMaestro(tabla) {
   }
 }
 
+function mostrarFeedbackMaestro(tipo, msg) {
+  const el = document.getElementById("maestro-save-feedback");
+  el.className = "save-feedback " + tipo;
+  el.innerHTML = msg;
+}
+
+function ocultarFeedbackMaestro() {
+  const el = document.getElementById("maestro-save-feedback");
+  el.className = "save-feedback";
+  el.innerHTML = "";
+}
+
 function renderizarTablaMaestros() {
   const tabla = tablaMaestroActiva;
   const lista = maestros[tabla] || [];
@@ -1604,16 +2956,27 @@ function renderizarTablaMaestros() {
     ? lista.filter(item => item.codigo && !usadosSet.has(item.codigo.toUpperCase())).length
     : 0;
 
+  const duplicadosMap = obtenerMapaDuplicadosMaestro(tabla);
+  const totalDuplicados = duplicadosMap.size;
+
   const btnHuerf = document.getElementById("btn-filtro-huerfanos");
   if (btnHuerf) {
     btnHuerf.textContent = `👻 Huérfanos (${totalHuerfanos})`;
     btnHuerf.disabled = !hayBiblioteca;
   }
 
-  const filtrada = lista.filter(item => {
-    if (soloHuerfanosMaestro && hayBiblioteca) {
-      const cod = (item.codigo || "").toUpperCase();
-      if (usadosSet.has(cod)) return false;
+  const btnDup = document.getElementById("btn-filtro-duplicados");
+  if (btnDup) {
+    btnDup.textContent = `👯 Duplicados (${totalDuplicados})`;
+  }
+
+  let filtrada = lista.filter(item => {
+    const cod = (item.codigo || "").toUpperCase();
+    if (soloHuerfanosMaestro && hayBiblioteca && usadosSet.has(cod)) {
+      return false;
+    }
+    if (soloDuplicadosMaestro && !duplicadosMap.has(cod)) {
+      return false;
     }
     if (filtro && !JSON.stringify(item).toLowerCase().includes(filtro)) {
       return false;
@@ -1621,29 +2984,52 @@ function renderizarTablaMaestros() {
     return true;
   });
 
-  const etiquetaModo = soloHuerfanosMaestro ? " (filtro: solo huérfanos sin dramas asociados)" : "";
+  if (soloDuplicadosMaestro) {
+    filtrada.sort((a, b) => {
+      const ga = duplicadosMap.get((a.codigo || "").toUpperCase())?.grupoClave || "";
+      const gb = duplicadosMap.get((b.codigo || "").toUpperCase())?.grupoClave || "";
+      return ga.localeCompare(gb) || (a.codigo || "").localeCompare(b.codigo || "");
+    });
+  }
+
+  let etiquetaModo = "";
+  if (soloHuerfanosMaestro) etiquetaModo = " (filtro: solo huérfanos sin dramas asociados)";
+  if (soloDuplicadosMaestro) etiquetaModo = " (filtro: posibles duplicados agrupados por similitud)";
+
   document.getElementById("maestros-resumen-bar").textContent =
     `Mostrando ${filtrada.length} de ${lista.length} registros en datos/${tabla}.json${etiquetaModo}`;
 
-  const badgeHuerfano = (cod) => (hayBiblioteca && cod && !usadosSet.has(cod.toUpperCase()))
-    ? ` <span class="badge" style="background:var(--warn-bg); color:var(--warn);" title="Sin apariciones en biblioteca.json">👻 0</span>`
-    : "";
+  const badgesEstado = (cod) => {
+    const c = (cod || "").toUpperCase();
+    let html = "";
+    if (hayBiblioteca && c && !usadosSet.has(c)) {
+      html += ` <span class="badge" style="background:var(--warn-bg); color:var(--warn);" title="Sin apariciones en biblioteca.json">👻 0</span>`;
+    }
+    if (duplicadosMap.has(c)) {
+      const paresArr = duplicadosMap.get(c).pares;
+      const pares = paresArr.join(", ");
+      const destinoSugerido = paresArr[0] || "";
+      html += ` <button type="button" class="badge" style="background:var(--danger-bg); color:var(--danger); border:1px solid #fca5a5; cursor:pointer;" title="Clic para fusionar ${escaparHtml(c)} dentro de ${escaparHtml(destinoSugerido)}" onclick="event.stopPropagation(); abrirFusionRapidaDesdeTabla('${escaparHtml(c)}', '${escaparHtml(destinoSugerido)}')">👯 ${escaparHtml(pares)}</button>`;
+    }
+    return html;
+  };
 
   if (tabla === "PERSONAS") {
-    thead.innerHTML = `<th>Foto</th><th>Código</th><th>Nombre artístico / Real</th><th>País</th><th>Acción</th>`;
+    thead.innerHTML = `<th>Foto</th><th>Código</th><th>Nombre artístico / Real</th><th>Profesiones</th><th>Acción</th>`;
     tbody.innerHTML = filtrada.slice(0, 250).map(p => {
-      const foto = Array.isArray(p.foto) && p.foto[0] ? p.foto[0] : "";
-      const img = foto
-        ? `<img src="${escaparHtml(foto)}" class="maestro-avatar-mini" onerror="this.style.display='none'">`
+      const fotos = obtenerFotosPersona(p);
+      const img = fotos[0]
+        ? `<img src="${escaparHtml(fotos[0])}" class="maestro-avatar-mini" onerror="this.style.display='none'">`
         : `<span class="badge">👤</span>`;
       const nombre = p.nombreArtistico || p.nombre || "—";
       const sub = (p.nombre && p.nombreArtistico && p.nombre !== p.nombreArtistico) ? `<div style="font-size:11px; color:var(--muted);">${escaparHtml(p.nombre)}</div>` : "";
+      const profs = obtenerProfesionesPersona(p).join(", ") || "—";
       return `
         <tr>
           <td>${img}</td>
-          <td><strong>${escaparHtml(p.codigo)}</strong>${badgeHuerfano(p.codigo)}</td>
+          <td><strong>${escaparHtml(p.codigo)}</strong>${badgesEstado(p.codigo)}</td>
           <td>${escaparHtml(nombre)}${sub}</td>
-          <td>${escaparHtml(p.pais || "—")}</td>
+          <td style="font-size:12px;">${escaparHtml(profs)}</td>
           <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(p.codigo)}')">✏️ Editar</button></td>
         </tr>
       `;
@@ -1657,7 +3043,7 @@ function renderizarTablaMaestros() {
       }).join(" · ");
       return `
         <tr>
-          <td><strong>${escaparHtml(s.codigo)}</strong>${badgeHuerfano(s.codigo)}</td>
+          <td><strong>${escaparHtml(s.codigo)}</strong>${badgesEstado(s.codigo)}</td>
           <td>${escaparHtml(s.nombre || "—")}</td>
           <td style="font-size:12px; color:var(--muted);">${escaparHtml(integrantes || "—")}</td>
           <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(s.codigo)}')">✏️ Editar</button></td>
@@ -1665,21 +3051,21 @@ function renderizarTablaMaestros() {
       `;
     }).join("");
   } else if (tabla === "ENTIDADES") {
-    thead.innerHTML = `<th>Código</th><th>Nombre</th><th>Tipo</th><th>País</th><th>Acción</th>`;
+    thead.innerHTML = `<th>Código</th><th>Nombre</th><th>Tipos</th><th>País</th><th>Acción</th>`;
     tbody.innerHTML = filtrada.slice(0, 250).map(e => `
       <tr>
-        <td><strong>${escaparHtml(e.codigo)}</strong>${badgeHuerfano(e.codigo)}</td>
+        <td><strong>${escaparHtml(e.codigo)}</strong>${badgesEstado(e.codigo)}</td>
         <td>${escaparHtml(e.nombre || "—")}</td>
-        <td><span class="badge">${escaparHtml((e.tipo || []).join(", ") || "—")}</span></td>
+        <td><span class="badge">${escaparHtml(obtenerTiposEntidad(e).join(", ") || "—")}</span></td>
         <td>${escaparHtml(e.pais || "—")}</td>
         <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(e.codigo)}')">✏️ Editar</button></td>
       </tr>
     `).join("");
-  } else if (tabla === "FRANQUICIAS") {
+  } else if (tabla === "FRANQUICIAS" || tabla === "UNIVERSOS") {
     thead.innerHTML = `<th>Código</th><th>Nombre</th><th>Descripción / Notas</th><th>Acción</th>`;
     tbody.innerHTML = filtrada.slice(0, 250).map(f => `
       <tr>
-        <td><strong>${escaparHtml(f.codigo)}</strong>${badgeHuerfano(f.codigo)}</td>
+        <td><strong>${escaparHtml(f.codigo)}</strong>${badgesEstado(f.codigo)}</td>
         <td>${escaparHtml(f.nombre || "—")}</td>
         <td style="font-size:12px; color:var(--muted);">${escaparHtml(f.descripcion || f.nombreOriginal || "—")}</td>
         <td><button type="button" class="btn btn-sm" onclick="seleccionarRegistroMaestro('${escaparHtml(f.codigo)}')">✏️ Editar</button></td>
@@ -1691,20 +3077,6 @@ function renderizarTablaMaestros() {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:var(--muted);">No se encontraron registros que coincidan con el filtro.</td></tr>`;
   }
 }
-
-function mostrarFeedbackMaestro(tipo, msg) {
-  const el = document.getElementById("maestro-save-feedback");
-  el.className = "save-feedback " + tipo;
-  el.innerHTML = msg;
-}
-
-function ocultarFeedbackMaestro() {
-  const el = document.getElementById("maestro-save-feedback");
-  el.className = "save-feedback";
-  el.innerHTML = "";
-}
-
-
 
 function seleccionarRegistroMaestro(codigo) {
   ocultarFeedbackMaestro();
@@ -1731,11 +3103,15 @@ function iniciarNuevoRegistroMaestro() {
     registroMaestroActual = {
       codigo: sigCod,
       nombre: "",
+      nombreOriginal: "",
       nombreArtistico: "",
-      nombreNativo: null,
       alias: [],
       pais: null,
-      foto: [],
+      idioma: null,
+      profesiones: ["Actor"],
+      multimedia: {
+        foto: []
+      },
       activo: true
     };
   } else if (tabla === "SHIPS") {
@@ -1749,11 +3125,12 @@ function iniciarNuevoRegistroMaestro() {
     registroMaestroActual = {
       codigo: sigCod,
       nombre: "",
-      tipo: ["Productora"],
+      alias: [],
       pais: null,
+      tipos: ["Productora"],
       activo: true
     };
-  } else if (tabla === "FRANQUICIAS") {
+  } else if (tabla === "FRANQUICIAS" || tabla === "UNIVERSOS") {
     registroMaestroActual = {
       codigo: sigCod,
       nombre: "",
@@ -1832,6 +3209,15 @@ function buscarParticipacionesEnCatalogo(tabla, codigo) {
           detalle: franqOrd ? `Orden #${franqOrd} en franquicia` : "Parte de la franquicia"
         });
       }
+    } else if (tabla === "UNIVERSOS") {
+      if ((drama.universo || "").toUpperCase() === codNorm) {
+        resultados.push({
+          codigo: drama.codigo,
+          titulo: drama.titulo || "(Sin título)",
+          anio: drama.anio || "",
+          detalle: "Pertenece a este universo"
+        });
+      }
     }
   });
 
@@ -1850,6 +3236,7 @@ function renderizarParticipacionesMaestro() {
   if (!registroMaestroActual || !registroMaestroActual.codigo) {
     tituloEl.textContent = "🎬 Participación en el catálogo (0)";
     contEl.innerHTML = `<div style="font-size:12px; color:var(--muted);">Selecciona un registro para ver sus apariciones.</div>`;
+    actualizarBotonEliminarMaestro(0);
     return;
   }
 
@@ -1861,19 +3248,55 @@ function renderizarParticipacionesMaestro() {
       ? "No se pudo cargar datos/biblioteca.json para cruzar participaciones."
       : `Ningún drama de biblioteca.json referencia actualmente a ${registroMaestroActual.codigo}.`;
     contEl.innerHTML = `<div style="font-size:12px; color:var(--muted); padding:6px 0;">${escaparHtml(nota)}</div>`;
+  } else {
+    contEl.innerHTML = encontrados.map(item => `
+      <div class="item-row">
+        <span>
+          <strong>${escaparHtml(item.codigo)}</strong> — ${escaparHtml(item.titulo)} ${item.anio ? `(${escaparHtml(item.anio)})` : ""}
+          <div style="font-size:11px; color:var(--muted);">${escaparHtml(item.detalle)}</div>
+        </span>
+        <button type="button" class="btn btn-sm" onclick="abrirEnEditor('${escaparHtml(item.codigo)}')">✏️ Abrir ficha</button>
+      </div>
+    `).join("");
+  }
+
+  actualizarBotonEliminarMaestro(encontrados.length);
+}
+
+function actualizarBotonEliminarMaestro(numParticipaciones) {
+  const btn = document.getElementById("btn-eliminar-registro-maestro");
+  if (!btn) return;
+
+  const hayBiblioteca = Array.isArray(maestros.BIBLIOTECA) && maestros.BIBLIOTECA.length > 0;
+  const codigo = registroMaestroActual && registroMaestroActual.codigo
+    ? registroMaestroActual.codigo.trim().toUpperCase()
+    : "";
+
+  if (!hayBiblioteca || esRegistroMaestroNuevo || !codigo) {
+    btn.disabled = true;
+    btn.title = !hayBiblioteca
+      ? "No disponible sin datos/biblioteca.json cargado"
+      : "Solo disponible para registros ya guardados en el maestro";
     return;
   }
 
-  contEl.innerHTML = encontrados.map(item => `
-    <div class="item-row">
-      <span>
-        <strong>${escaparHtml(item.codigo)}</strong> — ${escaparHtml(item.titulo)} ${item.anio ? `(${escaparHtml(item.anio)})` : ""}
-        <div style="font-size:11px; color:var(--muted);">${escaparHtml(item.detalle)}</div>
-      </span>
-      <button type="button" class="btn btn-sm" onclick="abrirEnEditor('${escaparHtml(item.codigo)}')">✏️ Abrir ficha</button>
-    </div>
-  `).join("");
-  actualizarBotonEliminarMaestro(encontrados.length);
+  let shipsAsociados = [];
+  if (tablaMaestroActiva === "PERSONAS") {
+    shipsAsociados = (maestros.SHIPS || []).filter(s =>
+      Array.isArray(s.personas) && s.personas.some(p => String(p).toUpperCase() === codigo)
+    );
+  }
+
+  if (numParticipaciones > 0) {
+    btn.disabled = true;
+    btn.title = `No se puede eliminar: aparece en ${numParticipaciones} drama(s) de biblioteca.json`;
+  } else if (shipsAsociados.length > 0) {
+    btn.disabled = true;
+    btn.title = `No se puede eliminar: pertenece a ${shipsAsociados.map(s => s.codigo).join(", ")}`;
+  } else {
+    btn.disabled = false;
+    btn.title = `Eliminar ${codigo} de datos/${tablaMaestroActiva}.json (0 apariciones)`;
+  }
 }
 
 function renderizarFormularioMaestro() {
@@ -1882,7 +3305,9 @@ function renderizarFormularioMaestro() {
   if (!r) return;
 
   if (tablaMaestroActiva === "PERSONAS") {
-    const fotos = Array.isArray(r.foto) ? r.foto : [];
+    const fotos = obtenerFotosPersona(r);
+    const profs = obtenerProfesionesPersona(r);
+    const nomOrig = r.nombreOriginal ?? r.nombreNativo ?? "";
     const previewFoto = fotos[0]
       ? `<div style="margin-top:8px;"><img src="${escaparHtml(fotos[0])}" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--border);" onerror="this.style.display='none'"></div>`
       : "";
@@ -1895,6 +3320,10 @@ function renderizarFormularioMaestro() {
         <div class="field">
           <label>País (ej: TH, KR, JP)</label>
           <input type="text" id="mf-pais" list="datalist-paises" value="${escaparHtml(r.pais || "")}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+        <div class="field">
+          <label>Idioma (ej: th, ko, ja)</label>
+          <input type="text" id="mf-idioma" value="${escaparHtml(r.idioma || "")}" oninput="actualizarMaestroDesdeFormulario()">
         </div>
       </div>
       <div class="form-grid">
@@ -1909,12 +3338,20 @@ function renderizarFormularioMaestro() {
       </div>
       <div class="form-grid">
         <div class="field">
-          <label>Nombre nativo</label>
-          <input type="text" id="mf-nombreNativo" value="${escaparHtml(r.nombreNativo || "")}" oninput="actualizarMaestroDesdeFormulario()">
+          <label>Nombre original (nativo)</label>
+          <input type="text" id="mf-nombreOriginal" value="${escaparHtml(nomOrig)}" oninput="actualizarMaestroDesdeFormulario()">
         </div>
         <div class="field">
           <label>Alias (separados por coma)</label>
           <input type="text" id="mf-alias" value="${escaparHtml((r.alias || []).join(", "))}" oninput="actualizarMaestroDesdeFormulario()">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Profesiones habituales</label>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:13px;">
+          <label><input type="checkbox" class="mf-per-prof" value="Actor" ${profs.includes("Actor") ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Actor</label>
+          <label><input type="checkbox" class="mf-per-prof" value="Director" ${profs.includes("Director") ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Director</label>
+          <label><input type="checkbox" class="mf-per-prof" value="Guionista" ${profs.includes("Guionista") ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Guionista</label>
         </div>
       </div>
       <div class="field" style="margin-bottom:10px;">
@@ -1960,7 +3397,7 @@ function renderizarFormularioMaestro() {
       </label>
     `;
   } else if (tablaMaestroActiva === "ENTIDADES") {
-    const tipos = Array.isArray(r.tipo) ? r.tipo : [];
+    const tipos = obtenerTiposEntidad(r);
     cont.innerHTML = `
       <div class="form-grid">
         <div class="field">
@@ -1977,6 +3414,10 @@ function renderizarFormularioMaestro() {
         <input type="text" id="mf-nombre" value="${escaparHtml(r.nombre || "")}" oninput="actualizarMaestroDesdeFormulario()">
       </div>
       <div class="field" style="margin-bottom:10px;">
+        <label>Alias (separados por coma)</label>
+        <input type="text" id="mf-alias" value="${escaparHtml((r.alias || []).join(", "))}" oninput="actualizarMaestroDesdeFormulario()">
+      </div>
+      <div class="field" style="margin-bottom:10px;">
         <label>Roles / Tipos</label>
         <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:13px;">
           <label><input type="checkbox" class="mf-ent-tipo" value="Productora" ${tipos.includes("Productora") ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Productora</label>
@@ -1988,7 +3429,8 @@ function renderizarFormularioMaestro() {
         <input type="checkbox" id="mf-activo" ${r.activo !== false ? "checked" : ""} onchange="actualizarMaestroDesdeFormulario()"> Registro activo
       </label>
     `;
-  } else if (tablaMaestroActiva === "FRANQUICIAS") {
+  } else if (tablaMaestroActiva === "FRANQUICIAS" || tablaMaestroActiva === "UNIVERSOS") {
+    const etiquetaEntidad = tablaMaestroActiva === "UNIVERSOS" ? "del Universo" : "de la Franquicia";
     cont.innerHTML = `
       <div class="form-grid">
         <div class="field">
@@ -1996,7 +3438,7 @@ function renderizarFormularioMaestro() {
           <input type="text" id="mf-codigo" value="${escaparHtml(r.codigo || "")}" oninput="actualizarMaestroDesdeFormulario()">
         </div>
         <div class="field">
-          <label>Nombre de la Franquicia</label>
+          <label>Nombre ${etiquetaEntidad}</label>
           <input type="text" id="mf-nombre" value="${escaparHtml(r.nombre || "")}" oninput="actualizarMaestroDesdeFormulario()">
         </div>
       </div>
@@ -2023,10 +3465,18 @@ function actualizarMaestroDesdeFormulario() {
   if (tablaMaestroActiva === "PERSONAS") {
     registroMaestroActual.nombreArtistico = document.getElementById("mf-nombreArtistico").value.trim();
     registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim() || registroMaestroActual.nombreArtistico;
-    registroMaestroActual.nombreNativo = document.getElementById("mf-nombreNativo").value.trim() || null;
+    registroMaestroActual.nombreOriginal = document.getElementById("mf-nombreOriginal").value.trim();
+    if ("nombreNativo" in registroMaestroActual) delete registroMaestroActual.nombreNativo;
     registroMaestroActual.pais = document.getElementById("mf-pais").value.trim().toUpperCase() || null;
+    registroMaestroActual.idioma = document.getElementById("mf-idioma").value.trim().toLowerCase() || null;
     registroMaestroActual.alias = splitComas(document.getElementById("mf-alias").value);
-    registroMaestroActual.foto = document.getElementById("mf-foto").value.split("\n").map(s => s.trim()).filter(Boolean);
+    registroMaestroActual.profesiones = Array.from(document.querySelectorAll(".mf-per-prof:checked")).map(cb => cb.value);
+    const fotos = document.getElementById("mf-foto").value.split("\n").map(s => s.trim()).filter(Boolean);
+    if (!registroMaestroActual.multimedia || typeof registroMaestroActual.multimedia !== "object") {
+      registroMaestroActual.multimedia = {};
+    }
+    registroMaestroActual.multimedia.foto = fotos;
+    if ("foto" in registroMaestroActual) delete registroMaestroActual.foto;
   } else if (tablaMaestroActiva === "SHIPS") {
     registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim();
     const p1 = document.getElementById("mf-p1").value.trim().toUpperCase();
@@ -2034,9 +3484,11 @@ function actualizarMaestroDesdeFormulario() {
     registroMaestroActual.personas = [p1, p2].filter(Boolean);
   } else if (tablaMaestroActiva === "ENTIDADES") {
     registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim();
+    registroMaestroActual.alias = splitComas(document.getElementById("mf-alias").value);
     registroMaestroActual.pais = document.getElementById("mf-pais").value.trim().toUpperCase() || null;
-    registroMaestroActual.tipo = Array.from(document.querySelectorAll(".mf-ent-tipo:checked")).map(cb => cb.value);
-  } else if (tablaMaestroActiva === "FRANQUICIAS") {
+    registroMaestroActual.tipos = Array.from(document.querySelectorAll(".mf-ent-tipo:checked")).map(cb => cb.value);
+    if ("tipo" in registroMaestroActual) delete registroMaestroActual.tipo;
+  } else if (tablaMaestroActiva === "FRANQUICIAS" || tablaMaestroActiva === "UNIVERSOS") {
     registroMaestroActual.nombre = document.getElementById("mf-nombre").value.trim();
     registroMaestroActual.nombreOriginal = document.getElementById("mf-nombreOriginal").value.trim() || null;
     registroMaestroActual.descripcion = document.getElementById("mf-descripcion").value.trim() || null;
@@ -2162,6 +3614,7 @@ async function guardarRegistroMaestroEnGitHub(omitirValidacion = false) {
     esRegistroMaestroNuevo = false;
     poblarSelectsYDatalists();
     renderizarTablaMaestros();
+    renderizarParticipacionesMaestro();
 
     const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
     mostrarFeedbackMaestro(
@@ -2172,6 +3625,430 @@ async function guardarRegistroMaestroEnGitHub(omitirValidacion = false) {
     mostrarFeedbackMaestro("err", `❌ Error al guardar: ${e.message}`);
   } finally {
     btn.disabled = !maestroJsonValido;
+  }
+}
+
+async function eliminarRegistroMaestroEnGitHub() {
+  if (!registroMaestroActual || !registroMaestroActual.codigo || esRegistroMaestroNuevo) return;
+
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackMaestro("err", "⚠️ Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    document.getElementById("github-token-input").focus();
+    return;
+  }
+
+  const tabla = tablaMaestroActiva;
+  const codigo = registroMaestroActual.codigo.trim().toUpperCase();
+  const participaciones = buscarParticipacionesEnCatalogo(tabla, codigo);
+  if (participaciones.length > 0) {
+    mostrarFeedbackMaestro("err", `⚠️ Bloqueado: <strong>${codigo}</strong> aparece en ${participaciones.length} drama(s).`);
+    actualizarBotonEliminarMaestro(participaciones.length);
+    return;
+  }
+
+  const nombreReg = registroMaestroActual.nombreArtistico || registroMaestroActual.nombre || codigo;
+  if (!confirm(`¿Seguro que quieres eliminar definitivamente ${codigo} (${nombreReg}) de datos/${tabla}.json?`)) {
+    return;
+  }
+
+  const rutaArchivo = `datos/${tabla}.json`;
+  const urlApi = `${API_BASE}/${rutaArchivo}`;
+  const btn = document.getElementById("btn-eliminar-registro-maestro");
+  btn.disabled = true;
+  mostrarFeedbackMaestro("info", `⏳ Eliminando <strong>${codigo}</strong> de <strong>${rutaArchivo}</strong>...`);
+
+  try {
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    if (!getRes.ok) throw new Error(`Error HTTP ${getRes.status} al leer ${rutaArchivo}`);
+
+    const fileInfo = await getRes.json();
+    const listaActual = JSON.parse(decodificarBase64UTF8(fileInfo.content));
+    if (!Array.isArray(listaActual)) throw new Error(`${rutaArchivo} no es un array válido`);
+
+    const nuevaLista = listaActual.filter(x => (x.codigo || "").toUpperCase() !== codigo);
+    if (nuevaLista.length === listaActual.length) {
+      throw new Error(`El código ${codigo} no se encontró en ${rutaArchivo}`);
+    }
+
+    const contenidoBase64 = codificarBase64UTF8(JSON.stringify(nuevaLista, null, 2) + "\n");
+    const putRes = await fetch(urlApi, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `🗑️ Eliminar registro huérfano ${codigo} (${nombreReg}) de ${tabla}`,
+        content: contenidoBase64,
+        sha: fileInfo.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+
+    const putData = await putRes.json();
+    if (!putRes.ok) {
+      throw new Error(putData.message || `Error HTTP ${putRes.status}`);
+    }
+
+    maestros[tabla] = nuevaLista;
+    poblarSelectsYDatalists();
+    renderizarTablaMaestros();
+
+    if (nuevaLista.length > 0) {
+      seleccionarRegistroMaestro(nuevaLista[0].codigo);
+    } else {
+      iniciarNuevoRegistroMaestro();
+    }
+
+    const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : "#";
+    mostrarFeedbackMaestro(
+      "ok",
+      `🗑️ <strong>${codigo}</strong> eliminado de <code>${rutaArchivo}</code>. <a href="${commitUrl}" target="_blank" style="color:inherit; text-decoration:underline;">Ver commit</a>.`
+    );
+  } catch (e) {
+    mostrarFeedbackMaestro("err", `❌ Error al eliminar: ${e.message}`);
+    renderizarParticipacionesMaestro();
+  }
+}
+
+// --- FUSIÓN DE REGISTROS DUPLICADOS CON INVERSIÓN ORIGEN/DESTINO ---
+
+function abrirFusionRapidaDesdeTabla(codOrigen, codDestinoSugerido) {
+  seleccionarRegistroMaestro(codOrigen);
+  abrirModalFusionMaestro();
+  if (codDestinoSugerido) {
+    document.getElementById("fusion-codigo-destino").value = codDestinoSugerido;
+  }
+}
+
+function actualizarVistaModalFusion() {
+  const tabla = tablaMaestroActiva;
+  const codOrigen = fusionCodigoOrigenActual;
+  const regOrigen = (maestros[tabla] || []).find(x => (x.codigo || "").toUpperCase() === codOrigen);
+  const nombreOrigen = regOrigen ? (regOrigen.nombreArtistico || regOrigen.nombre || codOrigen) : codOrigen;
+  const participaciones = buscarParticipacionesEnCatalogo(tabla, codOrigen);
+
+  document.getElementById("modal-fusion-titulo").textContent = `🔀 Fusionar ${codOrigen} (${tabla})`;
+  document.getElementById("fusion-tabla-nombre").textContent = tabla;
+
+  document.getElementById("modal-fusion-resumen").innerHTML = `
+    <div><strong>Registro duplicado a eliminar (Origen):</strong> <code>${escaparHtml(codOrigen)}</code> — ${escaparHtml(nombreOrigen)}</div>
+    <div style="margin-top:4px;"><strong>Dramas afectados detectados en biblioteca.json:</strong> ${participaciones.length}</div>
+  `;
+
+  const dl = document.getElementById("datalist-fusion-destino");
+  dl.innerHTML = (maestros[tabla] || [])
+    .filter(item => (item.codigo || "").toUpperCase() !== codOrigen)
+    .map(item => {
+      const nom = item.nombreArtistico || item.nombre || "";
+      return `<option value="${escaparHtml(item.codigo)}">${escaparHtml(item.codigo + (nom ? " - " + nom : ""))}</option>`;
+    }).join("");
+}
+
+function abrirModalFusionMaestro() {
+  if (!registroMaestroActual || !registroMaestroActual.codigo || esRegistroMaestroNuevo) {
+    mostrarFeedbackMaestro("err", "⚠️ Selecciona primero un registro ya guardado para fusionarlo.");
+    return;
+  }
+
+  fusionCodigoOrigenActual = registroMaestroActual.codigo.trim().toUpperCase();
+  document.getElementById("fusion-codigo-destino").value = "";
+
+  const fb = document.getElementById("modal-fusion-feedback");
+  fb.className = "save-feedback";
+  fb.innerHTML = "";
+
+  actualizarVistaModalFusion();
+  document.getElementById("modal-fusion-maestro").classList.add("open");
+}
+
+function invertirOrigenDestinoFusion() {
+  const tabla = tablaMaestroActiva;
+  const codDestinoActual = document.getElementById("fusion-codigo-destino").value.trim().split(" ")[0].toUpperCase();
+  if (!codDestinoActual) {
+    mostrarFeedbackFusion("err", "⚠️ Indica primero un código destino para poder invertirlos.");
+    return;
+  }
+  const existe = (maestros[tabla] || []).some(x => (x.codigo || "").toUpperCase() === codDestinoActual);
+  if (!existe) {
+    mostrarFeedbackFusion("err", `⚠️ El código <strong>${escaparHtml(codDestinoActual)}</strong> no existe en ${tabla}.json.`);
+    return;
+  }
+
+  const anteriorOrigen = fusionCodigoOrigenActual;
+  fusionCodigoOrigenActual = codDestinoActual;
+  seleccionarRegistroMaestro(codDestinoActual);
+  document.getElementById("fusion-codigo-destino").value = anteriorOrigen;
+
+  const fb = document.getElementById("modal-fusion-feedback");
+  fb.className = "save-feedback";
+  fb.innerHTML = "";
+
+  actualizarVistaModalFusion();
+}
+
+function cerrarModalFusionMaestro() {
+  document.getElementById("modal-fusion-maestro").classList.remove("open");
+}
+
+function mostrarFeedbackFusion(tipo, msg) {
+  const fb = document.getElementById("modal-fusion-feedback");
+  fb.className = "save-feedback " + tipo;
+  fb.innerHTML = msg;
+}
+
+function reemplazarCodigoEnFichaDrama(ficha, tabla, codOrigen, codDestino) {
+  let modificado = false;
+
+  if (tabla === "PERSONAS" && Array.isArray(ficha.personas)) {
+    const yaExisteDestino = ficha.personas.some(p => String(p.persona || "").toUpperCase() === codDestino);
+    const nuevaLista = [];
+    ficha.personas.forEach(p => {
+      if (String(p.persona || "").toUpperCase() === codOrigen) {
+        modificado = true;
+        if (!yaExisteDestino) {
+          p.persona = codDestino;
+          nuevaLista.push(p);
+        }
+      } else {
+        nuevaLista.push(p);
+      }
+    });
+    ficha.personas = nuevaLista;
+  } else if (tabla === "SHIPS") {
+    if (Array.isArray(ficha.ships)) {
+      const yaExisteDestino = ficha.ships.some(s => String(s.ship || "").toUpperCase() === codDestino);
+      const nuevaLista = [];
+      ficha.ships.forEach(s => {
+        if (String(s.ship || "").toUpperCase() === codOrigen) {
+          modificado = true;
+          if (!yaExisteDestino) {
+            s.ship = codDestino;
+            nuevaLista.push(s);
+          }
+        } else {
+          nuevaLista.push(s);
+        }
+      });
+      ficha.ships = nuevaLista;
+    }
+    if (Array.isArray(ficha.historias)) {
+      ficha.historias.forEach(h => {
+        if (String(h.pareja || "").trim().toUpperCase() === codOrigen) {
+          h.pareja = codDestino;
+          modificado = true;
+        }
+      });
+    }
+  } else if (tabla === "ENTIDADES" && Array.isArray(ficha.entidades)) {
+    const idxDestino = ficha.entidades.findIndex(e => String(e.codigo || "").toUpperCase() === codDestino);
+    const nuevaLista = [];
+    ficha.entidades.forEach(e => {
+      if (String(e.codigo || "").toUpperCase() === codOrigen) {
+        modificado = true;
+        if (idxDestino !== -1) {
+          const funcsDestino = new Set(ficha.entidades[idxDestino].funcion || []);
+          (e.funcion || []).forEach(f => funcsDestino.add(f));
+          ficha.entidades[idxDestino].funcion = Array.from(funcsDestino);
+        } else {
+          e.codigo = codDestino;
+          nuevaLista.push(e);
+        }
+      } else {
+        nuevaLista.push(e);
+      }
+    });
+    ficha.entidades = nuevaLista;
+  } else if (tabla === "FRANQUICIAS") {
+    if (ficha.franquicia && typeof ficha.franquicia === "object") {
+      if (String(ficha.franquicia.codigo || "").toUpperCase() === codOrigen) {
+        ficha.franquicia.codigo = codDestino;
+        modificado = true;
+      }
+    } else if (String(ficha.franquicia || "").toUpperCase() === codOrigen) {
+      ficha.franquicia = codDestino;
+      modificado = true;
+    }
+  } else if (tabla === "UNIVERSOS") {
+    if (String(ficha.universo || "").toUpperCase() === codOrigen) {
+      ficha.universo = codDestino;
+      modificado = true;
+    }
+  }
+
+  return modificado;
+}
+
+async function ejecutarFusionMaestro() {
+  const token = obtenerToken();
+  if (!token) {
+    mostrarFeedbackFusion("err", "⚠️ Conecta primero tu Personal Access Token de GitHub arriba a la derecha.");
+    return;
+  }
+
+  const tabla = tablaMaestroActiva;
+  const codOrigen = fusionCodigoOrigenActual.trim().toUpperCase();
+  const codDestino = document.getElementById("fusion-codigo-destino").value.trim().split(" ")[0].toUpperCase();
+
+  if (!codDestino) {
+    mostrarFeedbackFusion("err", "⚠️ Introduce o selecciona el código principal destino.");
+    return;
+  }
+  if (codOrigen === codDestino) {
+    mostrarFeedbackFusion("err", "⚠️ El código origen y destino no pueden ser el mismo.");
+    return;
+  }
+
+  const existeDestino = (maestros[tabla] || []).some(x => (x.codigo || "").toUpperCase() === codDestino);
+  if (!existeDestino) {
+    mostrarFeedbackFusion("err", `⚠️ El código destino <strong>${escaparHtml(codDestino)}</strong> no existe en <code>${tabla}.json</code>.`);
+    return;
+  }
+
+  if (!confirm(`¿Confirmas fusionar ${codOrigen} dentro de ${codDestino} y eliminar ${codOrigen} de ${tabla}.json?`)) {
+    return;
+  }
+
+  const btn = document.getElementById("btn-ejecutar-fusion");
+  btn.disabled = true;
+
+  try {
+    const participaciones = buscarParticipacionesEnCatalogo(tabla, codOrigen);
+    let fichasActualizadas = 0;
+
+    for (let i = 0; i < participaciones.length; i++) {
+      const codDrama = participaciones[i].codigo;
+      mostrarFeedbackFusion("info", `⏳ Actualizando ficha <strong>${codDrama}</strong> (${i + 1}/${participaciones.length})...`);
+
+      const rutaDrama = `datos/dramas/${codDrama}.json`;
+      const urlDrama = `${API_BASE}/${rutaDrama}`;
+      const getRes = await fetch(`${urlDrama}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+        headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+      });
+      if (!getRes.ok) throw new Error(`No se pudo leer ${rutaDrama} (HTTP ${getRes.status})`);
+
+      const fileInfo = await getRes.json();
+      const fichaObj = JSON.parse(decodificarBase64UTF8(fileInfo.content));
+
+      if (reemplazarCodigoEnFichaDrama(fichaObj, tabla, codOrigen, codDestino)) {
+        const putRes = await fetch(urlDrama, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `🔀 Fusionar ${codOrigen} → ${codDestino} en ${codDrama}`,
+            content: codificarBase64UTF8(JSON.stringify(fichaObj, null, 2) + "\n"),
+            sha: fileInfo.sha,
+            branch: GITHUB_BRANCH
+          })
+        });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `Error al guardar ${rutaDrama}`);
+        }
+        fichasActualizadas++;
+
+        const idxBib = maestros.BIBLIOTECA.findIndex(b => b.codigo === codDrama);
+        if (idxBib !== -1) {
+          maestros.BIBLIOTECA[idxBib] = normalizarRegistroBiblioteca(fichaObj);
+        }
+      }
+    }
+
+    if (tabla === "PERSONAS") {
+      const shipsAfectados = (maestros.SHIPS || []).filter(s =>
+        Array.isArray(s.personas) && s.personas.some(p => String(p).toUpperCase() === codOrigen)
+      );
+      if (shipsAfectados.length > 0) {
+        mostrarFeedbackFusion("info", `⏳ Actualizando ${shipsAfectados.length} ship(s) en <code>SHIPS.json</code>...`);
+        const urlShips = `${API_BASE}/datos/SHIPS.json`;
+        const getShips = await fetch(`${urlShips}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+        });
+        if (getShips.ok) {
+          const shipsInfo = await getShips.json();
+          const listaShips = JSON.parse(decodificarBase64UTF8(shipsInfo.content));
+          listaShips.forEach(s => {
+            if (Array.isArray(s.personas)) {
+              s.personas = Array.from(new Set(s.personas.map(p =>
+                String(p).toUpperCase() === codOrigen ? codDestino : p
+              )));
+            }
+          });
+          const putShips = await fetch(urlShips, {
+            method: "PUT",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: `🔀 Reemplazar ${codOrigen} → ${codDestino} en SHIPS.json`,
+              content: codificarBase64UTF8(JSON.stringify(listaShips, null, 2) + "\n"),
+              sha: shipsInfo.sha,
+              branch: GITHUB_BRANCH
+            })
+          });
+          if (putShips.ok) maestros.SHIPS = listaShips;
+        }
+      }
+    }
+
+    mostrarFeedbackFusion("info", `⏳ Eliminando <strong>${codOrigen}</strong> de <code>datos/${tabla}.json</code>...`);
+    const rutaMaestro = `datos/${tabla}.json`;
+    const urlMaestro = `${API_BASE}/${rutaMaestro}`;
+    const getMaestro = await fetch(`${urlMaestro}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+    });
+    if (!getMaestro.ok) throw new Error(`No se pudo leer ${rutaMaestro}`);
+
+    const maestroInfo = await getMaestro.json();
+    const listaMaestro = JSON.parse(decodificarBase64UTF8(maestroInfo.content));
+    const listaFiltrada = listaMaestro.filter(x => (x.codigo || "").toUpperCase() !== codOrigen);
+
+    const putMaestro = await fetch(urlMaestro, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `🔀 Fusionar y eliminar duplicado ${codOrigen} → ${codDestino} en ${tabla}`,
+        content: codificarBase64UTF8(JSON.stringify(listaFiltrada, null, 2) + "\n"),
+        sha: maestroInfo.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+    if (!putMaestro.ok) {
+      const errData = await putMaestro.json().catch(() => ({}));
+      throw new Error(errData.message || `Error al actualizar ${rutaMaestro}`);
+    }
+
+    maestros[tabla] = listaFiltrada;
+    poblarSelectsYDatalists();
+    renderizarTablaMaestros();
+    cerrarModalFusionMaestro();
+    seleccionarRegistroMaestro(codDestino);
+
+    mostrarFeedbackMaestro(
+      "ok",
+      `✅ Fusión completada: <strong>${codOrigen}</strong> → <strong>${codDestino}</strong> (${fichasActualizadas} ficha(s) de drama actualizadas y duplicado eliminado). Recuerda pulsar <strong>Regenerar biblioteca.json</strong> en la pestaña Fichas si quieres sincronizar el índice público.`
+    );
+  } catch (e) {
+    mostrarFeedbackFusion("err", `❌ Error durante la fusión: ${e.message}`);
+  } finally {
+    btn.disabled = false;
   }
 }
 
@@ -2219,7 +4096,8 @@ function abrirModalVistaPrevia() {
     ? `<div class="vp-cast-grid">` + personas.map(p => {
         const m = maestros.PERSONAS.find(x => x.codigo === p.persona);
         const nombreActor = m ? (m.nombreArtistico || m.nombre) : p.persona;
-        const foto = m && Array.isArray(m.foto) && m.foto[0] ? m.foto[0] : "";
+        const fotos = obtenerFotosPersona(m);
+        const foto = fotos[0] || "";
         const avatar = foto
           ? `<img src="${escaparHtml(foto)}" alt="${escaparHtml(nombreActor)}" onerror="this.style.display='none'">`
           : `<div class="vp-cast-avatar">${escaparHtml((nombreActor || "?").slice(0, 2).toUpperCase())}</div>`;
@@ -2553,7 +4431,7 @@ async function guardarDirectoEnGitHub(cargarSiguiente = false, omitirValidacion 
   }
 }
 
-// --- MODAL RÁPIDO PARA ALTA EN MAESTROS (PERSONAS, SHIPS, ENTIDADES) ---
+// --- MODAL RÁPIDO PARA ALTA EN MAESTROS (PERSONAS, SHIPS, ENTIDADES, FRANQUICIAS, UNIVERSOS) ---
 
 function calcularSiguienteCodigoMaestro(lista, prefijo) {
   let maxNum = 0;
@@ -2593,19 +4471,37 @@ function abrirModalMaestro(tipo) {
           <label>País (ej. TH, KR, JP)</label>
           <input type="text" id="mm-pais" list="datalist-paises" placeholder="TH">
         </div>
-      </div>
-      <div class="field" style="margin-bottom:10px;">
-        <label>Nombre artístico / principal *</label>
-        <input type="text" id="mm-nombreArtistico" placeholder="Ej. Force Jiratchapong">
+        <div class="field">
+          <label>Idioma (ej. th, ko, ja)</label>
+          <input type="text" id="mm-idioma" placeholder="th">
+        </div>
       </div>
       <div class="form-grid">
         <div class="field">
-          <label>Nombre completo / real</label>
-          <input type="text" id="mm-nombre" placeholder="Jiratchapong Srisang">
+          <label>Nombre artístico / principal *</label>
+          <input type="text" id="mm-nombreArtistico" placeholder="Ej. Andy">
         </div>
         <div class="field">
-          <label>Nombre nativo</label>
-          <input type="text" id="mm-nombreNativo" placeholder="จิรัชพงศ์ ศรีแสง">
+          <label>Nombre completo / real</label>
+          <input type="text" id="mm-nombre" placeholder="Rachyd Kusolkulsiri">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Nombre original</label>
+          <input type="text" id="mm-nombreOriginal" placeholder="Nombre nativo">
+        </div>
+        <div class="field">
+          <label>Alias (separados por coma)</label>
+          <input type="text" id="mm-alias" placeholder="Ej. Andy, P'Andy">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Profesiones habituales</label>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:13px;">
+          <label><input type="checkbox" class="mm-per-prof" value="Actor" checked> Actor</label>
+          <label><input type="checkbox" class="mm-per-prof" value="Director"> Director</label>
+          <label><input type="checkbox" class="mm-per-prof" value="Guionista"> Guionista</label>
         </div>
       </div>
       <div class="field">
@@ -2649,22 +4545,50 @@ function abrirModalMaestro(tipo) {
         </div>
         <div class="field">
           <label>País (ej. TH, KR, JP)</label>
-          <input type="text" id="mm-pais" list="datalist-paises" placeholder="TH">
+          <input type="text" id="mm-pais" list="datalist-paises" placeholder="JP">
         </div>
       </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Nombre de la Entidad *</label>
+        <input type="text" id="mm-nombre" placeholder="Ej. TBS Television">
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Alias (separados por coma)</label>
+        <input type="text" id="mm-alias" placeholder="Ej. TBS, Tokyo Broadcasting System">
+      </div>
+      <div class="field">
+        <label>Tipos habituales</label>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:13px;">
+          <label><input type="checkbox" class="mm-ent-tipo" value="Productora" checked> Productora</label>
+          <label><input type="checkbox" class="mm-ent-tipo" value="Emisora"> Emisora</label>
+          <label><input type="checkbox" class="mm-ent-tipo" value="Plataforma"> Plataforma</label>
+        </div>
+      </div>
+    `;
+  } else if (tipo === "FRANQUICIAS" || tipo === "UNIVERSOS") {
+    const esUni = tipo === "UNIVERSOS";
+    const sigCod = calcularSiguienteCodigoMaestro(maestros[tipo], esUni ? "UN" : "FR");
+    titulo.textContent = esUni
+      ? "🌌 Nuevo Universo en UNIVERSOS.json"
+      : "🏛️ Nueva Franquicia en FRANQUICIAS.json";
+    campos.innerHTML = `
       <div class="form-grid">
         <div class="field">
-          <label>Nombre de la Entidad *</label>
-          <input type="text" id="mm-nombre" placeholder="Ej. GMMTV">
+          <label>Código</label>
+          <input type="text" id="mm-codigo" value="${sigCod}">
         </div>
         <div class="field">
-          <label>Tipo principal</label>
-          <select id="mm-tipo">
-            <option value="Productora">Productora</option>
-            <option value="Emisora">Emisora</option>
-            <option value="Plataforma">Plataforma</option>
-          </select>
+          <label>Nombre *</label>
+          <input type="text" id="mm-nombre" placeholder="${esUni ? "Ej. GMMTV Universe" : "Ej. Love Destiny"}">
         </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Nombre original (opcional)</label>
+        <input type="text" id="mm-nombreOriginal" placeholder="Título nativo opcional">
+      </div>
+      <div class="field">
+        <label>Descripción / Notas (opcional)</label>
+        <textarea id="mm-descripcion" rows="2" placeholder="Breve descripción..."></textarea>
       </div>
     `;
   }
@@ -2686,8 +4610,11 @@ async function guardarNuevoMaestro() {
   if (tipoMaestroModal === "PERSONAS") {
     const nombreArtistico = document.getElementById("mm-nombreArtistico").value.trim();
     const nombre = document.getElementById("mm-nombre").value.trim() || nombreArtistico;
-    const nombreNativo = document.getElementById("mm-nombreNativo").value.trim() || null;
+    const nombreOriginal = document.getElementById("mm-nombreOriginal").value.trim();
+    const alias = splitComas(document.getElementById("mm-alias").value);
     const pais = document.getElementById("mm-pais").value.trim().toUpperCase() || null;
+    const idioma = document.getElementById("mm-idioma").value.trim().toLowerCase() || null;
+    const profesiones = Array.from(document.querySelectorAll(".mm-per-prof:checked")).map(cb => cb.value);
     const foto = document.getElementById("mm-foto").value.trim();
 
     if (!codigo || !nombreArtistico) {
@@ -2697,11 +4624,15 @@ async function guardarNuevoMaestro() {
     nuevoRegistro = {
       codigo,
       nombre,
+      nombreOriginal,
       nombreArtistico,
-      nombreNativo,
-      alias: [],
+      alias,
       pais,
-      foto: foto ? [foto] : [],
+      idioma,
+      profesiones: profesiones.length ? profesiones : ["Actor"],
+      multimedia: {
+        foto: foto ? [foto] : []
+      },
       activo: true
     };
   } else if (tipoMaestroModal === "SHIPS") {
@@ -2729,8 +4660,9 @@ async function guardarNuevoMaestro() {
     };
   } else if (tipoMaestroModal === "ENTIDADES") {
     const nombre = document.getElementById("mm-nombre").value.trim();
+    const alias = splitComas(document.getElementById("mm-alias").value);
     const pais = document.getElementById("mm-pais").value.trim().toUpperCase() || null;
-    const tipo = document.getElementById("mm-tipo").value;
+    const tipos = Array.from(document.querySelectorAll(".mm-ent-tipo:checked")).map(cb => cb.value);
 
     if (!codigo || !nombre) {
       mostrarFeedbackModal("err", "⚠️ El código y el nombre de la entidad son obligatorios.");
@@ -2739,8 +4671,25 @@ async function guardarNuevoMaestro() {
     nuevoRegistro = {
       codigo,
       nombre,
-      tipo: [tipo],
+      alias,
       pais,
+      tipos: tipos.length ? tipos : ["Productora"],
+      activo: true
+    };
+  } else if (tipoMaestroModal === "FRANQUICIAS" || tipoMaestroModal === "UNIVERSOS") {
+    const nombre = document.getElementById("mm-nombre").value.trim();
+    const nombreOriginal = document.getElementById("mm-nombreOriginal").value.trim() || null;
+    const descripcion = document.getElementById("mm-descripcion").value.trim() || null;
+
+    if (!codigo || !nombre) {
+      mostrarFeedbackModal("err", "⚠️ El código y el nombre son obligatorios.");
+      return;
+    }
+    nuevoRegistro = {
+      codigo,
+      nombre,
+      nombreOriginal,
+      descripcion,
       activo: true
     };
   }
@@ -2800,20 +4749,26 @@ async function guardarNuevoMaestro() {
       throw new Error(errData.message || `Error HTTP ${putRes.status}`);
     }
 
-    maestros[tipoMaestroModal] = listaActual;
+    const tipoCreado = tipoMaestroModal;
+    maestros[tipoCreado] = listaActual;
     poblarSelectsYDatalists();
-    if (tablaMaestroActiva === tipoMaestroModal) renderizarTablaMaestros();
-
-    if (tipoMaestroModal === "PERSONAS") {
-      document.getElementById("add-per-codigo").value = codigo;
-    } else if (tipoMaestroModal === "SHIPS") {
-      document.getElementById("add-ship-codigo").value = codigo;
-    } else if (tipoMaestroModal === "ENTIDADES") {
-      document.getElementById("add-ent-codigo").value = codigo;
-    }
+    if (tablaMaestroActiva === tipoCreado) renderizarTablaMaestros();
 
     cerrarModalMaestro();
-    mostrarFeedbackGuardado("ok", `✅ <strong>${codigo}</strong> añadido a <code>${rutaArchivo}</code> y listo para insertar en la ficha.`);
+
+    if (tipoCreado === "PERSONAS") {
+      seleccionarPersonaDesdeBuscador(codigo);
+    } else if (tipoCreado === "SHIPS") {
+      seleccionarShipDesdeBuscador(codigo);
+    } else if (tipoCreado === "ENTIDADES") {
+      seleccionarEntidadDesdeBuscador(codigo);
+    } else if (tipoCreado === "FRANQUICIAS") {
+      seleccionarFranquiciaDesdeBuscador(codigo);
+    } else if (tipoCreado === "UNIVERSOS") {
+      seleccionarUniversoDesdeBuscador(codigo);
+    }
+
+    mostrarFeedbackGuardado("ok", `✅ <strong>${codigo}</strong> añadido a <code>${rutaArchivo}</code> y seleccionado automáticamente.`);
   } catch (e) {
     mostrarFeedbackModal("err", `❌ Error: ${e.message}`);
   } finally {
@@ -2879,18 +4834,11 @@ function poblarSelectsYDatalists() {
   selTipo.innerHTML = `<option value="">-- Seleccionar --</option>` +
     maestros.TIPOS.map(t => `<option value="${t.id || t.codigo}">${t.nombre} (${t.id || t.codigo})</option>`).join("");
 
-  const selUni = document.getElementById("f-universo");
-  selUni.innerHTML = `<option value="">(Ninguno)</option>` +
-    maestros.UNIVERSOS.map(u => `<option value="${u.codigo}">${u.codigo} - ${u.nombre}</option>`).join("");
-
   const selRel = document.getElementById("add-rel-tipo");
   selRel.innerHTML = maestros.TIPOS_RELACIONES.map(r => {
     const val = r.id || r.codigo || r.nombre;
     return `<option value="${val}">${r.nombre || val}</option>`;
   }).join("");
-
-  document.getElementById("datalist-franquicias").innerHTML = maestros.FRANQUICIAS
-    .map(f => `<option value="${f.codigo}">${f.codigo} - ${f.nombre}</option>`).join("");
 
   document.getElementById("datalist-paises").innerHTML = maestros.PAISES
     .map(p => `<option value="${p.codigo || p.id}">${p.nombre}</option>`).join("");
@@ -3176,7 +5124,10 @@ function volcarDramaAFormulario(actualizarTextarea = true) {
   document.getElementById("f-temporadas").value = dramaActual.temporadas || "";
   document.getElementById("f-temporada").value = dramaActual.temporada || "";
   document.getElementById("f-serie").value = dramaActual.serie || "";
+  actualizarInfoSerieSeleccionada();
+
   document.getElementById("f-universo").value = dramaActual.universo || "";
+  actualizarInfoUniversoSeleccionado();
 
   if (dramaActual.franquicia && typeof dramaActual.franquicia === "object") {
     document.getElementById("f-franquicia-codigo").value = dramaActual.franquicia.codigo || "";
@@ -3185,6 +5136,7 @@ function volcarDramaAFormulario(actualizarTextarea = true) {
     document.getElementById("f-franquicia-codigo").value = dramaActual.franquicia || "";
     document.getElementById("f-franquicia-orden").value = "";
   }
+  actualizarInfoFranquiciaSeleccionada();
 
   if (dramaActual.remake && typeof dramaActual.remake === "object") {
     document.getElementById("f-remake-codigo").value = dramaActual.remake.codigo || "";
@@ -3193,6 +5145,7 @@ function volcarDramaAFormulario(actualizarTextarea = true) {
     document.getElementById("f-remake-codigo").value = dramaActual.remake || "";
     document.getElementById("f-remake-orden").value = "";
   }
+  actualizarInfoRemakeSeleccionado();
 
   const orig = (dramaActual.origen && typeof dramaActual.origen === "object") ? dramaActual.origen : {};
   document.getElementById("f-origen-tipo").value = orig.tipo || "";
@@ -3251,20 +5204,28 @@ function actualizarDesdeFormulario() {
   dramaActual.duracion = parseInt(document.getElementById("f-duracion").value, 10) || null;
   dramaActual.temporadas = parseInt(document.getElementById("f-temporadas").value, 10) || null;
   dramaActual.temporada = parseInt(document.getElementById("f-temporada").value, 10) || null;
-  dramaActual.serie = document.getElementById("f-serie").value.trim() || null;
-  dramaActual.universo = document.getElementById("f-universo").value || null;
 
-  const franqCod = document.getElementById("f-franquicia-codigo").value.trim();
+  const serCod = document.getElementById("f-serie").value.trim().split(" ")[0].toUpperCase();
+  dramaActual.serie = serCod || null;
+  actualizarInfoSerieSeleccionada();
+
+  const uniCod = document.getElementById("f-universo").value.trim().split(" ")[0].toUpperCase();
+  dramaActual.universo = uniCod || null;
+  actualizarInfoUniversoSeleccionado();
+
+  const franqCod = document.getElementById("f-franquicia-codigo").value.trim().split(" ")[0].toUpperCase();
   const franqOrd = parseInt(document.getElementById("f-franquicia-orden").value, 10);
   dramaActual.franquicia = franqCod
     ? { codigo: franqCod, orden: Number.isFinite(franqOrd) ? franqOrd : 1 }
     : null;
+  actualizarInfoFranquiciaSeleccionada();
 
-  const remCod = document.getElementById("f-remake-codigo").value.trim();
+  const remCod = document.getElementById("f-remake-codigo").value.trim().split(" ")[0].toUpperCase();
   const remOrd = parseInt(document.getElementById("f-remake-orden").value, 10);
   dramaActual.remake = remCod
     ? { codigo: remCod, orden: Number.isFinite(remOrd) ? remOrd : 1 }
     : null;
+  actualizarInfoRemakeSeleccionado();
 
   const origTipo = document.getElementById("f-origen-tipo").value.trim();
   const origRel = document.getElementById("f-origen-relacion").value.trim();
@@ -3351,7 +5312,7 @@ function renderizarListasEditor() {
       const url = esObj ? item.url : item;
       htmlMedia += `
         <div class="item-row">
-          <span><span class="badge">${canal.toUpperCase()}</span> ${titulo ? "<strong>" + titulo + "</strong> — " : ""}${url}</span>
+          <span><span class="badge">${canal.toUpperCase()}</span> ${titulo ? `<strong>${escaparHtml(titulo)}</strong> — ` : ""}<a href="${escaparHtml(url)}" target="_blank">${escaparHtml(url)}</a></span>
           <button type="button" class="btn btn-sm" onclick="eliminarMultimedia('${canal}', ${i})">✕</button>
         </div>
       `;
@@ -3360,62 +5321,72 @@ function renderizarListasEditor() {
   contMedia.innerHTML = htmlMedia;
 
   const contPer = document.getElementById("lista-personas-editor");
-  const personas = Array.isArray(dramaActual.personas) ? dramaActual.personas : [];
-  contPer.innerHTML = personas.map((p, i) => {
+  contPer.innerHTML = (dramaActual.personas || []).map((p, i) => {
     const m = maestros.PERSONAS.find(x => x.codigo === p.persona);
-    const nombreReal = m ? (m.nombreArtistico || m.nombre) : "⚠️ NO EXISTE";
+    const nombreReal = m ? (m.nombreArtistico || m.nombre) : "⚠️ Código no encontrado";
     return `
       <div class="item-row">
-        <span><strong>${p.persona}</strong> (${nombreReal}) — <em>${p.nombre || "Sin personaje"}</em> [${(p.funcion || []).join(", ")}] ${p.principal ? "⭐" : ""}</span>
-        <button type="button" class="btn btn-sm" onclick="eliminarItem('personas', ${i})">✕</button>
+        <span><strong>${escaparHtml(p.persona)}</strong> (${escaparHtml(nombreReal)}) · <em>${escaparHtml(p.nombre || "Sin personaje")}</em> · <span class="badge">${escaparHtml((p.funcion || []).join(", "))}</span> ${p.principal ? "⭐" : ""}</span>
+        <button type="button" class="btn btn-sm" onclick="eliminarItemLista('personas', ${i})">✕</button>
       </div>
     `;
   }).join("");
 
-  const contShip = document.getElementById("lista-ships-editor");
-  const ships = Array.isArray(dramaActual.ships) ? dramaActual.ships : [];
-  contShip.innerHTML = ships.map((s, i) => {
+  const contShips = document.getElementById("lista-ships-editor");
+  contShips.innerHTML = (dramaActual.ships || []).map((s, i) => {
     const m = maestros.SHIPS.find(x => x.codigo === s.ship);
-    const nombreShip = m ? m.nombre : (s.ship ? "⚠️ NO EXISTE" : "Sin código");
+    const nombreShip = m ? m.nombre : "";
     return `
       <div class="item-row">
-        <span><strong>${s.ship || "—"}</strong> (${nombreShip}) — ${(s.personajes || []).join(" & ")}</span>
-        <button type="button" class="btn btn-sm" onclick="eliminarItem('ships', ${i})">✕</button>
+        <span><strong>${escaparHtml(s.ship)}</strong> ${nombreShip ? "(" + escaparHtml(nombreShip) + ")" : ""} · Personajes: <em>${escaparHtml((s.personajes || []).join(", "))}</em></span>
+        <button type="button" class="btn btn-sm" onclick="eliminarItemLista('ships', ${i})">✕</button>
       </div>
     `;
   }).join("");
 
   const contHist = document.getElementById("lista-historias-editor");
-  const historias = Array.isArray(dramaActual.historias) ? dramaActual.historias : [];
-  document.getElementById("add-hist-orden").placeholder = `Orden (${historias.length + 1})`;
-  contHist.innerHTML = historias.map((h, i) => `
+  contHist.innerHTML = (dramaActual.historias || []).map((h, i) => `
     <div class="item-row">
-      <span><span class="badge">#${h.orden || i + 1}</span> <strong>${h.titulo || "(Sin título)"}</strong> ${h.pareja ? "· 💞 " + h.pareja : ""} ${Array.isArray(h.episodios) && h.episodios.length ? "· Eps: " + h.episodios.join(", ") : ""}</span>
-      <button type="button" class="btn btn-sm" onclick="eliminarItem('historias', ${i})">✕</button>
+      <span><span class="badge">#${escaparHtml(h.orden || i + 1)}</span> <strong>${escaparHtml(h.titulo || "Sin título")}</strong> ${h.tituloOriginal ? "(" + escaparHtml(h.tituloOriginal) + ")" : ""} · 💞 ${escaparHtml(h.pareja || "—")} · Eps: ${escaparHtml((h.episodios || []).join(", ") || "—")}</span>
+      <button type="button" class="btn btn-sm" onclick="eliminarItemLista('historias', ${i})">✕</button>
     </div>
   `).join("");
 
   const contEnt = document.getElementById("lista-entidades-editor");
-  const entidades = Array.isArray(dramaActual.entidades) ? dramaActual.entidades : [];
-  contEnt.innerHTML = entidades.map((e, i) => {
+  contEnt.innerHTML = (dramaActual.entidades || []).map((e, i) => {
     const m = maestros.ENTIDADES.find(x => x.codigo === e.codigo);
-    const nombreEnt = m ? m.nombre : "⚠️ NO EXISTE";
+    const nombreEnt = m ? m.nombre : "⚠️ Código no encontrado";
     return `
       <div class="item-row">
-        <span><strong>${e.codigo}</strong> (${nombreEnt}) — [${(e.funcion || []).join(", ")}]</span>
-        <button type="button" class="btn btn-sm" onclick="eliminarItem('entidades', ${i})">✕</button>
+        <span><strong>${escaparHtml(e.codigo)}</strong> (${escaparHtml(nombreEnt)}) · <span class="badge">${escaparHtml((e.funcion || []).join(", "))}</span></span>
+        <button type="button" class="btn btn-sm" onclick="eliminarItemLista('entidades', ${i})">✕</button>
       </div>
     `;
   }).join("");
 
   const contRel = document.getElementById("lista-relaciones-editor");
-  const relaciones = Array.isArray(dramaActual.relaciones) ? dramaActual.relaciones : [];
-  contRel.innerHTML = relaciones.map((r, i) => `
-    <div class="item-row">
-      <span><span class="badge">${r.tipo}</span> <strong>${(r.codigos || []).join(", ")}</strong> ${r.descripcion ? "— " + r.descripcion : ""}</span>
-      <button type="button" class="btn btn-sm" onclick="eliminarItem('relaciones', ${i})">✕</button>
-    </div>
-  `).join("");
+  contRel.innerHTML = (dramaActual.relaciones || []).map((r, i) => {
+    const cods = Array.isArray(r.codigos) ? r.codigos : [];
+    const botonesInversa = cods.map(cod => {
+      const tipoInv = obtenerTipoRelacionInversa(r.tipo);
+      return `<button type="button" class="btn btn-sm" title="Añadir relación inversa (${escaparHtml(tipoInv)}) en ${escaparHtml(cod)}.json" onclick="sincronizarRelacionInversa('${escaparHtml(cod)}', '${escaparHtml(r.tipo)}', '${escaparHtml(r.descripcion || "")}')">🔄 Inversa en ${escaparHtml(cod)}</button>`;
+    }).join(" ");
+
+    const codsDetalle = cods.map(cod => {
+      const bib = (maestros.BIBLIOTECA || []).find(b => (b.codigo || "").toUpperCase() === String(cod).toUpperCase());
+      return bib && bib.titulo ? `${cod} (${bib.titulo})` : cod;
+    }).join(", ");
+
+    return `
+      <div class="item-row">
+        <span><span class="badge">${escaparHtml(r.tipo)}</span> <strong>${escaparHtml(codsDetalle)}</strong> ${r.descripcion ? "— " + escaparHtml(r.descripcion) : ""}</span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          ${botonesInversa}
+          <button type="button" class="btn btn-sm" onclick="eliminarItemLista('relaciones', ${i})">✕</button>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function agregarMultimedia() {
@@ -3430,8 +5401,8 @@ function agregarMultimedia() {
   if (!Array.isArray(dramaActual.multimedia[canal])) {
     dramaActual.multimedia[canal] = [];
   }
+  dramaActual.multimedia[canal].push(titulo ? { titulo, url } : url);
 
-  dramaActual.multimedia[canal].push({ titulo, url });
   document.getElementById("add-media-titulo").value = "";
   document.getElementById("add-media-url").value = "";
   renderizarListasEditor();
@@ -3439,68 +5410,93 @@ function agregarMultimedia() {
 }
 
 function eliminarMultimedia(canal, idx) {
-  if (!dramaActual.multimedia || !Array.isArray(dramaActual.multimedia[canal])) return;
-  dramaActual.multimedia[canal].splice(idx, 1);
-  renderizarListasEditor();
-  actualizarSalidaJson();
-}
-
-function eliminarItem(campo, idx) {
-  if (!Array.isArray(dramaActual[campo])) return;
-  dramaActual[campo].splice(idx, 1);
-  renderizarListasEditor();
-  actualizarSalidaJson();
+  if (dramaActual.multimedia && Array.isArray(dramaActual.multimedia[canal])) {
+    dramaActual.multimedia[canal].splice(idx, 1);
+    renderizarListasEditor();
+    actualizarSalidaJson();
+  }
 }
 
 function agregarPersona() {
-  const persona = document.getElementById("add-per-codigo").value.trim();
+  const rawInput = document.getElementById("add-per-codigo").value.trim();
+  let cod = rawInput.split(" ")[0].toUpperCase();
+
+  if (!/^PR\d+$/i.test(cod) && rawInput) {
+    const q = normalizarTextoBusqueda(rawInput);
+    const match = (maestros.PERSONAS || []).find(p =>
+      [p.nombreArtistico, p.nombre, p.nombreOriginal, ...(p.alias || [])]
+        .map(normalizarTextoBusqueda)
+        .includes(q)
+    );
+    if (match) cod = match.codigo;
+  }
+
   const nombre = document.getElementById("add-per-nombre").value.trim();
   const funcion = document.getElementById("add-per-funcion").value;
   const principal = document.getElementById("add-per-principal").checked;
-  if (!persona) return;
+  if (!cod) return;
 
   if (!Array.isArray(dramaActual.personas)) dramaActual.personas = [];
-  dramaActual.personas.push({ nombre, persona, funcion: [funcion], principal });
+  dramaActual.personas.push({
+    persona: cod,
+    nombre: nombre || "",
+    funcion: [funcion],
+    principal
+  });
   document.getElementById("add-per-codigo").value = "";
   document.getElementById("add-per-nombre").value = "";
+  document.getElementById("per-seleccionada-info").innerHTML = "";
+  document.getElementById("dropdown-personas-picker").classList.remove("open");
   renderizarListasEditor();
   actualizarSalidaJson();
 }
 
 function agregarShip() {
-  const ship = document.getElementById("add-ship-codigo").value.trim();
-  const personajes = splitComas(document.getElementById("add-ship-personajes").value);
-  if (!ship && personajes.length === 0) return;
+  const rawInput = document.getElementById("add-ship-codigo").value.trim();
+  let cod = rawInput.split(" ")[0].toUpperCase();
+
+  if (!/^SH\d+$/i.test(cod) && rawInput) {
+    const q = normalizarTextoBusqueda(rawInput);
+    const match = (maestros.SHIPS || []).find(s =>
+      [s.nombre, ...(s.alias || [])].map(normalizarTextoBusqueda).includes(q)
+    );
+    if (match) cod = match.codigo;
+  }
+
+  const pjs = splitComas(document.getElementById("add-ship-personajes").value);
+  if (!cod) return;
 
   if (!Array.isArray(dramaActual.ships)) dramaActual.ships = [];
-  dramaActual.ships.push({ ship, personajes });
+  dramaActual.ships.push({
+    ship: cod,
+    personajes: pjs
+  });
   document.getElementById("add-ship-codigo").value = "";
   document.getElementById("add-ship-personajes").value = "";
+  document.getElementById("ship-seleccionado-info").innerHTML = "";
+  document.getElementById("dropdown-ships-picker").classList.remove("open");
   renderizarListasEditor();
   actualizarSalidaJson();
 }
 
 function agregarHistoria() {
-  if (!Array.isArray(dramaActual.historias)) dramaActual.historias = [];
-  const ordenInput = parseInt(document.getElementById("add-hist-orden").value, 10);
-  const orden = Number.isFinite(ordenInput) ? ordenInput : (dramaActual.historias.length + 1);
+  const orden = parseInt(document.getElementById("add-hist-orden").value, 10) || ((dramaActual.historias || []).length + 1);
   const titulo = document.getElementById("add-hist-titulo").value.trim();
   const tituloOriginal = document.getElementById("add-hist-tituloOriginal").value.trim();
   const pareja = document.getElementById("add-hist-pareja").value.trim();
   const episodios = splitComas(document.getElementById("add-hist-episodios").value)
-    .map(n => parseInt(n, 10))
-    .filter(n => Number.isFinite(n));
+    .map(n => parseInt(n, 10)).filter(n => !isNaN(n));
   const foto = document.getElementById("add-hist-foto").value.trim();
 
-  if (!titulo && !pareja && episodios.length === 0) return;
-
+  if (!titulo && !pareja) return;
+  if (!Array.isArray(dramaActual.historias)) dramaActual.historias = [];
   dramaActual.historias.push({
     orden,
-    titulo,
-    tituloOriginal,
-    pareja,
+    titulo: titulo || null,
+    tituloOriginal: tituloOriginal || null,
+    pareja: pareja || null,
     episodios,
-    foto
+    foto: foto || null
   });
 
   document.getElementById("add-hist-orden").value = "";
@@ -3514,27 +5510,58 @@ function agregarHistoria() {
 }
 
 function agregarEntidad() {
-  const codigo = document.getElementById("add-ent-codigo").value.trim();
+  const rawInput = document.getElementById("add-ent-codigo").value.trim();
+  let cod = rawInput.split(" ")[0].toUpperCase();
+
+  if (!/^EN\d+$/i.test(cod) && rawInput) {
+    const q = normalizarTextoBusqueda(rawInput);
+    const match = (maestros.ENTIDADES || []).find(e =>
+      [e.nombre, e.nombreOriginal, ...(e.alias || [])].map(normalizarTextoBusqueda).includes(q)
+    );
+    if (match) cod = match.codigo;
+  }
+
   const funcion = document.getElementById("add-ent-funcion").value;
-  if (!codigo) return;
+  if (!cod) return;
 
   if (!Array.isArray(dramaActual.entidades)) dramaActual.entidades = [];
-  dramaActual.entidades.push({ codigo, funcion: [funcion] });
+  const existente = dramaActual.entidades.find(e => e.codigo === cod);
+  if (existente) {
+    if (!existente.funcion.includes(funcion)) existente.funcion.push(funcion);
+  } else {
+    dramaActual.entidades.push({ codigo: cod, funcion: [funcion] });
+  }
   document.getElementById("add-ent-codigo").value = "";
+  document.getElementById("ent-seleccionada-info").innerHTML = "";
+  document.getElementById("dropdown-entidades-picker").classList.remove("open");
   renderizarListasEditor();
   actualizarSalidaJson();
 }
 
 function agregarRelacion() {
   const tipo = document.getElementById("add-rel-tipo").value;
-  const codigos = splitComas(document.getElementById("add-rel-codigos").value);
-  const descripcion = document.getElementById("add-rel-desc").value.trim();
-  if (codigos.length === 0) return;
+  const cods = splitComas(document.getElementById("add-rel-codigos").value).map(c => c.split(" ")[0].toUpperCase());
+  const desc = document.getElementById("add-rel-desc").value.trim();
+  if (cods.length === 0) return;
 
   if (!Array.isArray(dramaActual.relaciones)) dramaActual.relaciones = [];
-  dramaActual.relaciones.push({ tipo, codigos, titulo: "", episodios: [], descripcion });
+  dramaActual.relaciones.push({
+    tipo,
+    codigos: cods,
+    titulo: "",
+    episodios: [],
+    descripcion: desc
+  });
   document.getElementById("add-rel-codigos").value = "";
   document.getElementById("add-rel-desc").value = "";
+  document.getElementById("rel-seleccionada-info").innerHTML = "";
+  document.getElementById("resultados-busqueda-relacion").classList.remove("open");
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function eliminarItemLista(campo, idx) {
+  dramaActual[campo].splice(idx, 1);
   renderizarListasEditor();
   actualizarSalidaJson();
 }
@@ -3546,14 +5573,13 @@ function vaciarEspecialesAntiguos() {
 }
 
 function actualizarEnlaceGithub() {
-  const cod = dramaActual.codigo || "DR000000";
   const link = document.getElementById("link-github-accion");
   if (esModoNuevo) {
-    link.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/new/${GITHUB_BRANCH}/datos/dramas?filename=${cod}.json`;
-    link.textContent = `🔗 Crear en web`;
+    link.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/new/${GITHUB_BRANCH}/datos/dramas?filename=${dramaActual.codigo}.json`;
+    link.textContent = `✨ Crear ${dramaActual.codigo}.json en web GitHub`;
   } else {
-    link.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/datos/dramas/${cod}.json`;
-    link.textContent = `🔗 Editar en web`;
+    link.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/datos/dramas/${dramaActual.codigo}.json`;
+    link.textContent = `✏️ Editar ${dramaActual.codigo}.json en web GitHub`;
   }
 }
 
@@ -3565,8 +5591,8 @@ function actualizarSalidaJson() {
 }
 
 async function copiarJson() {
-  const texto = document.getElementById("json-output").value;
-  await navigator.clipboard.writeText(texto);
+  const txt = document.getElementById("json-output").value;
+  await navigator.clipboard.writeText(txt);
   mostrarFeedbackGuardado("info", "📋 JSON copiado al portapapeles.");
 }
 
