@@ -1,0 +1,67 @@
+{
+  "codigo": "DR001722",
+  "bl": false,
+  "titulo": "Hey Detective, Your Backpack Is Open!",
+  "tituloOriginal": "探偵さん、リュック開いてますよ",
+  "alias": [
+    "Tantei-san, Ryukku Aitemasu yo"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "Japonés",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 8,
+  "duracion": 45,
+  "estado": "finalizado",
+  "estreno": "2026-01-09",
+  "finalizacion": "2026-02-27",
+  "generos": [
+    "Drama",
+    "Comedia",
+    "Misterio"
+  ],
+  "personas": [
+    {
+      "nombre": "Ichinose Yosuke",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakai Aoi",
+      "persona": "",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    }
+  ],
+  "entidades": [
+    {
+      "codigo": "EN000051",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000200",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ],
+  "sinopsis": "一ノ瀬洋輔は廃業した実家の温泉宿「ゆらぎや」で暮らす探偵兼発明家。行方不明の父の探偵業を引き継ぎ、温泉街の奇妙な依頼を解決しながら、負の感情をエネルギーに変える発明を研究する。",
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/zBqmgz_4f.jpg"
+    ]
+  },
+  "activo": true,
+  "revisado": false
+}
