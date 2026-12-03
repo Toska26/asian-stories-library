@@ -41,6 +41,7 @@ async function cargarMaestros() {
     { key: "UNIVERSOS", ruta: "datos/UNIVERSOS.json", claves: ["universos", "items"], esJs: false },
     { key: "PAISES", ruta: "datos/PAISES.json", claves: ["paises", "items"], esJs: false },
     { key: "TIPOS", ruta: "datos/TIPOS.json", claves: ["tipos", "items"], esJs: false },
+    { key: "ESTADOS", ruta: "datos/ESTADOS.json", claves: ["estados", "items"], esJs: false },
     { key: "TIPOS_RELACIONES", ruta: "datos/TIPOS_RELACIONES.json", claves: ["tipos_relaciones", "tiposRelaciones", "relaciones", "items"], esJs: false },
     { key: "BIBLIOTECA", ruta: "datos/biblioteca.js", claves: ["dramas", "items", "biblioteca"], esJs: true }
   ];
@@ -60,6 +61,17 @@ async function cargarMaestros() {
   }));
 
   poblarSelectsMaestros();
+}
+
+function asegurarOpcionEstado(valor) {
+  const selEstado = document.getElementById("f-estado");
+  if (!selEstado || !valor) return;
+  const valorTexto = String(valor);
+  if ([...selEstado.options].some(opcion => opcion.value === valorTexto)) return;
+  const opcion = document.createElement("option");
+  opcion.value = valorTexto;
+  opcion.textContent = `${valorTexto} (estado antiguo o no catalogado)`;
+  selEstado.appendChild(opcion);
 }
 
 function normalizarOpcionCatalogo(item) {
@@ -85,6 +97,18 @@ function poblarSelectsMaestros() {
 
   if (typeof actualizarOpcionesSelectIdioma === "function") {
     actualizarOpcionesSelectIdioma(typeof dramaActual === "object" && dramaActual ? dramaActual.idioma : "");
+  }
+
+  const selEstado = document.getElementById("f-estado");
+  if (selEstado && Array.isArray(maestros.ESTADOS) && maestros.ESTADOS.length > 0) {
+    const valorPrevioEstado = selEstado.value;
+    selEstado.innerHTML = maestros.ESTADOS.map(estado =>
+      `<option value="${escaparHtml(estado.id)}">${escaparHtml(estado.nombre || estado.id)}</option>`
+    ).join("");
+    if (valorPrevioEstado && !maestros.ESTADOS.some(estado => estado.id === valorPrevioEstado)) {
+      asegurarOpcionEstado(valorPrevioEstado);
+    }
+    if (valorPrevioEstado) selEstado.value = valorPrevioEstado;
   }
 
   const selTipo = document.getElementById("f-tipo");
