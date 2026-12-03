@@ -1,5 +1,5 @@
 {
-  "generadoEl": "2026-12-03T11:23:31.999Z",
+  "generadoEl": "2026-12-03T13:05:20.998Z",
   "fechaReferencia": "2026-12-03",
   "totalDramas": 1722,
   "totalRevisados": 0,
@@ -8,13 +8,15 @@
     "enEmision": 103,
     "proximosYAnunciados": 101,
     "fechasDesfasadas": 10,
-    "especialesPorMigrar": 127,
+    "especialesPorMigrar": 125,
     "sinPortada": 123,
     "sinSinopsis": 49,
     "sinPersonas": 967,
+    "repartoSinPR": 373,
     "sinEntidades": 1417,
     "codigosRotos": 0,
-    "erroresJson": 0
+    "erroresJson": 0,
+    "revisados": 0
   },
   "listas": {
     "enEmision": [
@@ -3587,21 +3589,6 @@
         "motivo": "1 especial(es): Our Skyy 2 — The Eclipse"
       },
       {
-        "codigo": "DR000095",
-        "archivo": "DR000095.json",
-        "titulo": "Senior Secret Love: Puppy Honey",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2016,
-        "estado": "finalizado",
-        "revisado": false,
-        "estreno": "2016-03-20",
-        "finalizacion": "2016-04-24",
-        "episodios": 6,
-        "motivo": "1 especial(es): Our Skyy — Puppy Honey"
-      },
-      {
         "codigo": "DR000097",
         "archivo": "DR000097.json",
         "titulo": "Theory of Love",
@@ -4005,21 +3992,6 @@
         "finalizacion": "2026-08-21",
         "episodios": 8,
         "motivo": "1 especial(es): Epilogue Special"
-      },
-      {
-        "codigo": "DR000763",
-        "archivo": "DR000763.json",
-        "titulo": "My Dear Loser: Edge of 17",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2017,
-        "estado": "finalizado",
-        "revisado": false,
-        "estreno": "2017-07-09",
-        "finalizacion": "2017-09-03",
-        "episodios": 9,
-        "motivo": "1 especial(es): Our Skyy — Edge of 17"
       },
       {
         "codigo": "DR000766",
@@ -22250,6 +22222,5607 @@
         "finalizacion": "2026-03-10",
         "episodios": 2,
         "motivo": ""
+      }
+    ],
+    "repartoSinPR": [
+      {
+        "codigo": "DR000093",
+        "archivo": "DR000093.json",
+        "titulo": "Billionaire Biker",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Win, Ocean"
+      },
+      {
+        "codigo": "DR000390",
+        "archivo": "DR000390.json",
+        "titulo": "Hermoso",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-06-28",
+        "finalizacion": "2025-08-30",
+        "episodios": 10,
+        "motivo": "11 de 11 sin código PR: Kyle, Andres, Joswell, Pedra (+7 más)"
+      },
+      {
+        "codigo": "DR000391",
+        "archivo": "DR000391.json",
+        "titulo": "Hermoso — Season 2",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-28",
+        "finalizacion": "2026-05-09",
+        "episodios": 13,
+        "motivo": "4 de 4 sin código PR: Kyle, Andres, Doc, Joswell"
+      },
+      {
+        "codigo": "DR000396",
+        "archivo": "DR000396.json",
+        "titulo": "The Boyfriend Express",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-02",
+        "finalizacion": "2026-07-04",
+        "episodios": 10,
+        "motivo": "13 de 13 sin código PR: Harry, Brix, Leo, Kenner (+9 más)"
+      },
+      {
+        "codigo": "DR000399",
+        "archivo": "DR000399.json",
+        "titulo": "Sugar Games",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-08",
+        "finalizacion": "2026-09-12",
+        "episodios": 6,
+        "motivo": "3 de 3 sin código PR: Kyle, Jerry, Jobert"
+      },
+      {
+        "codigo": "DR000401",
+        "archivo": "DR000401.json",
+        "titulo": "The Red Leash",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-19",
+        "finalizacion": "2026-10-17",
+        "episodios": 5,
+        "motivo": "5 de 5 sin código PR: Bryce, Allen, Daniel, Jeffrey (+1 más)"
+      },
+      {
+        "codigo": "DR001100",
+        "archivo": "DR001100.json",
+        "titulo": "The Blue Road",
+        "pais": [
+          "KR",
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-20",
+        "finalizacion": "2026-11-20",
+        "episodios": 8,
+        "motivo": "4 de 6 sin código PR: Li Yoon-ok, Seo Hyun-tae, Yoon Soo-kyung, Emi Shunsuke"
+      },
+      {
+        "codigo": "DR001226",
+        "archivo": "DR001226.json",
+        "titulo": "Medical Examiner Dr. Qin",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-10-13",
+        "finalizacion": null,
+        "episodios": 20,
+        "motivo": "9 de 9 sin código PR: Qin Ming, Li Dabao, Lin Tao, Chi Zi (+5 más)"
+      },
+      {
+        "codigo": "DR001227",
+        "archivo": "DR001227.json",
+        "titulo": "Medical Examiner Dr. Qin 2: The Scavenger",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-06-15",
+        "finalizacion": null,
+        "episodios": 20,
+        "motivo": "10 de 10 sin código PR: Qin Ming, Lin Tao, Chen Shiyu, Bu Bing (+6 más)"
+      },
+      {
+        "codigo": "DR001228",
+        "archivo": "DR001228.json",
+        "titulo": "Medical Examiner Dr. Qin: The Survivor",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-08-09",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "7 de 7 sin código PR: Qin Ming, Chen Shiyu, Wang Ke, Wang Lingli (+3 más)"
+      },
+      {
+        "codigo": "DR001229",
+        "archivo": "DR001229.json",
+        "titulo": "Ghost in the Tail",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-11-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "5 de 5 sin código PR: Qin Ming, Pan Weiting, Mi Ji, Dao Shou (+1 más)"
+      },
+      {
+        "codigo": "DR001230",
+        "archivo": "DR001230.json",
+        "titulo": "Whisper of Silent Body",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-06-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "11 de 11 sin código PR: Qin Ming, Fan Jiajia, Lin Tao, Da Bao (+7 más)"
+      },
+      {
+        "codigo": "DR001231",
+        "archivo": "DR001231.json",
+        "titulo": "Death Redemption",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-12-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "6 de 6 sin código PR: Qin Ming, Zhang Fuguo, Zhang Jingya, Zhang Xiaopeng (+2 más)"
+      },
+      {
+        "codigo": "DR001232",
+        "archivo": "DR001232.json",
+        "titulo": "Fatal Novel",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-11-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Qin Ming, Lin Tao, Han Yue, Fang Chi"
+      },
+      {
+        "codigo": "DR001233",
+        "archivo": "DR001233.json",
+        "titulo": "Blood Wedding",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Qin Ming, Lin Tao, Ding Lingdang, Da Bao"
+      },
+      {
+        "codigo": "DR001234",
+        "archivo": "DR001234.json",
+        "titulo": "Medical Examiner Dr. Qin: Silent Evidence",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-07-18",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "10 de 10 sin código PR: Qin Ming, Lin Dang, Captain Li, Da Bao (+6 más)"
+      },
+      {
+        "codigo": "DR001235",
+        "archivo": "DR001235.json",
+        "titulo": "Medical Examiner Dr. Qin: The Mind Reader",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-05-21",
+        "finalizacion": "2022-06-20",
+        "episodios": 28,
+        "motivo": "7 de 7 sin código PR: Qin Ming, An Ran, Lin Tao, Huanhuan (+3 más)"
+      },
+      {
+        "codigo": "DR001237",
+        "archivo": "DR001237.json",
+        "titulo": "Concerto in the Rain",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-10-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "8 de 8 sin código PR: Qin Ming, Zhao Qianxuezi, Lin Tao, Luo Ying (+4 más)"
+      },
+      {
+        "codigo": "DR001238",
+        "archivo": "DR001238.json",
+        "titulo": "Medical Examiner Dr. Qin: Bones of the Past",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-21",
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "10 de 10 sin código PR: Qin Ming, Qin Tian, Lin Luoxia, Zhuang Haitao (+6 más)"
+      },
+      {
+        "codigo": "DR001239",
+        "archivo": "DR001239.json",
+        "titulo": "Longfan Stories",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "7 de 7 sin código PR: Qin Ming, Zhai Xiaoxiao, Xu Mingmei, Han Liang (+3 más)"
+      },
+      {
+        "codigo": "DR001240",
+        "archivo": "DR001240.json",
+        "titulo": "The Cursed One",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-23",
+        "finalizacion": null,
+        "episodios": 27,
+        "motivo": "11 de 11 sin código PR: Qin Ming, Jin Keke, Song Yalan, Chen Shiyu (+7 más)"
+      },
+      {
+        "codigo": "DR001241",
+        "archivo": "DR001241.json",
+        "titulo": "River God",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-07-19",
+        "finalizacion": "2017-08-31",
+        "episodios": 24,
+        "motivo": "4 de 4 sin código PR: Guo Deyou, Ding Mao, Gu Ying, Xiao Lanlan"
+      },
+      {
+        "codigo": "DR001242",
+        "archivo": "DR001242.json",
+        "titulo": "River God 2",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-07-06",
+        "finalizacion": "2020-07-27",
+        "episodios": 24,
+        "motivo": "4 de 4 sin código PR: Guo Deyou, Ding Mao, Gu Ying, Xiao Lanlan"
+      },
+      {
+        "codigo": "DR001243",
+        "archivo": "DR001243.json",
+        "titulo": "Tientsin Mystic",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-10",
+        "finalizacion": "2026-09-10",
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Guo Deyou, Xia Lian"
+      },
+      {
+        "codigo": "DR001244",
+        "archivo": "DR001244.json",
+        "titulo": "The Guardian Liu Hengshun",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "3 de 3 sin código PR: Liu Hengshun, Li Zilong, Yu Meiren"
+      },
+      {
+        "codigo": "DR001245",
+        "archivo": "DR001245.json",
+        "titulo": "The Mad Monk: Reincarnation of the Dragon",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-13",
+        "finalizacion": null,
+        "episodios": 22,
+        "motivo": "4 de 4 sin código PR: Ji Gong, Guang Liang, Zhao Yuzhu, Han Luo"
+      },
+      {
+        "codigo": "DR001246",
+        "archivo": "DR001246.json",
+        "titulo": "The Mad Monk: Subdue Demons of Dragon's Fall",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-07",
+        "finalizacion": "2026-09-22",
+        "episodios": 24,
+        "motivo": "3 de 3 sin código PR: Ji Gong, Yan Zhi Xian Zi, Guang Liang"
+      },
+      {
+        "codigo": "DR001247",
+        "archivo": "DR001247.json",
+        "titulo": "Prelude of the White Snake",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-02",
+        "finalizacion": "2026-09-10",
+        "episodios": 24,
+        "motivo": "4 de 4 sin código PR: Bai Suzhen, Xu Xian, Xiao Qing, Fa Hai"
+      },
+      {
+        "codigo": "DR001249",
+        "archivo": "DR001249.json",
+        "titulo": "In My Prime",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "7 de 7 sin código PR: Cao Xin, Qi Shi, Huo Qinglian, Qi Aihua (+3 más)"
+      },
+      {
+        "codigo": "DR001250",
+        "archivo": "DR001250.json",
+        "titulo": "The Long Watch",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-06",
+        "finalizacion": null,
+        "episodios": 40,
+        "motivo": "12 de 12 sin código PR: Ma Qi, Chun Xiao, Lin Kanshan, Jin Lan (+8 más)"
+      },
+      {
+        "codigo": "DR001251",
+        "archivo": "DR001251.json",
+        "titulo": "Fragments of Truth",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-07",
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "9 de 9 sin código PR: Han Ning, A Lai, Ren Fei, Ding Lan (+5 más)"
+      },
+      {
+        "codigo": "DR001254",
+        "archivo": "DR001254.json",
+        "titulo": "No Big Deal",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-08",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "7 de 7 sin código PR: Lingling, Manni, Hao Nan, Li Lishan (+3 más)"
+      },
+      {
+        "codigo": "DR001255",
+        "archivo": "DR001255.json",
+        "titulo": "Abyss",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-09",
+        "finalizacion": null,
+        "episodios": 16,
+        "motivo": "12 de 12 sin código PR: Li Cheng, Han Pinmu, Zhao Ganzhe, Xin Jiran (+8 más)"
+      },
+      {
+        "codigo": "DR001256",
+        "archivo": "DR001256.json",
+        "titulo": "Cold Hunt",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-10",
+        "finalizacion": null,
+        "episodios": 18,
+        "motivo": "5 de 5 sin código PR: Li Yujing, Yue Qingchuan, Duan Changhe, Han Juan (+1 más)"
+      },
+      {
+        "codigo": "DR001257",
+        "archivo": "DR001257.json",
+        "titulo": "Against the Current",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-11",
+        "finalizacion": null,
+        "episodios": 47,
+        "motivo": "20 de 20 sin código PR: Xu Lanxiang / Shen Jialan, Lin Jinqi, Han Liang, Zhao Xingtang (+16 más)"
+      },
+      {
+        "codigo": "DR001258",
+        "archivo": "DR001258.json",
+        "titulo": "The Restraint",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-10",
+        "finalizacion": null,
+        "episodios": 64,
+        "motivo": "4 de 4 sin código PR: Zhong Xinning / Gu Jiawen, Qin Zong, Zhou Hongjie, Lin Xiong"
+      },
+      {
+        "codigo": "DR001259",
+        "archivo": "DR001259.json",
+        "titulo": "Gladiator in the Theater",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "12 de 12 sin código PR: Meng Jinfu, Shen Yu'er, Chen Xiaoxiang, Meng Zhidao (+8 más)"
+      },
+      {
+        "codigo": "DR001260",
+        "archivo": "DR001260.json",
+        "titulo": "Spring of the Blade",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-17",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "4 de 4 sin código PR: Shen Run, Xie Qingyuan / Chen Yunya, Li Congxin, Xie Qingrong"
+      },
+      {
+        "codigo": "DR001261",
+        "archivo": "DR001261.json",
+        "titulo": "Black Island Prison",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "6 de 6 sin código PR: Lian Ming, Wen Bang, Ya Chun, Jin Meixin (+2 más)"
+      },
+      {
+        "codigo": "DR001262",
+        "archivo": "DR001262.json",
+        "titulo": "A Prophet",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "9 de 9 sin código PR: Shangguan Chengming, Jiang Feiyan, Jin Buhuan, Sha Liang (+5 más)"
+      },
+      {
+        "codigo": "DR001263",
+        "archivo": "DR001263.json",
+        "titulo": "Burnout in Limbo",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "11 de 11 sin código PR: Yu Chunxiu, Ma Jin, Xin Peng, Bai Wei (+7 más)"
+      },
+      {
+        "codigo": "DR001264",
+        "archivo": "DR001264.json",
+        "titulo": "Spark of the Long March",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-26",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "18 de 18 sin código PR: Zhu De, Luo Dachuan, Zhang Guotao, Liu Bocheng (+14 más)"
+      },
+      {
+        "codigo": "DR001265",
+        "archivo": "DR001265.json",
+        "titulo": "Irreplaceable",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "7 de 7 sin código PR: Xu Chi, Ye Xinzhi, Lin Long, Shen Jin (+3 más)"
+      },
+      {
+        "codigo": "DR001266",
+        "archivo": "DR001266.json",
+        "titulo": "Ai Zai Shan Hai Jian",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "14 de 14 sin código PR: Chang Jiang, Su Ke, Zhao Zhicheng, Qu Zhen (+10 más)"
+      },
+      {
+        "codigo": "DR001267",
+        "archivo": "DR001267.json",
+        "titulo": "The Story of Ningjing People",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "12 de 12 sin código PR: Li Menglin, Long Guiqin, Nan Shufan, Luo Fuhan (+8 más)"
+      },
+      {
+        "codigo": "DR001268",
+        "archivo": "DR001268.json",
+        "titulo": "The Old Story of Yu Hong",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "18 de 18 sin código PR: Chen Hong, Liu Juan, Liu Yang, He Liang (+14 más)"
+      },
+      {
+        "codigo": "DR001269",
+        "archivo": "DR001269.json",
+        "titulo": "Thunder Chaser",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "16 de 16 sin código PR: Zhuang Yan, Bai Hua, Li Xiao, Ge Dan (+12 más)"
+      },
+      {
+        "codigo": "DR001270",
+        "archivo": "DR001270.json",
+        "titulo": "Notes of DNA Appraiser",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-01",
+        "finalizacion": "2026-11-13",
+        "episodios": 48,
+        "motivo": "11 de 11 sin código PR: Xu Ziqi, Mo Li, Zhu Xinchen, Liang Yiwen (+7 más)"
+      },
+      {
+        "codigo": "DR001271",
+        "archivo": "DR001271.json",
+        "titulo": "Let's Go",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-02",
+        "finalizacion": null,
+        "episodios": 40,
+        "motivo": "5 de 5 sin código PR: Wang Laowu, Jia Guitian, Huang Jinhu, Mu Chengying (+1 más)"
+      },
+      {
+        "codigo": "DR001272",
+        "archivo": "DR001272.json",
+        "titulo": "When I Meet the Moon",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-05",
+        "finalizacion": "2026-11-20",
+        "episodios": 27,
+        "motivo": "4 de 4 sin código PR: Yun Li, Fu Shize, Yun Ye, Yin Yunyi"
+      },
+      {
+        "codigo": "DR001273",
+        "archivo": "DR001273.json",
+        "titulo": "The Silent Storm",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-05",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "3 de 3 sin código PR: Ouyang Xu, Zhou Haiyang, Yan Ping'an"
+      },
+      {
+        "codigo": "DR001274",
+        "archivo": "DR001274.json",
+        "titulo": "It's Just Business",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-04",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "2 de 2 sin código PR: Ren Ashihara, Issei Kuji"
+      },
+      {
+        "codigo": "DR001275",
+        "archivo": "DR001275.json",
+        "titulo": "Sword & Silence",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-14",
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "4 de 4 sin código PR: Kim Beop-min, Yeon Gaesomun, Kim Chun-chu, Kim Yu-sin"
+      },
+      {
+        "codigo": "DR001276",
+        "archivo": "DR001276.json",
+        "titulo": "Good Partner Season 2",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-11-20",
+        "finalizacion": null,
+        "episodios": 16,
+        "motivo": "6 de 6 sin código PR: Cha Eun Gyeong, Kang Hye Sung, Jeon Eun Ho, Park Tae Soo (+2 más)"
+      },
+      {
+        "codigo": "DR001277",
+        "archivo": "DR001277.json",
+        "titulo": "My Secret Boyfriends",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-11",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "4 de 4 sin código PR: Dan, Kimhan, James, Saint"
+      },
+      {
+        "codigo": "DR001278",
+        "archivo": "DR001278.json",
+        "titulo": "The Grim Lover",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-11-28",
+        "finalizacion": null,
+        "episodios": 13,
+        "motivo": "5 de 5 sin código PR: Won, Sepsawat, Sibsi / Fah, Oscar (+1 más)"
+      },
+      {
+        "codigo": "DR001279",
+        "archivo": "DR001279.json",
+        "titulo": "Story Starts From Bed",
+        "pais": [
+          "TW"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-11-28",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "2 de 2 sin código PR: Li Xiao-zan, Lin Guang-xian"
+      },
+      {
+        "codigo": "DR001280",
+        "archivo": "DR001280.json",
+        "titulo": "The Way Back to You",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-11-23",
+        "finalizacion": null,
+        "episodios": 20,
+        "motivo": "3 de 3 sin código PR: Julia, Tristan, Patrick"
+      },
+      {
+        "codigo": "DR001281",
+        "archivo": "DR001281.json",
+        "titulo": "The Leftovers",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-09",
+        "finalizacion": null,
+        "episodios": 8,
+        "motivo": "11 de 11 sin código PR: Lin Zhekang, Ren Xin, Lin Aiqin, Xiao Wenze (+7 más)"
+      },
+      {
+        "codigo": "DR001283",
+        "archivo": "DR001283.json",
+        "titulo": "Good Partner",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-07-12",
+        "finalizacion": "2024-09-20",
+        "episodios": 16,
+        "motivo": "7 de 7 sin código PR: Cha Eun Gyeong, Han Yu Ri, Jung U Jin, Jeon Eun Ho (+3 más)"
+      },
+      {
+        "codigo": "DR001286",
+        "archivo": "DR001286.json",
+        "titulo": "Genius Girlfriend",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-02",
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "8 de 8 sin código PR: Lin Zhixia, Jiang Yubai, Shen Fuxuan, Jin Baihui (+4 más)"
+      },
+      {
+        "codigo": "DR001287",
+        "archivo": "DR001287.json",
+        "titulo": "Night Tales",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "12 de 12 sin código PR: Ye Xiaowei / Sang Luo, Cheng An, Yi Kai, Zhou Yucheng (+8 más)"
+      },
+      {
+        "codigo": "DR001288",
+        "archivo": "DR001288.json",
+        "titulo": "Mermaid",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-04",
+        "finalizacion": null,
+        "episodios": 16,
+        "motivo": "10 de 10 sin código PR: Su Lin, Jiang Yushu, Tai Wei, Gu Hao (+6 más)"
+      },
+      {
+        "codigo": "DR001289",
+        "archivo": "DR001289.json",
+        "titulo": "The Road to Splendor",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-09",
+        "finalizacion": null,
+        "episodios": 36,
+        "motivo": "18 de 18 sin código PR: Zhao Ling, Fu Tingyun, Lady Zuo, Sixteenth Prince (+14 más)"
+      },
+      {
+        "codigo": "DR001290",
+        "archivo": "DR001290.json",
+        "titulo": "Forging Justice",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-10",
+        "finalizacion": null,
+        "episodios": 33,
+        "motivo": "27 de 27 sin código PR: Chen Yizhong, Yu Gaoyuan, Zhang Lihui, Xia Yingjie (+23 más)"
+      },
+      {
+        "codigo": "DR001291",
+        "archivo": "DR001291.json",
+        "titulo": "A Father's Debt",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-14",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "9 de 9 sin código PR: Xu Duojin, Ma Xiaofen, Xu Dacheng, Xu Xiaocheng (+5 más)"
+      },
+      {
+        "codigo": "DR001292",
+        "archivo": "DR001292.json",
+        "titulo": "Sharp Turns",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-17",
+        "finalizacion": null,
+        "episodios": 23,
+        "motivo": "17 de 17 sin código PR: Tan Yan, Ji Min, Liao Bufan, Yuan Lai (+13 más)"
+      },
+      {
+        "codigo": "DR001293",
+        "archivo": "DR001293.json",
+        "titulo": "Pull Strings",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-19",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "10 de 10 sin código PR: Li Changshou, Yun Xiao, Ao Yi, Lan Ling'e (+6 más)"
+      },
+      {
+        "codigo": "DR001294",
+        "archivo": "DR001294.json",
+        "titulo": "Remnants of Gold",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-25",
+        "finalizacion": null,
+        "episodios": 13,
+        "motivo": "9 de 9 sin código PR: Zhang Luyao, Pu Ying, Yu Hou, Ban Cha (+5 más)"
+      },
+      {
+        "codigo": "DR001295",
+        "archivo": "DR001295.json",
+        "titulo": "Awaken",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-26",
+        "finalizacion": null,
+        "episodios": 22,
+        "motivo": "17 de 17 sin código PR: Chen Kailai, Jin Bao, Du Huangqiao, Su Men (+13 más)"
+      },
+      {
+        "codigo": "DR001296",
+        "archivo": "DR001296.json",
+        "titulo": "The Early Spring",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-26",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "13 de 13 sin código PR: Shang Zhitao, Luan Nian, Sun Yu, Sun Yuanzhu (+9 más)"
+      },
+      {
+        "codigo": "DR001297",
+        "archivo": "DR001297.json",
+        "titulo": "See You Later... Maybe",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-31",
+        "finalizacion": null,
+        "episodios": 15,
+        "motivo": "4 de 4 sin código PR: Fang Haowen, Bie Fan, He Jiahuan, Rong Sihai"
+      },
+      {
+        "codigo": "DR001303",
+        "archivo": "DR001303.json",
+        "titulo": "Where Colors Dream",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-02",
+        "finalizacion": "2026-07-02",
+        "episodios": 3,
+        "motivo": "7 de 7 sin código PR: Xu Yanzhen, Jiang Xinyu, Diao Liangsheng, She Biyun (+3 más)"
+      },
+      {
+        "codigo": "DR001305",
+        "archivo": "DR001305.json",
+        "titulo": "Erlong Lake: Blossoms of Hometown Dreams",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-10-11",
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "11 de 11 sin código PR: Zhang Hao, Li Minghan, Zhang Chenggong, Wu Ruifang (+7 más)"
+      },
+      {
+        "codigo": "DR001306",
+        "archivo": "DR001306.json",
+        "titulo": "Erlong Lake: Blossoms of Hometown Dreams 2",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-08-31",
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "10 de 10 sin código PR: Zhang Hao, Huang Yongquan, Li Minghan, Zhang Chenggong (+6 más)"
+      },
+      {
+        "codigo": "DR001307",
+        "archivo": "DR001307.json",
+        "titulo": "Erlong Lake: Blossoms of Hometown Dreams 3",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-17",
+        "finalizacion": "2026-07-30",
+        "episodios": 24,
+        "motivo": "8 de 8 sin código PR: Zhang Hao, Li Minghan, Huang Yongquan, Qin Shuyu (+4 más)"
+      },
+      {
+        "codigo": "DR001308",
+        "archivo": "DR001308.json",
+        "titulo": "The Haoge of Erlonghu: No Rogues Under Heaven",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-11-20",
+        "finalizacion": "2025-11-22",
+        "episodios": 24,
+        "motivo": "8 de 8 sin código PR: Zhang Tianba, Xiao Wei, Taozi, Dazhuang (+4 más)"
+      },
+      {
+        "codigo": "DR001309",
+        "archivo": "DR001309.json",
+        "titulo": "The Mystic Nine",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-07-04",
+        "finalizacion": "2016-10-17",
+        "episodios": 48,
+        "motivo": "12 de 12 sin código PR: Zhang Qishan, Er Yuehong, Yin Xinyue, Qi Tiezui (+8 más)"
+      },
+      {
+        "codigo": "DR001310",
+        "archivo": "DR001310.json",
+        "titulo": "The Mystic Nine Side Story: Flowers Bloom in February",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-10-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "6 de 6 sin código PR: Er Yuehong, Qiu Shan, Shenggong Weilai, Ji An (+2 más)"
+      },
+      {
+        "codigo": "DR001311",
+        "archivo": "DR001311.json",
+        "titulo": "The Mystic Nine Side Story: Tiger Bones Plum Blossom",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-11-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Xie Jiu, Zhang Rishan, Qiu Shuokang, Dao Shu"
+      },
+      {
+        "codigo": "DR001312",
+        "archivo": "DR001312.json",
+        "titulo": "The Mystic Nine Side Story: Ganges Killing the Trees",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-11-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "1 de 1 sin código PR: Huo Jinxi"
+      },
+      {
+        "codigo": "DR001313",
+        "archivo": "DR001313.json",
+        "titulo": "The Mystic Nine Side Story: Four Belongs to Abelmoschus",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-12-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "3 de 3 sin código PR: Chen Pi A Si, Chun Shen, Pao Tou"
+      },
+      {
+        "codigo": "DR001314",
+        "archivo": "DR001314.json",
+        "titulo": "The Mystic Nine: Qing Shan Hai Tang",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-02-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "6 de 6 sin código PR: Zhang Qishan, Er Yuehong, Zuo Qianzhi, Ganger Hong (+2 más)"
+      },
+      {
+        "codigo": "DR001315",
+        "archivo": "DR001315.json",
+        "titulo": "Mystic Nine",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-30",
+        "finalizacion": "2026-08-15",
+        "episodios": 30,
+        "motivo": "10 de 10 sin código PR: Zhang Qishan, Wu Laogou, Huo Xiangu, Qi Tiezui (+6 más)"
+      },
+      {
+        "codigo": "DR001316",
+        "archivo": "DR001316.json",
+        "titulo": "Too Late to Say I Love You",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2010,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2010-08-30",
+        "finalizacion": "2010-10-04",
+        "episodios": 36,
+        "motivo": "9 de 9 sin código PR: Murong Feng, Yin Jingwan, Xu Jianzhang, Cheng Jinzhi (+5 más)"
+      },
+      {
+        "codigo": "DR001317",
+        "archivo": "DR001317.json",
+        "titulo": "Overdo",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-19",
+        "finalizacion": "2026-08-05",
+        "episodios": 33,
+        "motivo": "10 de 10 sin código PR: Murong Qingyi, Ren Susu, Fang Mulan, Murong Qingyu (+6 más)"
+      },
+      {
+        "codigo": "DR001318",
+        "archivo": "DR001318.json",
+        "titulo": "Siege in Fog",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-03-02",
+        "finalizacion": "2018-04-27",
+        "episodios": 50,
+        "motivo": "9 de 9 sin código PR: Yi Liankai, Qin Sang, Pan Jianchi, Li Wangping (+5 más)"
+      },
+      {
+        "codigo": "DR001319",
+        "archivo": "DR001319.json",
+        "titulo": "Cases Between Us",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-05",
+        "finalizacion": "2026-07-18",
+        "episodios": 36,
+        "motivo": "5 de 5 sin código PR: Zhao Shaoshang, Yuan Hong, Zhao Wan'er, Ge Fan (+1 más)"
+      },
+      {
+        "codigo": "DR001320",
+        "archivo": "DR001320.json",
+        "titulo": "Rebound Love",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-02",
+        "finalizacion": null,
+        "episodios": 34,
+        "motivo": "4 de 4 sin código PR: Li Zhongyuan, Yuan Shengnan, Han Wenwen, Wang Zijian"
+      },
+      {
+        "codigo": "DR001321",
+        "archivo": "DR001321.json",
+        "titulo": "Unsettled Case",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-03",
+        "finalizacion": null,
+        "episodios": 17,
+        "motivo": "6 de 6 sin código PR: Bai Lang, Shi Zhanjun, Zhou Li, Xu Liang (+2 más)"
+      },
+      {
+        "codigo": "DR001322",
+        "archivo": "DR001322.json",
+        "titulo": "Love For You",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-05",
+        "finalizacion": "2026-07-21",
+        "episodios": 32,
+        "motivo": "2 de 2 sin código PR: Chen Yi, Miao Jing"
+      },
+      {
+        "codigo": "DR001323",
+        "archivo": "DR001323.json",
+        "titulo": "Road to Success",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-05",
+        "finalizacion": null,
+        "episodios": 32,
+        "motivo": "2 de 2 sin código PR: Lin Wanxing, Wang Fa"
+      },
+      {
+        "codigo": "DR001324",
+        "archivo": "DR001324.json",
+        "titulo": "Nine Bullet Holes",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-08",
+        "finalizacion": null,
+        "episodios": 29,
+        "motivo": "4 de 4 sin código PR: Li Zhixin, He Yuhong, Li Huan, Xu Baihui"
+      },
+      {
+        "codigo": "DR001325",
+        "archivo": "DR001325.json",
+        "titulo": "Blossoms of Power",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-09",
+        "finalizacion": null,
+        "episodios": 36,
+        "motivo": "2 de 2 sin código PR: Shen Xihe, Xiao Huayong"
+      },
+      {
+        "codigo": "DR001326",
+        "archivo": "DR001326.json",
+        "titulo": "Key to the Phoenix Heart",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-11",
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "2 de 2 sin código PR: Xiao Wuyi, Xie Jiayu"
+      },
+      {
+        "codigo": "DR001327",
+        "archivo": "DR001327.json",
+        "titulo": "Xiao Fang",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-13",
+        "finalizacion": null,
+        "episodios": 18,
+        "motivo": "2 de 2 sin código PR: Yang Xiaofang, Qi Xiaowei"
+      },
+      {
+        "codigo": "DR001328",
+        "archivo": "DR001328.json",
+        "titulo": "Zhang Jian: The Legendary Entrepreneur",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-20",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "4 de 4 sin código PR: Zhang Jian, Shen Jingfu, Jiang Mengsheng, Wu Daoyin"
+      },
+      {
+        "codigo": "DR001329",
+        "archivo": "DR001329.json",
+        "titulo": "The Forbidden Land",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-21",
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "3 de 3 sin código PR: Zhang Chao, Chen Rong, Bai Qiu"
+      },
+      {
+        "codigo": "DR001330",
+        "archivo": "DR001330.json",
+        "titulo": "Yiran's Silver Linings",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-21",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "3 de 3 sin código PR: Li Yiran, Wu Huilan, Chen Boxi"
+      },
+      {
+        "codigo": "DR001331",
+        "archivo": "DR001331.json",
+        "titulo": "Wind-Born Warriors",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-23",
+        "finalizacion": null,
+        "episodios": 36,
+        "motivo": "2 de 2 sin código PR: Guo Zijian, Liang Hong"
+      },
+      {
+        "codigo": "DR001332",
+        "archivo": "DR001332.json",
+        "titulo": "The Shadow Sovereign",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-23",
+        "finalizacion": null,
+        "episodios": 18,
+        "motivo": "2 de 2 sin código PR: Li Shu, Shen Xiao"
+      },
+      {
+        "codigo": "DR001333",
+        "archivo": "DR001333.json",
+        "titulo": "As Scheduled",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-24",
+        "finalizacion": null,
+        "episodios": 21,
+        "motivo": "5 de 5 sin código PR: Jin Xi, Ning Jin, Bai Feixin, Leng Yiheng (+1 más)"
+      },
+      {
+        "codigo": "DR001334",
+        "archivo": "DR001334.json",
+        "titulo": "Royal Betrothal",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-28",
+        "finalizacion": null,
+        "episodios": 32,
+        "motivo": "2 de 2 sin código PR: Meng Tinghui, Ying Gua"
+      },
+      {
+        "codigo": "DR001335",
+        "archivo": "DR001335.json",
+        "titulo": "The Village Conspiracy",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-31",
+        "finalizacion": null,
+        "episodios": 26,
+        "motivo": "2 de 2 sin código PR: Mi Liang, Mai Qing"
+      },
+      {
+        "codigo": "DR001336",
+        "archivo": "DR001336.json",
+        "titulo": "The Heart",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-10-07",
+        "finalizacion": "2023-10-24",
+        "episodios": 38,
+        "motivo": "7 de 7 sin código PR: Zhou Xiaofeng, Fang Xiaoran, Lin Yi, Fang Zhuqing (+3 más)"
+      },
+      {
+        "codigo": "DR001337",
+        "archivo": "DR001337.json",
+        "titulo": "Ashes to Crown",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-02",
+        "finalizacion": "2026-06-17",
+        "episodios": 24,
+        "motivo": "6 de 6 sin código PR: Chu Zhao, Xie Yanlai, Xiao Xun, Xie Yanfang (+2 más)"
+      },
+      {
+        "codigo": "DR001338",
+        "archivo": "DR001338.json",
+        "titulo": "Wonder Wall",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-07",
+        "finalizacion": "2026-06-16",
+        "episodios": 20,
+        "motivo": "4 de 4 sin código PR: Yu Ming, Wen Yitong, Fan Meijuan, Xiao Zhou"
+      },
+      {
+        "codigo": "DR001339",
+        "archivo": "DR001339.json",
+        "titulo": "The First Jasmine",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-09",
+        "finalizacion": "2026-06-28",
+        "episodios": 40,
+        "motivo": "5 de 5 sin código PR: Ye Li, Mo Xiuyao, Mo Jingli, Ye Ying (+1 más)"
+      },
+      {
+        "codigo": "DR001340",
+        "archivo": "DR001340.json",
+        "titulo": "To the Stars",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-09",
+        "finalizacion": "2026-06-19",
+        "episodios": 20,
+        "motivo": "3 de 3 sin código PR: Wu Wei, Ying Ziqi, Qin Bojun"
+      },
+      {
+        "codigo": "DR001341",
+        "archivo": "DR001341.json",
+        "titulo": "Love Has Fireworks",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-15",
+        "finalizacion": "2026-06-30",
+        "episodios": 36,
+        "motivo": "2 de 2 sin código PR: Qian Fei, Li Yifei"
+      },
+      {
+        "codigo": "DR001342",
+        "archivo": "DR001342.json",
+        "titulo": "Never-Ending Summer",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-16",
+        "finalizacion": null,
+        "episodios": 29,
+        "motivo": "13 de 13 sin código PR: Zhou Wan, Lu Xixiao, Jiang Yan, Guo Xiangling (+9 más)"
+      },
+      {
+        "codigo": "DR001343",
+        "archivo": "DR001343.json",
+        "titulo": "You Have My Heart",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-17",
+        "finalizacion": null,
+        "episodios": 22,
+        "motivo": "2 de 2 sin código PR: Liu Fufeng, Bai Shanjun"
+      },
+      {
+        "codigo": "DR001344",
+        "archivo": "DR001344.json",
+        "titulo": "The Heart 2",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-18",
+        "finalizacion": null,
+        "episodios": 40,
+        "motivo": "10 de 10 sin código PR: Zhou Xiaofeng, Fang Xiaoran, Lin Yi, Ouyang Dan (+6 más)"
+      },
+      {
+        "codigo": "DR001345",
+        "archivo": "DR001345.json",
+        "titulo": "The Legend of Rosy Clouds",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-20",
+        "finalizacion": null,
+        "episodios": 36,
+        "motivo": "8 de 8 sin código PR: Fan Yun, Qi Zheng, Zheng Shi, Yan Jiang (+4 más)"
+      },
+      {
+        "codigo": "DR001346",
+        "archivo": "DR001346.json",
+        "titulo": "Paper Dreams in Ink",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-23",
+        "finalizacion": null,
+        "episodios": 34,
+        "motivo": "2 de 2 sin código PR: Xuan Yan, Lin Yiran"
+      },
+      {
+        "codigo": "DR001347",
+        "archivo": "DR001347.json",
+        "titulo": "Inseparable",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-24",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "6 de 6 sin código PR: Han Dong, Lin Meiyue, Ling Jie, Sun Haitao (+2 más)"
+      },
+      {
+        "codigo": "DR001348",
+        "archivo": "DR001348.json",
+        "titulo": "The Eternal Fragrance",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-27",
+        "finalizacion": null,
+        "episodios": 33,
+        "motivo": "8 de 8 sin código PR: Lei Xiuyuan, Jiang Lifei, Ji Tongzhou, Baili Gelin (+4 más)"
+      },
+      {
+        "codigo": "DR001349",
+        "archivo": "DR001349.json",
+        "titulo": "New Heart",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2007,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2007-12-12",
+        "finalizacion": "2008-02-28",
+        "episodios": 23,
+        "motivo": "4 de 4 sin código PR: Lee Eun Sung, Nam Hye Suk, Choi Kang Gook, Lee Dong Gwon"
+      },
+      {
+        "codigo": "DR001351",
+        "archivo": "DR001351.json",
+        "titulo": "A Splendid Match",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-03",
+        "finalizacion": "2026-05-29",
+        "episodios": 40,
+        "motivo": "8 de 8 sin código PR: Gu Jinzhao, Chen Yanyun, Ye Xian, Gu Lan (+4 más)"
+      },
+      {
+        "codigo": "DR001352",
+        "archivo": "DR001352.json",
+        "titulo": "Born with Luck",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-04",
+        "finalizacion": "2026-05-13",
+        "episodios": 24,
+        "motivo": "9 de 9 sin código PR: Zhang Yiang, Li Qian, Zhou Rong, Liu Zhi (+5 más)"
+      },
+      {
+        "codigo": "DR001353",
+        "archivo": "DR001353.json",
+        "titulo": "The Lead",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-10",
+        "finalizacion": "2026-06-03",
+        "episodios": 48,
+        "motivo": "7 de 7 sin código PR: Yi Qin'e, Hu Sanyuan, Hua Caixiang, Liu Hongbing (+3 más)"
+      },
+      {
+        "codigo": "DR001354",
+        "archivo": "DR001354.json",
+        "titulo": "Zhan Zhao Adventures",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-13",
+        "finalizacion": "2026-05-30",
+        "episodios": 37,
+        "motivo": "8 de 8 sin código PR: Zhan Zhao, Huo Linglong, Bai Yutang, Zhang Yueshi (+4 más)"
+      },
+      {
+        "codigo": "DR001355",
+        "archivo": "DR001355.json",
+        "titulo": "Dazzling",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-27",
+        "finalizacion": "2026-06-10",
+        "episodios": 30,
+        "motivo": "9 de 9 sin código PR: Qing Ye, Xing Wu, Li Lanfang, Zhou Guimei (+5 más)"
+      },
+      {
+        "codigo": "DR001356",
+        "archivo": "DR001356.json",
+        "titulo": "Life is Elsewhere",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-27",
+        "finalizacion": "2026-05-31",
+        "episodios": 30,
+        "motivo": "12 de 12 sin código PR: Jiang Zi, Ai Wei, Luo Xin, Chen Haofeng (+8 más)"
+      },
+      {
+        "codigo": "DR001357",
+        "archivo": "DR001357.json",
+        "titulo": "Bloom Life",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-05",
+        "finalizacion": "2026-05-08",
+        "episodios": 8,
+        "motivo": "5 de 5 sin código PR: Xia Zi, Zhou Hengzhi, Leyli, Minawuer (+1 más)"
+      },
+      {
+        "codigo": "DR001358",
+        "archivo": "DR001358.json",
+        "titulo": "Tang Dynasty Occult Mysteries",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-22",
+        "finalizacion": null,
+        "episodios": 26,
+        "motivo": "3 de 3 sin código PR: Li Jinglan, Jue Ming, Su Yu'an"
+      },
+      {
+        "codigo": "DR001359",
+        "archivo": "DR001359.json",
+        "titulo": "Taihang Ballad",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-26",
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "1 de 1 sin código PR: Wang Sanping"
+      },
+      {
+        "codigo": "DR001360",
+        "archivo": "DR001360.json",
+        "titulo": "A Thousand Miles to Your Heart",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-29",
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "4 de 4 sin código PR: Qi Zhi, Ouyang Yan, Crown Prince, Zhen Fei"
+      },
+      {
+        "codigo": "DR001361",
+        "archivo": "DR001361.json",
+        "titulo": "The Tang Mist",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-23",
+        "finalizacion": "2026-06-10",
+        "episodios": 25,
+        "motivo": "6 de 6 sin código PR: Di Renjie, Duan Shisi, Chu Qinglan, Lin Buyan (+2 más)"
+      },
+      {
+        "codigo": "DR001362",
+        "archivo": "DR001362.json",
+        "titulo": "Princess Agents",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-06-05",
+        "finalizacion": null,
+        "episodios": 58,
+        "motivo": "10 de 10 sin código PR: Chu Qiao, Yuwen Yue, Yan Xun, Yuan Chun (+6 más)"
+      },
+      {
+        "codigo": "DR001363",
+        "archivo": "DR001363.json",
+        "titulo": "Love of Thousand Years",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-03-19",
+        "finalizacion": "2020-04-09",
+        "episodios": 30,
+        "motivo": "5 de 5 sin código PR: Qin Chuan, Fu Jiuyun, Zuo Zichen, Xuan Zhu (+1 más)"
+      },
+      {
+        "codigo": "DR001364",
+        "archivo": "DR001364.json",
+        "titulo": "A Moment But Forever",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-03-27",
+        "finalizacion": "2025-04-14",
+        "episodios": 36,
+        "motivo": "8 de 8 sin código PR: Wu Shuang / Ji Tanyin, Yuan Zhong, Zhi Dai, Tang Hua (+4 más)"
+      },
+      {
+        "codigo": "DR001365",
+        "archivo": "DR001365.json",
+        "titulo": "Rebirth",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": "2026-04-23",
+        "episodios": 40,
+        "motivo": "8 de 8 sin código PR: Chu Qiao, Zhuge Yue, Yan Xun, Zhao Chun'er (+4 más)"
+      },
+      {
+        "codigo": "DR001366",
+        "archivo": "DR001366.json",
+        "titulo": "Fate Chooses You",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-25",
+        "finalizacion": "2026-05-11",
+        "episodios": 40,
+        "motivo": "2 de 2 sin código PR: Lu Qianqiao, Xin Mei"
+      },
+      {
+        "codigo": "DR001367",
+        "archivo": "DR001367.json",
+        "titulo": "The Silent Rift",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": 16,
+        "motivo": "12 de 12 sin código PR: Zhu Helai, Meng Guangcai, Xue Qin, Jiao Lijun (+8 más)"
+      },
+      {
+        "codigo": "DR001368",
+        "archivo": "DR001368.json",
+        "titulo": "Veil of Shadows",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": 29,
+        "motivo": "8 de 8 sin código PR: Lu Wuyi, Wu Shiguang, Wu Wangyan, Ji Ling (+4 más)"
+      },
+      {
+        "codigo": "DR001369",
+        "archivo": "DR001369.json",
+        "titulo": "Sunsets Secrets",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "10 de 10 sin código PR: Jiang Hansheng, Zhou Jin, Jiang Cheng, Tan Shiming (+6 más)"
+      },
+      {
+        "codigo": "DR001370",
+        "archivo": "DR001370.json",
+        "titulo": "Echoes of a Thousand Moons",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-07",
+        "finalizacion": null,
+        "episodios": 40,
+        "motivo": "5 de 5 sin código PR: Zhang Yunkui, Ding Yujiao, Meng Wanfu, Xie Yufeng (+1 más)"
+      },
+      {
+        "codigo": "DR001371",
+        "archivo": "DR001371.json",
+        "titulo": "The Epoch of Miyu",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-13",
+        "finalizacion": null,
+        "episodios": 38,
+        "motivo": "10 de 10 sin código PR: Ji Feng, Xu Miyu, Lu Zhenzhen, Nie Yucheng (+6 más)"
+      },
+      {
+        "codigo": "DR001372",
+        "archivo": "DR001372.json",
+        "titulo": "Gimlet Eyes",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-14",
+        "finalizacion": null,
+        "episodios": 22,
+        "motivo": "6 de 6 sin código PR: Guo Cong, Zhang Yu, Lü Xiaoyan, Yan Boran (+2 más)"
+      },
+      {
+        "codigo": "DR001373",
+        "archivo": "DR001373.json",
+        "titulo": "Once We Were",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": null,
+        "episodios": 24,
+        "motivo": "2 de 2 sin código PR: Xiong Yuanbao, Mu Qingjun"
+      },
+      {
+        "codigo": "DR001374",
+        "archivo": "DR001374.json",
+        "titulo": "Eight Hundred",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": null,
+        "episodios": 20,
+        "motivo": "9 de 9 sin código PR: Chen Hui, Chen Hongbing, Gao Songge, Ding Yue (+5 más)"
+      },
+      {
+        "codigo": "DR001375",
+        "archivo": "DR001375.json",
+        "titulo": "Last Summer",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-19",
+        "finalizacion": null,
+        "episodios": 40,
+        "motivo": "15 de 15 sin código PR: Shen Lei, Lin Sen, Shen Sihang, Lin Na (+11 más)"
+      },
+      {
+        "codigo": "DR001376",
+        "archivo": "DR001376.json",
+        "titulo": "Light to the Night",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-26",
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "4 de 4 sin código PR: He Yuanhang, Ran Fangxu, He Xiaohe, Qiao Suqing"
+      },
+      {
+        "codigo": "DR001377",
+        "archivo": "DR001377.json",
+        "titulo": "Lady Liberty",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-28",
+        "finalizacion": null,
+        "episodios": 37,
+        "motivo": "12 de 12 sin código PR: Lin Zhanqiao, He Han, Zhou Mei, Bei Wenqi (+8 más)"
+      },
+      {
+        "codigo": "DR001378",
+        "archivo": "DR001378.json",
+        "titulo": "A Lover in the Mortal World",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-29",
+        "finalizacion": null,
+        "episodios": 22,
+        "motivo": "11 de 11 sin código PR: Xiao Chi, Han Yunling, Fei Zheng, Liu Chu (+7 más)"
+      },
+      {
+        "codigo": "DR001379",
+        "archivo": "DR001379.json",
+        "titulo": "My Destiny",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-07",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "10 de 10 sin código PR: Fang Wanzhi, Li Juan, Hao Qianqian, Gao Xiang (+6 más)"
+      },
+      {
+        "codigo": "DR001380",
+        "archivo": "DR001380.json",
+        "titulo": "Her Blaze",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-13",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "9 de 9 sin código PR: Rao Yuci, Jiang Dongchao, Bai Jingjing, Chen Mo (+5 más)"
+      },
+      {
+        "codigo": "DR001381",
+        "archivo": "DR001381.json",
+        "titulo": "Vanished Name",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-18",
+        "finalizacion": null,
+        "episodios": 31,
+        "motivo": "8 de 8 sin código PR: Ren Xiaoming, Ren Meiyan, Bai Shu, Ge Wenjun (+4 más)"
+      },
+      {
+        "codigo": "DR001382",
+        "archivo": "DR001382.json",
+        "titulo": "Live Up to Your Youth",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-22",
+        "finalizacion": null,
+        "episodios": 32,
+        "motivo": "10 de 10 sin código PR: Xu Shengli, Zhuang Zhuang, Shen Ranran, Tao Liangliang (+6 más)"
+      },
+      {
+        "codigo": "DR001383",
+        "archivo": "DR001383.json",
+        "titulo": "Hold a Court Now",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-25",
+        "finalizacion": null,
+        "episodios": 26,
+        "motivo": "10 de 10 sin código PR: Shen Xiezhi, Qin Rui, Shu Jing, Lian Yongjiu (+6 más)"
+      },
+      {
+        "codigo": "DR001384",
+        "archivo": "DR001384.json",
+        "titulo": "Flags of Glory",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-29",
+        "finalizacion": null,
+        "episodios": 33,
+        "motivo": "8 de 8 sin código PR: Wei Zhenghua, Fu Qiong, Zheng Xiongcai, Han Sanmei (+4 más)"
+      },
+      {
+        "codigo": "DR001385",
+        "archivo": "DR001385.json",
+        "titulo": "The Airport Diary",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-01-15",
+        "finalizacion": "2024-01-26",
+        "episodios": 10,
+        "motivo": "9 de 9 sin código PR: Yeung Seung-wai, Cheung Yeuk-ling, Lui Chi-shan, Chan Kit (+5 más)"
+      },
+      {
+        "codigo": "DR001386",
+        "archivo": "DR001386.json",
+        "titulo": "The Airport Diary II",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-15",
+        "finalizacion": "2026-06-26",
+        "episodios": 10,
+        "motivo": "12 de 12 sin código PR: Yeung Seung-wai, Lui Chi-shan, Chan Kit, Lee Sing-cheung (+8 más)"
+      },
+      {
+        "codigo": "DR001387",
+        "archivo": "DR001387.json",
+        "titulo": "The Unusual Prosecutor",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-19",
+        "finalizacion": "2026-02-20",
+        "episodios": 25,
+        "motivo": "7 de 7 sin código PR: Bau Hei Yan, Kung Suen Pok, Chin Hung Fei, Chun Heung Yin (+3 más)"
+      },
+      {
+        "codigo": "DR001388",
+        "archivo": "DR001388.json",
+        "titulo": "Pretty Dangerous",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-23",
+        "finalizacion": "2026-03-27",
+        "episodios": 25,
+        "motivo": "6 de 6 sin código PR: Poon Yik Fung, Sham Kai Kei, Kong Miu Chi, Tung Siu Yu (+2 más)"
+      },
+      {
+        "codigo": "DR001389",
+        "archivo": "DR001389.json",
+        "titulo": "Themis",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-16",
+        "finalizacion": "2026-05-01",
+        "episodios": 25,
+        "motivo": "5 de 5 sin código PR: Yin Wai-chi, Ko Shuk-wah, Yau Kwong-ching, Hung Sze-yee (+1 más)"
+      },
+      {
+        "codigo": "DR001390",
+        "archivo": "DR001390.json",
+        "titulo": "Case X Decoded",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": "2026-04-23",
+        "episodios": 12,
+        "motivo": "11 de 11 sin código PR: Dou Hoi Ban, Yim Cheuk Wing, Lee Sze Yee, Chow Wing Kuen (+7 más)"
+      },
+      {
+        "codigo": "DR001391",
+        "archivo": "DR001391.json",
+        "titulo": "The Map of Truth",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-18",
+        "finalizacion": "2026-06-12",
+        "episodios": 20,
+        "motivo": "5 de 5 sin código PR: Chong Yat Sun, But Ping, Ko Man Bun, Wong Sau Yi (+1 más)"
+      },
+      {
+        "codigo": "DR001392",
+        "archivo": "DR001392.json",
+        "titulo": "The Season",
+        "pais": [
+          "HK",
+          "US"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-17",
+        "finalizacion": "2026-06-17",
+        "episodios": 6,
+        "motivo": "8 de 8 sin código PR: Cola Pierce, Christopher Hext, Fiona Hext, Andrew Fung (+4 más)"
+      },
+      {
+        "codigo": "DR001393",
+        "archivo": "DR001393.json",
+        "titulo": "Deadly Sins",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-29",
+        "finalizacion": "2026-07-31",
+        "episodios": 25,
+        "motivo": "10 de 10 sin código PR: Hong Lik, Wai Ka-tsun, Tse Chi-kwun, Leung Yuet-ping (+6 más)"
+      },
+      {
+        "codigo": "DR001394",
+        "archivo": "DR001394.json",
+        "titulo": "Under the Rainbow",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-29",
+        "finalizacion": "2026-08-19",
+        "episodios": 15,
+        "motivo": "6 de 6 sin código PR: Tsui Wai Bun, Ma Lai Kwan, Lee Tze Pak, Tsui Yu Fung (+2 más)"
+      },
+      {
+        "codigo": "DR001395",
+        "archivo": "DR001395.json",
+        "titulo": "Mrs. Revenge",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-03",
+        "finalizacion": "2026-09-04",
+        "episodios": 25,
+        "motivo": "6 de 6 sin código PR: Hang Yu, Yip Ka-him, Si Kai-wai, Poon Suet-man (+2 más)"
+      },
+      {
+        "codigo": "DR001396",
+        "archivo": "DR001396.json",
+        "titulo": "Cause of Death",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-07",
+        "finalizacion": "2026-10-09",
+        "episodios": 25,
+        "motivo": "6 de 6 sin código PR: Ching Tsz Yan, Ko Chun, Lam Sam, Sin Pui Ka (+2 más)"
+      },
+      {
+        "codigo": "DR001397",
+        "archivo": "DR001397.json",
+        "titulo": "This City Never Sleeps",
+        "pais": [
+          "HK"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-10-12",
+        "finalizacion": "2026-11-06",
+        "episodios": 20,
+        "motivo": "5 de 5 sin código PR: Koon Hiu Yin, Koon Hiu Kwan, Hung Hoi Wan, Wong Suet Ying (+1 más)"
+      },
+      {
+        "codigo": "DR001398",
+        "archivo": "DR001398.json",
+        "titulo": "The Heart of Suhita Series",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-21",
+        "finalizacion": "2026-03-21",
+        "episodios": 8,
+        "motivo": "9 de 9 sin código PR: Alina Suhita, Gus Birru, Ratna Rengganis, Kang Dharma (+5 más)"
+      },
+      {
+        "codigo": "DR001399",
+        "archivo": "DR001399.json",
+        "titulo": "Operation Wedding",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-18",
+        "finalizacion": "2026-04-18",
+        "episodios": 17,
+        "motivo": "6 de 6 sin código PR: Kardi, Tara, Lira, Vera (+2 más)"
+      },
+      {
+        "codigo": "DR001400",
+        "archivo": "DR001400.json",
+        "titulo": "Tante Sonya",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-04",
+        "finalizacion": "2026-11-07",
+        "episodios": 10,
+        "motivo": "5 de 5 sin código PR: Sonya Mahardika Laksono, Ben Adrian, Martin, Diana (+1 más)"
+      },
+      {
+        "codigo": "DR001401",
+        "archivo": "DR001401.json",
+        "titulo": "Catatan Harian Tante Sonya",
+        "pais": [
+          "ID"
+        ],
+        "anio": 1994,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "3 de 3 sin código PR: Sony, Benno, Mimi"
+      },
+      {
+        "codigo": "DR001402",
+        "archivo": "DR001402.json",
+        "titulo": "Operation Wedding",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2013,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2013-02-21",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "9 de 9 sin código PR: Windi, Kardi, Rendi, Feri (+5 más)"
+      },
+      {
+        "codigo": "DR001403",
+        "archivo": "DR001403.json",
+        "titulo": "The Heart of Suhita",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-05-25",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "5 de 5 sin código PR: Alina Suhita, Gus Birru, Ratna Rengganis, Kang Dharma (+1 más)"
+      },
+      {
+        "codigo": "DR001404",
+        "archivo": "DR001404.json",
+        "titulo": "Tiba-Tiba Brondong",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-13",
+        "finalizacion": null,
+        "episodios": 9,
+        "motivo": "11 de 11 sin código PR: Bella, Langit, Glan, Ziva (+7 más)"
+      },
+      {
+        "codigo": "DR001405",
+        "archivo": "DR001405.json",
+        "titulo": "OTW Halal",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": 8,
+        "motivo": "7 de 7 sin código PR: Renatta / Elsi, Rafi, Alvin, Devan (+3 más)"
+      },
+      {
+        "codigo": "DR001406",
+        "archivo": "DR001406.json",
+        "titulo": "Luka, Makan, Cinta",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-15",
+        "finalizacion": "2026-04-15",
+        "episodios": 8,
+        "motivo": "4 de 4 sin código PR: Luka, Dennis, Sari, Marlo"
+      },
+      {
+        "codigo": "DR001407",
+        "archivo": "DR001407.json",
+        "titulo": "Love & 10 Million Dollars",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": "2026-06-20",
+        "episodios": 10,
+        "motivo": "4 de 4 sin código PR: Elina, Diaz, Arman, Vero"
+      },
+      {
+        "codigo": "DR001408",
+        "archivo": "DR001408.json",
+        "titulo": "The Most Serious Sincerity",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-01",
+        "finalizacion": "2026-05-23",
+        "episodios": 8,
+        "motivo": "7 de 7 sin código PR: Farah, Fajar, Willie, Winda (+3 más)"
+      },
+      {
+        "codigo": "DR001409",
+        "archivo": "DR001409.json",
+        "titulo": "The Other Sister",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-29",
+        "finalizacion": "2026-07-24",
+        "episodios": 10,
+        "motivo": "2 de 2 sin código PR: Raya, Anna"
+      },
+      {
+        "codigo": "DR001410",
+        "archivo": "DR001410.json",
+        "titulo": "Night Shift for Cuties",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-04",
+        "finalizacion": "2026-06-04",
+        "episodios": 8,
+        "motivo": "2 de 2 sin código PR: Muti, Jenar"
+      },
+      {
+        "codigo": "DR001411",
+        "archivo": "DR001411.json",
+        "titulo": "Samuel",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-12",
+        "finalizacion": "2026-07-25",
+        "episodios": 8,
+        "motivo": "9 de 9 sin código PR: Samuel Erlangga, Azura Anastasia, Raskal Syahreza, Areksa Dirgantara (+5 más)"
+      },
+      {
+        "codigo": "DR001412",
+        "archivo": "DR001412.json",
+        "titulo": "12 IPA 4",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-24",
+        "finalizacion": "2026-09-05",
+        "episodios": 8,
+        "motivo": "18 de 18 sin código PR: Hanandya Maheshwari / Hanin, Hana, Jarvis, Joan (+14 más)"
+      },
+      {
+        "codigo": "DR001413",
+        "archivo": "DR001413.json",
+        "titulo": "Dangerous Rose",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-31",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "1 de 1 sin código PR: Andini"
+      },
+      {
+        "codigo": "DR001414",
+        "archivo": "DR001414.json",
+        "titulo": "Spice of Youth",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-07",
+        "finalizacion": "2026-09-12",
+        "episodios": 12,
+        "motivo": "10 de 10 sin código PR: Kaizen, Anneta, Tetra, Ricky (+6 más)"
+      },
+      {
+        "codigo": "DR001415",
+        "archivo": "DR001415.json",
+        "titulo": "We Both Cheating, Darling",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-25",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "3 de 3 sin código PR: Citra, Duta, Denis"
+      },
+      {
+        "codigo": "DR001416",
+        "archivo": "DR001416.json",
+        "titulo": "Sleeping with the Enemy",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-13",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "14 de 14 sin código PR: Aruna Wirawan / Clara Aveline von Morgenstern, Revan Sastranegara, Adrian Adiputra, Sheryl Sastranegara (+10 más)"
+      },
+      {
+        "codigo": "DR001417",
+        "archivo": "DR001417.json",
+        "titulo": "Sugar Daddy",
+        "pais": [
+          "ID"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-05-02",
+        "finalizacion": null,
+        "episodios": 15,
+        "motivo": "6 de 6 sin código PR: Aurel, Derry, Bella, Bobby (+2 más)"
+      },
+      {
+        "codigo": "DR001418",
+        "archivo": "DR001418.json",
+        "titulo": "Bidaah",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-03-06",
+        "finalizacion": "2025-04-05",
+        "episodios": 15,
+        "motivo": "14 de 14 sin código PR: Baiduri, Walid Muhammad, Hambali, Kalsum (+10 más)"
+      },
+      {
+        "codigo": "DR001419",
+        "archivo": "DR001419.json",
+        "titulo": "Walid",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-26",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "6 de 6 sin código PR: Walid, Habiburrahman, Raras Kartika, Ummi Hafizah (+2 más)"
+      },
+      {
+        "codigo": "DR001420",
+        "archivo": "DR001420.json",
+        "titulo": "Just A Little Longer",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-29",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "6 de 6 sin código PR: Adelia, Haoyu, Adeef, Hana (+2 más)"
+      },
+      {
+        "codigo": "DR001421",
+        "archivo": "DR001421.json",
+        "titulo": "The Veil of Silence",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": 28,
+        "motivo": "8 de 8 sin código PR: Anisah, Ustaz Irfan, Rabiyatul, Aiman (+4 más)"
+      },
+      {
+        "codigo": "DR001422",
+        "archivo": "DR001422.json",
+        "titulo": "Dorm 403",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-15",
+        "finalizacion": null,
+        "episodios": 13,
+        "motivo": "3 de 3 sin código PR: Sheikh, Haykal, Payan"
+      },
+      {
+        "codigo": "DR001423",
+        "archivo": "DR001423.json",
+        "titulo": "Embers of the Heart",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-16",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "12 de 12 sin código PR: Laila, Imran, Shafiq, Uwan (+8 más)"
+      },
+      {
+        "codigo": "DR001424",
+        "archivo": "DR001424.json",
+        "titulo": "Broken",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-20",
+        "finalizacion": "2026-10-09",
+        "episodios": 12,
+        "motivo": "12 de 12 sin código PR: Kaer, Dato Anees, Luth, Arshad (+8 más)"
+      },
+      {
+        "codigo": "DR001425",
+        "archivo": "DR001425.json",
+        "titulo": "Crash Class",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "8 de 8 sin código PR: Iman, Nik, Mirza, Johan (+4 más)"
+      },
+      {
+        "codigo": "DR001426",
+        "archivo": "DR001426.json",
+        "titulo": "The Colour of Us",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "5 de 5 sin código PR: Nayla, Firdaus, Iskandar, Aina (+1 más)"
+      },
+      {
+        "codigo": "DR001427",
+        "archivo": "DR001427.json",
+        "titulo": "Punching Heart",
+        "pais": [
+          "MO"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 3,
+        "motivo": "3 de 3 sin código PR: Ho Ching-lun, Mak Yeuk-yu, Mak Jeun-sang"
+      },
+      {
+        "codigo": "DR001428",
+        "archivo": "DR001428.json",
+        "titulo": "Kahwin Satu Keluarga",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-11-09",
+        "finalizacion": "2023-12-06",
+        "episodios": 13,
+        "motivo": "3 de 3 sin código PR: Syukri, Husna, Zainah"
+      },
+      {
+        "codigo": "DR001429",
+        "archivo": "DR001429.json",
+        "titulo": "Kahwin Satu Keluarga",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-01-15",
+        "finalizacion": "2025-01-29",
+        "episodios": 13,
+        "motivo": "7 de 7 sin código PR: Syukri, Husna, Zainah, Janna (+3 más)"
+      },
+      {
+        "codigo": "DR001431",
+        "archivo": "DR001431.json",
+        "titulo": "Destined to Be Phoenix",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-04",
+        "finalizacion": "2026-11-13",
+        "episodios": 24,
+        "motivo": "4 de 4 sin código PR: Yun Si, Huo Shenzhi, Huo Linye, Shen Changqing"
+      },
+      {
+        "codigo": "DR001432",
+        "archivo": "DR001432.json",
+        "titulo": "Sunshine Through the Rain",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-06",
+        "finalizacion": "2026-11-17",
+        "episodios": 24,
+        "motivo": "5 de 5 sin código PR: Zheng Yu, Chen Yanzhou, Liu Linlin, Xu Fangli (+1 más)"
+      },
+      {
+        "codigo": "DR001433",
+        "archivo": "DR001433.json",
+        "titulo": "Blossom in Darkness",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-15",
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "6 de 6 sin código PR: Qi Fengyin, Ya Mao, You You, Yuwen Hao (+2 más)"
+      },
+      {
+        "codigo": "DR001434",
+        "archivo": "DR001434.json",
+        "titulo": "Taming the Husband",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-18",
+        "finalizacion": null,
+        "episodios": 26,
+        "motivo": "6 de 6 sin código PR: Jin Baozhu, Xie Yan, Song Jingxing, Xie Xi (+2 más)"
+      },
+      {
+        "codigo": "DR001435",
+        "archivo": "DR001435.json",
+        "titulo": "On My Way",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 30,
+        "motivo": "5 de 5 sin código PR: Ren Dongxue, Cheng Xia, Feng Qiusheng, Yu Shixuan (+1 más)"
+      },
+      {
+        "codigo": "DR001436",
+        "archivo": "DR001436.json",
+        "titulo": "Wintertime",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-11-27",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "2 de 2 sin código PR: Kwon I-hyeon, Koo Seung-hyeok"
+      },
+      {
+        "codigo": "DR001437",
+        "archivo": "DR001437.json",
+        "titulo": "The Last Lock of Love",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-03",
+        "finalizacion": null,
+        "episodios": 8,
+        "motivo": "2 de 2 sin código PR: Chat, Seung Ho"
+      },
+      {
+        "codigo": "DR001438",
+        "archivo": "DR001438.json",
+        "titulo": "Love Me to Hurt Me",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-06",
+        "finalizacion": null,
+        "episodios": 8,
+        "motivo": "2 de 2 sin código PR: Song Kasira, Oh Uttawadee"
+      },
+      {
+        "codigo": "DR001439",
+        "archivo": "DR001439.json",
+        "titulo": "Under Her Rules",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-07",
+        "finalizacion": null,
+        "episodios": 8,
+        "motivo": "2 de 2 sin código PR: Alice, Nannalin"
+      },
+      {
+        "codigo": "DR001440",
+        "archivo": "DR001440.json",
+        "titulo": "Oxytoxin",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-07",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "5 de 5 sin código PR: Aidao, Junjai, Gale, Chelsea (+1 más)"
+      },
+      {
+        "codigo": "DR001441",
+        "archivo": "DR001441.json",
+        "titulo": "Love Bound",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-08",
+        "finalizacion": null,
+        "episodios": 8,
+        "motivo": "6 de 6 sin código PR: Whisky, Pimphisut, Khemkaew, Wine (+2 más)"
+      },
+      {
+        "codigo": "DR001442",
+        "archivo": "DR001442.json",
+        "titulo": "Love Game with My Enemy",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-16",
+        "finalizacion": null,
+        "episodios": 14,
+        "motivo": "6 de 6 sin código PR: Lomnuea, Daenchon, Saifah, Typhoon (+2 más)"
+      },
+      {
+        "codigo": "DR001443",
+        "archivo": "DR001443.json",
+        "titulo": "King of Bar Host",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "1 de 1 sin código PR: Than"
+      },
+      {
+        "codigo": "DR001444",
+        "archivo": "DR001444.json",
+        "titulo": "My Boss I Love You",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-11-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Chama, Nilmukda"
+      },
+      {
+        "codigo": "DR001445",
+        "archivo": "DR001445.json",
+        "titulo": "Love Trap",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Perth, Rain"
+      },
+      {
+        "codigo": "DR001446",
+        "archivo": "DR001446.json",
+        "titulo": "Love's Echoes",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Clara, New"
+      },
+      {
+        "codigo": "DR001447",
+        "archivo": "DR001447.json",
+        "titulo": "The Spooky Love Tale",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Chan, Min"
+      },
+      {
+        "codigo": "DR001448",
+        "archivo": "DR001448.json",
+        "titulo": "Shooting Stars",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "6 de 6 sin código PR: Darin, Kacha, Suea, Praew (+2 más)"
+      },
+      {
+        "codigo": "DR001449",
+        "archivo": "DR001449.json",
+        "titulo": "A Season to Remember",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "6 de 6 sin código PR: Phloengnaphat, Thiamthiwa, Chatphirun, Sutkhanueng (+2 más)"
+      },
+      {
+        "codigo": "DR001450",
+        "archivo": "DR001450.json",
+        "titulo": "The HALO",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "7 de 7 sin código PR: Ashira, Kin, Jaran, Pran (+3 más)"
+      },
+      {
+        "codigo": "DR001451",
+        "archivo": "DR001451.json",
+        "titulo": "Boys 4 Moms",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "8 de 8 sin código PR: Ramil, Tonmai, Benjamin, Key (+4 más)"
+      },
+      {
+        "codigo": "DR001452",
+        "archivo": "DR001452.json",
+        "titulo": "Pineapple Leaf Blade",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Piya, Phon"
+      },
+      {
+        "codigo": "DR001453",
+        "archivo": "DR001453.json",
+        "titulo": "Love After Class",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Third, Pope"
+      },
+      {
+        "codigo": "DR001454",
+        "archivo": "DR001454.json",
+        "titulo": "I Wanna Hold Your Hand",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Nut, Hong, Luke, Mick"
+      },
+      {
+        "codigo": "DR001455",
+        "archivo": "DR001455.json",
+        "titulo": "Our Melodies",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "3 de 3 sin código PR: Khram, Tungman, Pao"
+      },
+      {
+        "codigo": "DR001456",
+        "archivo": "DR001456.json",
+        "titulo": "Your Eyes, My Ears",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Pun, Babe"
+      },
+      {
+        "codigo": "DR001457",
+        "archivo": "DR001457.json",
+        "titulo": "Cinematch",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Bamee, San"
+      },
+      {
+        "codigo": "DR001458",
+        "archivo": "DR001458.json",
+        "titulo": "Starscope",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Khiangdao, Khopkhet"
+      },
+      {
+        "codigo": "DR001459",
+        "archivo": "DR001459.json",
+        "titulo": "Saran Wants You!",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Saran, Lom"
+      },
+      {
+        "codigo": "DR001460",
+        "archivo": "DR001460.json",
+        "titulo": "Stalemate",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Jump, Victor"
+      },
+      {
+        "codigo": "DR001461",
+        "archivo": "DR001461.json",
+        "titulo": "Fake Boss, Real Boyfriend",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Yos, Tanil"
+      },
+      {
+        "codigo": "DR001462",
+        "archivo": "DR001462.json",
+        "titulo": "Our Lyrics",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Bun, Woon"
+      },
+      {
+        "codigo": "DR001463",
+        "archivo": "DR001463.json",
+        "titulo": "Shrimply Mine",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Tahk, Kung"
+      },
+      {
+        "codigo": "DR001464",
+        "archivo": "DR001464.json",
+        "titulo": "Lost in Your Eyes",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "3 de 3 sin código PR: Plum, Mild, Yada"
+      },
+      {
+        "codigo": "DR001465",
+        "archivo": "DR001465.json",
+        "titulo": "Cherish",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "3 de 3 sin código PR: Cher, Fah, Fifa"
+      },
+      {
+        "codigo": "DR001466",
+        "archivo": "DR001466.json",
+        "titulo": "Beyond You",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Mar, Quest"
+      },
+      {
+        "codigo": "DR001467",
+        "archivo": "DR001467.json",
+        "titulo": "My Beautiful Enemy",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Sdavi, Yara"
+      },
+      {
+        "codigo": "DR001468",
+        "archivo": "DR001468.json",
+        "titulo": "Be Mine",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "8 de 8 sin código PR: Perth, Pipim, Sitang, Jaojay (+4 más)"
+      },
+      {
+        "codigo": "DR001469",
+        "archivo": "DR001469.json",
+        "titulo": "Safety Flirt",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Suki, Jira"
+      },
+      {
+        "codigo": "DR001471",
+        "archivo": "DR001471.json",
+        "titulo": "Kiss Me, Stranger",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Dear, Sirin"
+      },
+      {
+        "codigo": "DR001475",
+        "archivo": "DR001475.json",
+        "titulo": "Whale Store xoxo",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-06-25",
+        "finalizacion": "2025-08-27",
+        "episodios": 10,
+        "motivo": "3 de 3 sin código PR: Wan, Maewnam, Manmuk"
+      },
+      {
+        "codigo": "DR001476",
+        "archivo": "DR001476.json",
+        "titulo": "Enemies with Benefits",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-03",
+        "finalizacion": "2026-07-05",
+        "episodios": 10,
+        "motivo": "4 de 4 sin código PR: Lal, Wine, Tangkwa, Proud"
+      },
+      {
+        "codigo": "DR001477",
+        "archivo": "DR001477.json",
+        "titulo": "Bake Love Feeling",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "5 de 5 sin código PR: Cheese, Noey, Lal, Wine (+1 más)"
+      },
+      {
+        "codigo": "DR001478",
+        "archivo": "DR001478.json",
+        "titulo": "Married to My Enemy",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": "2 de 2 sin código PR: Lal, Wine"
+      },
+      {
+        "codigo": "DR001479",
+        "archivo": "DR001479.json",
+        "titulo": "No.1 Student",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Alan, Athit"
+      },
+      {
+        "codigo": "DR001480",
+        "archivo": "DR001480.json",
+        "titulo": "Hook Your Heart",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Photsawat, Homerun"
+      },
+      {
+        "codigo": "DR001481",
+        "archivo": "DR001481.json",
+        "titulo": "LUST",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Akhin, Talay, Ian, Theer"
+      },
+      {
+        "codigo": "DR001482",
+        "archivo": "DR001482.json",
+        "titulo": "The Ghost Family",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Jin, Thanwa, Ing, Yutthana"
+      },
+      {
+        "codigo": "DR001485",
+        "archivo": "DR001485.json",
+        "titulo": "Time Zone",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Time, Zone"
+      },
+      {
+        "codigo": "DR001486",
+        "archivo": "DR001486.json",
+        "titulo": "See You as a Flower",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Rueangsaeng, Sakara"
+      },
+      {
+        "codigo": "DR001487",
+        "archivo": "DR001487.json",
+        "titulo": "Roommate Chaos",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "6 de 6 sin código PR: Pao, Thia, Prat, Vaja (+2 más)"
+      },
+      {
+        "codigo": "DR001488",
+        "archivo": "DR001488.json",
+        "titulo": "Kiss Me, Remember?",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Pas, Kit"
+      },
+      {
+        "codigo": "DR001489",
+        "archivo": "DR001489.json",
+        "titulo": "You(r)Tuber",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "2 de 2 sin código PR: Chopkhun, Intouch"
+      },
+      {
+        "codigo": "DR001490",
+        "archivo": "DR001490.json",
+        "titulo": "HUG E-LHEE: Somtum Rhapsody",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Chang, Noi, Nid, Niche"
+      },
+      {
+        "codigo": "DR001492",
+        "archivo": "DR001492.json",
+        "titulo": "The Scent of Sorrow",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Wassa, Pi Khan"
+      },
+      {
+        "codigo": "DR001493",
+        "archivo": "DR001493.json",
+        "titulo": "Friend Benefit",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "4 de 4 sin código PR: Jai, Pik, Odd, Ozone"
+      },
+      {
+        "codigo": "DR001494",
+        "archivo": "DR001494.json",
+        "titulo": "Still Holding Up Like the Moon",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Duean, Phakai"
+      },
+      {
+        "codigo": "DR001495",
+        "archivo": "DR001495.json",
+        "titulo": "30 Days of Us",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Bear, Cho"
+      },
+      {
+        "codigo": "DR001496",
+        "archivo": "DR001496.json",
+        "titulo": "Into Racha The Series",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Azhen, Racha"
+      },
+      {
+        "codigo": "DR001497",
+        "archivo": "DR001497.json",
+        "titulo": "20 Lists",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Euro, Sheet"
+      },
+      {
+        "codigo": "DR001498",
+        "archivo": "DR001498.json",
+        "titulo": "The Editor’s Midlife Love",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Phakthima, Kulnida"
+      },
+      {
+        "codigo": "DR001500",
+        "archivo": "DR001500.json",
+        "titulo": "Sweet Bond",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Saeng Nuea, Prin"
+      },
+      {
+        "codigo": "DR001501",
+        "archivo": "DR001501.json",
+        "titulo": "Villain Star",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Keow, Dujdara"
+      },
+      {
+        "codigo": "DR001502",
+        "archivo": "DR001502.json",
+        "titulo": "Did You Know",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Keen, Praewa"
+      },
+      {
+        "codigo": "DR001504",
+        "archivo": "DR001504.json",
+        "titulo": "Unknown Lover",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Blue, Anwar"
+      },
+      {
+        "codigo": "DR001505",
+        "archivo": "DR001505.json",
+        "titulo": "Identity Zero",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Nin, Phasu"
+      },
+      {
+        "codigo": "DR001506",
+        "archivo": "DR001506.json",
+        "titulo": "How Come I Became the Protagonist?",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "1 de 1 sin código PR: Kong"
+      },
+      {
+        "codigo": "DR001507",
+        "archivo": "DR001507.json",
+        "titulo": "Don't Peek",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2027,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Peak, Traikan"
+      },
+      {
+        "codigo": "DR001510",
+        "archivo": "DR001510.json",
+        "titulo": "Coach Me Maybe",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-20",
+        "finalizacion": "2026-11-20",
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Alpha, Romeo"
+      },
+      {
+        "codigo": "DR001511",
+        "archivo": "DR001511.json",
+        "titulo": "Sawasdee Love",
+        "pais": [
+          "PH",
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-21",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "2 de 2 sin código PR: Leo, Nan"
+      },
+      {
+        "codigo": "DR001512",
+        "archivo": "DR001512.json",
+        "titulo": "The Confession Truth",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-07",
+        "finalizacion": "2026-11-12",
+        "episodios": 35,
+        "motivo": "3 de 3 sin código PR: Ti An, Zhao Yao, Lin Shuan"
+      },
+      {
+        "codigo": "DR001513",
+        "archivo": "DR001513.json",
+        "titulo": "River of No Return",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-20",
+        "finalizacion": null,
+        "episodios": 26,
+        "motivo": "4 de 4 sin código PR: Zhu Zhanji, Wu Dingyuan, Su Jingxi, Yu Qian"
+      },
+      {
+        "codigo": "DR001514",
+        "archivo": "DR001514.json",
+        "titulo": "Francesca Next Door",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-11-06",
+        "finalizacion": "2026-11-13",
+        "episodios": 4,
+        "motivo": "5 de 5 sin código PR: Pi Na-young, Jang Woo-ju, Yu-hyeol, Francesca (+1 más)"
+      },
+      {
+        "codigo": "DR001516",
+        "archivo": "DR001516.json",
+        "titulo": "The Substitute",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-23",
+        "finalizacion": "2026-12-21",
+        "episodios": 10,
+        "motivo": "3 de 3 sin código PR: Nam Jae-yeob, Kang Geon-tae, Joo Hee-dong"
+      },
+      {
+        "codigo": "DR001520",
+        "archivo": "DR001520.json",
+        "titulo": "Silence of Love",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-03",
+        "finalizacion": null,
+        "episodios": 10,
+        "motivo": "6 de 6 sin código PR: Arfan, Deeja, Kartini, Wani (+2 más)"
+      },
+      {
+        "codigo": "DR001521",
+        "archivo": "DR001521.json",
+        "titulo": "The Hidden Hand",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-18",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "9 de 9 sin código PR: Riska, Syawal, Nerina, Puan Sri Asyikin (+5 más)"
+      },
+      {
+        "codigo": "DR001522",
+        "archivo": "DR001522.json",
+        "titulo": "Nowhere to Hide",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-22",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "3 de 3 sin código PR: Melissa, Ariana, Farhan"
+      },
+      {
+        "codigo": "DR001523",
+        "archivo": "DR001523.json",
+        "titulo": "Tears Between Us",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-19",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "9 de 9 sin código PR: Alif, Suraiya, Redza, Marsya (+5 más)"
+      },
+      {
+        "codigo": "DR001524",
+        "archivo": "DR001524.json",
+        "titulo": "Boneka",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-04",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "3 de 3 sin código PR: Sufiya, Iman, Zafril"
+      },
+      {
+        "codigo": "DR001525",
+        "archivo": "DR001525.json",
+        "titulo": "Madu atau Racun",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-08-14",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "12 de 12 sin código PR: Adli, Azura, Nikita, Fattah (+8 más)"
+      },
+      {
+        "codigo": "DR001526",
+        "archivo": "DR001526.json",
+        "titulo": "Dua Nyawa",
+        "pais": [
+          "MY"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-13",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "3 de 3 sin código PR: Farhana, Zafran, Fawwaz"
+      },
+      {
+        "codigo": "DR001527",
+        "archivo": "DR001527.json",
+        "titulo": "The Grind",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": "2026-02-05",
+        "episodios": 20,
+        "motivo": "12 de 12 sin código PR: Li Rongjia, Jiang Wenkai, Caitlin, Kento (+8 más)"
+      },
+      {
+        "codigo": "DR001528",
+        "archivo": "DR001528.json",
+        "titulo": "Last But Not Least",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-06",
+        "finalizacion": "2026-03-05",
+        "episodios": 20,
+        "motivo": "14 de 14 sin código PR: Su Boming, Song Dongxi, Zhou Chengzheng, Qiao Keli (+10 más)"
+      },
+      {
+        "codigo": "DR001529",
+        "archivo": "DR001529.json",
+        "titulo": "Highway to Somewhere",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-11",
+        "finalizacion": "2026-04-07",
+        "episodios": 20,
+        "motivo": "7 de 7 sin código PR: Nick Zhang, Jane Liu, Y, Coco (+3 más)"
+      },
+      {
+        "codigo": "DR001530",
+        "archivo": "DR001530.json",
+        "titulo": "Timeless Memories",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": "2026-04-24",
+        "episodios": 13,
+        "motivo": "23 de 23 sin código PR: Liang Mu (Uncle Liang), Liang Cheng (Cheng), Liang Yan, Qian Youduo (+19 más)"
+      },
+      {
+        "codigo": "DR001531",
+        "archivo": "DR001531.json",
+        "titulo": "Kid U Not",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-27",
+        "finalizacion": "2026-05-22",
+        "episodios": 20,
+        "motivo": "13 de 13 sin código PR: Chris Kheng, Yang Yutong, Ye Manle, Miss Golden (+9 más)"
+      },
+      {
+        "codigo": "DR001532",
+        "archivo": "DR001532.json",
+        "titulo": "No Other Way",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-29",
+        "finalizacion": "2026-07-24",
+        "episodios": 20,
+        "motivo": "5 de 5 sin código PR: Zhou Shuheng, Zhou Keying, Zhao Minyi, Zhou Hongtao (+1 más)"
+      },
+      {
+        "codigo": "DR001533",
+        "archivo": "DR001533.json",
+        "titulo": "Old & Dangerous",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-27",
+        "finalizacion": "2026-08-21",
+        "episodios": 20,
+        "motivo": "18 de 18 sin código PR: Mo Ziyun (Eagle), Lan Taiqiang (Ah Long / Dragon), Gao Shanhe (Ah Hu / Tiger), Tie Qingtian (Ah Bao / Leopard) (+14 más)"
+      },
+      {
+        "codigo": "DR001534",
+        "archivo": "DR001534.json",
+        "titulo": "Brighter Days",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-24",
+        "finalizacion": "2026-09-18",
+        "episodios": 20,
+        "motivo": "14 de 14 sin código PR: Li Yi Wei, Fang Ying, Su Da Ping, Li Jie Wei (+10 más)"
+      },
+      {
+        "codigo": "DR001535",
+        "archivo": "DR001535.json",
+        "titulo": "In His Hands",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-21",
+        "finalizacion": "2026-10-16",
+        "episodios": 20,
+        "motivo": "33 de 33 sin código PR: Situ Feng, Cheng Feng, Wang Ruonan, Miss O (+29 más)"
+      },
+      {
+        "codigo": "DR001536",
+        "archivo": "DR001536.json",
+        "titulo": "Keep It Down",
+        "pais": [
+          "SG"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-10-19",
+        "finalizacion": "2026-11-13",
+        "episodios": 20,
+        "motivo": "3 de 3 sin código PR: Dr. Tang Yi Jun, Zac, Dr. Lam Wei Kang"
+      },
+      {
+        "codigo": "DR001569",
+        "archivo": "DR001569.json",
+        "titulo": "The Other Side of the City",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-27",
+        "finalizacion": "2026-07-03",
+        "episodios": 26,
+        "motivo": "4 de 4 sin código PR: Cương, Khuê, Thảo, Tuyết Lan"
+      },
+      {
+        "codigo": "DR001570",
+        "archivo": "DR001570.json",
+        "titulo": "Blue Highland Sky",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-06",
+        "finalizacion": "2026-08-17",
+        "episodios": 27,
+        "motivo": "5 de 5 sin código PR: Quang Tuấn, A Lang, A Dũi, Vân (+1 más)"
+      },
+      {
+        "codigo": "DR001571",
+        "archivo": "DR001571.json",
+        "titulo": "That Summer",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-03",
+        "finalizacion": "2026-10-07",
+        "episodios": 27,
+        "motivo": "9 de 9 sin código PR: Khánh, Phương, Tùng, Hoàng (+5 más)"
+      },
+      {
+        "codigo": "DR001572",
+        "archivo": "DR001572.json",
+        "titulo": "CM12 Plan",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-22",
+        "finalizacion": "2026-10-25",
+        "episodios": 16,
+        "motivo": "8 de 8 sin código PR: Thứ trưởng Cao Minh Chánh, Hai Thế, Mười Lực, K64 (Sáu Lễ) (+4 más)"
+      },
+      {
+        "codigo": "DR001573",
+        "archivo": "DR001573.json",
+        "titulo": "The Roofless House",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-12",
+        "finalizacion": null,
+        "episodios": 39,
+        "motivo": "8 de 8 sin código PR: Toản, Hạnh, Thơ, Khang (+4 más)"
+      },
+      {
+        "codigo": "DR001574",
+        "archivo": "DR001574.json",
+        "titulo": "The Apprentice God of Wealth",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-10",
+        "finalizacion": "2026-03-07",
+        "episodios": 4,
+        "motivo": "1 de 1 sin código PR: Lộc"
+      },
+      {
+        "codigo": "DR001575",
+        "archivo": "DR001575.json",
+        "titulo": "Màu Tết quê hương",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-16",
+        "finalizacion": "2026-02-16",
+        "episodios": 1,
+        "motivo": "5 de 5 sin código PR: Cẩm Tú, Paul, Việt An, Bà Hương (+1 más)"
+      },
+      {
+        "codigo": "DR001576",
+        "archivo": "DR001576.json",
+        "titulo": "Spring, Summer, Fall and Winter",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-23",
+        "finalizacion": "2026-02-13",
+        "episodios": 4,
+        "motivo": "4 de 4 sin código PR: Xuân, Hạ, Thu, Đông"
+      },
+      {
+        "codigo": "DR001577",
+        "archivo": "DR001577.json",
+        "titulo": "This Tết, I Have You",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-14",
+        "finalizacion": "2026-03-12",
+        "episodios": 22,
+        "motivo": "9 de 9 sin código PR: Ông Bảy, Bà Hiền, Minh Tiến, Thu Cúc (+5 más)"
+      },
+      {
+        "codigo": "DR001578",
+        "archivo": "DR001578.json",
+        "titulo": "The Countryside Bride",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-09",
+        "finalizacion": "2026-03-01",
+        "episodios": 21,
+        "motivo": "3 de 3 sin código PR: Xuân, Phú, Ông Hào"
+      },
+      {
+        "codigo": "DR001586",
+        "archivo": "DR001586.json",
+        "titulo": "House of Lies",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-19",
+        "finalizacion": "2026-05-22",
+        "episodios": 88,
+        "motivo": "11 de 11 sin código PR: Marj (Marjorie), Paolo, Edward, Thea (+7 más)"
+      },
+      {
+        "codigo": "DR001587",
+        "archivo": "DR001587.json",
+        "titulo": "Never Say Die",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-02",
+        "finalizacion": "2026-05-22",
+        "episodios": 78,
+        "motivo": "12 de 12 sin código PR: Joey Delgado, Andrew Dizon, Major Delgado, Tomas Limjoco (+8 más)"
+      },
+      {
+        "codigo": "DR001588",
+        "archivo": "DR001588.json",
+        "titulo": "Apoy sa Dugo",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-02",
+        "finalizacion": "2026-06-19",
+        "episodios": 78,
+        "motivo": "5 de 5 sin código PR: Vanessa, Marco, Angel, Trixie (+1 más)"
+      },
+      {
+        "codigo": "DR001589",
+        "archivo": "DR001589.json",
+        "titulo": "Born to Shine",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-03-23",
+        "finalizacion": null,
+        "episodios": 211,
+        "motivo": "13 de 13 sin código PR: Jeni, Megan, Alfea, Yuna (+9 más)"
+      },
+      {
+        "codigo": "DR001590",
+        "archivo": "DR001590.json",
+        "titulo": "The Master Cutter",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-11",
+        "finalizacion": "2026-10-13",
+        "episodios": 112,
+        "motivo": "12 de 12 sin código PR: Atoy Padua, Elaine, Tonet, Ame (+8 más)"
+      },
+      {
+        "codigo": "DR001591",
+        "archivo": "DR001591.json",
+        "titulo": "The Master Cutter: Anak ng Sinulid",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-14",
+        "finalizacion": null,
+        "episodios": 32,
+        "motivo": "7 de 7 sin código PR: Atoy, Emerson, Ame, Kuya Kurt (+3 más)"
+      },
+      {
+        "codigo": "DR001592",
+        "archivo": "DR001592.json",
+        "titulo": "Kamao",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-25",
+        "finalizacion": "2026-10-16",
+        "episodios": 104,
+        "motivo": "12 de 12 sin código PR: Makmak Batumbakal, Domeng Batumbakal, Nonoy Batumbakal, Nadia Batumbakal (+8 más)"
+      },
+      {
+        "codigo": "DR001593",
+        "archivo": "DR001593.json",
+        "titulo": "Taskforce Firewall",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-05-25",
+        "finalizacion": null,
+        "episodios": 134,
+        "motivo": "8 de 8 sin código PR: Isa Cervantes, Galo Villareal, Hex Silverio, Callie Sandoval (+4 más)"
+      },
+      {
+        "codigo": "DR001594",
+        "archivo": "DR001594.json",
+        "titulo": "The Secrets of Hotel 88",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-02",
+        "finalizacion": "2026-06-26",
+        "episodios": 83,
+        "motivo": "12 de 12 sin código PR: Gio, Martin, Luna Almazan, Leon Almazan (+8 más)"
+      },
+      {
+        "codigo": "DR001595",
+        "archivo": "DR001595.json",
+        "titulo": "You're My Favorite Song",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-22",
+        "finalizacion": "2026-07-31",
+        "episodios": 29,
+        "motivo": "19 de 19 sin código PR: Angel Dimaculangan, Miguel Miraflor, Calix Arcilla, Zion Licaro (+15 más)"
+      },
+      {
+        "codigo": "DR001596",
+        "archivo": "DR001596.json",
+        "titulo": "Delivery Boi",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-19",
+        "finalizacion": null,
+        "episodios": 29,
+        "motivo": "11 de 11 sin código PR: Robert “Boi” Ragasa, Sheryl Samonte, Enrique, Paeng (+7 más)"
+      },
+      {
+        "codigo": "DR001597",
+        "archivo": "DR001597.json",
+        "titulo": "Sigabo",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-06-22",
+        "finalizacion": null,
+        "episodios": 114,
+        "motivo": "8 de 8 sin código PR: Gabriel “Gabo” Villanueva, Gloria, Max, Sam (+4 más)"
+      },
+      {
+        "codigo": "DR001598",
+        "archivo": "DR001598.json",
+        "titulo": "Someone, Someday",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-27",
+        "finalizacion": "2026-11-27",
+        "episodios": 90,
+        "motivo": "8 de 8 sin código PR: Billy Cariño, Jordan Valentin, Abi Mercado, Precious Amador (+4 más)"
+      },
+      {
+        "codigo": "DR001599",
+        "archivo": "DR001599.json",
+        "titulo": "Love Is Never Gone",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-08",
+        "finalizacion": "2026-06-19",
+        "episodios": 14,
+        "motivo": "8 de 8 sin código PR: Teo, Yana, Gem, Raya (+4 más)"
+      },
+      {
+        "codigo": "DR001600",
+        "archivo": "DR001600.json",
+        "titulo": "Blood vs Duty",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": "2026-07-24",
+        "episodios": 80,
+        "motivo": "7 de 7 sin código PR: Marcus Reyes, Jalil Abubakar, Lara Angeles, Jamilah Abubakar (+3 más)"
+      },
+      {
+        "codigo": "DR001601",
+        "archivo": "DR001601.json",
+        "titulo": "The Loyalty Game",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-03",
+        "finalizacion": "2026-08-14",
+        "episodios": 14,
+        "motivo": "20 de 20 sin código PR: Silvana “Ana” Madrigal-Santos, Benjamin “Ben” Santos, Regina “Ging Ging” Santos, Elizabeth “Bethchay” Valdez (+16 más)"
+      },
+      {
+        "codigo": "DR001602",
+        "archivo": "DR001602.json",
+        "titulo": "The Loyalty Game: Level Up",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-05",
+        "finalizacion": null,
+        "episodios": 37,
+        "motivo": "20 de 20 sin código PR: Silvana “Ana” Madrigal-Santos, Benjamin “Ben” Santos, Regina “Ging Ging” Santos, Elizabeth “Bethchay” Valdez (+16 más)"
+      },
+      {
+        "codigo": "DR001603",
+        "archivo": "DR001603.json",
+        "titulo": "The Alibi",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-11-07",
+        "finalizacion": "2025-12-19",
+        "episodios": 14,
+        "motivo": "23 de 23 sin código PR: Stella Marie Morales, Vincent Cabrera, Arthur Cabrera, Jacqueline Cabrera (+19 más)"
+      },
+      {
+        "codigo": "DR001604",
+        "archivo": "DR001604.json",
+        "titulo": "The Alibi: Ang Buong Katotohanan",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-16",
+        "finalizacion": "2026-07-24",
+        "episodios": 93,
+        "motivo": "23 de 23 sin código PR: Stella Marie Morales, Vincent Cabrera, Arthur Cabrera, Jacqueline Cabrera (+19 más)"
+      },
+      {
+        "codigo": "DR001605",
+        "archivo": "DR001605.json",
+        "titulo": "A Secret in Prague",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-27",
+        "finalizacion": "2026-10-02",
+        "episodios": 115,
+        "motivo": "12 de 12 sin código PR: Michael “Mikoy” D. Pinagpala, Chiara “Kiara” Valtrovi / La Fornarina, Alexandria “Alex” Cortez, Sean “Sianong” Salindong (+8 más)"
+      },
+      {
+        "codigo": "DR001606",
+        "archivo": "DR001606.json",
+        "titulo": "My Bespren Emman",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-27",
+        "finalizacion": "2026-10-02",
+        "episodios": 120,
+        "motivo": "22 de 22 sin código PR: Mateo “Cho” de Jesus, Ruth Madriaga, Joshua “Josh” Mereilles, Miriam “Yam-yam” de Jesus (+18 más)"
+      },
+      {
+        "codigo": "DR001607",
+        "archivo": "DR001607.json",
+        "titulo": "Project Loki",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-21",
+        "finalizacion": "2026-06-20",
+        "episodios": 18,
+        "motivo": "30 de 30 sin código PR: Loki Mendez, Lorelei Rios, Luthor Mendez, Jamie Santiago (+26 más)"
+      },
+      {
+        "codigo": "DR001608",
+        "archivo": "DR001608.json",
+        "titulo": "Mommy Guard",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-19",
+        "finalizacion": null,
+        "episodios": 29,
+        "motivo": "16 de 16 sin código PR: Tina Dimaapi, Pio Pocholo Areola, Karl Zabala, Happy Dimaapi (+12 más)"
+      },
+      {
+        "codigo": "DR001609",
+        "archivo": "DR001609.json",
+        "titulo": "18th Rose",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "16 de 16 sin código PR: Rose, Jordan, Tess, Rene (+12 más)"
+      },
+      {
+        "codigo": "DR001610",
+        "archivo": "DR001610.json",
+        "titulo": "This, That and Everything in Between",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-13",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "11 de 11 sin código PR: Joanne, Paz, Rene, Des (+7 más)"
+      },
+      {
+        "codigo": "DR001611",
+        "archivo": "DR001611.json",
+        "titulo": "Balaraw: Blood Island",
+        "pais": [
+          "PH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-10-29",
+        "finalizacion": "2026-10-29",
+        "episodios": 6,
+        "motivo": "5 de 5 sin código PR: Sabina Tejeros, Rebecca Tejeros, Bulak Bernabe, Arturo (+1 más)"
+      },
+      {
+        "codigo": "DR001613",
+        "archivo": "DR001613.json",
+        "titulo": "Akinai Seiden: Kin to Gin",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-12-08",
+        "finalizacion": "2024-02-02",
+        "episodios": 8,
+        "motivo": "19 de 19 sin código PR: Sachi, Soji, Tokubei, Tomozo (+15 más)"
+      },
+      {
+        "codigo": "DR001614",
+        "archivo": "DR001614.json",
+        "titulo": "Akinai Seiden: Kin to Gin 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-04-06",
+        "finalizacion": "2025-05-25",
+        "episodios": 8,
+        "motivo": "22 de 22 sin código PR: Sachi, Soji, Tomozo, Yui (+18 más)"
+      },
+      {
+        "codigo": "DR001615",
+        "archivo": "DR001615.json",
+        "titulo": "Akinai Seiden: Kin to Gin 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-05",
+        "finalizacion": "2026-05-24",
+        "episodios": 8,
+        "motivo": "16 de 16 sin código PR: Sachi, Soji, Yui, Kikue (+12 más)"
+      },
+      {
+        "codigo": "DR001616",
+        "archivo": "DR001616.json",
+        "titulo": "Akinai Seiden: Kin to Gin Kanketsu-hen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2027,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2027-01-01",
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": "19 de 19 sin código PR: Sachi, Soji, Kikue, Yui (+15 más)"
+      },
+      {
+        "codigo": "DR001617",
+        "archivo": "DR001617.json",
+        "titulo": "Haguregumo (1978)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1978,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1978-04-02",
+        "finalizacion": "1978-09-10",
+        "episodios": 20,
+        "motivo": "3 de 3 sin código PR: Kumo, Kame, Shinnosuke"
+      },
+      {
+        "codigo": "DR001618",
+        "archivo": "DR001618.json",
+        "titulo": "Haguregumo (Animated Film)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1982,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1982-04-24",
+        "finalizacion": "1982-04-24",
+        "episodios": null,
+        "motivo": "5 de 5 sin código PR: Kumo, Okame, Shinnosuke, Sakamoto Ryoma (+1 más)"
+      },
+      {
+        "codigo": "DR001619",
+        "archivo": "DR001619.json",
+        "titulo": "Haguregumo (1990)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1990,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1990-10-11",
+        "finalizacion": "1991-03-28",
+        "episodios": null,
+        "motivo": "3 de 3 sin código PR: Kumo, Kame, Shinnosuke"
+      },
+      {
+        "codigo": "DR001620",
+        "archivo": "DR001620.json",
+        "titulo": "Haguregumo (2026)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-04",
+        "finalizacion": "2026-03-15",
+        "episodios": 8,
+        "motivo": "8 de 8 sin código PR: Kumo, Kame, Shinnosuke, Yokujiro (+4 más)"
+      },
+      {
+        "codigo": "DR001621",
+        "archivo": "DR001621.json",
+        "titulo": "Haguregumo 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2027,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 8,
+        "motivo": "4 de 4 sin código PR: Kumo, Kame, Shinnosuke, Yokujiro"
+      },
+      {
+        "codigo": "DR001622",
+        "archivo": "DR001622.json",
+        "titulo": "Shiawase wa Tabete Nete Mate",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-04-01",
+        "finalizacion": "2025-05-27",
+        "episodios": 9,
+        "motivo": "12 de 12 sin código PR: Mugimaki Satoko, Hajiro Tsukasa, Miyama Suzu, To Keiichiro (+8 más)"
+      },
+      {
+        "codigo": "DR001623",
+        "archivo": "DR001623.json",
+        "titulo": "Shiawase wa Tabete Nete Mate: Soushun no Youjou-hen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-18",
+        "finalizacion": "2026-08-18",
+        "episodios": 1,
+        "motivo": "6 de 6 sin código PR: Mugimaki Satoko, Hajiro Tsukasa, Miyama Suzu, Koma Natsuki (+2 más)"
+      },
+      {
+        "codigo": "DR001656",
+        "archivo": "DR001656.json",
+        "titulo": "Yokomizo Seishi Series I: Akuma no Temariuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1977,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1977-08-27",
+        "finalizacion": "1977-10-01",
+        "episodios": 6,
+        "motivo": "1 de 1 sin código PR: Kindaichi Kōsuke"
+      },
+      {
+        "codigo": "DR001657",
+        "archivo": "DR001657.json",
+        "titulo": "Akuma no Temariuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1990,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1990-10-05",
+        "finalizacion": "1990-10-05",
+        "episodios": 1,
+        "motivo": "1 de 1 sin código PR: Kindaichi Kōsuke"
+      },
+      {
+        "codigo": "DR001658",
+        "archivo": "DR001658.json",
+        "titulo": "Akuma no Temariuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1993,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1993-09-24",
+        "finalizacion": "1993-09-24",
+        "episodios": 1,
+        "motivo": "1 de 1 sin código PR: Kindaichi Kōsuke"
+      },
+      {
+        "codigo": "DR001659",
+        "archivo": "DR001659.json",
+        "titulo": "Akuma no Temariuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2009,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2009-01-05",
+        "finalizacion": "2009-01-05",
+        "episodios": 1,
+        "motivo": "1 de 1 sin código PR: Kindaichi Kōsuke"
+      },
+      {
+        "codigo": "DR001660",
+        "archivo": "DR001660.json",
+        "titulo": "Akuma no Temariuta: Kindaichi Kōsuke, Futatabi",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-12-21",
+        "finalizacion": "2019-12-21",
+        "episodios": 1,
+        "motivo": "1 de 1 sin código PR: Kindaichi Kōsuke"
+      },
+      {
+        "codigo": "DR001661",
+        "archivo": "DR001661.json",
+        "titulo": "Akuma no Temariuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-14",
+        "finalizacion": "2026-03-21",
+        "episodios": 2,
+        "motivo": "1 de 1 sin código PR: Kindaichi Kōsuke"
+      },
+      {
+        "codigo": "DR001662",
+        "archivo": "DR001662.json",
+        "titulo": "Zeni-gata Heiji Torimono Hikae (1958)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1958,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": null,
+        "finalizacion": null,
+        "episodios": 103,
+        "motivo": "3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu"
+      },
+      {
+        "codigo": "DR001663",
+        "archivo": "DR001663.json",
+        "titulo": "Zeni-gata Heiji Torimono Hikae (1962)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1962,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1962-04-07",
+        "finalizacion": "1963-06-29",
+        "episodios": 48,
+        "motivo": "3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu"
+      },
+      {
+        "codigo": "DR001664",
+        "archivo": "DR001664.json",
+        "titulo": "Zeni-gata Heiji (1966)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1966,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1966-05-04",
+        "finalizacion": "1984-04-04",
+        "episodios": 888,
+        "motivo": "3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu"
+      },
+      {
+        "codigo": "DR001665",
+        "archivo": "DR001665.json",
+        "titulo": "Zeni-gata Heiji (1987)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1987,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1987-01-06",
+        "finalizacion": "1987-12-22",
+        "episodios": 37,
+        "motivo": "3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu"
+      },
+      {
+        "codigo": "DR001666",
+        "archivo": "DR001666.json",
+        "titulo": "Zeni-gata Heiji (1991)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 1991,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "1991-05-29",
+        "finalizacion": "1998-02-25",
+        "episodios": 88,
+        "motivo": "3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu"
+      },
+      {
+        "codigo": "DR001667",
+        "archivo": "DR001667.json",
+        "titulo": "Zeni-gata Heiji (2004)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2004,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2004-04-12",
+        "finalizacion": "2005-09-12",
+        "episodios": 20,
+        "motivo": "3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu"
+      },
+      {
+        "codigo": "DR001668",
+        "archivo": "DR001668.json",
+        "titulo": "Zeni-gata Heiji (2026)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-21",
+        "finalizacion": "2026-08-21",
+        "episodios": 1,
+        "motivo": "6 de 6 sin código PR: Zenigata Heiji, Hachigorō, Oshizu, Manashichi (+2 más)"
+      },
+      {
+        "codigo": "DR001669",
+        "archivo": "DR001669.json",
+        "titulo": "Toyotomi Kyōdai!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-01-04",
+        "finalizacion": null,
+        "episodios": 48,
+        "motivo": "2 de 2 sin código PR: Toyotomi Hidenaga, Toyotomi Hideyoshi"
+      },
+      {
+        "codigo": "DR001670",
+        "archivo": "DR001670.json",
+        "titulo": "VIVANT (2023)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-07-16",
+        "finalizacion": "2023-09-17",
+        "episodios": 10,
+        "motivo": "8 de 8 sin código PR: Nogi Yusuke, Nozaki Mamoru, Yuzuki Kaoru, Kurosu Shun (+4 más)"
+      },
+      {
+        "codigo": "DR001672",
+        "archivo": "DR001672.json",
+        "titulo": "Radio Star",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-30",
+        "finalizacion": "2026-05-21",
+        "episodios": 32,
+        "motivo": "3 de 3 sin código PR: Hiiragi Kanade, Matsumoto Kōsuke, Nishikawa Makoto"
+      },
+      {
+        "codigo": "DR001673",
+        "archivo": "DR001673.json",
+        "titulo": "Midnight Taxi",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-01",
+        "finalizacion": "2026-07-23",
+        "episodios": 32,
+        "motivo": "1 de 1 sin código PR: Araragi Shōko"
+      },
+      {
+        "codigo": "DR001676",
+        "archivo": "DR001676.json",
+        "titulo": "Zeikin de Katta Hon",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-08-24",
+        "finalizacion": "2026-10-15",
+        "episodios": 32,
+        "motivo": "2 de 2 sin código PR: Ishihira Daiken, Hayasemaru Sayaka"
+      },
+      {
+        "codigo": "DR001677",
+        "archivo": "DR001677.json",
+        "titulo": "Blossom",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-09-28",
+        "finalizacion": null,
+        "episodios": 130,
+        "motivo": "1 de 1 sin código PR: Hano Tama"
+      },
+      {
+        "codigo": "DR001679",
+        "archivo": "DR001679.json",
+        "titulo": "Yankī Gekisenku no Shitennō ga Idol Group ni Tensei Shitara?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-10",
+        "finalizacion": "2026-08-12",
+        "episodios": 10,
+        "motivo": "17 de 17 sin código PR: Aoyama Ryūna, Kohaku Mio, Asuka Kokona, Kurono Nene (+13 más)"
+      },
+      {
+        "codigo": "DR001681",
+        "archivo": "DR001681.json",
+        "titulo": "First Cry",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-08",
+        "finalizacion": "2026-09-09",
+        "episodios": 10,
+        "motivo": "13 de 13 sin código PR: Mitsui Aki, Nagasaka Kaito, Hatori Misaki, Tominaga Wataru (+9 más)"
+      },
+      {
+        "codigo": "DR001683",
+        "archivo": "DR001683.json",
+        "titulo": "Piece of Safe",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-10",
+        "finalizacion": "2026-05-05",
+        "episodios": 8,
+        "motivo": "9 de 9 sin código PR: Kuroshima Yuito, Haibara Megumi, Shiramiya Kazuya, Aitani Aiko (+5 más)"
+      },
+      {
+        "codigo": "DR001684",
+        "archivo": "DR001684.json",
+        "titulo": "The House Where the Demon Woman Lives",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": "2026-06-03",
+        "episodios": 10,
+        "motivo": "7 de 7 sin código PR: Hoshino Akari, Hoshino Sakura, Hoshino Ayumu, Hoshino Tōru (+3 más)"
+      },
+      {
+        "codigo": "DR001685",
+        "archivo": "DR001685.json",
+        "titulo": "Before You Are Sentenced to Death",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "8 de 8 sin código PR: Sakabe Kotarō, Mabuchi Hayato, Tsukishima Rin, Ōkuma Shiori (+4 más)"
+      },
+      {
+        "codigo": "DR001686",
+        "archivo": "DR001686.json",
+        "titulo": "Too Many Loves and Murders",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": "2026-06-22",
+        "episodios": 12,
+        "motivo": "11 de 11 sin código PR: Tanizaki Manami, Kuroiwa Sōma, Toyohashi Iori, Kiyozumi Gorō (+7 más)"
+      },
+      {
+        "codigo": "DR001687",
+        "archivo": "DR001687.json",
+        "titulo": "A Moonlit Journey Through Literature",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": "2026-06-10",
+        "episodios": 10,
+        "motivo": "6 de 6 sin código PR: Nom iya Luna, Sawatsuji Ryōko, Sawatsuji Kikuo, Nom iya Eisuke (+2 más)"
+      },
+      {
+        "codigo": "DR001688",
+        "archivo": "DR001688.json",
+        "titulo": "25 Years of You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-11",
+        "finalizacion": "2026-09-19",
+        "episodios": 10,
+        "motivo": "14 de 14 sin código PR: Yukimura Sōta, Nose Mariko, Sakura Taisuke, Nose Ginjirō (+10 más)"
+      },
+      {
+        "codigo": "DR001689",
+        "archivo": "DR001689.json",
+        "titulo": "Will We Become a Married Couple Again? ~Camouflage Marriage~",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-06",
+        "finalizacion": "2026-09-21",
+        "episodios": 12,
+        "motivo": "7 de 7 sin código PR: Sasajima Aiko, Sasajima Seiichi, Andō Ayaka, Okada Tomoki (+3 más)"
+      },
+      {
+        "codigo": "DR001690",
+        "archivo": "DR001690.json",
+        "titulo": "Merry Berry Love",
+        "pais": [
+          "JP",
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "9 de 9 sin código PR: Lee Yubin, Shirahama Karin, Park Gunam, Mizuno Mari (+5 más)"
+      },
+      {
+        "codigo": "DR001691",
+        "archivo": "DR001691.json",
+        "titulo": "Piece of Cake",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-10-25",
+        "finalizacion": "2022-12-13",
+        "episodios": 8,
+        "motivo": "13 de 13 sin código PR: Shimoda Kōta, Nakamura Nao, Uehara Norisuke, Etō Rokurō (+9 más)"
+      },
+      {
+        "codigo": "DR001692",
+        "archivo": "DR001692.json",
+        "titulo": "VIVANT (2026)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-26",
+        "finalizacion": "2026-11-08",
+        "episodios": 14,
+        "motivo": "8 de 8 sin código PR: Nogi Yusuke, Nozaki Mamoru, Yuzuki Kaoru, Kurosu Shun (+4 más)"
+      },
+      {
+        "codigo": "DR001702",
+        "archivo": "DR001702.json",
+        "titulo": "Drum: VIVANT THE ORIGIN STORY",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-12",
+        "finalizacion": "2026-07-22",
+        "episodios": 4,
+        "motivo": "1 de 1 sin código PR: Drum"
+      },
+      {
+        "codigo": "DR001703",
+        "archivo": "DR001703.json",
+        "titulo": "Chingis: VIVANT THE ORIGIN STORY",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-20",
+        "finalizacion": "2026-09-30",
+        "episodios": 4,
+        "motivo": "2 de 2 sin código PR: Chingis, Nogōn Beki"
+      },
+      {
+        "codigo": "DR001720",
+        "archivo": "DR001720.json",
+        "titulo": "One in a Million: Tax Squad",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": "2026-03-05",
+        "episodios": 9,
+        "motivo": "5 de 5 sin código PR: Yoneda Seiko, Sasano Koichi, Tawara Yuka, Furumachi Toyosaku (+1 más)"
+      },
+      {
+        "codigo": "DR001721",
+        "archivo": "DR001721.json",
+        "titulo": "Silent Truth",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": "2026-03-17",
+        "episodios": 9,
+        "motivo": "8 de 8 sin código PR: Tobina Junichi, Iwamoto Makiko, Kiyohara Keisuke, Sakuma Naoto (+4 más)"
+      },
+      {
+        "codigo": "DR001722",
+        "archivo": "DR001722.json",
+        "titulo": "Hey Detective, Your Backpack Is Open!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": "2026-02-27",
+        "episodios": 8,
+        "motivo": "14 de 14 sin código PR: Ichinose Yosuke, Sakai Aoi, Shimizu Toshinori, Muromachi Kei (+10 más)"
+      },
+      {
+        "codigo": "DR001723",
+        "archivo": "DR001723.json",
+        "titulo": "Because It’s All For You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": "2026-03-14",
+        "episodios": 9,
+        "motivo": "7 de 7 sin código PR: Hayashida Kazuomi, Sakuraba Sogyoku, Hayashida Sayaka, Ozaki Airi (+3 más)"
+      },
+      {
+        "codigo": "DR001725",
+        "archivo": "DR001725.json",
+        "titulo": "Saikai (2012)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-12-08",
+        "finalizacion": "2012-12-08",
+        "episodios": 1,
+        "motivo": "11 de 11 sin código PR: Tobina Junichi, Iwamoto Makiko, Kiyohara Keisuke, Sakuma Naoto (+7 más)"
       }
     ],
     "sinEntidades": [
@@ -43531,6 +49104,7 @@
       }
     ],
     "codigosRotos": [],
-    "erroresJson": []
+    "erroresJson": [],
+    "revisados": []
   }
 }

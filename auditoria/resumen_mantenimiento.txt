@@ -6,12 +6,15 @@ Pendientes de revisar: 1722
 • En emisión: 103
 • Próximos / Anunciados: 101
 • Alertas de fechas desfasadas: 10
-• Especiales por revisar/migrar (no revisados): 127
+• Especiales por revisar/migrar (no revisados): 125
 • Sin portada (no revisados): 123
 • Sin sinopsis (no revisados): 49
 • Sin reparto/personas (no revisados): 967
+• Reparto sin PR (no revisados): 373
 • Sin entidades (no revisados): 1417
 • Códigos rotos (global): 0
+• Errores en JSON: 0
+• Dramas revisados: 0
 ==================================================
 
 --- ALERTAS DE FECHAS DESFASADAS (10) ---
@@ -234,7 +237,7 @@ Pendientes de revisar: 1722
   [DR001621] Haguregumo 2 (2027)
   [DR001704] VIVANT (película, 2026) (2026)
 
---- ESPECIALES POR REVISAR / MIGRAR A RELACIONES (127) ---
+--- ESPECIALES POR REVISAR / MIGRAR A RELACIONES (125) ---
   [DR000002] 2gether (2020) -> 2 especial(es): Play2gether | 2gether: Behind the Scenes
   [DR000003] Still 2gether (2020) -> 1 especial(es): Still 2gether: Behind the Scenes
   [DR000009] Until We Meet Again (2019) -> 1 especial(es): Until We Meet Again Special
@@ -258,7 +261,6 @@ Pendientes de revisar: 1722
   [DR000079] Star in My Mind (2022) -> 1 especial(es): Our Skyy 2 — Star in My Mind
   [DR000085] A Tale of Thousand Stars (2021) -> 1 especial(es): Our Skyy 2 — A Tale of Thousand Stars
   [DR000089] The Eclipse (2022) -> 1 especial(es): Our Skyy 2 — The Eclipse
-  [DR000095] Senior Secret Love: Puppy Honey (2016) -> 1 especial(es): Our Skyy — Puppy Honey
   [DR000097] Theory of Love (2019) -> 1 especial(es): Stand By Me
   [DR000120] Semantic Error (2022) -> 1 especial(es): Semantic Error: Short Animation
   [DR000122] First Love Again (2022) -> 1 especial(es): First Love, Again: Special
@@ -286,7 +288,6 @@ Pendientes de revisar: 1722
   [DR000725] The Boy Next World: My Destiny (2026) -> 2 especial(es): Special Episode 1 | Special Episode 2
   [DR000728] Fake Fact Lips (2026) -> 1 especial(es): Bonus Special
   [DR000732] The Servant Prince (2026) -> 1 especial(es): Epilogue Special
-  [DR000763] My Dear Loser: Edge of 17 (2017) -> 1 especial(es): Our Skyy — Edge of 17
   [DR000766] Bangkok G Story (2017) -> 1 especial(es): Bangkok G Story: Samet Island
   [DR000771] 'Cause You're My Boy (2018) -> 1 especial(es): 'Cause You're My Boy — Our Skyy
   [DR000781] The Effect (2019) -> 3 especial(es): The Effect — Special 1 | The Effect — Special 2 | The Effect — Episode 0
@@ -362,6 +363,381 @@ Pendientes de revisar: 1722
   [DR001666] Zeni-gata Heiji (1991) (1991) -> 1 especial(es): Especial televisivo previo a la serie (1990-07-11)
   [DR001720] One in a Million: Tax Squad (2026) -> 1 especial(es): おコメの休日
   [DR001723] Because It’s All For You (2026) -> 1 especial(es): ぜんぶ、幸子のためだから
+
+--- REPARTO SIN PR (373) ---
+  [DR000093] Billionaire Biker (2026) -> 2 de 2 sin código PR: Win, Ocean
+  [DR000390] Hermoso (2025) -> 11 de 11 sin código PR: Kyle, Andres, Joswell, Pedra (+7 más)
+  [DR000391] Hermoso — Season 2 (2026) -> 4 de 4 sin código PR: Kyle, Andres, Doc, Joswell
+  [DR000396] The Boyfriend Express (2026) -> 13 de 13 sin código PR: Harry, Brix, Leo, Kenner (+9 más)
+  [DR000399] Sugar Games (2026) -> 3 de 3 sin código PR: Kyle, Jerry, Jobert
+  [DR000401] The Red Leash (2026) -> 5 de 5 sin código PR: Bryce, Allen, Daniel, Jeffrey (+1 más)
+  [DR001100] The Blue Road (2026) -> 4 de 6 sin código PR: Li Yoon-ok, Seo Hyun-tae, Yoon Soo-kyung, Emi Shunsuke
+  [DR001226] Medical Examiner Dr. Qin (2016) -> 9 de 9 sin código PR: Qin Ming, Li Dabao, Lin Tao, Chi Zi (+5 más)
+  [DR001227] Medical Examiner Dr. Qin 2: The Scavenger (2018) -> 10 de 10 sin código PR: Qin Ming, Lin Tao, Chen Shiyu, Bu Bing (+6 más)
+  [DR001228] Medical Examiner Dr. Qin: The Survivor (2018) -> 7 de 7 sin código PR: Qin Ming, Chen Shiyu, Wang Ke, Wang Lingli (+3 más)
+  [DR001229] Ghost in the Tail (2018) -> 5 de 5 sin código PR: Qin Ming, Pan Weiting, Mi Ji, Dao Shou (+1 más)
+  [DR001230] Whisper of Silent Body (2019) -> 11 de 11 sin código PR: Qin Ming, Fan Jiajia, Lin Tao, Da Bao (+7 más)
+  [DR001231] Death Redemption (2019) -> 6 de 6 sin código PR: Qin Ming, Zhang Fuguo, Zhang Jingya, Zhang Xiaopeng (+2 más)
+  [DR001232] Fatal Novel (2019) -> 4 de 4 sin código PR: Qin Ming, Lin Tao, Han Yue, Fang Chi
+  [DR001233] Blood Wedding (2019) -> 4 de 4 sin código PR: Qin Ming, Lin Tao, Ding Lingdang, Da Bao
+  [DR001234] Medical Examiner Dr. Qin: Silent Evidence (2021) -> 10 de 10 sin código PR: Qin Ming, Lin Dang, Captain Li, Da Bao (+6 más)
+  [DR001235] Medical Examiner Dr. Qin: The Mind Reader (2022) -> 7 de 7 sin código PR: Qin Ming, An Ran, Lin Tao, Huanhuan (+3 más)
+  [DR001237] Concerto in the Rain (2023) -> 8 de 8 sin código PR: Qin Ming, Zhao Qianxuezi, Lin Tao, Luo Ying (+4 más)
+  [DR001238] Medical Examiner Dr. Qin: Bones of the Past (2026) -> 10 de 10 sin código PR: Qin Ming, Qin Tian, Lin Luoxia, Zhuang Haitao (+6 más)
+  [DR001239] Longfan Stories (2026) -> 7 de 7 sin código PR: Qin Ming, Zhai Xiaoxiao, Xu Mingmei, Han Liang (+3 más)
+  [DR001240] The Cursed One (2026) -> 11 de 11 sin código PR: Qin Ming, Jin Keke, Song Yalan, Chen Shiyu (+7 más)
+  [DR001241] River God (2017) -> 4 de 4 sin código PR: Guo Deyou, Ding Mao, Gu Ying, Xiao Lanlan
+  [DR001242] River God 2 (2020) -> 4 de 4 sin código PR: Guo Deyou, Ding Mao, Gu Ying, Xiao Lanlan
+  [DR001243] Tientsin Mystic (2026) -> 2 de 2 sin código PR: Guo Deyou, Xia Lian
+  [DR001244] The Guardian Liu Hengshun (2026) -> 3 de 3 sin código PR: Liu Hengshun, Li Zilong, Yu Meiren
+  [DR001245] The Mad Monk: Reincarnation of the Dragon (2026) -> 4 de 4 sin código PR: Ji Gong, Guang Liang, Zhao Yuzhu, Han Luo
+  [DR001246] The Mad Monk: Subdue Demons of Dragon's Fall (2026) -> 3 de 3 sin código PR: Ji Gong, Yan Zhi Xian Zi, Guang Liang
+  [DR001247] Prelude of the White Snake (2026) -> 4 de 4 sin código PR: Bai Suzhen, Xu Xian, Xiao Qing, Fa Hai
+  [DR001249] In My Prime (2026) -> 7 de 7 sin código PR: Cao Xin, Qi Shi, Huo Qinglian, Qi Aihua (+3 más)
+  [DR001250] The Long Watch (2026) -> 12 de 12 sin código PR: Ma Qi, Chun Xiao, Lin Kanshan, Jin Lan (+8 más)
+  [DR001251] Fragments of Truth (2026) -> 9 de 9 sin código PR: Han Ning, A Lai, Ren Fei, Ding Lan (+5 más)
+  [DR001254] No Big Deal (2026) -> 7 de 7 sin código PR: Lingling, Manni, Hao Nan, Li Lishan (+3 más)
+  [DR001255] Abyss (2026) -> 12 de 12 sin código PR: Li Cheng, Han Pinmu, Zhao Ganzhe, Xin Jiran (+8 más)
+  [DR001256] Cold Hunt (2026) -> 5 de 5 sin código PR: Li Yujing, Yue Qingchuan, Duan Changhe, Han Juan (+1 más)
+  [DR001257] Against the Current (2026) -> 20 de 20 sin código PR: Xu Lanxiang / Shen Jialan, Lin Jinqi, Han Liang, Zhao Xingtang (+16 más)
+  [DR001258] The Restraint (2026) -> 4 de 4 sin código PR: Zhong Xinning / Gu Jiawen, Qin Zong, Zhou Hongjie, Lin Xiong
+  [DR001259] Gladiator in the Theater (2026) -> 12 de 12 sin código PR: Meng Jinfu, Shen Yu'er, Chen Xiaoxiang, Meng Zhidao (+8 más)
+  [DR001260] Spring of the Blade (2026) -> 4 de 4 sin código PR: Shen Run, Xie Qingyuan / Chen Yunya, Li Congxin, Xie Qingrong
+  [DR001261] Black Island Prison (2026) -> 6 de 6 sin código PR: Lian Ming, Wen Bang, Ya Chun, Jin Meixin (+2 más)
+  [DR001262] A Prophet (2026) -> 9 de 9 sin código PR: Shangguan Chengming, Jiang Feiyan, Jin Buhuan, Sha Liang (+5 más)
+  [DR001263] Burnout in Limbo (2026) -> 11 de 11 sin código PR: Yu Chunxiu, Ma Jin, Xin Peng, Bai Wei (+7 más)
+  [DR001264] Spark of the Long March (2026) -> 18 de 18 sin código PR: Zhu De, Luo Dachuan, Zhang Guotao, Liu Bocheng (+14 más)
+  [DR001265] Irreplaceable (2026) -> 7 de 7 sin código PR: Xu Chi, Ye Xinzhi, Lin Long, Shen Jin (+3 más)
+  [DR001266] Ai Zai Shan Hai Jian (2026) -> 14 de 14 sin código PR: Chang Jiang, Su Ke, Zhao Zhicheng, Qu Zhen (+10 más)
+  [DR001267] The Story of Ningjing People (2026) -> 12 de 12 sin código PR: Li Menglin, Long Guiqin, Nan Shufan, Luo Fuhan (+8 más)
+  [DR001268] The Old Story of Yu Hong (2026) -> 18 de 18 sin código PR: Chen Hong, Liu Juan, Liu Yang, He Liang (+14 más)
+  [DR001269] Thunder Chaser (2026) -> 16 de 16 sin código PR: Zhuang Yan, Bai Hua, Li Xiao, Ge Dan (+12 más)
+  [DR001270] Notes of DNA Appraiser (2026) -> 11 de 11 sin código PR: Xu Ziqi, Mo Li, Zhu Xinchen, Liang Yiwen (+7 más)
+  [DR001271] Let's Go (2026) -> 5 de 5 sin código PR: Wang Laowu, Jia Guitian, Huang Jinhu, Mu Chengying (+1 más)
+  [DR001272] When I Meet the Moon (2026) -> 4 de 4 sin código PR: Yun Li, Fu Shize, Yun Ye, Yin Yunyi
+  [DR001273] The Silent Storm (2026) -> 3 de 3 sin código PR: Ouyang Xu, Zhou Haiyang, Yan Ping'an
+  [DR001274] It's Just Business (2026) -> 2 de 2 sin código PR: Ren Ashihara, Issei Kuji
+  [DR001275] Sword & Silence (2026) -> 4 de 4 sin código PR: Kim Beop-min, Yeon Gaesomun, Kim Chun-chu, Kim Yu-sin
+  [DR001276] Good Partner Season 2 (2026) -> 6 de 6 sin código PR: Cha Eun Gyeong, Kang Hye Sung, Jeon Eun Ho, Park Tae Soo (+2 más)
+  [DR001277] My Secret Boyfriends (2026) -> 4 de 4 sin código PR: Dan, Kimhan, James, Saint
+  [DR001278] The Grim Lover (2026) -> 5 de 5 sin código PR: Won, Sepsawat, Sibsi / Fah, Oscar (+1 más)
+  [DR001279] Story Starts From Bed (2026) -> 2 de 2 sin código PR: Li Xiao-zan, Lin Guang-xian
+  [DR001280] The Way Back to You (2026) -> 3 de 3 sin código PR: Julia, Tristan, Patrick
+  [DR001281] The Leftovers (2026) -> 11 de 11 sin código PR: Lin Zhekang, Ren Xin, Lin Aiqin, Xiao Wenze (+7 más)
+  [DR001283] Good Partner (2024) -> 7 de 7 sin código PR: Cha Eun Gyeong, Han Yu Ri, Jung U Jin, Jeon Eun Ho (+3 más)
+  [DR001286] Genius Girlfriend (2026) -> 8 de 8 sin código PR: Lin Zhixia, Jiang Yubai, Shen Fuxuan, Jin Baihui (+4 más)
+  [DR001287] Night Tales (2026) -> 12 de 12 sin código PR: Ye Xiaowei / Sang Luo, Cheng An, Yi Kai, Zhou Yucheng (+8 más)
+  [DR001288] Mermaid (2026) -> 10 de 10 sin código PR: Su Lin, Jiang Yushu, Tai Wei, Gu Hao (+6 más)
+  [DR001289] The Road to Splendor (2026) -> 18 de 18 sin código PR: Zhao Ling, Fu Tingyun, Lady Zuo, Sixteenth Prince (+14 más)
+  [DR001290] Forging Justice (2026) -> 27 de 27 sin código PR: Chen Yizhong, Yu Gaoyuan, Zhang Lihui, Xia Yingjie (+23 más)
+  [DR001291] A Father's Debt (2026) -> 9 de 9 sin código PR: Xu Duojin, Ma Xiaofen, Xu Dacheng, Xu Xiaocheng (+5 más)
+  [DR001292] Sharp Turns (2026) -> 17 de 17 sin código PR: Tan Yan, Ji Min, Liao Bufan, Yuan Lai (+13 más)
+  [DR001293] Pull Strings (2026) -> 10 de 10 sin código PR: Li Changshou, Yun Xiao, Ao Yi, Lan Ling'e (+6 más)
+  [DR001294] Remnants of Gold (2026) -> 9 de 9 sin código PR: Zhang Luyao, Pu Ying, Yu Hou, Ban Cha (+5 más)
+  [DR001295] Awaken (2026) -> 17 de 17 sin código PR: Chen Kailai, Jin Bao, Du Huangqiao, Su Men (+13 más)
+  [DR001296] The Early Spring (2026) -> 13 de 13 sin código PR: Shang Zhitao, Luan Nian, Sun Yu, Sun Yuanzhu (+9 más)
+  [DR001297] See You Later... Maybe (2026) -> 4 de 4 sin código PR: Fang Haowen, Bie Fan, He Jiahuan, Rong Sihai
+  [DR001303] Where Colors Dream (2026) -> 7 de 7 sin código PR: Xu Yanzhen, Jiang Xinyu, Diao Liangsheng, She Biyun (+3 más)
+  [DR001305] Erlong Lake: Blossoms of Hometown Dreams (2024) -> 11 de 11 sin código PR: Zhang Hao, Li Minghan, Zhang Chenggong, Wu Ruifang (+7 más)
+  [DR001306] Erlong Lake: Blossoms of Hometown Dreams 2 (2025) -> 10 de 10 sin código PR: Zhang Hao, Huang Yongquan, Li Minghan, Zhang Chenggong (+6 más)
+  [DR001307] Erlong Lake: Blossoms of Hometown Dreams 3 (2026) -> 8 de 8 sin código PR: Zhang Hao, Li Minghan, Huang Yongquan, Qin Shuyu (+4 más)
+  [DR001308] The Haoge of Erlonghu: No Rogues Under Heaven (2025) -> 8 de 8 sin código PR: Zhang Tianba, Xiao Wei, Taozi, Dazhuang (+4 más)
+  [DR001309] The Mystic Nine (2016) -> 12 de 12 sin código PR: Zhang Qishan, Er Yuehong, Yin Xinyue, Qi Tiezui (+8 más)
+  [DR001310] The Mystic Nine Side Story: Flowers Bloom in February (2016) -> 6 de 6 sin código PR: Er Yuehong, Qiu Shan, Shenggong Weilai, Ji An (+2 más)
+  [DR001311] The Mystic Nine Side Story: Tiger Bones Plum Blossom (2016) -> 4 de 4 sin código PR: Xie Jiu, Zhang Rishan, Qiu Shuokang, Dao Shu
+  [DR001312] The Mystic Nine Side Story: Ganges Killing the Trees (2016) -> 1 de 1 sin código PR: Huo Jinxi
+  [DR001313] The Mystic Nine Side Story: Four Belongs to Abelmoschus (2016) -> 3 de 3 sin código PR: Chen Pi A Si, Chun Shen, Pao Tou
+  [DR001314] The Mystic Nine: Qing Shan Hai Tang (2022) -> 6 de 6 sin código PR: Zhang Qishan, Er Yuehong, Zuo Qianzhi, Ganger Hong (+2 más)
+  [DR001315] Mystic Nine (2026) -> 10 de 10 sin código PR: Zhang Qishan, Wu Laogou, Huo Xiangu, Qi Tiezui (+6 más)
+  [DR001316] Too Late to Say I Love You (2010) -> 9 de 9 sin código PR: Murong Feng, Yin Jingwan, Xu Jianzhang, Cheng Jinzhi (+5 más)
+  [DR001317] Overdo (2026) -> 10 de 10 sin código PR: Murong Qingyi, Ren Susu, Fang Mulan, Murong Qingyu (+6 más)
+  [DR001318] Siege in Fog (2018) -> 9 de 9 sin código PR: Yi Liankai, Qin Sang, Pan Jianchi, Li Wangping (+5 más)
+  [DR001319] Cases Between Us (2026) -> 5 de 5 sin código PR: Zhao Shaoshang, Yuan Hong, Zhao Wan'er, Ge Fan (+1 más)
+  [DR001320] Rebound Love (2026) -> 4 de 4 sin código PR: Li Zhongyuan, Yuan Shengnan, Han Wenwen, Wang Zijian
+  [DR001321] Unsettled Case (2026) -> 6 de 6 sin código PR: Bai Lang, Shi Zhanjun, Zhou Li, Xu Liang (+2 más)
+  [DR001322] Love For You (2026) -> 2 de 2 sin código PR: Chen Yi, Miao Jing
+  [DR001323] Road to Success (2026) -> 2 de 2 sin código PR: Lin Wanxing, Wang Fa
+  [DR001324] Nine Bullet Holes (2026) -> 4 de 4 sin código PR: Li Zhixin, He Yuhong, Li Huan, Xu Baihui
+  [DR001325] Blossoms of Power (2026) -> 2 de 2 sin código PR: Shen Xihe, Xiao Huayong
+  [DR001326] Key to the Phoenix Heart (2026) -> 2 de 2 sin código PR: Xiao Wuyi, Xie Jiayu
+  [DR001327] Xiao Fang (2026) -> 2 de 2 sin código PR: Yang Xiaofang, Qi Xiaowei
+  [DR001328] Zhang Jian: The Legendary Entrepreneur (2026) -> 4 de 4 sin código PR: Zhang Jian, Shen Jingfu, Jiang Mengsheng, Wu Daoyin
+  [DR001329] The Forbidden Land (2026) -> 3 de 3 sin código PR: Zhang Chao, Chen Rong, Bai Qiu
+  [DR001330] Yiran's Silver Linings (2026) -> 3 de 3 sin código PR: Li Yiran, Wu Huilan, Chen Boxi
+  [DR001331] Wind-Born Warriors (2026) -> 2 de 2 sin código PR: Guo Zijian, Liang Hong
+  [DR001332] The Shadow Sovereign (2026) -> 2 de 2 sin código PR: Li Shu, Shen Xiao
+  [DR001333] As Scheduled (2026) -> 5 de 5 sin código PR: Jin Xi, Ning Jin, Bai Feixin, Leng Yiheng (+1 más)
+  [DR001334] Royal Betrothal (2026) -> 2 de 2 sin código PR: Meng Tinghui, Ying Gua
+  [DR001335] The Village Conspiracy (2026) -> 2 de 2 sin código PR: Mi Liang, Mai Qing
+  [DR001336] The Heart (2023) -> 7 de 7 sin código PR: Zhou Xiaofeng, Fang Xiaoran, Lin Yi, Fang Zhuqing (+3 más)
+  [DR001337] Ashes to Crown (2026) -> 6 de 6 sin código PR: Chu Zhao, Xie Yanlai, Xiao Xun, Xie Yanfang (+2 más)
+  [DR001338] Wonder Wall (2026) -> 4 de 4 sin código PR: Yu Ming, Wen Yitong, Fan Meijuan, Xiao Zhou
+  [DR001339] The First Jasmine (2026) -> 5 de 5 sin código PR: Ye Li, Mo Xiuyao, Mo Jingli, Ye Ying (+1 más)
+  [DR001340] To the Stars (2026) -> 3 de 3 sin código PR: Wu Wei, Ying Ziqi, Qin Bojun
+  [DR001341] Love Has Fireworks (2026) -> 2 de 2 sin código PR: Qian Fei, Li Yifei
+  [DR001342] Never-Ending Summer (2026) -> 13 de 13 sin código PR: Zhou Wan, Lu Xixiao, Jiang Yan, Guo Xiangling (+9 más)
+  [DR001343] You Have My Heart (2026) -> 2 de 2 sin código PR: Liu Fufeng, Bai Shanjun
+  [DR001344] The Heart 2 (2026) -> 10 de 10 sin código PR: Zhou Xiaofeng, Fang Xiaoran, Lin Yi, Ouyang Dan (+6 más)
+  [DR001345] The Legend of Rosy Clouds (2026) -> 8 de 8 sin código PR: Fan Yun, Qi Zheng, Zheng Shi, Yan Jiang (+4 más)
+  [DR001346] Paper Dreams in Ink (2026) -> 2 de 2 sin código PR: Xuan Yan, Lin Yiran
+  [DR001347] Inseparable (2026) -> 6 de 6 sin código PR: Han Dong, Lin Meiyue, Ling Jie, Sun Haitao (+2 más)
+  [DR001348] The Eternal Fragrance (2026) -> 8 de 8 sin código PR: Lei Xiuyuan, Jiang Lifei, Ji Tongzhou, Baili Gelin (+4 más)
+  [DR001349] New Heart (2007) -> 4 de 4 sin código PR: Lee Eun Sung, Nam Hye Suk, Choi Kang Gook, Lee Dong Gwon
+  [DR001351] A Splendid Match (2026) -> 8 de 8 sin código PR: Gu Jinzhao, Chen Yanyun, Ye Xian, Gu Lan (+4 más)
+  [DR001352] Born with Luck (2026) -> 9 de 9 sin código PR: Zhang Yiang, Li Qian, Zhou Rong, Liu Zhi (+5 más)
+  [DR001353] The Lead (2026) -> 7 de 7 sin código PR: Yi Qin'e, Hu Sanyuan, Hua Caixiang, Liu Hongbing (+3 más)
+  [DR001354] Zhan Zhao Adventures (2026) -> 8 de 8 sin código PR: Zhan Zhao, Huo Linglong, Bai Yutang, Zhang Yueshi (+4 más)
+  [DR001355] Dazzling (2026) -> 9 de 9 sin código PR: Qing Ye, Xing Wu, Li Lanfang, Zhou Guimei (+5 más)
+  [DR001356] Life is Elsewhere (2026) -> 12 de 12 sin código PR: Jiang Zi, Ai Wei, Luo Xin, Chen Haofeng (+8 más)
+  [DR001357] Bloom Life (2026) -> 5 de 5 sin código PR: Xia Zi, Zhou Hengzhi, Leyli, Minawuer (+1 más)
+  [DR001358] Tang Dynasty Occult Mysteries (2026) -> 3 de 3 sin código PR: Li Jinglan, Jue Ming, Su Yu'an
+  [DR001359] Taihang Ballad (2026) -> 1 de 1 sin código PR: Wang Sanping
+  [DR001360] A Thousand Miles to Your Heart (2026) -> 4 de 4 sin código PR: Qi Zhi, Ouyang Yan, Crown Prince, Zhen Fei
+  [DR001361] The Tang Mist (2026) -> 6 de 6 sin código PR: Di Renjie, Duan Shisi, Chu Qinglan, Lin Buyan (+2 más)
+  [DR001362] Princess Agents (2017) -> 10 de 10 sin código PR: Chu Qiao, Yuwen Yue, Yan Xun, Yuan Chun (+6 más)
+  [DR001363] Love of Thousand Years (2020) -> 5 de 5 sin código PR: Qin Chuan, Fu Jiuyun, Zuo Zichen, Xuan Zhu (+1 más)
+  [DR001364] A Moment But Forever (2025) -> 8 de 8 sin código PR: Wu Shuang / Ji Tanyin, Yuan Zhong, Zhi Dai, Tang Hua (+4 más)
+  [DR001365] Rebirth (2026) -> 8 de 8 sin código PR: Chu Qiao, Zhuge Yue, Yan Xun, Zhao Chun'er (+4 más)
+  [DR001366] Fate Chooses You (2026) -> 2 de 2 sin código PR: Lu Qianqiao, Xin Mei
+  [DR001367] The Silent Rift (2026) -> 12 de 12 sin código PR: Zhu Helai, Meng Guangcai, Xue Qin, Jiao Lijun (+8 más)
+  [DR001368] Veil of Shadows (2026) -> 8 de 8 sin código PR: Lu Wuyi, Wu Shiguang, Wu Wangyan, Ji Ling (+4 más)
+  [DR001369] Sunsets Secrets (2026) -> 10 de 10 sin código PR: Jiang Hansheng, Zhou Jin, Jiang Cheng, Tan Shiming (+6 más)
+  [DR001370] Echoes of a Thousand Moons (2026) -> 5 de 5 sin código PR: Zhang Yunkui, Ding Yujiao, Meng Wanfu, Xie Yufeng (+1 más)
+  [DR001371] The Epoch of Miyu (2026) -> 10 de 10 sin código PR: Ji Feng, Xu Miyu, Lu Zhenzhen, Nie Yucheng (+6 más)
+  [DR001372] Gimlet Eyes (2026) -> 6 de 6 sin código PR: Guo Cong, Zhang Yu, Lü Xiaoyan, Yan Boran (+2 más)
+  [DR001373] Once We Were (2026) -> 2 de 2 sin código PR: Xiong Yuanbao, Mu Qingjun
+  [DR001374] Eight Hundred (2026) -> 9 de 9 sin código PR: Chen Hui, Chen Hongbing, Gao Songge, Ding Yue (+5 más)
+  [DR001375] Last Summer (2026) -> 15 de 15 sin código PR: Shen Lei, Lin Sen, Shen Sihang, Lin Na (+11 más)
+  [DR001376] Light to the Night (2026) -> 4 de 4 sin código PR: He Yuanhang, Ran Fangxu, He Xiaohe, Qiao Suqing
+  [DR001377] Lady Liberty (2026) -> 12 de 12 sin código PR: Lin Zhanqiao, He Han, Zhou Mei, Bei Wenqi (+8 más)
+  [DR001378] A Lover in the Mortal World (2026) -> 11 de 11 sin código PR: Xiao Chi, Han Yunling, Fei Zheng, Liu Chu (+7 más)
+  [DR001379] My Destiny (2026) -> 10 de 10 sin código PR: Fang Wanzhi, Li Juan, Hao Qianqian, Gao Xiang (+6 más)
+  [DR001380] Her Blaze (2026) -> 9 de 9 sin código PR: Rao Yuci, Jiang Dongchao, Bai Jingjing, Chen Mo (+5 más)
+  [DR001381] Vanished Name (2026) -> 8 de 8 sin código PR: Ren Xiaoming, Ren Meiyan, Bai Shu, Ge Wenjun (+4 más)
+  [DR001382] Live Up to Your Youth (2026) -> 10 de 10 sin código PR: Xu Shengli, Zhuang Zhuang, Shen Ranran, Tao Liangliang (+6 más)
+  [DR001383] Hold a Court Now (2026) -> 10 de 10 sin código PR: Shen Xiezhi, Qin Rui, Shu Jing, Lian Yongjiu (+6 más)
+  [DR001384] Flags of Glory (2026) -> 8 de 8 sin código PR: Wei Zhenghua, Fu Qiong, Zheng Xiongcai, Han Sanmei (+4 más)
+  [DR001385] The Airport Diary (2024) -> 9 de 9 sin código PR: Yeung Seung-wai, Cheung Yeuk-ling, Lui Chi-shan, Chan Kit (+5 más)
+  [DR001386] The Airport Diary II (2026) -> 12 de 12 sin código PR: Yeung Seung-wai, Lui Chi-shan, Chan Kit, Lee Sing-cheung (+8 más)
+  [DR001387] The Unusual Prosecutor (2026) -> 7 de 7 sin código PR: Bau Hei Yan, Kung Suen Pok, Chin Hung Fei, Chun Heung Yin (+3 más)
+  [DR001388] Pretty Dangerous (2026) -> 6 de 6 sin código PR: Poon Yik Fung, Sham Kai Kei, Kong Miu Chi, Tung Siu Yu (+2 más)
+  [DR001389] Themis (2026) -> 5 de 5 sin código PR: Yin Wai-chi, Ko Shuk-wah, Yau Kwong-ching, Hung Sze-yee (+1 más)
+  [DR001390] Case X Decoded (2026) -> 11 de 11 sin código PR: Dou Hoi Ban, Yim Cheuk Wing, Lee Sze Yee, Chow Wing Kuen (+7 más)
+  [DR001391] The Map of Truth (2026) -> 5 de 5 sin código PR: Chong Yat Sun, But Ping, Ko Man Bun, Wong Sau Yi (+1 más)
+  [DR001392] The Season (2026) -> 8 de 8 sin código PR: Cola Pierce, Christopher Hext, Fiona Hext, Andrew Fung (+4 más)
+  [DR001393] Deadly Sins (2026) -> 10 de 10 sin código PR: Hong Lik, Wai Ka-tsun, Tse Chi-kwun, Leung Yuet-ping (+6 más)
+  [DR001394] Under the Rainbow (2026) -> 6 de 6 sin código PR: Tsui Wai Bun, Ma Lai Kwan, Lee Tze Pak, Tsui Yu Fung (+2 más)
+  [DR001395] Mrs. Revenge (2026) -> 6 de 6 sin código PR: Hang Yu, Yip Ka-him, Si Kai-wai, Poon Suet-man (+2 más)
+  [DR001396] Cause of Death (2026) -> 6 de 6 sin código PR: Ching Tsz Yan, Ko Chun, Lam Sam, Sin Pui Ka (+2 más)
+  [DR001397] This City Never Sleeps (2026) -> 5 de 5 sin código PR: Koon Hiu Yin, Koon Hiu Kwan, Hung Hoi Wan, Wong Suet Ying (+1 más)
+  [DR001398] The Heart of Suhita Series (2026) -> 9 de 9 sin código PR: Alina Suhita, Gus Birru, Ratna Rengganis, Kang Dharma (+5 más)
+  [DR001399] Operation Wedding (2026) -> 6 de 6 sin código PR: Kardi, Tara, Lira, Vera (+2 más)
+  [DR001400] Tante Sonya (2026) -> 5 de 5 sin código PR: Sonya Mahardika Laksono, Ben Adrian, Martin, Diana (+1 más)
+  [DR001401] Catatan Harian Tante Sonya (1994) -> 3 de 3 sin código PR: Sony, Benno, Mimi
+  [DR001402] Operation Wedding (2013) -> 9 de 9 sin código PR: Windi, Kardi, Rendi, Feri (+5 más)
+  [DR001403] The Heart of Suhita (2023) -> 5 de 5 sin código PR: Alina Suhita, Gus Birru, Ratna Rengganis, Kang Dharma (+1 más)
+  [DR001404] Tiba-Tiba Brondong (2026) -> 11 de 11 sin código PR: Bella, Langit, Glan, Ziva (+7 más)
+  [DR001405] OTW Halal (2026) -> 7 de 7 sin código PR: Renatta / Elsi, Rafi, Alvin, Devan (+3 más)
+  [DR001406] Luka, Makan, Cinta (2026) -> 4 de 4 sin código PR: Luka, Dennis, Sari, Marlo
+  [DR001407] Love & 10 Million Dollars (2026) -> 4 de 4 sin código PR: Elina, Diaz, Arman, Vero
+  [DR001408] The Most Serious Sincerity (2026) -> 7 de 7 sin código PR: Farah, Fajar, Willie, Winda (+3 más)
+  [DR001409] The Other Sister (2026) -> 2 de 2 sin código PR: Raya, Anna
+  [DR001410] Night Shift for Cuties (2026) -> 2 de 2 sin código PR: Muti, Jenar
+  [DR001411] Samuel (2026) -> 9 de 9 sin código PR: Samuel Erlangga, Azura Anastasia, Raskal Syahreza, Areksa Dirgantara (+5 más)
+  [DR001412] 12 IPA 4 (2026) -> 18 de 18 sin código PR: Hanandya Maheshwari / Hanin, Hana, Jarvis, Joan (+14 más)
+  [DR001413] Dangerous Rose (2026) -> 1 de 1 sin código PR: Andini
+  [DR001414] Spice of Youth (2026) -> 10 de 10 sin código PR: Kaizen, Anneta, Tetra, Ricky (+6 más)
+  [DR001415] We Both Cheating, Darling (2026) -> 3 de 3 sin código PR: Citra, Duta, Denis
+  [DR001416] Sleeping with the Enemy (2026) -> 14 de 14 sin código PR: Aruna Wirawan / Clara Aveline von Morgenstern, Revan Sastranegara, Adrian Adiputra, Sheryl Sastranegara (+10 más)
+  [DR001417] Sugar Daddy (2025) -> 6 de 6 sin código PR: Aurel, Derry, Bella, Bobby (+2 más)
+  [DR001418] Bidaah (2025) -> 14 de 14 sin código PR: Baiduri, Walid Muhammad, Hambali, Kalsum (+10 más)
+  [DR001419] Walid (2026) -> 6 de 6 sin código PR: Walid, Habiburrahman, Raras Kartika, Ummi Hafizah (+2 más)
+  [DR001420] Just A Little Longer (2026) -> 6 de 6 sin código PR: Adelia, Haoyu, Adeef, Hana (+2 más)
+  [DR001421] The Veil of Silence (2026) -> 8 de 8 sin código PR: Anisah, Ustaz Irfan, Rabiyatul, Aiman (+4 más)
+  [DR001422] Dorm 403 (2026) -> 3 de 3 sin código PR: Sheikh, Haykal, Payan
+  [DR001423] Embers of the Heart (2026) -> 12 de 12 sin código PR: Laila, Imran, Shafiq, Uwan (+8 más)
+  [DR001424] Broken (2026) -> 12 de 12 sin código PR: Kaer, Dato Anees, Luth, Arshad (+8 más)
+  [DR001425] Crash Class (2026) -> 8 de 8 sin código PR: Iman, Nik, Mirza, Johan (+4 más)
+  [DR001426] The Colour of Us (2026) -> 5 de 5 sin código PR: Nayla, Firdaus, Iskandar, Aina (+1 más)
+  [DR001427] Punching Heart (2026) -> 3 de 3 sin código PR: Ho Ching-lun, Mak Yeuk-yu, Mak Jeun-sang
+  [DR001428] Kahwin Satu Keluarga (2023) -> 3 de 3 sin código PR: Syukri, Husna, Zainah
+  [DR001429] Kahwin Satu Keluarga (2025) -> 7 de 7 sin código PR: Syukri, Husna, Zainah, Janna (+3 más)
+  [DR001431] Destined to Be Phoenix (2026) -> 4 de 4 sin código PR: Yun Si, Huo Shenzhi, Huo Linye, Shen Changqing
+  [DR001432] Sunshine Through the Rain (2026) -> 5 de 5 sin código PR: Zheng Yu, Chen Yanzhou, Liu Linlin, Xu Fangli (+1 más)
+  [DR001433] Blossom in Darkness (2026) -> 6 de 6 sin código PR: Qi Fengyin, Ya Mao, You You, Yuwen Hao (+2 más)
+  [DR001434] Taming the Husband (2026) -> 6 de 6 sin código PR: Jin Baozhu, Xie Yan, Song Jingxing, Xie Xi (+2 más)
+  [DR001435] On My Way (2026) -> 5 de 5 sin código PR: Ren Dongxue, Cheng Xia, Feng Qiusheng, Yu Shixuan (+1 más)
+  [DR001436] Wintertime (2026) -> 2 de 2 sin código PR: Kwon I-hyeon, Koo Seung-hyeok
+  [DR001437] The Last Lock of Love (2026) -> 2 de 2 sin código PR: Chat, Seung Ho
+  [DR001438] Love Me to Hurt Me (2026) -> 2 de 2 sin código PR: Song Kasira, Oh Uttawadee
+  [DR001439] Under Her Rules (2026) -> 2 de 2 sin código PR: Alice, Nannalin
+  [DR001440] Oxytoxin (2026) -> 5 de 5 sin código PR: Aidao, Junjai, Gale, Chelsea (+1 más)
+  [DR001441] Love Bound (2026) -> 6 de 6 sin código PR: Whisky, Pimphisut, Khemkaew, Wine (+2 más)
+  [DR001442] Love Game with My Enemy (2026) -> 6 de 6 sin código PR: Lomnuea, Daenchon, Saifah, Typhoon (+2 más)
+  [DR001443] King of Bar Host (2026) -> 1 de 1 sin código PR: Than
+  [DR001444] My Boss I Love You (2026) -> 2 de 2 sin código PR: Chama, Nilmukda
+  [DR001445] Love Trap (2027) -> 2 de 2 sin código PR: Perth, Rain
+  [DR001446] Love's Echoes (2027) -> 2 de 2 sin código PR: Clara, New
+  [DR001447] The Spooky Love Tale (2027) -> 2 de 2 sin código PR: Chan, Min
+  [DR001448] Shooting Stars (2027) -> 6 de 6 sin código PR: Darin, Kacha, Suea, Praew (+2 más)
+  [DR001449] A Season to Remember (2027) -> 6 de 6 sin código PR: Phloengnaphat, Thiamthiwa, Chatphirun, Sutkhanueng (+2 más)
+  [DR001450] The HALO (2027) -> 7 de 7 sin código PR: Ashira, Kin, Jaran, Pran (+3 más)
+  [DR001451] Boys 4 Moms (2027) -> 8 de 8 sin código PR: Ramil, Tonmai, Benjamin, Key (+4 más)
+  [DR001452] Pineapple Leaf Blade (2027) -> 2 de 2 sin código PR: Piya, Phon
+  [DR001453] Love After Class (2027) -> 2 de 2 sin código PR: Third, Pope
+  [DR001454] I Wanna Hold Your Hand (2027) -> 4 de 4 sin código PR: Nut, Hong, Luke, Mick
+  [DR001455] Our Melodies (2027) -> 3 de 3 sin código PR: Khram, Tungman, Pao
+  [DR001456] Your Eyes, My Ears (2027) -> 2 de 2 sin código PR: Pun, Babe
+  [DR001457] Cinematch (2027) -> 2 de 2 sin código PR: Bamee, San
+  [DR001458] Starscope (2027) -> 2 de 2 sin código PR: Khiangdao, Khopkhet
+  [DR001459] Saran Wants You! (2027) -> 2 de 2 sin código PR: Saran, Lom
+  [DR001460] Stalemate (2027) -> 2 de 2 sin código PR: Jump, Victor
+  [DR001461] Fake Boss, Real Boyfriend (2027) -> 2 de 2 sin código PR: Yos, Tanil
+  [DR001462] Our Lyrics (2027) -> 2 de 2 sin código PR: Bun, Woon
+  [DR001463] Shrimply Mine (2027) -> 2 de 2 sin código PR: Tahk, Kung
+  [DR001464] Lost in Your Eyes (2027) -> 3 de 3 sin código PR: Plum, Mild, Yada
+  [DR001465] Cherish (2027) -> 3 de 3 sin código PR: Cher, Fah, Fifa
+  [DR001466] Beyond You (2027) -> 2 de 2 sin código PR: Mar, Quest
+  [DR001467] My Beautiful Enemy (2027) -> 2 de 2 sin código PR: Sdavi, Yara
+  [DR001468] Be Mine (2027) -> 8 de 8 sin código PR: Perth, Pipim, Sitang, Jaojay (+4 más)
+  [DR001469] Safety Flirt (2027) -> 2 de 2 sin código PR: Suki, Jira
+  [DR001471] Kiss Me, Stranger (2027) -> 2 de 2 sin código PR: Dear, Sirin
+  [DR001475] Whale Store xoxo (2025) -> 3 de 3 sin código PR: Wan, Maewnam, Manmuk
+  [DR001476] Enemies with Benefits (2026) -> 4 de 4 sin código PR: Lal, Wine, Tangkwa, Proud
+  [DR001477] Bake Love Feeling (2026) -> 5 de 5 sin código PR: Cheese, Noey, Lal, Wine (+1 más)
+  [DR001478] Married to My Enemy (2026) -> 2 de 2 sin código PR: Lal, Wine
+  [DR001479] No.1 Student (2027) -> 2 de 2 sin código PR: Alan, Athit
+  [DR001480] Hook Your Heart (2027) -> 2 de 2 sin código PR: Photsawat, Homerun
+  [DR001481] LUST (2026) -> 4 de 4 sin código PR: Akhin, Talay, Ian, Theer
+  [DR001482] The Ghost Family (2027) -> 4 de 4 sin código PR: Jin, Thanwa, Ing, Yutthana
+  [DR001485] Time Zone (2027) -> 2 de 2 sin código PR: Time, Zone
+  [DR001486] See You as a Flower (2027) -> 2 de 2 sin código PR: Rueangsaeng, Sakara
+  [DR001487] Roommate Chaos (2027) -> 6 de 6 sin código PR: Pao, Thia, Prat, Vaja (+2 más)
+  [DR001488] Kiss Me, Remember? (2027) -> 2 de 2 sin código PR: Pas, Kit
+  [DR001489] You(r)Tuber (2027) -> 2 de 2 sin código PR: Chopkhun, Intouch
+  [DR001490] HUG E-LHEE: Somtum Rhapsody (2027) -> 4 de 4 sin código PR: Chang, Noi, Nid, Niche
+  [DR001492] The Scent of Sorrow (2027) -> 2 de 2 sin código PR: Wassa, Pi Khan
+  [DR001493] Friend Benefit (2027) -> 4 de 4 sin código PR: Jai, Pik, Odd, Ozone
+  [DR001494] Still Holding Up Like the Moon (2027) -> 2 de 2 sin código PR: Duean, Phakai
+  [DR001495] 30 Days of Us (2027) -> 2 de 2 sin código PR: Bear, Cho
+  [DR001496] Into Racha The Series (2027) -> 2 de 2 sin código PR: Azhen, Racha
+  [DR001497] 20 Lists (2027) -> 2 de 2 sin código PR: Euro, Sheet
+  [DR001498] The Editor’s Midlife Love (2027) -> 2 de 2 sin código PR: Phakthima, Kulnida
+  [DR001500] Sweet Bond (2027) -> 2 de 2 sin código PR: Saeng Nuea, Prin
+  [DR001501] Villain Star (2027) -> 2 de 2 sin código PR: Keow, Dujdara
+  [DR001502] Did You Know (2027) -> 2 de 2 sin código PR: Keen, Praewa
+  [DR001504] Unknown Lover (2027) -> 2 de 2 sin código PR: Blue, Anwar
+  [DR001505] Identity Zero (2027) -> 2 de 2 sin código PR: Nin, Phasu
+  [DR001506] How Come I Became the Protagonist? (2027) -> 1 de 1 sin código PR: Kong
+  [DR001507] Don't Peek (2027) -> 2 de 2 sin código PR: Peak, Traikan
+  [DR001510] Coach Me Maybe (2026) -> 2 de 2 sin código PR: Alpha, Romeo
+  [DR001511] Sawasdee Love (2026) -> 2 de 2 sin código PR: Leo, Nan
+  [DR001512] The Confession Truth (2026) -> 3 de 3 sin código PR: Ti An, Zhao Yao, Lin Shuan
+  [DR001513] River of No Return (2026) -> 4 de 4 sin código PR: Zhu Zhanji, Wu Dingyuan, Su Jingxi, Yu Qian
+  [DR001514] Francesca Next Door (2026) -> 5 de 5 sin código PR: Pi Na-young, Jang Woo-ju, Yu-hyeol, Francesca (+1 más)
+  [DR001516] The Substitute (2026) -> 3 de 3 sin código PR: Nam Jae-yeob, Kang Geon-tae, Joo Hee-dong
+  [DR001520] Silence of Love (2026) -> 6 de 6 sin código PR: Arfan, Deeja, Kartini, Wani (+2 más)
+  [DR001521] The Hidden Hand (2026) -> 9 de 9 sin código PR: Riska, Syawal, Nerina, Puan Sri Asyikin (+5 más)
+  [DR001522] Nowhere to Hide (2026) -> 3 de 3 sin código PR: Melissa, Ariana, Farhan
+  [DR001523] Tears Between Us (2026) -> 9 de 9 sin código PR: Alif, Suraiya, Redza, Marsya (+5 más)
+  [DR001524] Boneka (2026) -> 3 de 3 sin código PR: Sufiya, Iman, Zafril
+  [DR001525] Madu atau Racun (2026) -> 12 de 12 sin código PR: Adli, Azura, Nikita, Fattah (+8 más)
+  [DR001526] Dua Nyawa (2026) -> 3 de 3 sin código PR: Farhana, Zafran, Fawwaz
+  [DR001527] The Grind (2026) -> 12 de 12 sin código PR: Li Rongjia, Jiang Wenkai, Caitlin, Kento (+8 más)
+  [DR001528] Last But Not Least (2026) -> 14 de 14 sin código PR: Su Boming, Song Dongxi, Zhou Chengzheng, Qiao Keli (+10 más)
+  [DR001529] Highway to Somewhere (2026) -> 7 de 7 sin código PR: Nick Zhang, Jane Liu, Y, Coco (+3 más)
+  [DR001530] Timeless Memories (2026) -> 23 de 23 sin código PR: Liang Mu (Uncle Liang), Liang Cheng (Cheng), Liang Yan, Qian Youduo (+19 más)
+  [DR001531] Kid U Not (2026) -> 13 de 13 sin código PR: Chris Kheng, Yang Yutong, Ye Manle, Miss Golden (+9 más)
+  [DR001532] No Other Way (2026) -> 5 de 5 sin código PR: Zhou Shuheng, Zhou Keying, Zhao Minyi, Zhou Hongtao (+1 más)
+  [DR001533] Old & Dangerous (2026) -> 18 de 18 sin código PR: Mo Ziyun (Eagle), Lan Taiqiang (Ah Long / Dragon), Gao Shanhe (Ah Hu / Tiger), Tie Qingtian (Ah Bao / Leopard) (+14 más)
+  [DR001534] Brighter Days (2026) -> 14 de 14 sin código PR: Li Yi Wei, Fang Ying, Su Da Ping, Li Jie Wei (+10 más)
+  [DR001535] In His Hands (2026) -> 33 de 33 sin código PR: Situ Feng, Cheng Feng, Wang Ruonan, Miss O (+29 más)
+  [DR001536] Keep It Down (2026) -> 3 de 3 sin código PR: Dr. Tang Yi Jun, Zac, Dr. Lam Wei Kang
+  [DR001569] The Other Side of the City (2026) -> 4 de 4 sin código PR: Cương, Khuê, Thảo, Tuyết Lan
+  [DR001570] Blue Highland Sky (2026) -> 5 de 5 sin código PR: Quang Tuấn, A Lang, A Dũi, Vân (+1 más)
+  [DR001571] That Summer (2026) -> 9 de 9 sin código PR: Khánh, Phương, Tùng, Hoàng (+5 más)
+  [DR001572] CM12 Plan (2026) -> 8 de 8 sin código PR: Thứ trưởng Cao Minh Chánh, Hai Thế, Mười Lực, K64 (Sáu Lễ) (+4 más)
+  [DR001573] The Roofless House (2026) -> 8 de 8 sin código PR: Toản, Hạnh, Thơ, Khang (+4 más)
+  [DR001574] The Apprentice God of Wealth (2026) -> 1 de 1 sin código PR: Lộc
+  [DR001575] Màu Tết quê hương (2026) -> 5 de 5 sin código PR: Cẩm Tú, Paul, Việt An, Bà Hương (+1 más)
+  [DR001576] Spring, Summer, Fall and Winter (2026) -> 4 de 4 sin código PR: Xuân, Hạ, Thu, Đông
+  [DR001577] This Tết, I Have You (2026) -> 9 de 9 sin código PR: Ông Bảy, Bà Hiền, Minh Tiến, Thu Cúc (+5 más)
+  [DR001578] The Countryside Bride (2026) -> 3 de 3 sin código PR: Xuân, Phú, Ông Hào
+  [DR001586] House of Lies (2026) -> 11 de 11 sin código PR: Marj (Marjorie), Paolo, Edward, Thea (+7 más)
+  [DR001587] Never Say Die (2026) -> 12 de 12 sin código PR: Joey Delgado, Andrew Dizon, Major Delgado, Tomas Limjoco (+8 más)
+  [DR001588] Apoy sa Dugo (2026) -> 5 de 5 sin código PR: Vanessa, Marco, Angel, Trixie (+1 más)
+  [DR001589] Born to Shine (2026) -> 13 de 13 sin código PR: Jeni, Megan, Alfea, Yuna (+9 más)
+  [DR001590] The Master Cutter (2026) -> 12 de 12 sin código PR: Atoy Padua, Elaine, Tonet, Ame (+8 más)
+  [DR001591] The Master Cutter: Anak ng Sinulid (2026) -> 7 de 7 sin código PR: Atoy, Emerson, Ame, Kuya Kurt (+3 más)
+  [DR001592] Kamao (2026) -> 12 de 12 sin código PR: Makmak Batumbakal, Domeng Batumbakal, Nonoy Batumbakal, Nadia Batumbakal (+8 más)
+  [DR001593] Taskforce Firewall (2026) -> 8 de 8 sin código PR: Isa Cervantes, Galo Villareal, Hex Silverio, Callie Sandoval (+4 más)
+  [DR001594] The Secrets of Hotel 88 (2026) -> 12 de 12 sin código PR: Gio, Martin, Luna Almazan, Leon Almazan (+8 más)
+  [DR001595] You're My Favorite Song (2026) -> 19 de 19 sin código PR: Angel Dimaculangan, Miguel Miraflor, Calix Arcilla, Zion Licaro (+15 más)
+  [DR001596] Delivery Boi (2026) -> 11 de 11 sin código PR: Robert “Boi” Ragasa, Sheryl Samonte, Enrique, Paeng (+7 más)
+  [DR001597] Sigabo (2026) -> 8 de 8 sin código PR: Gabriel “Gabo” Villanueva, Gloria, Max, Sam (+4 más)
+  [DR001598] Someone, Someday (2026) -> 8 de 8 sin código PR: Billy Cariño, Jordan Valentin, Abi Mercado, Precious Amador (+4 más)
+  [DR001599] Love Is Never Gone (2026) -> 8 de 8 sin código PR: Teo, Yana, Gem, Raya (+4 más)
+  [DR001600] Blood vs Duty (2026) -> 7 de 7 sin código PR: Marcus Reyes, Jalil Abubakar, Lara Angeles, Jamilah Abubakar (+3 más)
+  [DR001601] The Loyalty Game (2026) -> 20 de 20 sin código PR: Silvana “Ana” Madrigal-Santos, Benjamin “Ben” Santos, Regina “Ging Ging” Santos, Elizabeth “Bethchay” Valdez (+16 más)
+  [DR001602] The Loyalty Game: Level Up (2026) -> 20 de 20 sin código PR: Silvana “Ana” Madrigal-Santos, Benjamin “Ben” Santos, Regina “Ging Ging” Santos, Elizabeth “Bethchay” Valdez (+16 más)
+  [DR001603] The Alibi (2025) -> 23 de 23 sin código PR: Stella Marie Morales, Vincent Cabrera, Arthur Cabrera, Jacqueline Cabrera (+19 más)
+  [DR001604] The Alibi: Ang Buong Katotohanan (2026) -> 23 de 23 sin código PR: Stella Marie Morales, Vincent Cabrera, Arthur Cabrera, Jacqueline Cabrera (+19 más)
+  [DR001605] A Secret in Prague (2026) -> 12 de 12 sin código PR: Michael “Mikoy” D. Pinagpala, Chiara “Kiara” Valtrovi / La Fornarina, Alexandria “Alex” Cortez, Sean “Sianong” Salindong (+8 más)
+  [DR001606] My Bespren Emman (2026) -> 22 de 22 sin código PR: Mateo “Cho” de Jesus, Ruth Madriaga, Joshua “Josh” Mereilles, Miriam “Yam-yam” de Jesus (+18 más)
+  [DR001607] Project Loki (2026) -> 30 de 30 sin código PR: Loki Mendez, Lorelei Rios, Luthor Mendez, Jamie Santiago (+26 más)
+  [DR001608] Mommy Guard (2026) -> 16 de 16 sin código PR: Tina Dimaapi, Pio Pocholo Areola, Karl Zabala, Happy Dimaapi (+12 más)
+  [DR001609] 18th Rose (2026) -> 16 de 16 sin código PR: Rose, Jordan, Tess, Rene (+12 más)
+  [DR001610] This, That and Everything in Between (2026) -> 11 de 11 sin código PR: Joanne, Paz, Rene, Des (+7 más)
+  [DR001611] Balaraw: Blood Island (2026) -> 5 de 5 sin código PR: Sabina Tejeros, Rebecca Tejeros, Bulak Bernabe, Arturo (+1 más)
+  [DR001613] Akinai Seiden: Kin to Gin (2023) -> 19 de 19 sin código PR: Sachi, Soji, Tokubei, Tomozo (+15 más)
+  [DR001614] Akinai Seiden: Kin to Gin 2 (2025) -> 22 de 22 sin código PR: Sachi, Soji, Tomozo, Yui (+18 más)
+  [DR001615] Akinai Seiden: Kin to Gin 3 (2026) -> 16 de 16 sin código PR: Sachi, Soji, Yui, Kikue (+12 más)
+  [DR001616] Akinai Seiden: Kin to Gin Kanketsu-hen (2027) -> 19 de 19 sin código PR: Sachi, Soji, Kikue, Yui (+15 más)
+  [DR001617] Haguregumo (1978) (1978) -> 3 de 3 sin código PR: Kumo, Kame, Shinnosuke
+  [DR001618] Haguregumo (Animated Film) (1982) -> 5 de 5 sin código PR: Kumo, Okame, Shinnosuke, Sakamoto Ryoma (+1 más)
+  [DR001619] Haguregumo (1990) (1990) -> 3 de 3 sin código PR: Kumo, Kame, Shinnosuke
+  [DR001620] Haguregumo (2026) (2026) -> 8 de 8 sin código PR: Kumo, Kame, Shinnosuke, Yokujiro (+4 más)
+  [DR001621] Haguregumo 2 (2027) -> 4 de 4 sin código PR: Kumo, Kame, Shinnosuke, Yokujiro
+  [DR001622] Shiawase wa Tabete Nete Mate (2025) -> 12 de 12 sin código PR: Mugimaki Satoko, Hajiro Tsukasa, Miyama Suzu, To Keiichiro (+8 más)
+  [DR001623] Shiawase wa Tabete Nete Mate: Soushun no Youjou-hen (2026) -> 6 de 6 sin código PR: Mugimaki Satoko, Hajiro Tsukasa, Miyama Suzu, Koma Natsuki (+2 más)
+  [DR001656] Yokomizo Seishi Series I: Akuma no Temariuta (1977) -> 1 de 1 sin código PR: Kindaichi Kōsuke
+  [DR001657] Akuma no Temariuta (1990) -> 1 de 1 sin código PR: Kindaichi Kōsuke
+  [DR001658] Akuma no Temariuta (1993) -> 1 de 1 sin código PR: Kindaichi Kōsuke
+  [DR001659] Akuma no Temariuta (2009) -> 1 de 1 sin código PR: Kindaichi Kōsuke
+  [DR001660] Akuma no Temariuta: Kindaichi Kōsuke, Futatabi (2019) -> 1 de 1 sin código PR: Kindaichi Kōsuke
+  [DR001661] Akuma no Temariuta (2026) -> 1 de 1 sin código PR: Kindaichi Kōsuke
+  [DR001662] Zeni-gata Heiji Torimono Hikae (1958) (1958) -> 3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu
+  [DR001663] Zeni-gata Heiji Torimono Hikae (1962) (1962) -> 3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu
+  [DR001664] Zeni-gata Heiji (1966) (1966) -> 3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu
+  [DR001665] Zeni-gata Heiji (1987) (1987) -> 3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu
+  [DR001666] Zeni-gata Heiji (1991) (1991) -> 3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu
+  [DR001667] Zeni-gata Heiji (2004) (2004) -> 3 de 3 sin código PR: Zenigata Heiji, Hachigorō, Oshizu
+  [DR001668] Zeni-gata Heiji (2026) (2026) -> 6 de 6 sin código PR: Zenigata Heiji, Hachigorō, Oshizu, Manashichi (+2 más)
+  [DR001669] Toyotomi Kyōdai! (2026) -> 2 de 2 sin código PR: Toyotomi Hidenaga, Toyotomi Hideyoshi
+  [DR001670] VIVANT (2023) (2023) -> 8 de 8 sin código PR: Nogi Yusuke, Nozaki Mamoru, Yuzuki Kaoru, Kurosu Shun (+4 más)
+  [DR001672] Radio Star (2026) -> 3 de 3 sin código PR: Hiiragi Kanade, Matsumoto Kōsuke, Nishikawa Makoto
+  [DR001673] Midnight Taxi (2026) -> 1 de 1 sin código PR: Araragi Shōko
+  [DR001676] Zeikin de Katta Hon (2026) -> 2 de 2 sin código PR: Ishihira Daiken, Hayasemaru Sayaka
+  [DR001677] Blossom (2026) -> 1 de 1 sin código PR: Hano Tama
+  [DR001679] Yankī Gekisenku no Shitennō ga Idol Group ni Tensei Shitara? (2026) -> 17 de 17 sin código PR: Aoyama Ryūna, Kohaku Mio, Asuka Kokona, Kurono Nene (+13 más)
+  [DR001681] First Cry (2026) -> 13 de 13 sin código PR: Mitsui Aki, Nagasaka Kaito, Hatori Misaki, Tominaga Wataru (+9 más)
+  [DR001683] Piece of Safe (2026) -> 9 de 9 sin código PR: Kuroshima Yuito, Haibara Megumi, Shiramiya Kazuya, Aitani Aiko (+5 más)
+  [DR001684] The House Where the Demon Woman Lives (2026) -> 7 de 7 sin código PR: Hoshino Akari, Hoshino Sakura, Hoshino Ayumu, Hoshino Tōru (+3 más)
+  [DR001685] Before You Are Sentenced to Death (2026) -> 8 de 8 sin código PR: Sakabe Kotarō, Mabuchi Hayato, Tsukishima Rin, Ōkuma Shiori (+4 más)
+  [DR001686] Too Many Loves and Murders (2026) -> 11 de 11 sin código PR: Tanizaki Manami, Kuroiwa Sōma, Toyohashi Iori, Kiyozumi Gorō (+7 más)
+  [DR001687] A Moonlit Journey Through Literature (2026) -> 6 de 6 sin código PR: Nom iya Luna, Sawatsuji Ryōko, Sawatsuji Kikuo, Nom iya Eisuke (+2 más)
+  [DR001688] 25 Years of You (2026) -> 14 de 14 sin código PR: Yukimura Sōta, Nose Mariko, Sakura Taisuke, Nose Ginjirō (+10 más)
+  [DR001689] Will We Become a Married Couple Again? ~Camouflage Marriage~ (2026) -> 7 de 7 sin código PR: Sasajima Aiko, Sasajima Seiichi, Andō Ayaka, Okada Tomoki (+3 más)
+  [DR001690] Merry Berry Love (2026) -> 9 de 9 sin código PR: Lee Yubin, Shirahama Karin, Park Gunam, Mizuno Mari (+5 más)
+  [DR001691] Piece of Cake (2022) -> 13 de 13 sin código PR: Shimoda Kōta, Nakamura Nao, Uehara Norisuke, Etō Rokurō (+9 más)
+  [DR001692] VIVANT (2026) (2026) -> 8 de 8 sin código PR: Nogi Yusuke, Nozaki Mamoru, Yuzuki Kaoru, Kurosu Shun (+4 más)
+  [DR001702] Drum: VIVANT THE ORIGIN STORY (2026) -> 1 de 1 sin código PR: Drum
+  [DR001703] Chingis: VIVANT THE ORIGIN STORY (2026) -> 2 de 2 sin código PR: Chingis, Nogōn Beki
+  [DR001720] One in a Million: Tax Squad (2026) -> 5 de 5 sin código PR: Yoneda Seiko, Sasano Koichi, Tawara Yuka, Furumachi Toyosaku (+1 más)
+  [DR001721] Silent Truth (2026) -> 8 de 8 sin código PR: Tobina Junichi, Iwamoto Makiko, Kiyohara Keisuke, Sakuma Naoto (+4 más)
+  [DR001722] Hey Detective, Your Backpack Is Open! (2026) -> 14 de 14 sin código PR: Ichinose Yosuke, Sakai Aoi, Shimizu Toshinori, Muromachi Kei (+10 más)
+  [DR001723] Because It’s All For You (2026) -> 7 de 7 sin código PR: Hayashida Kazuomi, Sakuraba Sogyoku, Hayashida Sayaka, Ozaki Airi (+3 más)
+  [DR001725] Saikai (2012) (2012) -> 11 de 11 sin código PR: Tobina Junichi, Iwamoto Makiko, Kiyohara Keisuke, Sakuma Naoto (+7 más)
 
 --- CÓDIGOS ROTOS (0) ---
   (Ninguno)
