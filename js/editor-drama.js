@@ -321,11 +321,18 @@ function quitarPais(idx) {
 }
 
 function agregarGenero() {
-  const val = document.getElementById("sel-genero").value;
-  if (!val || !dramaActual) return;
+  const control = document.getElementById("in-genero") || document.getElementById("sel-genero");
+  if (!control || !dramaActual) return;
+
+  const val = String(control.value || "").trim();
+  if (!val) return;
+
   if (!Array.isArray(dramaActual.generos)) dramaActual.generos = [];
-  if (!dramaActual.generos.includes(val)) dramaActual.generos.push(val);
-  document.getElementById("sel-genero").value = "";
+  if (!dramaActual.generos.includes(val)) {
+    dramaActual.generos.push(val);
+  }
+
+  control.value = "";
   renderizarChipsEditor();
   actualizarSalidaJson();
 }
