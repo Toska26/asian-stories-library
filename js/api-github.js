@@ -210,3 +210,56 @@ async function regenerarBibliotecaEnGitHub() {
     banner.textContent = `❌ Error regenerando biblioteca.json: ${e.message}`;
   }
 }
+async function fetchJsBibliotecaSinCache(rutaRelativa = "datos/biblioteca.js") {
+  const token = typeof obtenerToken === "function" ? obtenerToken() : "";
+  let codigoTexto = "";
+
+  if (token) {
+    try {
+      const resApi = await fetch(`${API_BASE}/${rutaRelativa}?ref=${encodeURIComponent(GITHUB_BRANCH)}&t=${Date.now()}`, {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json"
+        }
+      });
+      if (resApi.ok) {
+        const data = await resApi.json();
+        if (data && data.content) {
+          codigoTexto = decodeBase64Unicode(data.content);
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (!codigoTexto) {
+    const resRaw = await fetch(`${RAW_BASE}/${rutaRelativa}?t=${Date.now()}`);
+    if (!resRaw.ok) throw new Error(`HTTP ${resRaw.status} al leer ${rutaRelativa}`);
+    codigoTexto = await resRaw.text();
+  }
+
+  // Ejecuta el script en un entorno aislado con su propio `window` para capturar la variable asignada
+  const sandboxWindow = {};
+  const fn = new Function("window", `${codigoTexto}\nreturn window;`);
+  fn(sandboxWindow);
+
+  // Busca el array de dramas dentro de las propiedades asignadas a `window`
+  for (const [clave, valor] of Object.entries(sandboxWindow)) {
+    if (Array.isArray(valor)) {
+      return valor;
+    }
+    if (valor && typeof valor === "object") {
+      const arrInterno = extraerArrayDeJson(valor, ["dramas", "items", "biblioteca"]);
+      if (arrInterno.length > 0) return arrInterno;
+    }
+  }
+
+  // Respaldo si el archivo asigna una variable global o devuelve un array directamente
+  const fnGlobal = new Function(`${codigoTexto}\nreturn (typeof BIBLIOTECA !== "undefined" ? BIBLIOTECA : (typeof biblioteca !== "undefined" ? biblioteca : null));`);
+  const resultadoGlobal = fnGlobal();
+  if (Array.isArray(resultadoGlobal)) return resultadoGlobal;
+  if (resultadoGlobal && typeof resultadoGlobal === "object") {
+    return extraerArrayDeJson(resultadoGlobal, ["dramas", "items", "biblioteca"]);
+  }
+
+  throw new Error(`No se encontró un array de dramas válido dentro de ${rutaRelativa}`);
+}
