@@ -121,18 +121,19 @@
       ]
     }
   ],
-  "especiales": [
+  "activo": true,
+  "relaciones": [
     {
-      "titulo": "Our Skyy 2 — Vice Versa",
-      "tituloOriginal": "Our Skyy 2",
-      "alias": [
-        "Our Skyy 2: Vice Versa"
+      "tipo": "especial",
+      "codigos": [
+        "DR000773"
       ],
-      "tipo": "Especial",
-      "anio": 2023,
-      "episodios": 2,
-      "estreno": "2023-05-10"
+      "titulo": "Our Skyy 2 — Vice Versa",
+      "episodios": [
+        7,
+        8
+      ],
+      "descripcion": "Episodios de Our Skyy 2 que continúan la historia de Vice Versa."
     }
-  ],
-  "activo": true
+  ]
 }
