@@ -112,18 +112,19 @@
       ]
     }
   ],
-  "especiales": [
+  "activo": true,
+  "relaciones": [
     {
-      "titulo": "Our Skyy 2 — Never Let Me Go",
-      "tituloOriginal": "Our Skyy 2",
-      "alias": [
-        "Our Skyy 2: Never Let Me Go"
+      "tipo": "especial",
+      "codigos": [
+        "DR000773"
       ],
-      "tipo": "Especial",
-      "anio": 2023,
-      "episodios": 2,
-      "estreno": "2023-04-19"
+      "titulo": "Our Skyy 2 — Never Let Me Go",
+      "episodios": [
+        1,
+        2
+      ],
+      "descripcion": "Episodios de Our Skyy 2 que continúan la historia de Never Let Me Go."
     }
-  ],
-  "activo": true
+  ]
 }
