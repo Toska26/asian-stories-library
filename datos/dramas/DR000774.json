@@ -1,35 +1,85 @@
 {
-    "codigo": "DR000774",
-    "titulo": "Our Skyy",
-    "tituloOriginal": "Our Skyy",
-    "pais": [
-        "TH"
-    ],
-    "anio": 2018,
-    "tipo": "ANT",
-    "temporadas": 1,
-    "temporada": 1,
-    "episodios": 5,
-    "estado": "finalizado",
-    "estreno": "2018-11-23",
-    "finalizacion": "2018-12-21",
-    "generos": [
-        "BL",
-        "Romance",
-        "Drama"
-    ],
-    "sinopsis": "Antología de cinco historias especiales que retoman las relaciones de distintas series BL de GMMTV. Cada episodio continúa la historia de una pareja diferente: Pick y Rome de Puppy Honey, In y Sun de My Dear Loser: Edge of 17, Mork y Tee de 'Cause You're My Boy, Pete y Kao de Kiss Me Again, y Arthit y Kongpob de SOTUS.",
-    "relaciones":[
-      { "tipo": "especial_de", "codigos": ["DR000095"], "titulo": "", "episodios": [1], "descripcion": "" },
-      { "tipo": "especial_de", "codigos": ["DR000763"], "titulo": "", "episodios": [2], "descripcion": "" },
-      { "tipo": "especial_de", "codigos": ["DR000771"], "titulo": "", "episodios": [3], "descripcion": "" },
-      { "tipo": "especial_de", "codigos": ["DR000027"], "titulo": "", "episodios": [4], "descripcion": "" },
-      { "tipo": "especial_de", "codigos": ["DR000020"], "titulo": "", "episodios": [5], "descripcion": "" }
-    ],
-    "activo": true,
-    "multimedia": {
-        "portada": [
-            "https://i.mydramalist.com/yEK73f.jpg"
-        ]
+  "codigo": "DR000774",
+  "titulo": "Our Skyy",
+  "tituloOriginal": "Our Skyy",
+  "pais": [
+    "TH"
+  ],
+  "anio": 2018,
+  "tipo": "ANT",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 5,
+  "estado": "finalizado",
+  "estreno": "2018-11-23",
+  "finalizacion": "2018-12-21",
+  "generos": [
+    "BL",
+    "Romance",
+    "Drama"
+  ],
+  "sinopsis": "Antología de cinco historias especiales que retoman las relaciones de distintas series BL de GMMTV. Cada episodio continúa la historia de una pareja diferente: Pick y Rome de Puppy Honey, In y Sun de My Dear Loser: Edge of 17, Mork y Tee de 'Cause You're My Boy, Pete y Kao de Kiss Me Again, y Arthit y Kongpob de SOTUS.",
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR000095"
+      ],
+      "titulo": "",
+      "episodios": [
+        1
+      ],
+      "descripcion": ""
+    },
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR000763"
+      ],
+      "titulo": "",
+      "episodios": [
+        2
+      ],
+      "descripcion": ""
+    },
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR000771"
+      ],
+      "titulo": "",
+      "episodios": [
+        3
+      ],
+      "descripcion": ""
+    },
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR000020"
+      ],
+      "titulo": "",
+      "episodios": [
+        5
+      ],
+      "descripcion": ""
+    },
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR000026"
+      ],
+      "titulo": "Kiss: The Series — Our Skyy",
+      "episodios": [
+        4
+      ],
+      "descripcion": "El episodio 4 de Our Skyy retoma la historia de Pete y Kao, cuyos personajes aparecen desde Kiss: The Series; Kiss Me Again desarrolla posteriormente esa misma línea."
     }
+  ],
+  "activo": true,
+  "multimedia": {
+    "portada": [
+      "https://i.mydramalist.com/yEK73f.jpg"
+    ]
+  }
 }
