@@ -631,7 +631,7 @@ function validarJsonUniversoActual() {
   objeto.codigo = String(objeto.codigo || "").trim().toUpperCase();
   objeto.nombre = String(objeto.nombre || "").trim();
 
-  if (!/^UN\\d{6}$/.test(objeto.codigo)) {
+  if (!/^UN\d{6}$/.test(objeto.codigo)) {
     throw new Error("El código debe tener el formato UN000000.");
   }
   if (!objeto.nombre) throw new Error("El campo nombre es obligatorio.");
