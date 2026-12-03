@@ -5,6 +5,9 @@ let aliasMaestroTemp = [];
 let paisesMaestroTemp = [];
 let profesionesMaestroTemp = [];
 let franquiciaJsonValidado = null;
+let entidadAliasTemp = [];
+let entidadTiposDisponibles = ["Emisora", "Productora", "Plataforma", "Distribuidora"];
+let entidadJsonBase = null;
 
 function seleccionarTablaMaestro(tipo) {
   tablaMaestroActual = tipo;
@@ -32,8 +35,8 @@ function renderizarTablaMaestro() {
   `;
 
   const filtrada = filtro
-    ? lista.filter(x => JSON.stringify(x).toLowerCase().includes(filtro)).slice(0, 150)
-    : lista.slice(0, 150);
+    ? lista.filter(x => normalizarTextoBusqueda(JSON.stringify(x)).includes(filtro))
+    : lista;
 
   tbody.innerHTML = filtrada.map(item => {
     const cod = item.codigo || "";
@@ -394,6 +397,92 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         <button type="button" class="btn btn-sm" onclick="validarAplicarJsonUniverso()">✓ Validar / Aplicar JSON</button>
       </div>
     `;
+  } else if (tipoMaestroModal === "ENTIDADES") {
+    const entidadInicial = esEdicion
+      ? JSON.parse(JSON.stringify(registroExistente))
+      : { codigo: sigCod, nombre: textoInicial || "", alias: [], pais: "", tipos: [], activo: true };
+    entidadJsonBase = entidadInicial;
+    entidadAliasTemp = Array.isArray(entidadInicial.alias) ? [...entidadInicial.alias] : [];
+    entidadTiposDisponibles = [...new Set([
+      "Emisora", "Productora", "Plataforma", "Distribuidora",
+      ...(Array.isArray(entidadInicial.tipos) ? entidadInicial.tipos : [])
+    ])];
+
+    const paisActual = String(entidadInicial.pais || "");
+    const opcionesPais = (maestros.PAISES || []).map(p => {
+      const cod = typeof p === "string" ? p : p.codigo;
+      const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
+      return `<option value="${escaparHtml(cod)}" ${cod === paisActual ? "selected" : ""}>${escaparHtml(nom)}</option>`;
+    }).join("");
+    const paisLegacy = paisActual && !(maestros.PAISES || []).some(p => (typeof p === "string" ? p : p.codigo) === paisActual)
+      ? `<option value="${escaparHtml(paisActual)}" selected>${escaparHtml(paisActual)} (no catalogado)</option>`
+      : "";
+    const tiposActuales = Array.isArray(entidadInicial.tipos) ? entidadInicial.tipos : [];
+    const checksTipos = entidadTiposDisponibles.map(tipo => `
+      <label class="entity-type-option">
+        <input type="checkbox" class="mm-ent-tipo" value="${escaparHtml(tipo)}"
+          ${tiposActuales.includes(tipo) ? "checked" : ""}
+          onchange="actualizarJsonEntidadDesdeFormulario()" />
+        ${escaparHtml(tipo)}
+      </label>
+    `).join("");
+
+    document.getElementById("modal-maestro-campos").innerHTML = `
+      <div class="entity-editor-grid">
+        <section class="entity-editor-panel">
+          <h4>Datos de la entidad</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Código</label>
+              <input type="text" id="mm-ent-codigo" value="${escaparHtml(sigCod)}" readonly />
+            </div>
+            <div class="form-group">
+              <label>País</label>
+              <select id="mm-ent-pais" onchange="actualizarJsonEntidadDesdeFormulario()">
+                <option value="">-- Seleccionar país --</option>
+                ${paisLegacy}${opcionesPais}
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Nombre *</label>
+              <input type="text" id="mm-ent-nombre" value="${escaparHtml(entidadInicial.nombre || "")}"
+                oninput="actualizarJsonEntidadDesdeFormulario()" />
+            </div>
+            <div class="form-group full">
+              <label>Alias</label>
+              <div class="entity-alias-add">
+                <input type="text" id="mm-ent-alias-input" placeholder="Añadir alias..."
+                  onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarAliasEntidad();}" />
+                <button type="button" class="btn btn-sm" onclick="agregarAliasEntidad()">+ Añadir</button>
+              </div>
+              <div id="mm-ent-alias-list" class="chips-wrap"></div>
+            </div>
+            <div class="form-group full">
+              <label>Tipos</label>
+              <div id="mm-ent-tipos" class="entity-types-list">${checksTipos}</div>
+            </div>
+            <div class="form-group full">
+              <label>Estado</label>
+              <select id="mm-ent-activo" onchange="actualizarJsonEntidadDesdeFormulario()">
+                <option value="true" ${entidadInicial.activo !== false ? "selected" : ""}>Activo</option>
+                <option value="false" ${entidadInicial.activo === false ? "selected" : ""}>Inactivo</option>
+              </select>
+            </div>
+          </div>
+        </section>
+        <section class="entity-editor-panel">
+          <h4>JSON de la entidad</h4>
+          <textarea id="mm-json-entidad" rows="22" spellcheck="false"
+            oninput="marcarJsonEntidadPendiente()"
+            style="width:100%; min-height:420px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(entidadInicial, null, 2))}</textarea>
+          <div class="entity-json-actions">
+            <small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small>
+            <button type="button" class="btn btn-sm" onclick="validarAplicarJsonEntidad()">✓ Validar / Aplicar JSON</button>
+          </div>
+        </section>
+      </div>
+    `;
+    renderizarAliasEntidad();
   } else if (tipoMaestroModal === "PERSONAS") {
     aliasMaestroTemp = esEdicion && Array.isArray(registroExistente.alias)
       ? [...registroExistente.alias]
@@ -528,9 +617,133 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     `;
   }
 
+  const modalCard = document.querySelector("#modal-maestro .modal-card");
+  if (modalCard) modalCard.classList.toggle("modal-card-wide", tipoMaestroModal === "ENTIDADES");
   document.getElementById("modal-maestro").classList.add("open");
 }
 
+
+
+function validarJsonEntidadActual() {
+  const campo = document.getElementById("mm-json-entidad");
+  if (!campo) throw new Error("No se encontró el editor JSON de entidades.");
+  let objeto;
+  try { objeto = JSON.parse(campo.value); }
+  catch (e) { throw new Error(`JSON no válido: ${e.message}`); }
+  if (!objeto || typeof objeto !== "object" || Array.isArray(objeto)) {
+    throw new Error("El contenido debe ser un único objeto JSON de entidad.");
+  }
+  objeto.codigo = String(objeto.codigo || "").trim().toUpperCase();
+  objeto.nombre = String(objeto.nombre || "").trim();
+  if (!/^EN\d{6}$/.test(objeto.codigo)) throw new Error("El código debe tener el formato EN000000.");
+  if (!objeto.nombre) throw new Error("El campo nombre es obligatorio.");
+  if (codigoEdicionMaestro && objeto.codigo !== codigoEdicionMaestro) {
+    throw new Error(`No puedes cambiar el código de ${codigoEdicionMaestro} al editar la entidad.`);
+  }
+  const duplicado = (maestros.ENTIDADES || []).some(e =>
+    String(e.codigo || "").toUpperCase() === objeto.codigo && objeto.codigo !== codigoEdicionMaestro
+  );
+  if (duplicado) throw new Error(`Ya existe una entidad con el código ${objeto.codigo}.`);
+  if (objeto.alias === undefined) objeto.alias = [];
+  if (!Array.isArray(objeto.alias) || !objeto.alias.every(x => typeof x === "string")) {
+    throw new Error("El campo alias debe ser una lista de textos.");
+  }
+  if (objeto.pais === undefined) objeto.pais = "";
+  if (typeof objeto.pais !== "string") throw new Error("El campo pais debe ser un código de país en texto.");
+  if (objeto.tipos === undefined) objeto.tipos = [];
+  if (!Array.isArray(objeto.tipos) || !objeto.tipos.every(x => typeof x === "string")) {
+    throw new Error("El campo tipos debe ser una lista de textos.");
+  }
+  if (objeto.activo === undefined) objeto.activo = true;
+  if (typeof objeto.activo !== "boolean") throw new Error("El campo activo debe ser true o false.");
+  return objeto;
+}
+
+function actualizarJsonEntidadDesdeFormulario() {
+  const campo = document.getElementById("mm-json-entidad");
+  if (!campo) return;
+  const objeto = {
+    ...(entidadJsonBase || {}),
+    codigo: document.getElementById("mm-ent-codigo").value.trim().toUpperCase(),
+    nombre: document.getElementById("mm-ent-nombre").value.trim(),
+    alias: [...entidadAliasTemp],
+    pais: document.getElementById("mm-ent-pais").value,
+    tipos: [...document.querySelectorAll(".mm-ent-tipo:checked")].map(x => x.value),
+    activo: document.getElementById("mm-ent-activo").value === "true"
+  };
+  campo.value = JSON.stringify(objeto, null, 2);
+}
+
+function marcarJsonEntidadPendiente() {
+  const fb = document.getElementById("modal-maestro-feedback");
+  fb.classList.add("hidden");
+}
+
+function agregarAliasEntidad() {
+  const input = document.getElementById("mm-ent-alias-input");
+  const valor = input.value.trim();
+  if (valor && !entidadAliasTemp.includes(valor)) entidadAliasTemp.push(valor);
+  input.value = "";
+  renderizarAliasEntidad();
+  actualizarJsonEntidadDesdeFormulario();
+}
+
+function quitarAliasEntidad(indice) {
+  entidadAliasTemp.splice(indice, 1);
+  renderizarAliasEntidad();
+  actualizarJsonEntidadDesdeFormulario();
+}
+
+function renderizarAliasEntidad() {
+  const cont = document.getElementById("mm-ent-alias-list");
+  if (!cont) return;
+  cont.innerHTML = entidadAliasTemp.map((alias, i) =>
+    `<span class="chip">${escaparHtml(alias)} <button type="button" onclick="quitarAliasEntidad(${i})">×</button></span>`
+  ).join("");
+}
+
+function aplicarEntidadEnFormulario(objeto) {
+  entidadJsonBase = objeto;
+  entidadAliasTemp = [...objeto.alias];
+  document.getElementById("mm-ent-codigo").value = objeto.codigo;
+  document.getElementById("mm-ent-nombre").value = objeto.nombre;
+  document.getElementById("mm-ent-activo").value = String(objeto.activo);
+  const selPais = document.getElementById("mm-ent-pais");
+  if (![...selPais.options].some(o => o.value === objeto.pais)) {
+    const opt = document.createElement("option");
+    opt.value = objeto.pais;
+    opt.textContent = `${objeto.pais} (no catalogado)`;
+    selPais.appendChild(opt);
+  }
+  selPais.value = objeto.pais;
+  entidadTiposDisponibles = [...new Set([...entidadTiposDisponibles, ...objeto.tipos])];
+  const tiposCont = document.getElementById("mm-ent-tipos");
+  tiposCont.innerHTML = entidadTiposDisponibles.map(tipo => `
+    <label class="entity-type-option">
+      <input type="checkbox" class="mm-ent-tipo" value="${escaparHtml(tipo)}"
+        ${objeto.tipos.includes(tipo) ? "checked" : ""}
+        onchange="actualizarJsonEntidadDesdeFormulario()" />
+      ${escaparHtml(tipo)}
+    </label>
+  `).join("");
+  renderizarAliasEntidad();
+  document.getElementById("mm-json-entidad").value = JSON.stringify(objeto, null, 2);
+}
+
+function validarAplicarJsonEntidad() {
+  const fb = document.getElementById("modal-maestro-feedback");
+  try {
+    const objeto = validarJsonEntidadActual();
+    aplicarEntidadEnFormulario(objeto);
+    fb.className = "alert-box alert-ok";
+    fb.textContent = `✓ JSON válido: ${objeto.codigo} — ${objeto.nombre}. Formulario sincronizado; ya puedes guardarlo en GitHub.`;
+    fb.classList.remove("hidden");
+  } catch (e) {
+    fb.className = "alert-box alert-err";
+    fb.textContent = `❌ ${e.message}`;
+    fb.classList.remove("hidden");
+  }
+}
 
 function validarJsonFranquiciaActual() {
   const campo = document.getElementById("mm-json-franquicia");
@@ -756,7 +969,17 @@ async function guardarNuevoRegistroMaestro() {
 
   let franquiciaDesdeJson = null;
   let universoDesdeJson = null;
-  if (tipoMaestroModal === "FRANQUICIAS") {
+  let entidadDesdeJson = null;
+  if (tipoMaestroModal === "ENTIDADES") {
+    try {
+      entidadDesdeJson = validarJsonEntidadActual();
+    } catch (e) {
+      fb.className = "alert-box alert-err";
+      fb.textContent = `❌ ${e.message}`;
+      fb.classList.remove("hidden");
+      return;
+    }
+  } else if (tipoMaestroModal === "FRANQUICIAS") {
     try {
       franquiciaDesdeJson = validarJsonFranquiciaActual();
     } catch (e) {
@@ -776,14 +999,18 @@ async function guardarNuevoRegistroMaestro() {
     }
   }
 
-  const cod = franquiciaDesdeJson
-    ? franquiciaDesdeJson.codigo
-    : universoDesdeJson
+  const cod = entidadDesdeJson
+    ? entidadDesdeJson.codigo
+    : franquiciaDesdeJson
+      ? franquiciaDesdeJson.codigo
+      : universoDesdeJson
       ? universoDesdeJson.codigo
       : document.getElementById("mm-codigo").value.trim().toUpperCase();
-  const nombre = franquiciaDesdeJson
-    ? franquiciaDesdeJson.nombre
-    : universoDesdeJson
+  const nombre = entidadDesdeJson
+    ? entidadDesdeJson.nombre
+    : franquiciaDesdeJson
+      ? franquiciaDesdeJson.nombre
+      : universoDesdeJson
       ? universoDesdeJson.nombre
       : document.getElementById("mm-nombre").value.trim();
 
@@ -801,7 +1028,9 @@ async function guardarNuevoRegistroMaestro() {
 
   let nuevoObj;
 
-  if (tipoMaestroModal === "FRANQUICIAS") {
+  if (tipoMaestroModal === "ENTIDADES") {
+    nuevoObj = entidadDesdeJson;
+  } else if (tipoMaestroModal === "FRANQUICIAS") {
     nuevoObj = franquiciaDesdeJson;
   } else if (tipoMaestroModal === "UNIVERSOS") {
     nuevoObj = universoDesdeJson;
