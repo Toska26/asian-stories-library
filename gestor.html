@@ -22,22 +22,23 @@
 
 <nav class="tabs">
   <button id="tab-auditoria" class="active" onclick="cambiarPestana('auditoria')">📋 Auditoría</button>
+  <button id="tab-mantenimiento" onclick="cambiarPestana('mantenimiento')">🛠️ Mantenimiento</button>
   <button id="tab-editor" onclick="cambiarPestana('editor')">✏️ Fichas (Dramas)</button>
   <button id="tab-maestros" onclick="cambiarPestana('maestros')">🗂️ Tablas Maestras</button>
 </nav>
 
 <main>
-  <!-- PESTAÑA 1: AUDITORÍA -->
+  <!-- PESTAÑA 1: AUDITORÍA (FECHAS, EMISIÓN, PRÓXIMOS) -->
   <div id="panel-auditoria">
     <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
-        <div style="font-weight:800; font-size:15px;">Estado de calidad del catálogo</div>
+        <div style="font-weight:800; font-size:15px;">Control de actualizaciones y fechas</div>
         <div id="audit-meta" style="color:var(--muted); font-size:12px; margin-top:2px;">Cargando auditoría...</div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a class="btn" href="https://github.com/Toska26/asian-stories-library/actions" target="_blank">⚙️ Lanzar Action en GitHub</a>
-        <button class="btn" id="btn-detectar-sin-pr" onclick="detectarRepartoSinVincular(true, true)">🎭 Detectar reparto sin PR</button>
-        <button class="btn btn-primary" onclick="cargarAuditoria()">🔄 Recargar informe</button>
+        <button type="button" class="btn" id="btn-lanzar-workflow-audit" onclick="ejecutarWorkflowAuditoria()">⚡ Ejecutar workflow</button>
+        <a class="btn" href="https://github.com/Toska26/asian-stories-library/actions" target="_blank">⚙️ Ver Actions</a>
+        <button type="button" class="btn btn-primary" onclick="cargarAuditoria()">🔄 Recargar informe</button>
       </div>
     </div>
 
@@ -48,7 +49,7 @@
         <h3 id="audit-table-title" style="margin:0; font-size:15px;">Listado de incidencias</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <input type="text" id="audit-filter-input" placeholder="Filtrar por código, título o motivo..." style="width:250px;" oninput="renderizarTablaAuditoria()" />
-          <button class="btn btn-primary btn-sm" onclick="iniciarColaRevision()">▶️ Revisar lista en cola</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="iniciarColaRevision()">▶️ Revisar lista en cola</button>
         </div>
       </div>
       <div style="overflow-x:auto;">
@@ -69,7 +70,48 @@
     </div>
   </div>
 
-  <!-- PESTAÑA 2: EDITOR DE FICHAS -->
+  <!-- PESTAÑA 2: MANTENIMIENTO (CALIDAD DE DATOS Y REVISADOS) -->
+  <div id="panel-mantenimiento" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <div style="font-weight:800; font-size:15px;">Mantenimiento y depuración de fichas</div>
+        <div id="mant-meta" style="color:var(--muted); font-size:12px; margin-top:2px;">Cargando mantenimiento...</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn" id="btn-lanzar-workflow-mant" onclick="ejecutarWorkflowAuditoria()">⚡ Ejecutar workflow</button>
+        <button type="button" class="btn btn-primary" onclick="cargarAuditoria()">🔄 Recargar informe</button>
+      </div>
+    </div>
+
+    <div id="mant-kpi-container" class="kpi-grid"></div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h3 id="mant-table-title" style="margin:0; font-size:15px;">Listado de mantenimiento</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="mant-filter-input" placeholder="Filtrar por código, título o motivo..." style="width:250px;" oninput="renderizarTablaMantenimiento()" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="iniciarColaRevisionMantenimiento()">▶️ Revisar lista en cola</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Título</th>
+              <th>Año</th>
+              <th>Estado</th>
+              <th>Motivo / Detalle</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="mant-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑA 3: EDITOR DE FICHAS -->
   <div id="panel-editor" class="hidden">
     <div id="queue-bar" class="queue-bar">
       <div>
@@ -250,7 +292,7 @@
                        placeholder="Ej: Romance, Drama, BL"
                        oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();" />
               </div>
-            
+
               <div class="form-group full">
                 <label for="f-tags">Tags (separados por coma)</label>
                 <input type="text"
@@ -402,44 +444,44 @@
             <div id="lista-trailers-editor" class="item-list"></div>
           </div>
           <div class="form-group" style="margin-top:10px;">
-              <label>Añadir Teaser</label>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <input type="text" id="in-teaser-titulo" placeholder="Título (ej: Teaser 1)" style="flex:1; min-width:140px;" />
-                <input type="text" id="in-teaser-url" placeholder="https://..." style="flex:2; min-width:200px;" />
-                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('teasers')">+ Añadir</button>
-              </div>
-              <div id="lista-teasers-editor" class="item-list"></div>
+            <label>Añadir Teaser</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="in-teaser-titulo" placeholder="Título (ej: Teaser 1)" style="flex:1; min-width:140px;" />
+              <input type="text" id="in-teaser-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+              <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('teasers')">+ Añadir</button>
             </div>
-            
-            <div class="form-group" style="margin-top:10px;">
-              <label>Añadir Piloto</label>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <input type="text" id="in-piloto-titulo" placeholder="Título (ej: Tráiler piloto)" style="flex:1; min-width:140px;" />
-                <input type="text" id="in-piloto-url" placeholder="https://..." style="flex:2; min-width:200px;" />
-                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('pilotos')">+ Añadir</button>
-              </div>
-              <div id="lista-pilotos-editor" class="item-list"></div>
+            <div id="lista-teasers-editor" class="item-list"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label>Añadir Piloto</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="in-piloto-titulo" placeholder="Título (ej: Tráiler piloto)" style="flex:1; min-width:140px;" />
+              <input type="text" id="in-piloto-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+              <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('pilotos')">+ Añadir</button>
             </div>
-            
-            <div class="form-group" style="margin-top:10px;">
-              <label>Añadir OST</label>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <input type="text" id="in-ost-titulo" placeholder="Título (ej: Tema principal - Artista)" style="flex:1; min-width:140px;" />
-                <input type="text" id="in-ost-url" placeholder="https://..." style="flex:2; min-width:200px;" />
-                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('ost')">+ Añadir</button>
-              </div>
-              <div id="lista-ost-editor" class="item-list"></div>
+            <div id="lista-pilotos-editor" class="item-list"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label>Añadir OST</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="in-ost-titulo" placeholder="Título (ej: Tema principal - Artista)" style="flex:1; min-width:140px;" />
+              <input type="text" id="in-ost-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+              <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('ost')">+ Añadir</button>
             </div>
-            
-            <div class="form-group" style="margin-top:10px;">
-              <label>Añadir Video</label>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <input type="text" id="in-videos-titulo" placeholder="Título (ej: Detrás de cámaras)" style="flex:1; min-width:140px;" />
-                <input type="text" id="in-videos-url" placeholder="https://..." style="flex:2; min-width:200px;" />
-                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('videos')">+ Añadir</button>
-              </div>
-              <div id="lista-videos-editor" class="item-list"></div>
+            <div id="lista-ost-editor" class="item-list"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label>Añadir Video</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="in-videos-titulo" placeholder="Título (ej: Detrás de cámaras)" style="flex:1; min-width:140px;" />
+              <input type="text" id="in-videos-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+              <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('videos')">+ Añadir</button>
             </div>
+            <div id="lista-videos-editor" class="item-list"></div>
+          </div>
         </div>
       </div>
 
@@ -469,7 +511,7 @@
     </div>
   </div>
 
-  <!-- PESTAÑA 3: TABLAS MAESTRAS -->
+  <!-- PESTAÑA 4: TABLAS MAESTRAS -->
   <div id="panel-maestros" class="hidden">
     <div class="card" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
