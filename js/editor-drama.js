@@ -2,6 +2,43 @@ let dramaActual = null;
 let esModoNuevo = true;
 let jsonEsValido = true;
 
+const RELACIONES_INVERSAS_MAPA = {
+  secuela: "precuela",
+  precuela: "secuela",
+  spin_off: "relacionado",
+  especial: "relacionado",
+  historia_paralela: "historia_paralela",
+  relacionado: "relacionado"
+};
+
+function sugerirRelacionInversa(tipoDirecta) {
+  const clave = String(tipoDirecta || "").trim().toLowerCase();
+  const candidata = RELACIONES_INVERSAS_MAPA[clave] || "relacionado";
+  const selInversa = document.getElementById("nr-rel-inversa");
+  if (!selInversa) return;
+
+  const opciones = [...selInversa.options];
+  const coincidenciaExacta = opciones.find(o => o.value.toLowerCase() === candidata);
+  if (coincidenciaExacta) {
+    selInversa.value = coincidenciaExacta.value;
+    return;
+  }
+
+  const coincidenciaRelacionado = opciones.find(o => o.value.toLowerCase().includes("relacionado"));
+  if (coincidenciaRelacionado) {
+    selInversa.value = coincidenciaRelacionado.value;
+  }
+}
+
+function enlazarEventoRelacionInversaModal() {
+  const selDirecta = document.getElementById("nr-rel-directa");
+  if (!selDirecta || selDirecta.dataset.boundInverse === "true") return;
+
+  selDirecta.dataset.boundInverse = "true";
+  selDirecta.addEventListener("change", () => {
+    sugerirRelacionInversa(selDirecta.value);
+  });
+}
 function obtenerIdiomasSugeridosPorPaises(codigosPais) {
   const sugeridos = [];
   const vistos = new Set();
@@ -566,7 +603,30 @@ async function abrirModalNuevaRelacion(tituloInicial) {
   const sigCod = await obtenerSiguienteCodigoDramaLibre();
   document.getElementById("nr-codigo").value = sigCod;
   document.getElementById("nr-titulo").value = tituloInicial || "";
-  document.getElementById("nr-tipo").value = "ES";
+
+  const selTipo = document.getElementById("nr-tipo");
+  if (selTipo && Array.isArray(maestros?.TIPOS) && maestros.TIPOS.length > 0) {
+    selTipo.innerHTML = maestros.TIPOS.map(t => {
+      const op = typeof normalizarOpcionCatalogo === "function"
+        ? normalizarOpcionCatalogo(t)
+        : (typeof t === "string" ? { valor: t, etiqueta: t } : { valor: t.codigo || t.nombre, etiqueta: t.nombre || t.codigo });
+      return `<option value="${escaparHtml(op.valor)}">${escaparHtml(op.etiqueta)}</option>`;
+    }).join("");
+    if ([...selTipo.options].some(o => o.value === "ES")) {
+      selTipo.value = "ES";
+    }
+  } else if (selTipo) {
+    selTipo.value = "ES";
+  }
+
+  poblarSelectTiposRelacionModal("especial", "relacionado");
+  enlazarEventoRelacionInversaModal();
+
+  const selDirecta = document.getElementById("nr-rel-directa");
+  if (selDirecta) {
+    sugerirRelacionInversa(selDirecta.value);
+  }
+
   document.getElementById("modal-nueva-relacion").classList.add("open");
 }
 
@@ -886,5 +946,61 @@ async function eliminarDramaEnGitHub() {
   } finally {
     btnEliminar.disabled = false;
     btnGuardar.disabled = !jsonEsValido;
+  }
+}
+function obtenerOpcionesTipoRelacion() {
+  const lista = Array.isArray(maestros?.TIPOS_RELACIONES) ? maestros.TIPOS_RELACIONES : [];
+  if (lista.length === 0) {
+    return [
+      { valor: "especial", etiqueta: "especial" },
+      { valor: "secuela", etiqueta: "secuela" },
+      { valor: "precuela", etiqueta: "precuela" },
+      { valor: "spin_off", etiqueta: "spin_off" },
+      { valor: "historia_paralela", etiqueta: "historia_paralela" },
+      { valor: "relacionado", etiqueta: "relacionado" }
+    ];
+  }
+
+  return lista
+    .map(item => {
+      if (typeof normalizarOpcionCatalogo === "function") {
+        return normalizarOpcionCatalogo(item);
+      }
+      if (typeof item === "string") {
+        return { valor: item, etiqueta: item };
+      }
+      const valor = item.codigo || item.id || item.clave || item.tipo || item.nombre || "";
+      const nombre = item.nombre || item.etiqueta || item.titulo || valor;
+      const etiqueta = valor && nombre && valor !== nombre ? `${valor} (${nombre})` : (nombre || valor);
+      return { valor, etiqueta };
+    })
+    .filter(op => op.valor);
+}
+
+function poblarSelectTiposRelacionModal(valorDirectaDefecto = "especial", valorInversaDefecto = "relacionado") {
+  const opciones = obtenerOpcionesTipoRelacion();
+  const htmlOpciones = opciones
+    .map(op => `<option value="${escaparHtml(op.valor)}">${escaparHtml(op.etiqueta)}</option>`)
+    .join("");
+
+  const selDirecta = document.getElementById("nr-rel-directa");
+  const selInversa = document.getElementById("nr-rel-inversa");
+
+  if (selDirecta) {
+    selDirecta.innerHTML = htmlOpciones;
+    if ([...selDirecta.options].some(o => o.value === valorDirectaDefecto)) {
+      selDirecta.value = valorDirectaDefecto;
+    } else if (selDirecta.options.length > 0) {
+      selDirecta.selectedIndex = 0;
+    }
+  }
+
+  if (selInversa) {
+    selInversa.innerHTML = htmlOpciones;
+    if ([...selInversa.options].some(o => o.value === valorInversaDefecto)) {
+      selInversa.value = valorInversaDefecto;
+    } else if (selInversa.options.length > 0) {
+      selInversa.selectedIndex = 0;
+    }
   }
 }
