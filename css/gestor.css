@@ -455,6 +455,31 @@ textarea.json-box {
 .modal-card-wide {
   max-width: 1180px;
 }
+#modal-maestro .modal-card-wide {
+  display: flex;
+  flex-direction: column;
+  width: min(1180px, calc(100vw - 32px));
+}
+#modal-maestro .modal-card-wide > #modal-maestro-campos {
+  display: block;
+  width: 100%;
+}
+#modal-maestro-campos.entity-editor-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  gap: 16px;
+}
+.entity-active-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.entity-active-option input {
+  width: auto;
+  margin: 0;
+}
 .entity-editor-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -517,6 +542,6 @@ textarea.json-box {
   line-height: 1.45;
 }
 @media (max-width: 850px) {
-  .entity-editor-grid { grid-template-columns: 1fr; }
+  #modal-maestro-campos.entity-editor-grid { grid-template-columns: 1fr; }
   .modal-card-wide { max-width: 720px; }
 }
