@@ -84,8 +84,7 @@ function enlazarEventoRelacionInversaModal() {
 }
 
 function obtenerIdiomasSugeridosPorPaises(codigosPais) {
-  const sugeridos = [];
-  const vistos = new Set();
+  const porIdioma = new Map();
 
   (codigosPais || []).forEach(codP => {
     const infoPais = (maestros.PAISES || []).find(p =>
@@ -98,49 +97,55 @@ function obtenerIdiomasSugeridosPorPaises(codigosPais) {
       : (infoPais.idioma ? [infoPais.idioma] : []);
 
     listaIdiomas.forEach(codId => {
-      const limpio = String(codId || "").trim().toLowerCase();
-      if (!limpio) return;
-      const clave = `${infoPais.codigo}:${limpio}`;
-      if (!vistos.has(clave)) {
-        vistos.add(clave);
-        sugeridos.push({
-          paisCodigo: infoPais.codigo,
-          paisNombre: infoPais.nombre || infoPais.codigo,
-          bandera: infoPais.bandera || "🌐",
-          idioma: limpio
-        });
-      }
+      const idioma = String(codId || "").trim().toLowerCase();
+      if (!idioma) return;
+      if (!porIdioma.has(idioma)) porIdioma.set(idioma, []);
+      const paises = porIdioma.get(idioma);
+      const nombre = infoPais.nombre || infoPais.codigo;
+      if (!paises.includes(nombre)) paises.push(nombre);
     });
   });
 
-  return sugeridos;
+  return Array.from(porIdioma.entries()).map(([idioma, paises]) => ({
+    idioma,
+    paises,
+    etiqueta: `${paises.join(" / ")} (${idioma})`
+  }));
 }
 
 function actualizarOpcionesSelectIdioma(idiomaActual = "") {
   const selIdioma = document.getElementById("f-idioma");
   if (!selIdioma) return;
 
-  const mapa = new Map();
-  (IDIOMAS_CATALOGO || []).forEach(item => mapa.set(item.codigo, item.nombre));
-
+  const porIdioma = new Map();
   (maestros.PAISES || []).forEach(p => {
     if (!p || typeof p !== "object") return;
-    const arr = Array.isArray(p.idioma) ? p.idioma : (p.idioma ? [p.idioma] : []);
-    arr.forEach(cod => {
-      const c = String(cod || "").trim().toLowerCase();
-      if (c && !mapa.has(c)) mapa.set(c, `${c.toUpperCase()} (${c})`);
+    const listaIdiomas = Array.isArray(p.idioma)
+      ? p.idioma
+      : (p.idioma ? [p.idioma] : []);
+
+    listaIdiomas.forEach(cod => {
+      const idioma = String(cod || "").trim().toLowerCase();
+      if (!idioma) return;
+      if (!porIdioma.has(idioma)) porIdioma.set(idioma, []);
+      const paises = porIdioma.get(idioma);
+      const nombre = p.nombre || p.codigo;
+      if (!paises.includes(nombre)) paises.push(nombre);
     });
   });
 
   const actualNorm = String(idiomaActual || "").trim().toLowerCase();
-  if (actualNorm && !mapa.has(actualNorm)) {
-    mapa.set(actualNorm, `${actualNorm.toUpperCase()} (${actualNorm})`);
+  if (actualNorm && !porIdioma.has(actualNorm)) {
+    porIdioma.set(actualNorm, ["Sin país asociado"]);
   }
 
   selIdioma.innerHTML = `<option value="">-- Seleccionar idioma --</option>` +
-    Array.from(mapa.entries()).map(([cod, label]) =>
-      `<option value="${escaparHtml(cod)}">${escaparHtml(label)}</option>`
-    ).join("");
+    Array.from(porIdioma.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([idioma, paises]) => {
+        const etiqueta = `${paises.join(" / ")} (${idioma})`;
+        return `<option value="${escaparHtml(idioma)}">${escaparHtml(etiqueta)}</option>`;
+      }).join("");
 
   if (actualNorm) selIdioma.value = actualNorm;
 }
@@ -157,14 +162,14 @@ function renderizarIdiomasSugeridosPorPais() {
     return;
   }
 
-  cont.innerHTML = `<span style="font-size:11px; color:var(--muted); margin-right:4px;">Idiomas del país:</span>` +
+  cont.innerHTML = `<span style="font-size:11px; color:var(--muted); margin-right:4px;">Idiomas sugeridos:</span>` +
     sugeridos.map(s => {
       const activo = s.idioma === idiomaSeleccionado ? "active" : "";
       return `
         <button type="button" class="lang-suggest-chip ${activo}"
-                title="Idioma asociado a ${escaparHtml(s.paisNombre)}"
+                title="Idioma ${escaparHtml(s.idioma)} asociado a: ${escaparHtml(s.paises.join(", "))}"
                 onclick="seleccionarIdiomaSugerido('${escaparHtml(s.idioma)}')">
-          ${escaparHtml(s.bandera)} ${escaparHtml(s.idioma)}
+          ${escaparHtml(s.etiqueta)}
         </button>
       `;
     }).join("");
