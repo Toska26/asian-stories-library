@@ -10,6 +10,7 @@ const RELACIONES_INVERSAS_MAPA = {
   historia_paralela: "historia_paralela",
   relacionado: "relacionado"
 };
+
 const CONFIG_MULTIMEDIA = {
   trailers: {
     claveJson: "trailers",
@@ -52,6 +53,7 @@ const CONFIG_MULTIMEDIA = {
     tituloDefecto: "Video"
   }
 };
+
 function sugerirRelacionInversa(tipoDirecta) {
   const clave = String(tipoDirecta || "").trim().toLowerCase();
   const candidata = RELACIONES_INVERSAS_MAPA[clave] || "relacionado";
@@ -80,6 +82,7 @@ function enlazarEventoRelacionInversaModal() {
     sugerirRelacionInversa(selDirecta.value);
   });
 }
+
 function obtenerIdiomasSugeridosPorPaises(codigosPais) {
   const sugeridos = [];
   const vistos = new Set();
@@ -118,7 +121,7 @@ function actualizarOpcionesSelectIdioma(idiomaActual = "") {
   if (!selIdioma) return;
 
   const mapa = new Map();
-  IDIOMAS_CATALOGO.forEach(item => mapa.set(item.codigo, item.nombre));
+  (IDIOMAS_CATALOGO || []).forEach(item => mapa.set(item.codigo, item.nombre));
 
   (maestros.PAISES || []).forEach(p => {
     if (!p || typeof p !== "object") return;
@@ -202,6 +205,7 @@ async function iniciarNuevoDrama() {
     estreno: "",
     finalizacion: "",
     generos: [],
+    tags: [],
     personas: [],
     entidades: [],
     sinopsis: "",
@@ -209,7 +213,7 @@ async function iniciarNuevoDrama() {
     revisado: false,
     relaciones: [],
     remake: null,
-    multimedia: { portada: [], trailer: [], teaser: [], pilot: [], OST: [], videos: [] }
+    multimedia: { portada: [], trailers: [], teasers: [], pilotos: [], ost: [], videos: [] }
   };
 
   banner.textContent = `✨ Creando ficha nueva con código libre verificado: ${nuevoCodigo}`;
@@ -229,15 +233,19 @@ async function cargarDrama(codigo, mantenerCola = false) {
   try {
     const data = await fetchJsonSinCache(`datos/dramas/${codLim}.json`);
     dramaActual = data;
-    if (!dramaActual.multimedia) dramaActual.multimedia = { portada: [], trailer: [] };
+    if (!dramaActual.multimedia || typeof dramaActual.multimedia !== "object" || Array.isArray(dramaActual.multimedia)) {
+      dramaActual.multimedia = { portada: [] };
+    }
     if (!Array.isArray(dramaActual.multimedia.portada)) dramaActual.multimedia.portada = [];
-    if (!Array.isArray(dramaActual.multimedia.trailer)) dramaActual.multimedia.trailer = [];
     if (!Array.isArray(dramaActual.personas)) dramaActual.personas = [];
     if (!Array.isArray(dramaActual.entidades)) dramaActual.entidades = [];
     if (!Array.isArray(dramaActual.relaciones)) dramaActual.relaciones = [];
-    if (!Array.isArray(dramaActual.generos)) dramaActual.generos = [];
+    if (!Array.isArray(dramaActual.generos)) dramaActual.generos = dramaActual.generos ? [dramaActual.generos].flat().filter(Boolean) : [];
+    if (!Array.isArray(dramaActual.tags)) dramaActual.tags = dramaActual.tags ? [dramaActual.tags].flat().filter(Boolean) : [];
     if (!Array.isArray(dramaActual.pais)) dramaActual.pais = dramaActual.pais ? [dramaActual.pais] : [];
     if (!Array.isArray(dramaActual.alias)) dramaActual.alias = [];
+
+    Object.keys(CONFIG_MULTIMEDIA).forEach(tipo => asegurarArrayMultimedia(tipo));
 
     esModoNuevo = false;
     banner.className = "alert-box alert-ok";
@@ -302,6 +310,16 @@ function volcarDramaAFormulario() {
   document.getElementById("f-remake-codigo").value = remCod || "";
   document.getElementById("f-remake-orden").value = remOrd;
 
+  const elGeneros = document.getElementById("f-generos");
+  if (elGeneros) {
+    elGeneros.value = Array.isArray(dramaActual.generos) ? dramaActual.generos.join(", ") : (dramaActual.generos || "");
+  }
+
+  const elTags = document.getElementById("f-tags");
+  if (elTags) {
+    elTags.value = Array.isArray(dramaActual.tags) ? dramaActual.tags.join(", ") : (dramaActual.tags || "");
+  }
+
   document.getElementById("f-sinopsis").value = dramaActual.sinopsis || "";
 
   renderizarChipsEditor();
@@ -363,6 +381,7 @@ function sincronizarFormularioADrama() {
     delete dramaActual.remake;
   }
 
+  sincronizarCamposExtrasDesdeFormulario();
   dramaActual.sinopsis = document.getElementById("f-sinopsis").value;
 
   renderizarIdiomasSugeridosPorPais();
@@ -398,29 +417,6 @@ function quitarPais(idx) {
   actualizarSalidaJson();
 }
 
-function agregarGenero() {
-  const control = document.getElementById("in-genero") || document.getElementById("sel-genero");
-  if (!control || !dramaActual) return;
-
-  const val = String(control.value || "").trim();
-  if (!val) return;
-
-  if (!Array.isArray(dramaActual.generos)) dramaActual.generos = [];
-  if (!dramaActual.generos.includes(val)) {
-    dramaActual.generos.push(val);
-  }
-
-  control.value = "";
-  renderizarChipsEditor();
-  actualizarSalidaJson();
-}
-
-function quitarGenero(idx) {
-  dramaActual.generos.splice(idx, 1);
-  renderizarChipsEditor();
-  actualizarSalidaJson();
-}
-
 function agregarAlias() {
   const inp = document.getElementById("in-alias");
   const val = inp.value.trim();
@@ -444,10 +440,6 @@ function renderizarChipsEditor() {
     const etiqueta = pObj ? `${pObj.bandera || ""} ${pObj.nombre} (${c})` : c;
     return `<span class="chip">${escaparHtml(etiqueta)} <button type="button" onclick="quitarPais(${i})">×</button></span>`;
   }).join("");
-
-  document.getElementById("chips-generos").innerHTML = (dramaActual.generos || []).map((g, i) =>
-    `<span class="chip">${escaparHtml(g)} <button type="button" onclick="quitarGenero(${i})">×</button></span>`
-  ).join("");
 
   document.getElementById("chips-alias").innerHTML = (dramaActual.alias || []).map((a, i) =>
     `<span class="chip">${escaparHtml(a)} <button type="button" onclick="quitarAlias(${i})">×</button></span>`
@@ -542,31 +534,12 @@ function agregarPortada() {
   const inp = document.getElementById("in-portada-url");
   const url = inp.value.trim();
   if (!url) return;
+  if (!Array.isArray(dramaActual.multimedia.portada)) dramaActual.multimedia.portada = [];
   dramaActual.multimedia.portada.push(url);
   inp.value = "";
   renderizarListasEditor();
   actualizarSalidaJson();
 }
-
-function asegurarArrayTrailers() {
-  if (!dramaActual || typeof dramaActual !== "object") return [];
-  if (!dramaActual.multimedia || typeof dramaActual.multimedia !== "object" || Array.isArray(dramaActual.multimedia)) {
-    dramaActual.multimedia = {};
-  }
-  if (!Array.isArray(dramaActual.multimedia.trailers)) {
-    // Si venía un trailer antiguo como string o array simple, lo adaptamos sin perderlo
-    if (typeof dramaActual.multimedia.trailer === "string" && dramaActual.multimedia.trailer.trim()) {
-      dramaActual.multimedia.trailers = [{ titulo: "Tráiler", url: dramaActual.multimedia.trailer.trim() }];
-    } else if (Array.isArray(dramaActual.multimedia.trailer)) {
-      dramaActual.multimedia.trailers = [...dramaActual.multimedia.trailer];
-    } else {
-      dramaActual.multimedia.trailers = [];
-    }
-  }
-  return dramaActual.multimedia.trailers;
-}
-
-// Compatibilidad con las llamadas anteriores de tráilers
 
 function normalizarEntradasMultimedia(valorRaw, tituloDefecto = "Multimedia") {
   if (!valorRaw) return [];
@@ -579,7 +552,6 @@ function normalizarEntradasMultimedia(valorRaw, tituloDefecto = "Multimedia") {
     if (typeof entry === "string") {
       const limpio = entry.trim();
       if (!limpio) return;
-      // Si el string contiene varias URLs separadas por coma, las separa
       limpio.split(",").forEach((parte, subIdx) => {
         const url = parte.trim();
         if (url) {
@@ -645,9 +617,7 @@ function agregarItemMultimedia(tipo) {
   if (inpUrl) inpUrl.value = "";
 
   renderizarListaMultimedia(tipo);
-  if (typeof actualizarSalidaJson === "function") {
-    actualizarSalidaJson();
-  }
+  actualizarSalidaJson();
 }
 
 function editarItemMultimedia(tipo, index) {
@@ -671,9 +641,7 @@ function editarItemMultimedia(tipo, index) {
   };
 
   renderizarListaMultimedia(tipo);
-  if (typeof actualizarSalidaJson === "function") {
-    actualizarSalidaJson();
-  }
+  actualizarSalidaJson();
 }
 
 function eliminarItemMultimedia(tipo, index) {
@@ -682,9 +650,7 @@ function eliminarItemMultimedia(tipo, index) {
   lista.splice(index, 1);
 
   renderizarListaMultimedia(tipo);
-  if (typeof actualizarSalidaJson === "function") {
-    actualizarSalidaJson();
-  }
+  actualizarSalidaJson();
 }
 
 function renderizarListaMultimedia(tipo) {
@@ -723,22 +689,28 @@ function renderizarTodasListasMultimedia() {
     renderizarListaMultimedia(tipo);
   });
 }
+
 function agregarTrailer() {
   agregarItemMultimedia("trailers");
 }
+
 function eliminarTrailer(index) {
   eliminarItemMultimedia("trailers", index);
 }
+
 function renderizarListaTrailersEditor() {
   renderizarListaMultimedia("trailers");
 }
 
-
-
 function eliminarItemLista(campo, idx) {
-  if (campo === "portada") dramaActual.multimedia.portada.splice(idx, 1);
-  else if (campo === "trailer") dramaActual.multimedia.trailer.splice(idx, 1);
-  else dramaActual[campo].splice(idx, 1);
+  if (campo === "portada") {
+    dramaActual.multimedia.portada.splice(idx, 1);
+  } else if (campo === "trailer" || campo === "trailers") {
+    eliminarItemMultimedia("trailers", idx);
+    return;
+  } else {
+    dramaActual[campo].splice(idx, 1);
+  }
   renderizarListasEditor();
   actualizarSalidaJson();
 }
@@ -807,12 +779,7 @@ function renderizarListasEditor() {
     </div>
   `).join("");
 
-  document.getElementById("lista-trailers-editor").innerHTML = (dramaActual.multimedia.trailer || []).map((t, i) => `
-    <div class="item-row">
-      <span style="word-break:break-all; font-size:12px;"><strong>${escaparHtml(t.titulo)}:</strong> ${escaparHtml(t.url)}</span>
-      <button type="button" class="btn btn-sm" onclick="eliminarItemLista('trailer', ${i})">✕</button>
-    </div>
-  `).join("");
+  renderizarTodasListasMultimedia();
 }
 
 async function abrirModalNuevaRelacion(tituloInicial) {
@@ -901,13 +868,14 @@ async function confirmarCrearFichaRelacionada() {
     estreno: "",
     finalizacion: "",
     generos: [],
+    tags: [],
     personas: [],
     entidades: entidadesHeredadas,
     sinopsis: "",
     activo: true,
     revisado: false,
     relaciones: [{ tipo: relInversa, codigos: [origenCod], titulo: origenTit }],
-    multimedia: { portada: [], trailer: [] }
+    multimedia: { portada: [], trailers: [], teasers: [], pilotos: [], ost: [], videos: [] }
   };
 
   const banner = document.getElementById("editor-status-banner");
@@ -1165,6 +1133,7 @@ async function eliminarDramaEnGitHub() {
     btnGuardar.disabled = !jsonEsValido;
   }
 }
+
 function obtenerOpcionesTipoRelacion() {
   const lista = Array.isArray(maestros?.TIPOS_RELACIONES) ? maestros.TIPOS_RELACIONES : [];
   if (lista.length === 0) {
@@ -1221,65 +1190,15 @@ function poblarSelectTiposRelacionModal(valorDirectaDefecto = "especial", valorI
     }
   }
 }
-function normalizarListaComas(valor) {
+
+function parsearArrayComas(valor) {
   if (Array.isArray(valor)) {
-    return valor
-      .map(v => String(v || "").trim())
-      .filter(Boolean)
-      .join(", ");
+    return valor.map(v => String(v || "").trim()).filter(Boolean);
   }
   if (typeof valor === "string") {
-    return valor
-      .split(",")
-      .map(v => v.trim())
-      .filter(Boolean)
-      .join(", ");
+    return valor.split(",").map(v => v.trim()).filter(Boolean);
   }
-  return "";
-}
-
-function normalizarMultimediaDrama(rawMultimedia) {
-  const src = rawMultimedia && typeof rawMultimedia === "object" ? rawMultimedia : {};
-  const limpiarCampo = (val) => {
-    if (Array.isArray(val)) {
-      return val.map(v => String(v || "").trim()).filter(Boolean).join(", ");
-    }
-    return String(val || "").trim();
-  };
-
-  return {
-    trailer: limpiarCampo(src.trailer),
-    teaser: limpiarCampo(src.teaser),
-    piloto: limpiarCampo(src.piloto ?? src.pilot),
-    OST: limpiarCampo(src.OST ?? src.ost),
-    videos: limpiarCampo(src.videos)
-  };
-}
-
-function cargarCamposExtrasFichaEnFormulario(drama) {
-  if (!drama || typeof drama !== "object") return;
-
-  drama.generos = normalizarListaComas(drama.generos);
-  drama.tags = normalizarListaComas(drama.tags);
-  drama.multimedia = normalizarMultimediaDrama(drama.multimedia);
-
-  const elGeneros = document.getElementById("f-generos") || document.getElementById("in-generos");
-  const elTags = document.getElementById("f-tags") || document.getElementById("in-tags");
-  if (elGeneros) elGeneros.value = drama.generos;
-  if (elTags) elTags.value = drama.tags;
-
-  const mapaMultimedia = {
-    "f-mm-trailer": drama.multimedia.trailer,
-    "f-mm-teaser": drama.multimedia.teaser,
-    "f-mm-piloto": drama.multimedia.piloto,
-    "f-mm-ost": drama.multimedia.OST,
-    "f-mm-videos": drama.multimedia.videos
-  };
-
-  Object.entries(mapaMultimedia).forEach(([id, valor]) => {
-    const inp = document.getElementById(id);
-    if (inp) inp.value = valor || "";
-  });
+  return [];
 }
 
 function sincronizarCamposExtrasDesdeFormulario() {
@@ -1288,33 +1207,17 @@ function sincronizarCamposExtrasDesdeFormulario() {
   const elGeneros = document.getElementById("f-generos") || document.getElementById("in-generos");
   const elTags = document.getElementById("f-tags") || document.getElementById("in-tags");
 
-  if (elGeneros) dramaActual.generos = normalizarListaComas(elGeneros.value);
-  else dramaActual.generos = normalizarListaComas(dramaActual.generos);
+  if (elGeneros) {
+    dramaActual.generos = parsearArrayComas(elGeneros.value);
+  } else if (!Array.isArray(dramaActual.generos)) {
+    dramaActual.generos = parsearArrayComas(dramaActual.generos);
+  }
 
-  if (elTags) dramaActual.tags = normalizarListaComas(elTags.value);
-  else dramaActual.tags = normalizarListaComas(dramaActual.tags);
-
-  const leer = (id, respaldo) => {
-    const inp = document.getElementById(id);
-    if (!inp) return String(respaldo || "").trim();
-    return String(inp.value || "").trim();
-  };
-
-  const prevMm = normalizarMultimediaDrama(dramaActual.multimedia);
-  const mmActualizado = {
-    trailer: leer("f-mm-trailer", prevMm.trailer),
-    teaser: leer("f-mm-teaser", prevMm.teaser),
-    piloto: leer("f-mm-piloto", prevMm.piloto),
-    OST: leer("f-mm-ost", prevMm.OST),
-    videos: leer("f-mm-videos", prevMm.videos)
-  };
-
-  // Conserva solo las claves que tengan contenido para no ensuciar fichas vacías
-  const mmLimpio = {};
-  Object.entries(mmActualizado).forEach(([clave, val]) => {
-    if (val) mmLimpio[clave] = val;
-  });
-  dramaActual.multimedia = mmLimpio;
+  if (elTags) {
+    dramaActual.tags = parsearArrayComas(elTags.value);
+  } else if (!Array.isArray(dramaActual.tags)) {
+    dramaActual.tags = parsearArrayComas(dramaActual.tags);
+  }
 }
 
 function abrirFichaPersonaDesdeEditor(codigoPr) {
