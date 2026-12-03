@@ -268,7 +268,7 @@ async function eliminarRegistroMaestro(tipo, codigo) {
     return;
   }
 
-  const ruta = `datos/maestros/${tipoNorm}.json`;
+  const ruta = `datos/${tipoNorm}.json`;
   if (!confirm(`¿Eliminar definitivamente "${nombreMostrar}" (${codNorm}) de ${ruta} en GitHub?`)) {
     return;
   }
@@ -649,7 +649,7 @@ async function guardarNuevoRegistroMaestro() {
     if (paisArr.length === 0) delete nuevoObj.pais;
   }
 
-  const ruta = `datos/maestros/${tipoMaestroModal}.json`;
+  const ruta = `datos/${tipoMaestroModal}.json`;
   const urlApi = `${API_BASE}/${ruta}`;
 
   fb.className = "alert-box alert-info";
