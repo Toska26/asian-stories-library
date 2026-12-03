@@ -6,7 +6,7 @@ let paisesMaestroTemp = [];
 let profesionesMaestroTemp = [];
 let franquiciaJsonValidado = null;
 let entidadAliasTemp = [];
-let entidadTiposDisponibles = ["Emisora", "Productora", "Plataforma", "Distribuidora"];
+let entidadTiposDisponibles = [];
 let entidadJsonBase = null;
 
 function seleccionarTablaMaestro(tipo) {
@@ -404,7 +404,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     entidadJsonBase = entidadInicial;
     entidadAliasTemp = Array.isArray(entidadInicial.alias) ? [...entidadInicial.alias] : [];
     entidadTiposDisponibles = [...new Set([
-      "Emisora", "Productora", "Plataforma", "Distribuidora",
+      ...(maestros.TIPOS_ENTIDADES || []).map(t => typeof t === "string" ? t : t.nombre || t.codigo),
       ...(Array.isArray(entidadInicial.tipos) ? entidadInicial.tipos : [])
     ])];
 
@@ -716,7 +716,11 @@ function aplicarEntidadEnFormulario(objeto) {
     selPais.appendChild(opt);
   }
   selPais.value = objeto.pais;
-  entidadTiposDisponibles = [...new Set([...entidadTiposDisponibles, ...objeto.tipos])];
+  entidadTiposDisponibles = [...new Set([
+    ...(maestros.TIPOS_ENTIDADES || []).map(t => typeof t === "string" ? t : t.nombre || t.codigo),
+    ...entidadTiposDisponibles,
+    ...objeto.tipos
+  ])];
   const tiposCont = document.getElementById("mm-ent-tipos");
   tiposCont.innerHTML = entidadTiposDisponibles.map(tipo => `
     <label class="entity-type-option">
