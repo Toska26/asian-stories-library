@@ -138,6 +138,18 @@ main {
   border-color: var(--ok);
 }
 .btn-ok:hover:not(:disabled) { background: #15803d; }
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: #fca5a5;
+}
+.btn-danger:hover:not(:disabled) { background: #fecaca; }
+.btn-warn {
+  background: var(--warn-bg);
+  color: #92400e;
+  border-color: #fcd34d;
+}
+.btn-warn:hover:not(:disabled) { background: #fde68a; }
 .btn-sm { padding: 4px 8px; font-size: 12px; }
 
 .kpi-grid {
