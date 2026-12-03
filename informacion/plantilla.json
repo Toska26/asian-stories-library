@@ -1,16 +1,16 @@
 {
     "codigo": "DR000000",
     "bl": false,
-    "titulo": null,
-    "tituloOriginal": null,
-    "alias": [],
-    "pais": [],
-    "idioma": null,
+    "titulo": "",
+    "tituloOriginal": "",
+    "alias": [""],
+    "pais": [""],
+    "idioma": "",
     "anio": null,
-    "tipo": null,
+    "tipo": "",
     "franquicia": {  "codigo": "",  "orden": 1},
-    "universo": null,
-    "serie": null,
+    "universo": "",
+    "serie": "",
     "remake": {  "codigo": "",  "orden": 1},
     "origen":  {
         "tipo": "Novela",
@@ -24,11 +24,11 @@
     "temporada": null,
     "episodios": null,
     "duracion": null,
-    "estado": null,
+    "estado": "",
     "estreno": null,
     "finalizacion": null,
-    "generos": [],
-    "tags": [],
+    "generos": [""],
+    "tags": [""],
     "personas": [
            {
       "nombre": "",
@@ -74,7 +74,7 @@
             "foto": ""
         }
     ],
-    "sinopsis": null,
+    "sinopsis": "",
     
     "multimedia": {
         "portada": [],
