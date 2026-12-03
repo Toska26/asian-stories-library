@@ -392,6 +392,45 @@
             </div>
             <div id="lista-trailers-editor" class="item-list"></div>
           </div>
+          <div class="form-group" style="margin-top:10px;">
+              <label>Añadir Teaser</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="in-teaser-titulo" placeholder="Título (ej: Teaser 1)" style="flex:1; min-width:140px;" />
+                <input type="text" id="in-teaser-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('teasers')">+ Añadir</button>
+              </div>
+              <div id="lista-teasers-editor" class="item-list"></div>
+            </div>
+            
+            <div class="form-group" style="margin-top:10px;">
+              <label>Añadir Piloto</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="in-piloto-titulo" placeholder="Título (ej: Tráiler piloto)" style="flex:1; min-width:140px;" />
+                <input type="text" id="in-piloto-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('pilotos')">+ Añadir</button>
+              </div>
+              <div id="lista-pilotos-editor" class="item-list"></div>
+            </div>
+            
+            <div class="form-group" style="margin-top:10px;">
+              <label>Añadir OST</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="in-ost-titulo" placeholder="Título (ej: Tema principal - Artista)" style="flex:1; min-width:140px;" />
+                <input type="text" id="in-ost-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('ost')">+ Añadir</button>
+              </div>
+              <div id="lista-ost-editor" class="item-list"></div>
+            </div>
+            
+            <div class="form-group" style="margin-top:10px;">
+              <label>Añadir Video</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="in-videos-titulo" placeholder="Título (ej: Detrás de cámaras)" style="flex:1; min-width:140px;" />
+                <input type="text" id="in-videos-url" placeholder="https://..." style="flex:2; min-width:200px;" />
+                <button type="button" class="btn btn-sm" onclick="agregarItemMultimedia('videos')">+ Añadir</button>
+              </div>
+              <div id="lista-videos-editor" class="item-list"></div>
+            </div>
         </div>
       </div>
 
