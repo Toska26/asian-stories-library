@@ -132,18 +132,18 @@
       ]
     }
   ],
-  "especiales": [
+  "activo": true,
+  "relaciones": [
     {
-      "titulo": "Our Skyy — Puppy Honey",
-      "tituloOriginal": "Our Skyy",
-      "alias": [
-        "Our Skyy: Pick & Rome"
+      "tipo": "especial",
+      "codigos": [
+        "DR000774"
       ],
-      "tipo": "Especial",
-      "anio": 2018,
-      "episodios": 1,
-      "estreno": "2018-11-23"
+      "titulo": "Our Skyy — Puppy Honey",
+      "episodios": [
+        1
+      ],
+      "descripcion": "Episodio especial de Our Skyy que continúa la historia de Pick y Rome de Senior Secret Love: Puppy Honey."
     }
-  ],
-  "activo": true
+  ]
 }
