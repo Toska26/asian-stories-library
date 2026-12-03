@@ -38,6 +38,7 @@ const maestros = {
   SHIPS: [],
   UNIVERSOS: [],
   PAISES: [],
-  GENEROS: [],
+  TIPOS: [],
+  TIPOS_RELACIONES: [],
   BIBLIOTECA: []
 };
