@@ -27,6 +27,7 @@ const maestros = {
   UNIVERSOS: [],
   PAISES: [],
   TIPOS: [],
+  ESTADOS: [],
   TIPOS_RELACIONES: [],
   BIBLIOTECA: []
 };
