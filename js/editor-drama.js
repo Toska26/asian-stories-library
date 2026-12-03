@@ -2,15 +2,6 @@ let dramaActual = null;
 let esModoNuevo = true;
 let jsonEsValido = true;
 
-const RELACIONES_INVERSAS_MAPA = {
-  secuela: "precuela",
-  precuela: "secuela",
-  spin_off: "relacionado",
-  especial: "relacionado",
-  historia_paralela: "historia_paralela",
-  relacionado: "relacionado"
-};
-
 const CONFIG_MULTIMEDIA = {
   trailers: {
     claveJson: "trailers",
@@ -54,23 +45,25 @@ const CONFIG_MULTIMEDIA = {
   }
 };
 
+function obtenerTipoRelacionCatalogo(codigo) {
+  const clave = String(codigo || "").trim().toLowerCase();
+  return (maestros.TIPOS_RELACIONES || []).find(item =>
+    String(item.codigo || item.id || "").trim().toLowerCase() === clave
+  ) || null;
+}
+
 function sugerirRelacionInversa(tipoDirecta) {
-  const clave = String(tipoDirecta || "").trim().toLowerCase();
-  const candidata = RELACIONES_INVERSAS_MAPA[clave] || "relacionado";
   const selInversa = document.getElementById("nr-rel-inversa");
   if (!selInversa) return;
 
-  const opciones = [...selInversa.options];
-  const coincidenciaExacta = opciones.find(o => o.value.toLowerCase() === candidata);
-  if (coincidenciaExacta) {
-    selInversa.value = coincidenciaExacta.value;
-    return;
-  }
+  const relacion = obtenerTipoRelacionCatalogo(tipoDirecta);
+  const candidata = relacion && relacion.inverso;
+  if (!candidata) return;
 
-  const coincidenciaRelacionado = opciones.find(o => o.value.toLowerCase().includes("relacionado"));
-  if (coincidenciaRelacionado) {
-    selInversa.value = coincidenciaRelacionado.value;
-  }
+  const coincidencia = [...selInversa.options].find(o =>
+    o.value.toLowerCase() === String(candidata).trim().toLowerCase()
+  );
+  if (coincidencia) selInversa.value = coincidencia.value;
 }
 
 function enlazarEventoRelacionInversaModal() {
@@ -810,13 +803,8 @@ async function abrirModalNuevaRelacion(tituloInicial) {
     selTipo.value = "ES";
   }
 
-  poblarSelectTiposRelacionModal("especial", "relacionado");
+  poblarSelectTiposRelacionModal("especial");
   enlazarEventoRelacionInversaModal();
-
-  const selDirecta = document.getElementById("nr-rel-directa");
-  if (selDirecta) {
-    sugerirRelacionInversa(selDirecta.value);
-  }
 
   document.getElementById("modal-nueva-relacion").classList.add("open");
 }
@@ -1170,7 +1158,7 @@ function obtenerOpcionesTipoRelacion() {
     .filter(op => op.valor);
 }
 
-function poblarSelectTiposRelacionModal(valorDirectaDefecto = "especial", valorInversaDefecto = "relacionado") {
+function poblarSelectTiposRelacionModal(valorDirectaDefecto = "especial") {
   const opciones = obtenerOpcionesTipoRelacion();
   const htmlOpciones = opciones
     .map(op => `<option value="${escaparHtml(op.valor)}">${escaparHtml(op.etiqueta)}</option>`)
@@ -1188,14 +1176,8 @@ function poblarSelectTiposRelacionModal(valorDirectaDefecto = "especial", valorI
     }
   }
 
-  if (selInversa) {
-    selInversa.innerHTML = htmlOpciones;
-    if ([...selInversa.options].some(o => o.value === valorInversaDefecto)) {
-      selInversa.value = valorInversaDefecto;
-    } else if (selInversa.options.length > 0) {
-      selInversa.selectedIndex = 0;
-    }
-  }
+  if (selInversa) selInversa.innerHTML = htmlOpciones;
+  if (selDirecta) sugerirRelacionInversa(selDirecta.value);
 }
 
 function parsearArrayComas(valor) {
