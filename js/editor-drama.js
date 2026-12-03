@@ -285,7 +285,9 @@ function volcarDramaAFormulario() {
   document.getElementById("f-idioma").value = dramaActual.idioma || "";
 
   document.getElementById("f-anio").value = dramaActual.anio ?? "";
-  document.getElementById("f-estado").value = dramaActual.estado || "finalizado";
+  const estadoFicha = dramaActual.estado || "finalizado";
+  if (typeof asegurarOpcionEstado === "function") asegurarOpcionEstado(estadoFicha);
+  document.getElementById("f-estado").value = estadoFicha;
   document.getElementById("f-estreno").value = dramaActual.estreno || "";
   document.getElementById("f-finalizacion").value = dramaActual.finalizacion || "";
 
