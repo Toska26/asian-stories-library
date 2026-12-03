@@ -16,10 +16,20 @@ function normalizarTextoBusqueda(txt) {
 }
 
 function cambiarPestana(nombre) {
-  ["auditoria", "editor", "maestros"].forEach(p => {
-    document.getElementById(`panel-${p}`).classList.toggle("hidden", p !== nombre);
-    document.getElementById(`tab-${p}`).classList.toggle("active", p === nombre);
+  ["auditoria", "mantenimiento", "editor", "maestros"].forEach(p => {
+    const panel = document.getElementById(`panel-${p}`);
+    const tab = document.getElementById(`tab-${p}`);
+    if (panel) panel.classList.toggle("hidden", p !== nombre);
+    if (tab) tab.classList.toggle("active", p === nombre);
   });
+
+  if (nombre === "auditoria") {
+    if (typeof renderizarKpisAuditoria === "function") renderizarKpisAuditoria();
+    if (typeof renderizarTablaAuditoria === "function") renderizarTablaAuditoria();
+  } else if (nombre === "mantenimiento") {
+    if (typeof renderizarKpisMantenimiento === "function") renderizarKpisMantenimiento();
+    if (typeof renderizarTablaMantenimiento === "function") renderizarTablaMantenimiento();
+  }
 }
 
 async function cargarMaestros() {
