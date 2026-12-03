@@ -1,7 +1,8 @@
 /**
  * @file scripts/auditoria_mantenimiento.js
  * @description Genera informes estructurados en auditoria/ para mantenimiento diario,
- *              respetando el campo "revisado": true para omitir fichas ya cerradas.
+ *              respetando el campo "revisado": true para omitir fichas ya cerradas
+ *              e incluyendo métricas y listados de reparto sin PR y dramas revisados.
  */
 
 const fs = require('fs');
@@ -57,7 +58,14 @@ archivos.forEach(archivo => {
         drama._archivo = archivo;
         dramas.push(drama);
     } catch (e) {
-        erroresLectura.push({ archivo, error: e.message });
+        erroresLectura.push({
+            codigo: archivo.replace(/\.json$/i, ''),
+            archivo,
+            titulo: archivo,
+            anio: null,
+            estado: 'error_json',
+            motivo: e.message
+        });
     }
 });
 
@@ -79,6 +87,17 @@ function resumirDrama(d, motivoExtra = "") {
     };
 }
 
+function obtenerPersonasSinPr(d) {
+    if (!d || typeof d !== 'object' || !Array.isArray(d.personas) || d.personas.length === 0) {
+        return [];
+    }
+    return d.personas.filter(p => {
+        if (!p || typeof p !== 'object') return false;
+        const cod = String(p.persona || "").trim().toUpperCase();
+        return cod === "" || cod === "PR000000";
+    });
+}
+
 let totalRevisados = 0;
 
 const reporte = {
@@ -96,15 +115,20 @@ const reporte = {
         sinPortada: [],
         sinSinopsis: [],
         sinPersonas: [],
+        repartoSinPR: [],
         sinEntidades: [],
         codigosRotos: [],
-        erroresJson: erroresLectura
+        erroresJson: erroresLectura,
+        revisados: []
     }
 };
 
 dramas.forEach(d => {
     const estaRevisado = d.revisado === true;
-    if (estaRevisado) totalRevisados++;
+    if (estaRevisado) {
+        totalRevisados++;
+        reporte.listas.revisados.push(resumirDrama(d, "Marcado como revisado: true"));
+    }
 
     const estado = (d.estado || "").toLowerCase().trim();
 
@@ -188,6 +212,15 @@ dramas.forEach(d => {
 
     if (!Array.isArray(d.personas) || d.personas.length === 0) {
         reporte.listas.sinPersonas.push(resumirDrama(d));
+    } else {
+        const sinPr = obtenerPersonasSinPr(d);
+        if (sinPr.length > 0) {
+            const ejemplos = sinPr.slice(0, 4).map(p => p.nombre || '(Sin personaje)').join(', ');
+            const extra = sinPr.length > 4 ? ` (+${sinPr.length - 4} más)` : '';
+            reporte.listas.repartoSinPR.push(
+                resumirDrama(d, `${sinPr.length} de ${d.personas.length} sin código PR: ${ejemplos}${extra}`)
+            );
+        }
     }
 
     if (!Array.isArray(d.entidades) || d.entidades.length === 0) {
@@ -220,8 +253,11 @@ const lineasTxt = [
     `• Sin portada (no revisados): ${reporte.resumen.sinPortada}`,
     `• Sin sinopsis (no revisados): ${reporte.resumen.sinSinopsis}`,
     `• Sin reparto/personas (no revisados): ${reporte.resumen.sinPersonas}`,
+    `• Reparto sin PR (no revisados): ${reporte.resumen.repartoSinPR}`,
     `• Sin entidades (no revisados): ${reporte.resumen.sinEntidades}`,
     `• Códigos rotos (global): ${reporte.resumen.codigosRotos}`,
+    `• Errores en JSON: ${reporte.resumen.erroresJson}`,
+    `• Dramas revisados: ${reporte.resumen.revisados}`,
     `==================================================\n`
 ];
 
@@ -242,6 +278,7 @@ volcarSeccionTxt('ALERTAS DE FECHAS DESFASADAS', reporte.listas.fechasDesfasadas
 volcarSeccionTxt('EN EMISIÓN', reporte.listas.enEmision);
 volcarSeccionTxt('PRÓXIMOS Y ANUNCIADOS', reporte.listas.proximosYAnunciados);
 volcarSeccionTxt('ESPECIALES POR REVISAR / MIGRAR A RELACIONES', reporte.listas.especialesPorMigrar);
+volcarSeccionTxt('REPARTO SIN PR', reporte.listas.repartoSinPR);
 volcarSeccionTxt('CÓDIGOS ROTOS', reporte.listas.codigosRotos);
 
 const rutaTxtSalida = path.join(carpetaAuditoria, 'resumen_mantenimiento.txt');
