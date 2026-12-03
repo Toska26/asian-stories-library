@@ -1004,3 +1004,124 @@ function poblarSelectTiposRelacionModal(valorDirectaDefecto = "especial", valorI
     }
   }
 }
+function normalizarListaComas(valor) {
+  if (Array.isArray(valor)) {
+    return valor
+      .map(v => String(v || "").trim())
+      .filter(Boolean)
+      .join(", ");
+  }
+  if (typeof valor === "string") {
+    return valor
+      .split(",")
+      .map(v => v.trim())
+      .filter(Boolean)
+      .join(", ");
+  }
+  return "";
+}
+
+function normalizarMultimediaDrama(rawMultimedia) {
+  const src = rawMultimedia && typeof rawMultimedia === "object" ? rawMultimedia : {};
+  const limpiarCampo = (val) => {
+    if (Array.isArray(val)) {
+      return val.map(v => String(v || "").trim()).filter(Boolean).join(", ");
+    }
+    return String(val || "").trim();
+  };
+
+  return {
+    trailer: limpiarCampo(src.trailer),
+    teaser: limpiarCampo(src.teaser),
+    piloto: limpiarCampo(src.piloto ?? src.pilot),
+    OST: limpiarCampo(src.OST ?? src.ost),
+    videos: limpiarCampo(src.videos)
+  };
+}
+
+function cargarCamposExtrasFichaEnFormulario(drama) {
+  if (!drama || typeof drama !== "object") return;
+
+  drama.generos = normalizarListaComas(drama.generos);
+  drama.tags = normalizarListaComas(drama.tags);
+  drama.multimedia = normalizarMultimediaDrama(drama.multimedia);
+
+  const elGeneros = document.getElementById("f-generos") || document.getElementById("in-generos");
+  const elTags = document.getElementById("f-tags") || document.getElementById("in-tags");
+  if (elGeneros) elGeneros.value = drama.generos;
+  if (elTags) elTags.value = drama.tags;
+
+  const mapaMultimedia = {
+    "f-mm-trailer": drama.multimedia.trailer,
+    "f-mm-teaser": drama.multimedia.teaser,
+    "f-mm-piloto": drama.multimedia.piloto,
+    "f-mm-ost": drama.multimedia.OST,
+    "f-mm-videos": drama.multimedia.videos
+  };
+
+  Object.entries(mapaMultimedia).forEach(([id, valor]) => {
+    const inp = document.getElementById(id);
+    if (inp) inp.value = valor || "";
+  });
+}
+
+function sincronizarCamposExtrasDesdeFormulario() {
+  if (!dramaActual || typeof dramaActual !== "object") return;
+
+  const elGeneros = document.getElementById("f-generos") || document.getElementById("in-generos");
+  const elTags = document.getElementById("f-tags") || document.getElementById("in-tags");
+
+  if (elGeneros) dramaActual.generos = normalizarListaComas(elGeneros.value);
+  else dramaActual.generos = normalizarListaComas(dramaActual.generos);
+
+  if (elTags) dramaActual.tags = normalizarListaComas(elTags.value);
+  else dramaActual.tags = normalizarListaComas(dramaActual.tags);
+
+  const leer = (id, respaldo) => {
+    const inp = document.getElementById(id);
+    if (!inp) return String(respaldo || "").trim();
+    return String(inp.value || "").trim();
+  };
+
+  const prevMm = normalizarMultimediaDrama(dramaActual.multimedia);
+  const mmActualizado = {
+    trailer: leer("f-mm-trailer", prevMm.trailer),
+    teaser: leer("f-mm-teaser", prevMm.teaser),
+    piloto: leer("f-mm-piloto", prevMm.piloto),
+    OST: leer("f-mm-ost", prevMm.OST),
+    videos: leer("f-mm-videos", prevMm.videos)
+  };
+
+  // Conserva solo las claves que tengan contenido para no ensuciar fichas vacías
+  const mmLimpio = {};
+  Object.entries(mmActualizado).forEach(([clave, val]) => {
+    if (val) mmLimpio[clave] = val;
+  });
+  dramaActual.multimedia = mmLimpio;
+}
+
+function abrirFichaPersonaDesdeEditor(codigoPr) {
+  const codNorm = String(codigoPr || "").trim().toUpperCase();
+  if (!codNorm) return;
+
+  const personaObj = (maestros?.PERSONAS || []).find(
+    p => String(p?.codigo || "").trim().toUpperCase() === codNorm
+  );
+
+  if (typeof abrirModalMaestro === "function") {
+    abrirModalMaestro("PERSONAS", "", personaObj || { codigo: codNorm });
+  }
+}
+
+function renderBotonEditarPersona(codigoPr) {
+  const codNorm = String(codigoPr || "").trim().toUpperCase();
+  if (!codNorm) return "";
+  return `
+    <button type="button"
+            class="btn btn-sm"
+            title="Abrir ficha de ${escaparHtml(codNorm)} para editar datos"
+            onclick="abrirFichaPersonaDesdeEditor('${escaparHtml(codNorm)}')">
+      ✏️ Ficha PR
+    </button>
+  `;
+}
