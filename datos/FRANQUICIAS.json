@@ -600,5 +600,15 @@
     "tipo": "Franquicia",
     "descripcion": "Franquicia japonesa formada por la serie televisiva VIVANT (2023–2026), sus historias derivadas Drum: VIVANT THE ORIGIN STORY y Chingis: VIVANT THE ORIGIN STORY, y la película VIVANT (2026).",
     "activo": true
+  },
+  {
+    "codigo": "FR000065",
+    "nombre": "prueba para eliminar",
+    "pais": "eee",
+    "multimedia": {
+      "portada": "rrr"
+    },
+    "descripcion": "rrr",
+    "activo": true
   }
 ]
