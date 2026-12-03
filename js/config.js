@@ -22,13 +22,14 @@ const ETIQUETAS_CATEGORIAS = {
   enEmision: "📡 En emisión",
   proximosYAnunciados: "🗓️ Próximos / Anunciados",
   especialesPorMigrar: "🔄 Especiales por migrar",
-  repartoSinVincular: "🎭 Reparto sin PR",
+  repartoSinPR: "🎭 Reparto sin PR",
   sinPortada: "🖼️ Sin portada",
   sinSinopsis: "📝 Sin sinopsis",
   sinPersonas: "👤 Sin reparto",
   sinEntidades: "🏢 Sin entidades",
   codigosRotos: "🚨 Códigos rotos",
-  erroresJson: "❌ Errores JSON"
+  erroresJson: "❌ Errores JSON",
+  revisados: "✅ Dramas revisados"
 };
 
 const maestros = {
