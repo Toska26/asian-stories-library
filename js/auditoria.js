@@ -22,11 +22,6 @@ const CATEGORIAS_MANTENIMIENTO = {
   revisados: "Dramas revisados"
 };
 
-const ETIQUETAS_CATEGORIAS = {
-  ...CATEGORIAS_AUDITORIA,
-  ...CATEGORIAS_MANTENIMIENTO
-};
-
 function obtenerTotalDramasReferencia() {
   if (reporteAuditoria && typeof reporteAuditoria.totalDramas === "number" && reporteAuditoria.totalDramas > 0) {
     return reporteAuditoria.totalDramas;
