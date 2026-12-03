@@ -12,7 +12,14 @@
     "universo": null,
     "serie": null,
     "remake": {  "codigo": "",  "orden": 1},
-    "origen": null,
+    "origen":  {
+        "tipo": "Novela",
+        "relacion": "Adaptación",
+        "titulo": "",
+        "tituloOriginal": "",
+        "autor": "",
+        "pais": ""
+      },
     "temporadas": null,
     "temporada": null,
     "episodios": null,
