@@ -15,7 +15,8 @@ const carpetaInformacion = path.join(__dirname, '..', 'informacion');
 
 // 🔍 CAMBIA AQUÍ EL CAMPO QUE QUIERES EXTRAER Y VER SU VALOR
 // Ejemplos: "sinopsis", "anio", "multimedia.portada", "tituloOriginal"
-const campoABuscar = "relaciones"; 
+//const campoABuscar = "relaciones"; 
+const campoABuscar = "especiales"; 
 
 function obtenerValorAnidado(obj, ruta) {
     return ruta.split('.').reduce((acc, parte) => (acc && acc[parte] !== undefined) ? acc[parte] : undefined, obj);
