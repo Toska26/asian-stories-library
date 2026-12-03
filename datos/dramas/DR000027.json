@@ -237,18 +237,18 @@
       ]
     }
   ],
-  "especiales": [
+  "activo": true,
+  "relaciones": [
     {
-      "titulo": "Our Skyy — Kiss Me Again",
-      "tituloOriginal": "Our Skyy",
-      "alias": [
-        "Our Skyy: Pete & Kao"
+      "tipo": "especial",
+      "codigos": [
+        "DR000774"
       ],
-      "tipo": "Especial",
-      "anio": 2018,
-      "episodios": 1,
-      "estreno": "2018-12-14"
+      "titulo": "Our Skyy — Kiss Me Again",
+      "episodios": [
+        4
+      ],
+      "descripcion": "Episodio de Our Skyy que continúa la historia de Kiss Me Again."
     }
-  ],
-  "activo": true
+  ]
 }
