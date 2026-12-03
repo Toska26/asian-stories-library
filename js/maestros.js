@@ -353,6 +353,8 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     ? `Editar en ${tipoMaestroModal} (${sigCod})`
     : `Nuevo registro en ${tipoMaestroModal}`;
   document.getElementById("modal-maestro-feedback").classList.add("hidden");
+  const contenedorCamposMaestro = document.getElementById("modal-maestro-campos");
+  contenedorCamposMaestro.classList.toggle("form-grid", tipoMaestroModal !== "ENTIDADES");
 
   if (tipoMaestroModal === "FRANQUICIAS") {
     const franquiciaInicial = esEdicion
@@ -462,11 +464,11 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
               <div id="mm-ent-tipos" class="entity-types-list">${checksTipos}</div>
             </div>
             <div class="form-group full">
-              <label>Estado</label>
-              <select id="mm-ent-activo" onchange="actualizarJsonEntidadDesdeFormulario()">
-                <option value="true" ${entidadInicial.activo !== false ? "selected" : ""}>Activo</option>
-                <option value="false" ${entidadInicial.activo === false ? "selected" : ""}>Inactivo</option>
-              </select>
+              <label class="entity-active-option">
+                <input type="checkbox" id="mm-ent-activo" ${entidadInicial.activo !== false ? "checked" : ""}
+                  onchange="actualizarJsonEntidadDesdeFormulario()" />
+                Activo
+              </label>
             </div>
           </div>
         </section>
@@ -669,7 +671,7 @@ function actualizarJsonEntidadDesdeFormulario() {
     alias: [...entidadAliasTemp],
     pais: document.getElementById("mm-ent-pais").value,
     tipos: [...document.querySelectorAll(".mm-ent-tipo:checked")].map(x => x.value),
-    activo: document.getElementById("mm-ent-activo").value === "true"
+    activo: document.getElementById("mm-ent-activo").checked
   };
   campo.value = JSON.stringify(objeto, null, 2);
 }
@@ -707,7 +709,7 @@ function aplicarEntidadEnFormulario(objeto) {
   entidadAliasTemp = [...objeto.alias];
   document.getElementById("mm-ent-codigo").value = objeto.codigo;
   document.getElementById("mm-ent-nombre").value = objeto.nombre;
-  document.getElementById("mm-ent-activo").value = String(objeto.activo);
+  document.getElementById("mm-ent-activo").checked = objeto.activo;
   const selPais = document.getElementById("mm-ent-pais");
   if (![...selPais.options].some(o => o.value === objeto.pais)) {
     const opt = document.createElement("option");
