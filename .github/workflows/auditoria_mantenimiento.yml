@@ -1,7 +1,7 @@
 name: Auditoría Manual de Mantenimiento
 
 on:
-  workflow_dispatch: # Solo se ejecuta cuando tú pulsas el botón en GitHub Actions
+  workflow_dispatch: # Solo se ejecuta cuando pulsas el botón o lanzas el dispatch desde el gestor
 
 permissions:
   contents: write
