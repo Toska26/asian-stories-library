@@ -242,13 +242,22 @@
               <input type="number" id="f-remake-orden" min="1" oninput="sincronizarFormularioADrama()" />
             </div>
 
-            <div class="form-group full">
-              <label>Géneros</label>
-              <div style="display:flex; gap:6px;">
-                <select id="sel-genero"></select>
-                <button type="button" class="btn btn-sm" onclick="agregarGenero()">+ Añadir</button>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="f-generos">Géneros (separados por coma)</label>
+                <input type="text"
+                       id="f-generos"
+                       placeholder="Ej: Romance, Drama, BL"
+                       oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();" />
               </div>
-              <div id="chips-generos" class="chips-wrap"></div>
+            
+              <div class="form-group full">
+                <label for="f-tags">Tags (separados por coma)</label>
+                <input type="text"
+                       id="f-tags"
+                       placeholder="Ej: universidad, amigos a amantes, final feliz"
+                       oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();" />
+              </div>
             </div>
 
             <div class="form-group full">
