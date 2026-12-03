@@ -12,14 +12,10 @@
     "TH"
   ],
   "idioma": "th",
-  "franquicia": {
-    "codigo": "",
-    "orden": 0
-  },
   "temporadas": 1,
   "temporada": 1,
   "episodios": 12,
-  "estado": "en_emision",
+  "estado": "finalizado",
   "estreno": "2026-09-12",
   "generos": [
     "Romance",
@@ -136,7 +132,11 @@
       "https://image.tmdb.org/t/p/original/4tMEPQlZO2B4wG4c0sHuoyaq4T8.jpg"
     ],
     "trailer": [
-      "https://www.youtube.com/watch?v=xSFjW0tRWV8"
+      "https://www.youtube.com/watch?v=xSFjW0tRWV8",
+      {
+        "titulo": "Trailer MDL",
+        "url": "https://v.mydramalist.com/e3d/e3dcbbd3700f2751672af339581d8fa3.mp4"
+      }
     ],
     "pilot": [
       "https://www.youtube.com/watch?v=tn4kAkUoQX4"
@@ -160,5 +160,10 @@
     }
   ],
   "activo": true,
-  "finalizacion": "2026-11-28"
+  "finalizacion": "2026-11-28",
+  "relaciones": [],
+  "bl": true,
+  "revisado": false,
+  "duracion": 45,
+  "serie": ""
 }
