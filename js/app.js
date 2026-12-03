@@ -24,20 +24,25 @@ function cambiarPestana(nombre) {
 
 async function cargarMaestros() {
   const archivos = [
-    { key: "PERSONAS", ruta: "datos/PERSONAS.json", claves: ["personas", "items"] },
-    { key: "ENTIDADES", ruta: "datos/ENTIDADES.json", claves: ["entidades", "items"] },
-    { key: "FRANQUICIAS", ruta: "datos/FRANQUICIAS.json", claves: ["franquicias", "items"] },
-    { key: "SHIPS", ruta: "datos/SHIPS.json", claves: ["ships", "items"] },
-    { key: "UNIVERSOS", ruta: "datos/UNIVERSOS.json", claves: ["universos", "items"] },
-    { key: "PAISES", ruta: "datos/PAISES.json", claves: ["paises", "items"] },
-    { key: "GENEROS", ruta: "datos/TIPOS.json", claves: ["generos", "items"] },
-    { key: "BIBLIOTECA", ruta: "datos/biblioteca.js", claves: ["dramas", "items", "biblioteca"] }
+    { key: "PERSONAS", ruta: "datos/PERSONAS.json", claves: ["personas", "items"], esJs: false },
+    { key: "ENTIDADES", ruta: "datos/ENTIDADES.json", claves: ["entidades", "items"], esJs: false },
+    { key: "FRANQUICIAS", ruta: "datos/FRANQUICIAS.json", claves: ["franquicias", "items"], esJs: false },
+    { key: "SHIPS", ruta: "datos/SHIPS.json", claves: ["ships", "items"], esJs: false },
+    { key: "UNIVERSOS", ruta: "datos/UNIVERSOS.json", claves: ["universos", "items"], esJs: false },
+    { key: "PAISES", ruta: "datos/PAISES.json", claves: ["paises", "items"], esJs: false },
+    { key: "TIPOS", ruta: "datos/TIPOS.json", claves: ["tipos", "items"], esJs: false },
+    { key: "TIPOS_RELACIONES", ruta: "datos/TIPOS_RELACIONES.json", claves: ["tipos_relaciones", "tiposRelaciones", "relaciones", "items"], esJs: false },
+    { key: "BIBLIOTECA", ruta: "datos/biblioteca.js", claves: ["dramas", "items", "biblioteca"], esJs: true }
   ];
 
   await Promise.all(archivos.map(async a => {
     try {
-      const raw = await fetchJsonSinCache(a.ruta);
-      maestros[a.key] = extraerArrayDeJson(raw, a.claves);
+      if (a.esJs) {
+        maestros[a.key] = await fetchJsBibliotecaSinCache(a.ruta);
+      } else {
+        const raw = await fetchJsonSinCache(a.ruta);
+        maestros[a.key] = extraerArrayDeJson(raw, a.claves);
+      }
     } catch (e) {
       console.warn(`No se pudo cargar ${a.ruta}:`, e);
       maestros[a.key] = [];
@@ -47,35 +52,70 @@ async function cargarMaestros() {
   poblarSelectsMaestros();
 }
 
+function normalizarOpcionCatalogo(item) {
+  if (typeof item === "string") {
+    return { valor: item, etiqueta: item };
+  }
+  const valor = item.codigo || item.id || item.clave || item.tipo || item.nombre || "";
+  const nombre = item.nombre || item.etiqueta || item.titulo || valor;
+  const etiqueta = valor && nombre && valor !== nombre ? `${valor} (${nombre})` : (nombre || valor);
+  return { valor, etiqueta };
+}
+
 function poblarSelectsMaestros() {
   const selPais = document.getElementById("sel-pais");
-  selPais.innerHTML = `<option value="">-- Seleccionar país --</option>` +
-    (maestros.PAISES || []).map(p => {
-      const cod = typeof p === "string" ? p : p.codigo;
-      const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
-      return `<option value="${escaparHtml(cod)}">${escaparHtml(nom)}</option>`;
-    }).join("");
+  if (selPais) {
+    selPais.innerHTML = `<option value="">-- Seleccionar país --</option>` +
+      (maestros.PAISES || []).map(p => {
+        const cod = typeof p === "string" ? p : p.codigo;
+        const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
+        return `<option value="${escaparHtml(cod)}">${escaparHtml(nom)}</option>`;
+      }).join("");
+  }
 
-  actualizarOpcionesSelectIdioma(dramaActual ? dramaActual.idioma : "");
+  if (typeof actualizarOpcionesSelectIdioma === "function") {
+    actualizarOpcionesSelectIdioma(typeof dramaActual === "object" && dramaActual ? dramaActual.idioma : "");
+  }
 
-  const selGen = document.getElementById("sel-genero");
-  selGen.innerHTML = `<option value="">-- Seleccionar género --</option>` +
-    (maestros.GENEROS || []).map(g => {
-      const val = typeof g === "string" ? g : (g.nombre || g.codigo);
-      return `<option value="${escaparHtml(val)}">${escaparHtml(val)}</option>`;
+  const selTipo = document.getElementById("f-tipo");
+  if (selTipo && Array.isArray(maestros.TIPOS) && maestros.TIPOS.length > 0) {
+    const valorPrevio = selTipo.value || "DR";
+    selTipo.innerHTML = maestros.TIPOS.map(t => {
+      const { valor, etiqueta } = normalizarOpcionCatalogo(t);
+      return `<option value="${escaparHtml(valor)}">${escaparHtml(etiqueta)}</option>`;
     }).join("");
+    if ([...selTipo.options].some(o => o.value === valorPrevio)) {
+      selTipo.value = valorPrevio;
+    }
+  }
+
+  const selRel = document.getElementById("in-rel-tipo");
+  if (selRel && Array.isArray(maestros.TIPOS_RELACIONES) && maestros.TIPOS_RELACIONES.length > 0) {
+    const valorPrevioRel = selRel.value;
+    selRel.innerHTML = maestros.TIPOS_RELACIONES.map(r => {
+      const { valor, etiqueta } = normalizarOpcionCatalogo(r);
+      return `<option value="${escaparHtml(valor)}">${escaparHtml(etiqueta)}</option>`;
+    }).join("");
+    if (valorPrevioRel && [...selRel.options].some(o => o.value === valorPrevioRel)) {
+      selRel.value = valorPrevioRel;
+    }
+  }
 
   const selFran = document.getElementById("f-franquicia");
-  selFran.innerHTML = `<option value="">(Sin franquicia)</option>` +
-    (maestros.FRANQUICIAS || []).map(f =>
-      `<option value="${escaparHtml(f.codigo)}">${escaparHtml(f.codigo)} · ${escaparHtml(f.nombre || "")}</option>`
-    ).join("");
+  if (selFran) {
+    selFran.innerHTML = `<option value="">(Sin franquicia)</option>` +
+      (maestros.FRANQUICIAS || []).map(f =>
+        `<option value="${escaparHtml(f.codigo)}">${escaparHtml(f.codigo)} · ${escaparHtml(f.nombre || "")}</option>`
+      ).join("");
+  }
 
   const selEnt = document.getElementById("in-entidad-codigo");
-  selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
-    (maestros.ENTIDADES || []).map(e =>
-      `<option value="${escaparHtml(e.codigo)}">${escaparHtml(e.codigo)} · ${escaparHtml(e.nombre || "")}</option>`
-    ).join("");
+  if (selEnt) {
+    selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
+      (maestros.ENTIDADES || []).map(e =>
+        `<option value="${escaparHtml(e.codigo)}">${escaparHtml(e.codigo)} · ${escaparHtml(e.nombre || "")}</option>`
+      ).join("");
+  }
 }
 
 function buscarEnBiblioteca(texto, max = 18) {
