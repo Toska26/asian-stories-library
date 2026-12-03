@@ -530,7 +530,7 @@ function validarJsonFranquiciaActual() {
   objeto.codigo = String(objeto.codigo || "").trim().toUpperCase();
   objeto.nombre = String(objeto.nombre || "").trim();
 
-  if (!/^FR\\d{6}$/.test(objeto.codigo)) {
+  if (!/^FR\d{6}$/.test(objeto.codigo)) {
     throw new Error("El código debe tener el formato FR000000.");
   }
   if (!objeto.nombre) {
