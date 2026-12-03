@@ -449,3 +449,74 @@ textarea.json-box {
 .queue-bar.active { display: flex; }
 
 .hidden { display: none !important; }
+
+
+/* Editor de entidades: formulario y JSON en paralelo */
+.modal-card-wide {
+  max-width: 1180px;
+}
+.entity-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.entity-editor-panel {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+.entity-editor-panel h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.entity-alias-add {
+  display: flex;
+  gap: 6px;
+}
+.entity-alias-add input {
+  flex: 1;
+  min-width: 0;
+}
+.entity-types-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.entity-type-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f9fafb;
+  font-weight: 500;
+}
+.entity-type-option input {
+  width: auto;
+  margin: 0;
+}
+.entity-json-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+.entity-json-actions small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+#mm-json-entidad {
+  min-height: 460px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 850px) {
+  .entity-editor-grid { grid-template-columns: 1fr; }
+  .modal-card-wide { max-width: 720px; }
+}
