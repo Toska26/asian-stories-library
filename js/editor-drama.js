@@ -10,7 +10,48 @@ const RELACIONES_INVERSAS_MAPA = {
   historia_paralela: "historia_paralela",
   relacionado: "relacionado"
 };
-
+const CONFIG_MULTIMEDIA = {
+  trailers: {
+    claveJson: "trailers",
+    clavesLegado: ["trailers", "trailer"],
+    inputTituloId: "in-trailer-titulo",
+    inputUrlId: "in-trailer-url",
+    listaId: "lista-trailers-editor",
+    tituloDefecto: "Tráiler"
+  },
+  teasers: {
+    claveJson: "teasers",
+    clavesLegado: ["teasers", "teaser"],
+    inputTituloId: "in-teaser-titulo",
+    inputUrlId: "in-teaser-url",
+    listaId: "lista-teasers-editor",
+    tituloDefecto: "Teaser"
+  },
+  pilotos: {
+    claveJson: "pilotos",
+    clavesLegado: ["pilotos", "piloto", "pilot"],
+    inputTituloId: "in-piloto-titulo",
+    inputUrlId: "in-piloto-url",
+    listaId: "lista-pilotos-editor",
+    tituloDefecto: "Piloto"
+  },
+  ost: {
+    claveJson: "ost",
+    clavesLegado: ["ost", "OST"],
+    inputTituloId: "in-ost-titulo",
+    inputUrlId: "in-ost-url",
+    listaId: "lista-ost-editor",
+    tituloDefecto: "OST"
+  },
+  videos: {
+    claveJson: "videos",
+    clavesLegado: ["videos", "video"],
+    inputTituloId: "in-videos-titulo",
+    inputUrlId: "in-videos-url",
+    listaId: "lista-videos-editor",
+    tituloDefecto: "Video"
+  }
+};
 function sugerirRelacionInversa(tipoDirecta) {
   const clave = String(tipoDirecta || "").trim().toLowerCase();
   const candidata = RELACIONES_INVERSAS_MAPA[clave] || "relacionado";
@@ -168,7 +209,7 @@ async function iniciarNuevoDrama() {
     revisado: false,
     relaciones: [],
     remake: null,
-    multimedia: { portada: [], trailer: [] }
+    multimedia: { portada: [], trailer: [], teaser: [], pilot: [], OST: [], videos: [] }
   };
 
   banner.textContent = `✨ Creando ficha nueva con código libre verificado: ${nuevoCodigo}`;
@@ -507,16 +548,192 @@ function agregarPortada() {
   actualizarSalidaJson();
 }
 
-function agregarTrailer() {
-  const tit = document.getElementById("in-trailer-titulo").value.trim() || "Tráiler";
-  const url = document.getElementById("in-trailer-url").value.trim();
-  if (!url) return;
-  dramaActual.multimedia.trailer.push({ titulo: tit, url });
-  document.getElementById("in-trailer-titulo").value = "";
-  document.getElementById("in-trailer-url").value = "";
-  renderizarListasEditor();
-  actualizarSalidaJson();
+function asegurarArrayTrailers() {
+  if (!dramaActual || typeof dramaActual !== "object") return [];
+  if (!dramaActual.multimedia || typeof dramaActual.multimedia !== "object" || Array.isArray(dramaActual.multimedia)) {
+    dramaActual.multimedia = {};
+  }
+  if (!Array.isArray(dramaActual.multimedia.trailers)) {
+    // Si venía un trailer antiguo como string o array simple, lo adaptamos sin perderlo
+    if (typeof dramaActual.multimedia.trailer === "string" && dramaActual.multimedia.trailer.trim()) {
+      dramaActual.multimedia.trailers = [{ titulo: "Tráiler", url: dramaActual.multimedia.trailer.trim() }];
+    } else if (Array.isArray(dramaActual.multimedia.trailer)) {
+      dramaActual.multimedia.trailers = [...dramaActual.multimedia.trailer];
+    } else {
+      dramaActual.multimedia.trailers = [];
+    }
+  }
+  return dramaActual.multimedia.trailers;
 }
+
+// Compatibilidad con las llamadas anteriores de tráilers
+
+function normalizarEntradasMultimedia(valorRaw, tituloDefecto = "Multimedia") {
+  if (!valorRaw) return [];
+
+  const listaOrigen = Array.isArray(valorRaw) ? valorRaw : [valorRaw];
+  const resultado = [];
+
+  listaOrigen.forEach((entry, idx) => {
+    if (!entry) return;
+    if (typeof entry === "string") {
+      const limpio = entry.trim();
+      if (!limpio) return;
+      // Si el string contiene varias URLs separadas por coma, las separa
+      limpio.split(",").forEach((parte, subIdx) => {
+        const url = parte.trim();
+        if (url) {
+          const sufijo = listaOrigen.length > 1 || limpio.includes(",") ? ` ${idx + subIdx + 1}` : "";
+          resultado.push({ titulo: `${tituloDefecto}${sufijo}`, url });
+        }
+      });
+      return;
+    }
+
+    if (typeof entry === "object") {
+      const titulo = String(entry.titulo || entry.title || entry.nombre || `${tituloDefecto} ${idx + 1}`).trim();
+      const url = String(entry.url || entry.enlace || entry.link || entry.src || "").trim();
+      if (url) {
+        resultado.push({ titulo, url });
+      }
+    }
+  });
+
+  return resultado;
+}
+
+function asegurarArrayMultimedia(tipo) {
+  const cfg = CONFIG_MULTIMEDIA[tipo];
+  if (!cfg || !dramaActual || typeof dramaActual !== "object") return [];
+
+  if (!dramaActual.multimedia || typeof dramaActual.multimedia !== "object" || Array.isArray(dramaActual.multimedia)) {
+    dramaActual.multimedia = {};
+  }
+
+  if (!Array.isArray(dramaActual.multimedia[cfg.claveJson])) {
+    let acumulado = [];
+    for (const clave of cfg.clavesLegado) {
+      if (dramaActual.multimedia[clave] !== undefined) {
+        acumulado = normalizarEntradasMultimedia(dramaActual.multimedia[clave], cfg.tituloDefecto);
+        if (clave !== cfg.claveJson) {
+          delete dramaActual.multimedia[clave];
+        }
+        break;
+      }
+    }
+    dramaActual.multimedia[cfg.claveJson] = acumulado;
+  }
+
+  return dramaActual.multimedia[cfg.claveJson];
+}
+
+function agregarItemMultimedia(tipo) {
+  const cfg = CONFIG_MULTIMEDIA[tipo];
+  if (!cfg || !dramaActual) return;
+
+  const inpTitulo = document.getElementById(cfg.inputTituloId);
+  const inpUrl = document.getElementById(cfg.inputUrlId);
+
+  const titulo = String(inpTitulo?.value || "").trim() || cfg.tituloDefecto;
+  const url = String(inpUrl?.value || "").trim();
+  if (!url) return;
+
+  const lista = asegurarArrayMultimedia(tipo);
+  lista.push({ titulo, url });
+
+  if (inpTitulo) inpTitulo.value = "";
+  if (inpUrl) inpUrl.value = "";
+
+  renderizarListaMultimedia(tipo);
+  if (typeof actualizarSalidaJson === "function") {
+    actualizarSalidaJson();
+  }
+}
+
+function editarItemMultimedia(tipo, index) {
+  const cfg = CONFIG_MULTIMEDIA[tipo];
+  const lista = asegurarArrayMultimedia(tipo);
+  const actual = lista[index];
+  if (!cfg || !actual) return;
+
+  const nuevoTitulo = window.prompt(`Título para ${cfg.tituloDefecto}:`, actual.titulo || cfg.tituloDefecto);
+  if (nuevoTitulo === null) return;
+
+  const nuevaUrl = window.prompt(`URL para ${cfg.tituloDefecto}:`, actual.url || "");
+  if (nuevaUrl === null) return;
+
+  const urlLimpia = nuevaUrl.trim();
+  if (!urlLimpia) return;
+
+  lista[index] = {
+    titulo: nuevoTitulo.trim() || cfg.tituloDefecto,
+    url: urlLimpia
+  };
+
+  renderizarListaMultimedia(tipo);
+  if (typeof actualizarSalidaJson === "function") {
+    actualizarSalidaJson();
+  }
+}
+
+function eliminarItemMultimedia(tipo, index) {
+  const lista = asegurarArrayMultimedia(tipo);
+  if (index < 0 || index >= lista.length) return;
+  lista.splice(index, 1);
+
+  renderizarListaMultimedia(tipo);
+  if (typeof actualizarSalidaJson === "function") {
+    actualizarSalidaJson();
+  }
+}
+
+function renderizarListaMultimedia(tipo) {
+  const cfg = CONFIG_MULTIMEDIA[tipo];
+  if (!cfg) return;
+
+  const cont = document.getElementById(cfg.listaId);
+  if (!cont) return;
+
+  const lista = asegurarArrayMultimedia(tipo);
+  if (lista.length === 0) {
+    cont.innerHTML = "";
+    return;
+  }
+
+  cont.innerHTML = lista.map((item, idx) => {
+    const titulo = item?.titulo || `${cfg.tituloDefecto} ${idx + 1}`;
+    const url = item?.url || "";
+    return `
+      <div class="item-row" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px;">
+        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+          <strong>${escaparHtml(titulo)}</strong> · <span>${escaparHtml(url)}</span>
+        </span>
+        <div style="display:flex; gap:4px; flex-shrink:0;">
+          <button type="button" class="btn btn-sm" onclick="editarItemMultimedia('${tipo}', ${idx})" title="Editar elemento">✏️</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="eliminarItemMultimedia('${tipo}', ${idx})" title="Eliminar elemento">✕</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderizarTodasListasMultimedia() {
+  Object.keys(CONFIG_MULTIMEDIA).forEach(tipo => {
+    asegurarArrayMultimedia(tipo);
+    renderizarListaMultimedia(tipo);
+  });
+}
+function agregarTrailer() {
+  agregarItemMultimedia("trailers");
+}
+function eliminarTrailer(index) {
+  eliminarItemMultimedia("trailers", index);
+}
+function renderizarListaTrailersEditor() {
+  renderizarListaMultimedia("trailers");
+}
+
+
 
 function eliminarItemLista(campo, idx) {
   if (campo === "portada") dramaActual.multimedia.portada.splice(idx, 1);
