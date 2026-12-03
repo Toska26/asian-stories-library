@@ -362,7 +362,6 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
           descripcion: "",
           activo: true
         };
-    franquiciaJsonValidado = null;
     document.getElementById("modal-maestro-campos").innerHTML = `
       <div class="form-group full">
         <label>JSON de la franquicia</label>
@@ -372,6 +371,27 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
       </div>
       <div class="form-group full" style="display:flex; justify-content:flex-end;">
         <button type="button" class="btn btn-sm" onclick="validarAplicarJsonFranquicia()">✓ Validar / Aplicar JSON</button>
+      </div>
+    `;
+  } else if (tipoMaestroModal === "UNIVERSOS") {
+    const universoInicial = esEdicion
+      ? registroExistente
+      : {
+          codigo: sigCod,
+          nombre: textoInicial || "",
+          pais: "",
+          descripcion: "",
+          activo: true
+        };
+    document.getElementById("modal-maestro-campos").innerHTML = `
+      <div class="form-group full">
+        <label>JSON del universo</label>
+        <textarea id="mm-json-universo" rows="20" spellcheck="false"
+          style="width:100%; min-height:360px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(universoInicial, null, 2))}</textarea>
+        <small>Modifica el objeto completo. Se conservarán los campos adicionales que incluyas.</small>
+      </div>
+      <div class="form-group full" style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" onclick="validarAplicarJsonUniverso()">✓ Validar / Aplicar JSON</button>
       </div>
     `;
   } else if (tipoMaestroModal === "PERSONAS") {
@@ -593,6 +613,73 @@ function validarAplicarJsonFranquicia() {
   }
 }
 
+function validarJsonUniversoActual() {
+  const campo = document.getElementById("mm-json-universo");
+  if (!campo) throw new Error("No se encontró el editor JSON de universos.");
+
+  let objeto;
+  try {
+    objeto = JSON.parse(campo.value);
+  } catch (e) {
+    throw new Error(`JSON no válido: ${e.message}`);
+  }
+
+  if (!objeto || typeof objeto !== "object" || Array.isArray(objeto)) {
+    throw new Error("El contenido debe ser un único objeto JSON de universo.");
+  }
+
+  objeto.codigo = String(objeto.codigo || "").trim().toUpperCase();
+  objeto.nombre = String(objeto.nombre || "").trim();
+
+  if (!/^UN\\d{6}$/.test(objeto.codigo)) {
+    throw new Error("El código debe tener el formato UN000000.");
+  }
+  if (!objeto.nombre) throw new Error("El campo nombre es obligatorio.");
+  if (codigoEdicionMaestro && objeto.codigo !== codigoEdicionMaestro) {
+    throw new Error(`No puedes cambiar el código de ${codigoEdicionMaestro} al editar el universo.`);
+  }
+
+  const duplicado = (maestros.UNIVERSOS || []).some(u =>
+    String(u.codigo || "").toUpperCase() === objeto.codigo &&
+    objeto.codigo !== codigoEdicionMaestro
+  );
+  if (duplicado) throw new Error(`Ya existe un universo con el código ${objeto.codigo}.`);
+
+  if (objeto.pais !== undefined &&
+      typeof objeto.pais !== "string" &&
+      !(Array.isArray(objeto.pais) && objeto.pais.every(p => typeof p === "string"))) {
+    throw new Error("El campo pais debe ser un código o una lista de códigos.");
+  }
+  if (objeto.pais === undefined) objeto.pais = "";
+
+  if (objeto.descripcion === undefined) objeto.descripcion = "";
+  if (typeof objeto.descripcion !== "string") {
+    throw new Error("El campo descripcion debe ser un texto.");
+  }
+  if (objeto.activo === undefined) objeto.activo = true;
+  if (typeof objeto.activo !== "boolean") {
+    throw new Error("El campo activo debe ser true o false.");
+  }
+
+  return objeto;
+}
+
+function validarAplicarJsonUniverso() {
+  const fb = document.getElementById("modal-maestro-feedback");
+  try {
+    const objeto = validarJsonUniversoActual();
+    document.getElementById("mm-json-universo").value =
+      JSON.stringify(objeto, null, 2);
+    fb.className = "alert-box alert-ok";
+    fb.textContent = `✓ JSON válido: ${objeto.codigo} — ${objeto.nombre}. Ya puedes guardarlo en GitHub.`;
+    fb.classList.remove("hidden");
+  } catch (e) {
+    fb.className = "alert-box alert-err";
+    fb.textContent = `❌ ${e.message}`;
+    fb.classList.remove("hidden");
+  }
+}
+
 function agregarChipModalMaestro(grupo) {
   if (grupo === "pais") {
     const val = document.getElementById("mm-sel-pais").value;
@@ -668,9 +755,19 @@ async function guardarNuevoRegistroMaestro() {
   }
 
   let franquiciaDesdeJson = null;
+  let universoDesdeJson = null;
   if (tipoMaestroModal === "FRANQUICIAS") {
     try {
       franquiciaDesdeJson = validarJsonFranquiciaActual();
+    } catch (e) {
+      fb.className = "alert-box alert-err";
+      fb.textContent = `❌ ${e.message}`;
+      fb.classList.remove("hidden");
+      return;
+    }
+  } else if (tipoMaestroModal === "UNIVERSOS") {
+    try {
+      universoDesdeJson = validarJsonUniversoActual();
     } catch (e) {
       fb.className = "alert-box alert-err";
       fb.textContent = `❌ ${e.message}`;
@@ -681,10 +778,14 @@ async function guardarNuevoRegistroMaestro() {
 
   const cod = franquiciaDesdeJson
     ? franquiciaDesdeJson.codigo
-    : document.getElementById("mm-codigo").value.trim().toUpperCase();
+    : universoDesdeJson
+      ? universoDesdeJson.codigo
+      : document.getElementById("mm-codigo").value.trim().toUpperCase();
   const nombre = franquiciaDesdeJson
     ? franquiciaDesdeJson.nombre
-    : document.getElementById("mm-nombre").value.trim();
+    : universoDesdeJson
+      ? universoDesdeJson.nombre
+      : document.getElementById("mm-nombre").value.trim();
 
   if (!cod || !nombre) {
     fb.className = "alert-box alert-err";
@@ -702,6 +803,8 @@ async function guardarNuevoRegistroMaestro() {
 
   if (tipoMaestroModal === "FRANQUICIAS") {
     nuevoObj = franquiciaDesdeJson;
+  } else if (tipoMaestroModal === "UNIVERSOS") {
+    nuevoObj = universoDesdeJson;
   } else if (tipoMaestroModal === "PERSONAS") {
     const artistico = document.getElementById("mm-artistico").value.trim();
     const nativo = document.getElementById("mm-nativo").value.trim();
