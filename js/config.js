@@ -29,5 +29,6 @@ const maestros = {
   TIPOS: [],
   ESTADOS: [],
   TIPOS_RELACIONES: [],
+  TIPOS_ENTIDADES: [],
   BIBLIOTECA: []
 };
