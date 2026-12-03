@@ -168,18 +168,32 @@ async function detectarRepartoSinVincular(seleccionarDespues = true, escaneoProf
   }
 }
 
+function obtenerClaveInicialCategoria() {
+  const claves = Object.keys(ETIQUETAS_CATEGORIAS || {});
+  const claveFechas = claves.find(k => {
+    const etiqueta = String(ETIQUETAS_CATEGORIAS[k] || "").toLowerCase();
+    return k.toLowerCase().includes("fecha") || etiqueta.includes("fecha");
+  });
+  return claveFechas || claves[0] || "fechasDesfasadas";
+}
+
 function renderizarKpisAuditoria() {
   const kpiCont = document.getElementById("kpi-container");
   if (!kpiCont || !reporteAuditoria) return;
 
-  kpiCont.innerHTML = Object.keys(ETIQUETAS_CATEGORIAS).map(clave => {
+  const claves = Object.keys(ETIQUETAS_CATEGORIAS || {});
+  if (!categoriaActual || !claves.includes(categoriaActual)) {
+    categoriaActual = obtenerClaveInicialCategoria();
+  }
+
+  kpiCont.innerHTML = claves.map(clave => {
     const count = (reporteAuditoria.resumen && reporteAuditoria.resumen[clave]) ??
                   ((reporteAuditoria.listas && reporteAuditoria.listas[clave]) ? reporteAuditoria.listas[clave].length : 0);
     const active = clave === categoriaActual ? "active" : "";
     return `
-      <button class="kpi-btn ${active}" onclick="seleccionarCategoria('${clave}')">
+      <button type="button" class="kpi-btn ${active}" onclick="seleccionarCategoria('${escaparHtml(clave)}')">
         <span class="num">${count}</span>
-        <span class="lbl">${ETIQUETAS_CATEGORIAS[clave]}</span>
+        <span class="lbl">${escaparHtml(ETIQUETAS_CATEGORIAS[clave])}</span>
       </button>
     `;
   }).join("");
