@@ -3,6 +3,70 @@ let categoriaActual = "repartoSinVincular";
 let colaRevision = [];
 let indiceCola = -1;
 
+const TIPO_AUDITORIA_INICIAL = "fechas_desfasadas";
+
+function obtenerClaveCategoriaAuditoria(item) {
+  const raw = String(
+    item?.tipo ||
+    item?.categoria ||
+    item?.codigoTipo ||
+    item?.regla ||
+    item?.motivoTipo ||
+    ""
+  )
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "_");
+
+  if (raw.includes("fecha") && raw.includes("desfas")) return "fechas_desfasadas";
+  if (raw.includes("reparto") || raw.includes("sin_pr") || raw.includes("persona")) return "reparto_sin_pr";
+  return raw || "general";
+}
+
+function aplicarFiltroInicialFechasDesfasadas(listaIncidencias = []) {
+  // Si el estado tiene un selector de categoría/filtro activo, lo fijamos en fechas_desfasadas
+  if (typeof categoriaAuditoriaActiva !== "undefined") {
+    categoriaAuditoriaActiva = TIPO_AUDITORIA_INICIAL;
+  }
+  if (typeof filtroTipoAuditoria !== "undefined") {
+    filtroTipoAuditoria = TIPO_AUDITORIA_INICIAL;
+  }
+
+  const soloFechas = listaIncidencias.filter(
+    item => obtenerClaveCategoriaAuditoria(item) === TIPO_AUDITORIA_INICIAL
+  );
+
+  const elTitulo = document.getElementById("audit-table-title");
+  if (elTitulo) {
+    elTitulo.textContent = "Listado de incidencias · Fechas desfasadas";
+  }
+
+  return soloFechas.length > 0 ? soloFechas : listaIncidencias;
+}
+function obtenerClaveFechasDesfasadas() {
+  if (reporteAuditoria && reporteAuditoria.listas) {
+    if (Object.prototype.hasOwnProperty.call(reporteAuditoria.listas, "fechas_desfasadas")) {
+      return "fechas_desfasadas";
+    }
+    const claveEncontrada = Object.keys(reporteAuditoria.listas).find(k =>
+      k.toLowerCase().includes("fecha") && k.toLowerCase().includes("desfas")
+    );
+    if (claveEncontrada) return claveEncontrada;
+  }
+
+  if (typeof ETIQUETAS_CATEGORIAS === "object" && ETIQUETAS_CATEGORIAS) {
+    const claveEtiqueta = Object.keys(ETIQUETAS_CATEGORIAS).find(k => {
+      const lbl = String(ETIQUETAS_CATEGORIAS[k] || "").toLowerCase();
+      return k.toLowerCase().includes("fecha") || lbl.includes("fecha");
+    });
+    if (claveEtiqueta) return claveEtiqueta;
+  }
+
+  return "fechas_desfasadas";
+}
+
 async function cargarAuditoria() {
   const metaEl = document.getElementById("audit-meta");
   try {
@@ -22,6 +86,11 @@ async function cargarAuditoria() {
   metaEl.textContent = `Última auditoría: ${reporteAuditoria.fechaReferencia || "—"} · Total catálogo: ${maestros.BIBLIOTECA.length} fichas`;
 
   await detectarRepartoSinVincular(false, false);
+
+  if (!categoriaActual || categoriaActual === "repartoSinVincular") {
+    categoriaActual = obtenerClaveFechasDesfasadas();
+  }
+
   renderizarKpisAuditoria();
   renderizarTablaAuditoria();
 }
@@ -89,13 +158,14 @@ async function detectarRepartoSinVincular(seleccionarDespues = true, escaneoProf
   reporteAuditoria.resumen.repartoSinVincular = listaFinal.length;
   reporteAuditoria.listas.repartoSinVincular = listaFinal;
 
-  if (metaEl) {
-    metaEl.textContent = `Última auditoría: ${reporteAuditoria.fechaReferencia || "—"} · Reparto sin PR detectados: ${listaFinal.length}`;
+  if (seleccionarDespues) {
+    categoriaActual = "repartoSinVincular";
+    if (metaEl) {
+      metaEl.textContent = `Última auditoría: ${reporteAuditoria.fechaReferencia || "—"} · Reparto sin PR detectados: ${listaFinal.length}`;
+    }
+    renderizarKpisAuditoria();
+    renderizarTablaAuditoria();
   }
-
-  if (seleccionarDespues) categoriaActual = "repartoSinVincular";
-  renderizarKpisAuditoria();
-  renderizarTablaAuditoria();
 }
 
 function renderizarKpisAuditoria() {
