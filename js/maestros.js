@@ -4,6 +4,7 @@ let codigoEdicionMaestro = null; // null = crear nuevo, string = código a edita
 let aliasMaestroTemp = [];
 let paisesMaestroTemp = [];
 let profesionesMaestroTemp = [];
+let franquiciaJsonValidado = null;
 
 function seleccionarTablaMaestro(tipo) {
   tablaMaestroActual = tipo;
@@ -350,7 +351,30 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     : `Nuevo registro en ${tipoMaestroModal}`;
   document.getElementById("modal-maestro-feedback").classList.add("hidden");
 
-  if (tipoMaestroModal === "PERSONAS") {
+  if (tipoMaestroModal === "FRANQUICIAS") {
+    const franquiciaInicial = esEdicion
+      ? registroExistente
+      : {
+          codigo: sigCod,
+          nombre: textoInicial || "",
+          pais: "",
+          multimedia: { portada: "" },
+          descripcion: "",
+          activo: true
+        };
+    franquiciaJsonValidado = null;
+    document.getElementById("modal-maestro-campos").innerHTML = `
+      <div class="form-group full">
+        <label>JSON de la franquicia</label>
+        <textarea id="mm-json-franquicia" rows="20" spellcheck="false"
+          style="width:100%; min-height:360px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(franquiciaInicial, null, 2))}</textarea>
+        <small>Modifica el objeto completo. Se conservarán los campos adicionales que incluyas.</small>
+      </div>
+      <div class="form-group full" style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" onclick="validarAplicarJsonFranquicia()">✓ Validar / Aplicar JSON</button>
+      </div>
+    `;
+  } else if (tipoMaestroModal === "PERSONAS") {
     aliasMaestroTemp = esEdicion && Array.isArray(registroExistente.alias)
       ? [...registroExistente.alias]
       : [];
@@ -487,6 +511,88 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
   document.getElementById("modal-maestro").classList.add("open");
 }
 
+
+function validarJsonFranquiciaActual() {
+  const campo = document.getElementById("mm-json-franquicia");
+  if (!campo) throw new Error("No se encontró el editor JSON de franquicias.");
+
+  let objeto;
+  try {
+    objeto = JSON.parse(campo.value);
+  } catch (e) {
+    throw new Error(`JSON no válido: ${e.message}`);
+  }
+
+  if (!objeto || typeof objeto !== "object" || Array.isArray(objeto)) {
+    throw new Error("El contenido debe ser un único objeto JSON de franquicia.");
+  }
+
+  objeto.codigo = String(objeto.codigo || "").trim().toUpperCase();
+  objeto.nombre = String(objeto.nombre || "").trim();
+
+  if (!/^FR\\d{6}$/.test(objeto.codigo)) {
+    throw new Error("El código debe tener el formato FR000000.");
+  }
+  if (!objeto.nombre) {
+    throw new Error("El campo nombre es obligatorio.");
+  }
+  if (codigoEdicionMaestro && objeto.codigo !== codigoEdicionMaestro) {
+    throw new Error(`No puedes cambiar el código de ${codigoEdicionMaestro} al editar la franquicia.`);
+  }
+
+  const duplicado = (maestros.FRANQUICIAS || []).some(f =>
+    String(f.codigo || "").toUpperCase() === objeto.codigo &&
+    objeto.codigo !== codigoEdicionMaestro
+  );
+  if (duplicado) {
+    throw new Error(`Ya existe una franquicia con el código ${objeto.codigo}.`);
+  }
+
+  if (objeto.pais !== undefined &&
+      typeof objeto.pais !== "string" &&
+      !(Array.isArray(objeto.pais) && objeto.pais.every(p => typeof p === "string"))) {
+    throw new Error("El campo pais debe ser un código o una lista de códigos.");
+  }
+  if (objeto.pais === undefined) objeto.pais = "";
+
+  if (objeto.multimedia === undefined || objeto.multimedia === null) objeto.multimedia = {};
+  if (typeof objeto.multimedia !== "object" || Array.isArray(objeto.multimedia)) {
+    throw new Error("El campo multimedia debe ser un objeto.");
+  }
+  if (objeto.multimedia.portada === undefined) objeto.multimedia.portada = "";
+  if (typeof objeto.multimedia.portada !== "string") {
+    throw new Error("multimedia.portada debe ser un texto (URL o cadena vacía).");
+  }
+
+  if (objeto.descripcion === undefined) objeto.descripcion = "";
+  if (typeof objeto.descripcion !== "string") {
+    throw new Error("El campo descripcion debe ser un texto.");
+  }
+  if (objeto.activo === undefined) objeto.activo = true;
+  if (typeof objeto.activo !== "boolean") {
+    throw new Error("El campo activo debe ser true o false.");
+  }
+
+  return objeto;
+}
+
+function validarAplicarJsonFranquicia() {
+  const fb = document.getElementById("modal-maestro-feedback");
+  try {
+    franquiciaJsonValidado = validarJsonFranquiciaActual();
+    document.getElementById("mm-json-franquicia").value =
+      JSON.stringify(franquiciaJsonValidado, null, 2);
+    fb.className = "alert-box alert-ok";
+    fb.textContent = `✓ JSON válido: ${franquiciaJsonValidado.codigo} — ${franquiciaJsonValidado.nombre}. Ya puedes guardarlo en GitHub.`;
+    fb.classList.remove("hidden");
+  } catch (e) {
+    franquiciaJsonValidado = null;
+    fb.className = "alert-box alert-err";
+    fb.textContent = `❌ ${e.message}`;
+    fb.classList.remove("hidden");
+  }
+}
+
 function agregarChipModalMaestro(grupo) {
   if (grupo === "pais") {
     const val = document.getElementById("mm-sel-pais").value;
@@ -561,8 +667,24 @@ async function guardarNuevoRegistroMaestro() {
     return;
   }
 
-  const cod = document.getElementById("mm-codigo").value.trim().toUpperCase();
-  const nombre = document.getElementById("mm-nombre").value.trim();
+  let franquiciaDesdeJson = null;
+  if (tipoMaestroModal === "FRANQUICIAS") {
+    try {
+      franquiciaDesdeJson = validarJsonFranquiciaActual();
+    } catch (e) {
+      fb.className = "alert-box alert-err";
+      fb.textContent = `❌ ${e.message}`;
+      fb.classList.remove("hidden");
+      return;
+    }
+  }
+
+  const cod = franquiciaDesdeJson
+    ? franquiciaDesdeJson.codigo
+    : document.getElementById("mm-codigo").value.trim().toUpperCase();
+  const nombre = franquiciaDesdeJson
+    ? franquiciaDesdeJson.nombre
+    : document.getElementById("mm-nombre").value.trim();
 
   if (!cod || !nombre) {
     fb.className = "alert-box alert-err";
@@ -578,7 +700,9 @@ async function guardarNuevoRegistroMaestro() {
 
   let nuevoObj;
 
-  if (tipoMaestroModal === "PERSONAS") {
+  if (tipoMaestroModal === "FRANQUICIAS") {
+    nuevoObj = franquiciaDesdeJson;
+  } else if (tipoMaestroModal === "PERSONAS") {
     const artistico = document.getElementById("mm-artistico").value.trim();
     const nativo = document.getElementById("mm-nativo").value.trim();
     const genero = document.getElementById("mm-genero").value;
