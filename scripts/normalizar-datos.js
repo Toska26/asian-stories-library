@@ -40,7 +40,8 @@ function ejecutarNormalizacionMasiva() {
                             "Próximamente": "proximamente",
                             "Anunciado": "anunciado",
                             "Cancelado": "cancelado",
-                            "Antiguo": "antiguo"
+                            "Antiguo": "finalizado",
+                            "antiguo": "finalizado"
                         };
                         if (mapEstados[drama.estado]) {
                             drama.estado = mapEstados[drama.estado];
