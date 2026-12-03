@@ -8,7 +8,8 @@ let profesionesMaestroTemp = [];
 function seleccionarTablaMaestro(tipo) {
   tablaMaestroActual = tipo;
   ["PERSONAS", "ENTIDADES", "FRANQUICIAS", "SHIPS", "UNIVERSOS"].forEach(t => {
-    document.getElementById(`m-tab-${t}`).classList.toggle("btn-primary", t === tipo);
+    const tab = document.getElementById(`m-tab-${t}`);
+    if (tab) tab.classList.toggle("btn-primary", t === tipo);
   });
   renderizarTablaMaestro();
 }
@@ -276,29 +277,29 @@ async function eliminarRegistroMaestro(tipo, codigo) {
   const urlApi = `${API_BASE}/${ruta}`;
 
   try {
-      const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
-        headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
-      });
-      if (!getRes.ok) throw new Error(`HTTP ${getRes.status} leyendo ${ruta}`);
-      const info = await getRes.json();
-      const rawJson = JSON.parse(decodeBase64Unicode(info.content));
-  
-      let eliminado = false;
-      if (Array.isArray(rawJson)) {
-        const antes = rawJson.length;
-        const filtrados = rawJson.filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
-        eliminado = filtrados.length < antes;
-        rawJson.length = 0;
-        rawJson.push(...filtrados);
-      } else if (rawJson && typeof rawJson === "object") {
-        const claveArr = Object.keys(rawJson).find(k => Array.isArray(rawJson[k]));
-        if (!claveArr) throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
-        const antes = rawJson[claveArr].length;
-        rawJson[claveArr] = rawJson[claveArr].filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
-        eliminado = rawJson[claveArr].length < antes;
-      } else {
-        throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
-      }
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+    });
+    if (!getRes.ok) throw new Error(`HTTP ${getRes.status} leyendo ${ruta}`);
+    const info = await getRes.json();
+    const rawJson = JSON.parse(decodeBase64Unicode(info.content));
+
+    let eliminado = false;
+    if (Array.isArray(rawJson)) {
+      const antes = rawJson.length;
+      const filtrados = rawJson.filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+      eliminado = filtrados.length < antes;
+      rawJson.length = 0;
+      rawJson.push(...filtrados);
+    } else if (rawJson && typeof rawJson === "object") {
+      const claveArr = Object.keys(rawJson).find(k => Array.isArray(rawJson[k]));
+      if (!claveArr) throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
+      const antes = rawJson[claveArr].length;
+      rawJson[claveArr] = rawJson[claveArr].filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
+      eliminado = rawJson[claveArr].length < antes;
+    } else {
+      throw new Error(`Formato de ${tipoNorm}.json no reconocido`);
+    }
 
     if (!eliminado) {
       throw new Error(`No se encontró ${codNorm} en ${ruta}`);
@@ -319,14 +320,16 @@ async function eliminarRegistroMaestro(tipo, codigo) {
       })
     });
 
-   if (!putRes.ok) {
+    if (!putRes.ok) {
       throw new Error(await formatearErrorGitHub(putRes, `Guardando ${ruta}`));
     }
 
     maestros[tipoNorm] = (maestros[tipoNorm] || []).filter(x => String(x.codigo || "").toUpperCase() !== codNorm);
     poblarSelectsMaestros();
     renderizarTablaMaestro();
-    await sincronizarAuditoriaTrasCambioMaestro();
+    if (typeof cargarAuditoria === "function") {
+      await cargarAuditoria();
+    }
 
     if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
       renderizarListasEditor();
@@ -548,31 +551,6 @@ function upsertEnArrayMaestro(arr, nuevoObj, codigoObjetivo) {
   return "creado";
 }
 
-async function sincronizarAuditoriaTrasCambioMaestro(fbEl = null) {
-  if (typeof recalcularYGuardarPendientesAuditoria !== "function") return;
-
-  if (fbEl) {
-    fbEl.className = "alert-box alert-info";
-    fbEl.textContent = "🔍 Sincronizando auditoria/pendientes.json en GitHub...";
-    fbEl.classList.remove("hidden");
-  }
-
-  try {
-    await recalcularYGuardarPendientesAuditoria();
-    if (fbEl) {
-      fbEl.className = "alert-box alert-ok";
-      fbEl.textContent = "✅ Maestro guardado y auditoria/pendientes.json sincronizado.";
-      fbEl.classList.remove("hidden");
-    }
-  } catch (errAuditoria) {
-    console.warn("No se pudo actualizar auditoria/pendientes.json automáticamente:", errAuditoria);
-    if (fbEl) {
-      fbEl.className = "alert-box alert-warn";
-      fbEl.textContent = `✅ Guardado en maestro, pero falló la sincronización de auditoria/pendientes.json: ${errAuditoria.message}`;
-      fbEl.classList.remove("hidden");
-    }
-  }
-}
 async function guardarNuevoRegistroMaestro() {
   const token = obtenerToken();
   const fb = document.getElementById("modal-maestro-feedback");
@@ -655,8 +633,8 @@ async function guardarNuevoRegistroMaestro() {
   fb.className = "alert-box alert-info";
   fb.textContent = `⏳ ${esEdicion ? "Actualizando" : "Guardando"} en ${ruta}...`;
   fb.classList.remove("hidden");
-  
- const btnGuardar = obtenerBotonGuardarModalMaestro();
+
+  const btnGuardar = obtenerBotonGuardarModalMaestro();
   const botonesCerrar = obtenerBotonesCerrarModalMaestro(btnGuardar);
   const textoOriginalBtn = btnGuardar ? btnGuardar.textContent : "";
 
@@ -667,9 +645,9 @@ async function guardarNuevoRegistroMaestro() {
   botonesCerrar.forEach(btn => {
     btn.disabled = true;
   });
-  
+
   try {
-   const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+    const getRes = await fetch(`${urlApi}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
       headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
     });
     if (!getRes.ok) {
@@ -687,7 +665,8 @@ async function guardarNuevoRegistroMaestro() {
     } else {
       throw new Error("Formato de maestro no reconocido");
     }
-const mensajeCommit = esEdicion
+
+    const mensajeCommit = esEdicion
       ? `✏️ Editar ${cod} (${nombre}) en ${tipoMaestroModal}`
       : `✨ Añadir ${cod} (${nombre}) en ${tipoMaestroModal}`;
 
@@ -714,16 +693,17 @@ const mensajeCommit = esEdicion
     poblarSelectsMaestros();
     renderizarTablaMaestro();
 
-    if (btnGuardar) btnGuardar.textContent = "🔍 Sincronizando...";
-    await sincronizarAuditoriaTrasCambioMaestro(fb);
-    //cerrarModalMaestro();
-
-    if (tipoMaestroModal === "PERSONAS") {
+    if (tipoMaestroModal === "PERSONAS" && typeof seleccionarPersonaBuscador === "function") {
       seleccionarPersonaBuscador(cod, nuevoObj.nombreArtistico || nuevoObj.nombre);
     }
     if (typeof dramaActual === "object" && dramaActual && typeof renderizarListasEditor === "function") {
       renderizarListasEditor();
     }
+
+    fb.className = "alert-box alert-ok";
+    fb.textContent = `✅ ${esEdicion ? "Actualizado" : "Guardado"} en ${ruta}. Recuerda lanzar el workflow de auditoría si deseas recalcular pendientes.json.`;
+    fb.classList.remove("hidden");
+
     setTimeout(() => {
       if (document.getElementById("modal-maestro")?.classList.contains("open")) {
         cerrarModalMaestro();
@@ -742,6 +722,7 @@ const mensajeCommit = esEdicion
     });
   }
 }
+
 function obtenerBotonGuardarModalMaestro() {
   return (
     document.getElementById("btn-guardar-modal-maestro") ||
