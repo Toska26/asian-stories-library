@@ -429,8 +429,9 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
       </label>
     `).join("");
 
+    document.getElementById("modal-maestro-campos").classList.add("entity-editor-grid");
     document.getElementById("modal-maestro-campos").innerHTML = `
-      <div class="entity-editor-grid">
+      <div class="entity-editor-panel entity-form-panel">
         <section class="entity-editor-panel">
           <h4>Datos de la entidad</h4>
           <div class="form-grid">
@@ -471,8 +472,8 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
               </label>
             </div>
           </div>
-        </section>
-        <section class="entity-editor-panel">
+        </div>
+        <section class="entity-editor-panel entity-json-panel">
           <h4>JSON de la entidad</h4>
           <textarea id="mm-json-entidad" rows="22" spellcheck="false"
             oninput="marcarJsonEntidadPendiente()"
@@ -482,7 +483,6 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
             <button type="button" class="btn btn-sm" onclick="validarAplicarJsonEntidad()">✓ Validar / Aplicar JSON</button>
           </div>
         </section>
-      </div>
     `;
     renderizarAliasEntidad();
   } else if (tipoMaestroModal === "PERSONAS") {
