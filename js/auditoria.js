@@ -115,7 +115,7 @@ function renderizarKpisAuditoria() {
     return `
       <button type="button" class="kpi-btn ${active}" onclick="seleccionarCategoria('${escaparHtml(clave)}')">
         <span class="num">${escaparHtml(String(count))}</span>
-        <span class="lbl">${escaparHtml(CATEGORIAS_AUDITORIA[clave])}</span>
+       <span class="lbl">${escaparHtml(ETIQUETAS_CATEGORIAS[clave] || CATEGORIAS_AUDITORIA[clave])}</span>
       </button>
     `;
   }).join("");
@@ -185,7 +185,7 @@ function renderizarKpisMantenimiento() {
     return `
       <button type="button" class="kpi-btn ${active}" onclick="seleccionarCategoriaMantenimiento('${escaparHtml(clave)}')">
         <span class="num">${escaparHtml(String(count))}</span>
-        <span class="lbl">${escaparHtml(CATEGORIAS_MANTENIMIENTO[clave])}</span>
+        <<span class="lbl">${escaparHtml(ETIQUETAS_CATEGORIAS[clave] || CATEGORIAS_MANTENIMIENTO[clave])}</span>
       </button>
     `;
   }).join("");
