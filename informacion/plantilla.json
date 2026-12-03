@@ -37,7 +37,17 @@
         }
     ],
     "entidades": [],
-    "especiales": [],
+    "especiales": [ 
+        {
+      "titulo": "",
+      "tituloOriginal": "",
+      "alias": [""],
+      "tipo": "Especial",
+      "anio": null,
+      "episodios": null,
+      "estreno": ""
+    },
+    ],
     "relaciones": [
         {
             "tipo": "",
