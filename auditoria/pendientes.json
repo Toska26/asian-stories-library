@@ -1,38 +1,23 @@
 {
-  "generadoEl": "2026-12-01T11:42:24.568Z",
-  "fechaReferencia": "2026-12-01",
-  "totalDramas": 1686,
+  "generadoEl": "2026-12-03T11:23:31.999Z",
+  "fechaReferencia": "2026-12-03",
+  "totalDramas": 1722,
   "totalRevisados": 0,
-  "pendientesDeRevision": 1686,
+  "pendientesDeRevision": 1722,
   "resumen": {
-    "enEmision": 104,
-    "proximosYAnunciados": 100,
+    "enEmision": 103,
+    "proximosYAnunciados": 101,
     "fechasDesfasadas": 10,
-    "especialesPorMigrar": 130,
-    "sinPortada": 122,
+    "especialesPorMigrar": 127,
+    "sinPortada": 123,
     "sinSinopsis": 49,
-    "sinPersonas": 941,
+    "sinPersonas": 967,
     "sinEntidades": 1417,
     "codigosRotos": 0,
     "erroresJson": 0
   },
   "listas": {
     "enEmision": [
-      {
-        "codigo": "DR000033",
-        "archivo": "DR000033.json",
-        "titulo": "Police in Love",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2026,
-        "estado": "en_emision",
-        "revisado": false,
-        "estreno": "2026-09-12",
-        "finalizacion": "2026-11-28",
-        "episodios": 12,
-        "motivo": "Finalización pasada (2026-11-28) -> revisar si ya finalizó"
-      },
       {
         "codigo": "DR000036",
         "archivo": "DR000036.json",
@@ -3055,7 +3040,7 @@
         "estreno": "2026-12-03",
         "finalizacion": null,
         "episodios": 26,
-        "motivo": ""
+        "motivo": "Estreno alcanzado (2026-12-03) -> revisar si pasó a en_emision/finalizado"
       },
       {
         "codigo": "DR001616",
@@ -3086,24 +3071,24 @@
         "finalizacion": null,
         "episodios": 8,
         "motivo": ""
+      },
+      {
+        "codigo": "DR001704",
+        "archivo": "DR001704.json",
+        "titulo": "VIVANT (película, 2026)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": ""
       }
     ],
     "fechasDesfasadas": [
-      {
-        "codigo": "DR000033",
-        "archivo": "DR000033.json",
-        "titulo": "Police in Love",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2026,
-        "estado": "en_emision",
-        "revisado": false,
-        "estreno": "2026-09-12",
-        "finalizacion": "2026-11-28",
-        "episodios": 12,
-        "motivo": "Finalización pasada (2026-11-28) -> revisar si ya finalizó"
-      },
       {
         "codigo": "DR000244",
         "archivo": "DR000244.json",
@@ -3238,6 +3223,21 @@
         "finalizacion": null,
         "episodios": null,
         "motivo": "Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado"
+      },
+      {
+        "codigo": "DR001568",
+        "archivo": "DR001568.json",
+        "titulo": "Love Song of the Wind",
+        "pais": [
+          "VN"
+        ],
+        "anio": 2026,
+        "estado": "anunciado",
+        "revisado": false,
+        "estreno": "2026-12-03",
+        "finalizacion": null,
+        "episodios": 26,
+        "motivo": "Estreno alcanzado (2026-12-03) -> revisar si pasó a en_emision/finalizado"
       }
     ],
     "especialesPorMigrar": [
@@ -3422,21 +3422,6 @@
         "motivo": "1 especial(es): The Wedding Day"
       },
       {
-        "codigo": "DR000027",
-        "archivo": "DR000027.json",
-        "titulo": "Kiss Me Again",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2018,
-        "estado": "finalizado",
-        "revisado": false,
-        "estreno": "2018-04-22",
-        "finalizacion": "2018-07-22",
-        "episodios": 14,
-        "motivo": "1 especial(es): Our Skyy — Kiss Me Again"
-      },
-      {
         "codigo": "DR000029",
         "archivo": "DR000029.json",
         "titulo": "Don't Say No",
@@ -3450,36 +3435,6 @@
         "finalizacion": "2021-10-22",
         "episodios": 12,
         "motivo": "2 especial(es): The Secret (Love) - LeoFiat Special | When My Heart Says I Love You"
-      },
-      {
-        "codigo": "DR000052",
-        "archivo": "DR000052.json",
-        "titulo": "Vice Versa",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2022,
-        "estado": "finalizado",
-        "revisado": false,
-        "estreno": "2022-07-16",
-        "finalizacion": "2022-10-01",
-        "episodios": 12,
-        "motivo": "1 especial(es): Our Skyy 2 — Vice Versa"
-      },
-      {
-        "codigo": "DR000059",
-        "archivo": "DR000059.json",
-        "titulo": "My School President",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2022,
-        "estado": "finalizado",
-        "revisado": false,
-        "estreno": "2022-12-02",
-        "finalizacion": "2023-02-24",
-        "episodios": 12,
-        "motivo": "1 especial(es): Our Skyy 2 — My School President"
       },
       {
         "codigo": "DR000063",
@@ -3570,21 +3525,6 @@
         "finalizacion": "2026-04-19",
         "episodios": 12,
         "motivo": "1 especial(es): My Romance Scammer รักจริง หลังแต่ง Special"
-      },
-      {
-        "codigo": "DR000071",
-        "archivo": "DR000071.json",
-        "titulo": "Never Let Me Go",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2022,
-        "estado": "finalizado",
-        "revisado": false,
-        "estreno": "2022-12-13",
-        "finalizacion": "2023-02-28",
-        "episodios": 12,
-        "motivo": "1 especial(es): Our Skyy 2 — Never Let Me Go"
       },
       {
         "codigo": "DR000076",
@@ -5027,21 +4967,6 @@
         "motivo": "1 especial(es): When Oranges Fall Special"
       },
       {
-        "codigo": "DR001047",
-        "archivo": "DR001047.json",
-        "titulo": "PayBack The Series",
-        "pais": [
-          "TH"
-        ],
-        "anio": 2026,
-        "estado": "finalizado",
-        "revisado": false,
-        "estreno": "2026-05-23",
-        "finalizacion": "2026-08-01",
-        "episodios": 10,
-        "motivo": "1 especial(es): PAYBACK Special Episode"
-      },
-      {
         "codigo": "DR001049",
         "archivo": "DR001049.json",
         "titulo": "Lost to Light",
@@ -5190,6 +5115,36 @@
         "finalizacion": "1998-02-25",
         "episodios": 88,
         "motivo": "1 especial(es): Especial televisivo previo a la serie (1990-07-11)"
+      },
+      {
+        "codigo": "DR001720",
+        "archivo": "DR001720.json",
+        "titulo": "One in a Million: Tax Squad",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": "2026-03-05",
+        "episodios": 9,
+        "motivo": "1 especial(es): おコメの休日"
+      },
+      {
+        "codigo": "DR001723",
+        "archivo": "DR001723.json",
+        "titulo": "Because It’s All For You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": "2026-03-14",
+        "episodios": 9,
+        "motivo": "1 especial(es): ぜんぶ、幸子のためだから"
       }
     ],
     "sinPortada": [
@@ -7021,6 +6976,21 @@
         "estreno": "2026-09-09",
         "finalizacion": "2026-09-09",
         "episodios": 1,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001719",
+        "archivo": "DR001719.json",
+        "titulo": "Tokyo middle 30: 15 Years Later Sleepover",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-23",
+        "finalizacion": "2026-09-23",
+        "episodios": 3,
         "motivo": ""
       }
     ],
@@ -21889,6 +21859,396 @@
         "estreno": "2026-09-09",
         "finalizacion": "2026-09-09",
         "episodios": 1,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001693",
+        "archivo": "DR001693.json",
+        "titulo": "Your Love So Invincible",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-14",
+        "finalizacion": "2026-09-15",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001694",
+        "archivo": "DR001694.json",
+        "titulo": "Until the T-shirt Dries",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-10",
+        "finalizacion": "2026-09-11",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001695",
+        "archivo": "DR001695.json",
+        "titulo": "TAGUSARI bros.",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": "2026-06-19",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001696",
+        "archivo": "DR001696.json",
+        "titulo": "GIFT",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": "2026-06-14",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001697",
+        "archivo": "DR001697.json",
+        "titulo": "Is It Too Late for Sushi?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-07",
+        "finalizacion": "2026-06-09",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001698",
+        "archivo": "DR001698.json",
+        "titulo": "The Farewell Director",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": "2026-03-31",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001699",
+        "archivo": "DR001699.json",
+        "titulo": "REBOOT",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-18",
+        "finalizacion": "2026-03-29",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001700",
+        "archivo": "DR001700.json",
+        "titulo": "Mirai's Future Son",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": "2026-03-24",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001701",
+        "archivo": "DR001701.json",
+        "titulo": "DREAM STAGE",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-16",
+        "finalizacion": "2026-03-13",
+        "episodios": 9,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001704",
+        "archivo": "DR001704.json",
+        "titulo": "VIVANT (película, 2026)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001705",
+        "archivo": "DR001705.json",
+        "titulo": "Delinquent to Doctor",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-12",
+        "finalizacion": "2026-03-23",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001706",
+        "archivo": "DR001706.json",
+        "titulo": "Tokyo MPD PR Unit 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": "2026-04-07",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001707",
+        "archivo": "DR001707.json",
+        "titulo": "Soda Master",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-14",
+        "finalizacion": "2026-03-25",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001708",
+        "archivo": "DR001708.json",
+        "titulo": "Professional: Insurance Investigator Ren Amane",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": "2026-03-19",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001709",
+        "archivo": "DR001709.json",
+        "titulo": "Canned Mackerel Heads to Space",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-13",
+        "finalizacion": "2026-06-22",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001710",
+        "archivo": "DR001710.json",
+        "titulo": "LOVED ONE",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": "2026-06-24",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001711",
+        "archivo": "DR001711.json",
+        "titulo": "Surname Confidential",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-14",
+        "finalizacion": "2026-06-23",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001712",
+        "archivo": "DR001712.json",
+        "titulo": "The Secret Kitchen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": "2026-06-18",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001713",
+        "archivo": "DR001713.json",
+        "titulo": "BLACK TRICK: The Lawyer Who Controls Justice",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-20",
+        "finalizacion": "2026-09-28",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001714",
+        "archivo": "DR001714.json",
+        "titulo": "Goodbye Noir",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-07",
+        "finalizacion": "2026-09-15",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001715",
+        "archivo": "DR001715.json",
+        "titulo": "Tokyo middle 30",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-22",
+        "finalizacion": "2026-09-23",
+        "episodios": 10,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001716",
+        "archivo": "DR001716.json",
+        "titulo": "Last Note",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-09",
+        "finalizacion": "2026-09-17",
+        "episodios": 11,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001717",
+        "archivo": "DR001717.json",
+        "titulo": "Nothing But Thirty",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-07-17",
+        "finalizacion": "2020-08-09",
+        "episodios": 43,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001718",
+        "archivo": "DR001718.json",
+        "titulo": "Tokyo MPD PR Unit 2 Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-07",
+        "finalizacion": "2026-05-19",
+        "episodios": 6,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001719",
+        "archivo": "DR001719.json",
+        "titulo": "Tokyo middle 30: 15 Years Later Sleepover",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-23",
+        "finalizacion": "2026-09-23",
+        "episodios": 3,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001724",
+        "archivo": "DR001724.json",
+        "titulo": "Saikai: Another Truth",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-10",
+        "finalizacion": "2026-03-10",
+        "episodios": 2,
         "motivo": ""
       }
     ],

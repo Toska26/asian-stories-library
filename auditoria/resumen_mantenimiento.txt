@@ -1,21 +1,20 @@
-📋 AUDITORÍA DE MANTENIMIENTO (2026-12-01)
+📋 AUDITORÍA DE MANTENIMIENTO (2026-12-03)
 ==================================================
-Progreso de revisión: 0 / 1686 fichas cerradas (0.0%)
-Pendientes de revisar: 1686
+Progreso de revisión: 0 / 1722 fichas cerradas (0.0%)
+Pendientes de revisar: 1722
 --------------------------------------------------
-• En emisión: 104
-• Próximos / Anunciados: 100
+• En emisión: 103
+• Próximos / Anunciados: 101
 • Alertas de fechas desfasadas: 10
-• Especiales por revisar/migrar (no revisados): 130
-• Sin portada (no revisados): 122
+• Especiales por revisar/migrar (no revisados): 127
+• Sin portada (no revisados): 123
 • Sin sinopsis (no revisados): 49
-• Sin reparto/personas (no revisados): 941
+• Sin reparto/personas (no revisados): 967
 • Sin entidades (no revisados): 1417
 • Códigos rotos (global): 0
 ==================================================
 
 --- ALERTAS DE FECHAS DESFASADAS (10) ---
-  [DR000033] Police in Love (2026) -> Finalización pasada (2026-11-28) -> revisar si ya finalizó
   [DR000244] Double Shuffle (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
   [DR001097] The Remarried Empress (2026) -> Finalización pasada (2026-11-25) -> revisar si ya finalizó
   [DR001109] Nine to Six (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
@@ -25,9 +24,9 @@ Pendientes de revisar: 1686
   [DR001280] The Way Back to You (2026) -> Estreno alcanzado (2026-11-23) -> revisar si pasó a en_emision/finalizado
   [DR001436] Wintertime (2026) -> Estreno alcanzado (2026-11-27) -> revisar si pasó a en_emision/finalizado
   [DR001444] My Boss I Love You (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
+  [DR001568] Love Song of the Wind (2026) -> Estreno alcanzado (2026-12-03) -> revisar si pasó a en_emision/finalizado
 
---- EN EMISIÓN (104) ---
-  [DR000033] Police in Love (2026) -> Finalización pasada (2026-11-28) -> revisar si ya finalizó
+--- EN EMISIÓN (103) ---
   [DR000036] The Crow Club (2026)
   [DR000078] Lovers & Gangsters (2026)
   [DR000102] Gunshot (2026)
@@ -132,7 +131,7 @@ Pendientes de revisar: 1686
   [DR001677] Blossom (2026)
   [DR001690] Merry Berry Love (2026)
 
---- PRÓXIMOS Y ANUNCIADOS (100) ---
+--- PRÓXIMOS Y ANUNCIADOS (101) ---
   [DR000037] The Invisible Dragon (2026)
   [DR000051] Write You Again (2026)
   [DR000055] I Will Always Save You (2026)
@@ -230,11 +229,12 @@ Pendientes de revisar: 1686
   [DR001509] PAYBACK Special Episode (2027)
   [DR001554] Down at Motel 629 (2026)
   [DR001555] Fish Head Curry (2026)
-  [DR001568] Love Song of the Wind (2026)
+  [DR001568] Love Song of the Wind (2026) -> Estreno alcanzado (2026-12-03) -> revisar si pasó a en_emision/finalizado
   [DR001616] Akinai Seiden: Kin to Gin Kanketsu-hen (2027)
   [DR001621] Haguregumo 2 (2027)
+  [DR001704] VIVANT (película, 2026) (2026)
 
---- ESPECIALES POR REVISAR / MIGRAR A RELACIONES (130) ---
+--- ESPECIALES POR REVISAR / MIGRAR A RELACIONES (127) ---
   [DR000002] 2gether (2020) -> 2 especial(es): Play2gether | 2gether: Behind the Scenes
   [DR000003] Still 2gether (2020) -> 1 especial(es): Still 2gether: Behind the Scenes
   [DR000009] Until We Meet Again (2019) -> 1 especial(es): Until We Meet Again Special
@@ -247,17 +247,13 @@ Pendientes de revisar: 1686
   [DR000020] SOTUS (2016) -> 2 especial(es): SOTUS: Very Special EP | Our Skyy — SOTUS
   [DR000024] TharnType (2019) -> 2 especial(es): Lhong's Story | Our Final Love
   [DR000025] TharnType 2: 7 Years of Love (2020) -> 1 especial(es): The Wedding Day
-  [DR000027] Kiss Me Again (2018) -> 1 especial(es): Our Skyy — Kiss Me Again
   [DR000029] Don't Say No (2021) -> 2 especial(es): The Secret (Love) - LeoFiat Special | When My Heart Says I Love You
-  [DR000052] Vice Versa (2022) -> 1 especial(es): Our Skyy 2 — Vice Versa
-  [DR000059] My School President (2022) -> 1 especial(es): Our Skyy 2 — My School President
   [DR000063] Only Boo! (2024) -> 1 especial(es): บุกที่กอง แค่ที่แกง Only Boo!
   [DR000064] Head 2 Head (2025) -> 1 especial(es): ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head Special
   [DR000065] WEIRDO-101 (2026) -> 1 especial(es): WEIRDO-101 แรงโน้มถ่วงระหว่างเรา Special
   [DR000067] A Dog and a Plane (2026) -> 1 especial(es): หมาเห่าเครื่องบิน A Dog and A Plane : Boarding Time
   [DR000068] Perfect 10 Liners (2024) -> 1 especial(es): สายรหัสเทวดา Perfect 10 Liners Special
   [DR000069] My Romance Scammer (2026) -> 1 especial(es): My Romance Scammer รักจริง หลังแต่ง Special
-  [DR000071] Never Let Me Go (2022) -> 1 especial(es): Our Skyy 2 — Never Let Me Go
   [DR000076] A Boss and a Babe (2023) -> 1 especial(es): Our Skyy 2 — A Boss and a Babe
   [DR000079] Star in My Mind (2022) -> 1 especial(es): Our Skyy 2 — Star in My Mind
   [DR000085] A Tale of Thousand Stars (2021) -> 1 especial(es): Our Skyy 2 — A Tale of Thousand Stars
@@ -354,7 +350,6 @@ Pendientes de revisar: 1686
   [DR001043] Wu (2026) -> 1 especial(es): Wu Special
   [DR001044] Your Dear Daddy (2026) -> 2 especial(es): เรียกแด๊ดมาเล่น (Come Play, Dear Daddy) | เรียกแด๊ดมาเล่น (Come Play, Dear Daddy)
   [DR001045] When Oranges Fall (2026) -> 1 especial(es): When Oranges Fall Special
-  [DR001047] PayBack The Series (2026) -> 1 especial(es): PAYBACK Special Episode
   [DR001049] Lost to Light (2026) -> 2 especial(es): Special EP1 | Special EP2
   [DR001092] Doctor-X T3 (2014) -> 1 especial(es): Doctor-X Special
   [DR001111] Tengu no Daidokoro Season 2 (2024) -> 1 especial(es): Tengu no Daidokoro Season2 Hōsō Chokuzen SP
@@ -365,6 +360,8 @@ Pendientes de revisar: 1686
   [DR001607] Project Loki (2026) -> 1 especial(es): Project Loki: Case Zero
   [DR001665] Zeni-gata Heiji (1987) (1987) -> 1 especial(es): Especiales televisivos
   [DR001666] Zeni-gata Heiji (1991) (1991) -> 1 especial(es): Especial televisivo previo a la serie (1990-07-11)
+  [DR001720] One in a Million: Tax Squad (2026) -> 1 especial(es): おコメの休日
+  [DR001723] Because It’s All For You (2026) -> 1 especial(es): ぜんぶ、幸子のためだから
 
 --- CÓDIGOS ROTOS (0) ---
   (Ninguno)
