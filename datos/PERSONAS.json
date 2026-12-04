@@ -2916,12 +2916,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000170",
@@ -2934,12 +2935,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000171",
@@ -2988,12 +2990,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000174",
@@ -3006,12 +3009,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000175",
@@ -3096,12 +3100,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000180",
@@ -3114,12 +3119,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000181",
@@ -3184,12 +3190,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000185",
@@ -3200,12 +3207,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000186",
@@ -3216,12 +3224,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000187",
@@ -3270,12 +3279,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000190",
@@ -6192,7 +6202,7 @@
     "fechaNacimiento": "1976-06-14",
     "lugarNacimiento": "Thonburi, Bangkok, Tailandia",
     "profesiones": [
-      "Actriz",
+      "Actor",
       "Cantante"
     ],
     "redes": {
@@ -6201,7 +6211,8 @@
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000354",
@@ -8330,14 +8341,15 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz",
+      "Actor",
       "Cantante",
       "Modelo"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000475",
@@ -8351,12 +8363,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000476",
@@ -8369,12 +8382,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000477",
@@ -8459,12 +8473,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000482",
@@ -8549,12 +8564,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000487",
@@ -8621,12 +8637,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000491",
@@ -8786,12 +8803,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000500",
@@ -8806,12 +8824,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000501",
@@ -8824,13 +8843,14 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz",
+      "Actor",
       "Cantante"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000502",
@@ -8991,12 +9011,13 @@
     "pais": "TH",
     "idioma": "th",
     "profesiones": [
-      "Actriz"
+      "Actor"
     ],
     "multimedia": {
       "foto": []
     },
-    "activo": true
+    "activo": true,
+    "genero": "F"
   },
   {
     "codigo": "PR000511",
