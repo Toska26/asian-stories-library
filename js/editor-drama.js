@@ -551,16 +551,29 @@ function desvincularPersonaFila(idx) {
 
 function agregarEntidad() {
   const cod = document.getElementById("in-entidad-codigo").value;
-  const func = document.getElementById("in-entidad-funcion").value;
-  if (!cod) return;
+  const funciones = [...document.querySelectorAll('#in-entidad-funciones input[type="checkbox"]:checked')]
+    .map(input => input.value);
+  if (!cod) {
+    alert("Selecciona una entidad.");
+    return;
+  }
+  if (!funciones.length) {
+    alert("Selecciona al menos una función para la entidad.");
+    return;
+  }
 
   const existente = dramaActual.entidades.find(e => e.codigo === cod);
   if (existente) {
-    if (!existente.funcion.includes(func)) existente.funcion.push(func);
+    const funcionesActuales = Array.isArray(existente.funcion)
+      ? existente.funcion
+      : (existente.funcion ? [existente.funcion] : []);
+    existente.funcion = [...new Set([...funcionesActuales, ...funciones])];
   } else {
-    dramaActual.entidades.push({ codigo: cod, funcion: [func] });
+    dramaActual.entidades.push({ codigo: cod, funcion: funciones });
   }
+
   document.getElementById("in-entidad-codigo").value = "";
+  document.querySelectorAll('#in-entidad-funciones input[type="checkbox"]').forEach(input => { input.checked = false; });
   renderizarListasEditor();
   actualizarSalidaJson();
 }
@@ -844,13 +857,14 @@ function renderizarListasEditor() {
 
   document.getElementById("lista-entidades-editor").innerHTML = (dramaActual.entidades || []).map((e, i) => {
     const m = maestros.ENTIDADES.find(x => x.codigo === e.codigo);
+    const funciones = Array.isArray(e.funcion) ? e.funcion : (e.funcion ? [e.funcion] : []);
     return `
       <div class="item-row">
-        <span><strong>${escaparHtml(e.codigo)}</strong> (${escaparHtml(m ? m.nombre : "No encontrada")}) · <span class="badge">${escaparHtml((e.funcion || []).join(", "))}</span></span>
+        <span><strong>${escaparHtml(e.codigo)}</strong> (${escaparHtml(m ? m.nombre : "No encontrada")}) · <span class="badge">${escaparHtml(funciones.join(", "))}</span></span>
         <button type="button" class="btn btn-sm" onclick="eliminarItemLista('entidades', ${i})">✕</button>
       </div>
     `;
-  }).join("");
+  }).join("") || '<div class="empty-list-note">No hay entidades añadidas.</div>';
 
   document.getElementById("lista-relaciones-editor").innerHTML = (dramaActual.relaciones || []).map((r, i) => `
     <div class="item-row">
