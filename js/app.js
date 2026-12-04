@@ -323,7 +323,18 @@ function actualizarInfoSerieHelper() {
   if (franHelper) {
     if (!fran) franHelper.innerHTML = '<span class="continuity-empty">Sin franquicia asignada</span>';
     else {
-      const vinculados = biblioteca.filter(d => obtenerCodigoContinuidad(d.franquicia) === fran);
+      const vinculados = biblioteca
+        .filter(d => obtenerCodigoContinuidad(d.franquicia) === fran)
+        .sort((a, b) => {
+          const ordenA = Number(a.franquicia && typeof a.franquicia === "object" ? a.franquicia.orden : NaN);
+          const ordenB = Number(b.franquicia && typeof b.franquicia === "object" ? b.franquicia.orden : NaN);
+          const tieneA = Number.isFinite(ordenA);
+          const tieneB = Number.isFinite(ordenB);
+          if (tieneA && tieneB) return ordenA - ordenB;
+          if (tieneA) return -1;
+          if (tieneB) return 1;
+          return String(a.codigo || "").localeCompare(String(b.codigo || ""));
+        });
       franHelper.innerHTML = crearResumenContinuidad("Fichas de esta franquicia", vinculados, "Todavía no hay otras fichas indexadas en esta franquicia.", actualCodigo);
     }
   }
