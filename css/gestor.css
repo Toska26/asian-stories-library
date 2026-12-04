@@ -632,7 +632,7 @@ textarea.json-box {
 
 
 /* Formularios de franquicias y universos */
-#modal-maestro-campos.catalog-editor-grid {
+#modal-maestro .modal-card-wide > #modal-maestro-campos.catalog-editor-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   width: 100%;
@@ -648,5 +648,5 @@ textarea.json-box {
   line-height: 1.45;
 }
 @media (max-width: 850px) {
-  #modal-maestro-campos.catalog-editor-grid { grid-template-columns: 1fr; }
+  #modal-maestro .modal-card-wide > #modal-maestro-campos.catalog-editor-grid { grid-template-columns: 1fr; }
 }
