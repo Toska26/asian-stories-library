@@ -165,28 +165,38 @@ function poblarSelectsMaestros() {
     if ([...selShip.options].some(o => o.value === valorPrevioShip)) selShip.value = valorPrevioShip;
   }
 
-function renderizarChecksFuncionesEntidad() {
+function actualizarFuncionesEntidadSeleccionada() {
   const contenedor = document.getElementById("in-entidad-funciones");
-  if (!contenedor) return;
+  const selector = document.getElementById("in-entidad-codigo");
+  if (!contenedor || !selector) return;
 
-  const funciones = (maestros.TIPOS_ENTIDADES || [])
-    .map(item => typeof item === "string" ? item : (item.nombre || item.codigo || ""))
-    .filter(Boolean);
-
-  if (!funciones.length) {
-    contenedor.innerHTML = '<span class="empty-list-note">No hay funciones configuradas en TIPOS_ENTIDADES.json.</span>';
+  const codigo = selector.value;
+  const entidad = (maestros.ENTIDADES || []).find(e => String(e.codigo || "") === codigo);
+  if (!entidad) {
+    contenedor.innerHTML = '<span class="empty-list-note">Selecciona una entidad para ver sus funciones.</span>';
     return;
   }
 
-  contenedor.innerHTML = funciones.map((funcion, i) => `
-    <label class="entity-function-option" for="in-entidad-funcion-${i}">
-      <input type="checkbox" id="in-entidad-funcion-${i}" value="${escaparHtml(funcion)}">
-      <span>${escaparHtml(funcion)}</span>
-    </label>
-  `).join("");
-}
+  const definidas = Array.isArray(entidad.tipos)
+    ? entidad.tipos
+    : (entidad.tipos ? [entidad.tipos] : []);
+  const funciones = [...new Set(definidas.map(x => String(x || "").trim()).filter(Boolean))];
 
-  renderizarChecksFuncionesEntidad();
+  if (!funciones.length) {
+    contenedor.innerHTML = '<span class="empty-list-note">Esta entidad no tiene funciones definidas en ENTIDADES.json.</span>';
+    return;
+  }
+
+  contenedor.innerHTML = funciones.map((funcion, i) => {
+    const marcada = funciones.length === 1 ? " checked" : "";
+    return `
+      <label class="entity-function-option" for="in-entidad-funcion-${i}">
+        <input type="checkbox" id="in-entidad-funcion-${i}" value="${escaparHtml(funcion)}"${marcada}>
+        <span>${escaparHtml(funcion)}</span>
+      </label>
+    `;
+  }).join("");
+}
 
   const selEnt = document.getElementById("in-entidad-codigo");
   if (selEnt) {
@@ -194,8 +204,8 @@ function renderizarChecksFuncionesEntidad() {
       (maestros.ENTIDADES || []).map(e =>
         `<option value="${escaparHtml(e.codigo)}">${escaparHtml(e.codigo)} · ${escaparHtml(e.nombre || "")}</option>`
       ).join("");
+    actualizarFuncionesEntidadSeleccionada();
   }
-}
 
 function buscarEnBiblioteca(texto, max = 18) {
   const q = normalizarTextoBusqueda(texto);
