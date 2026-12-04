@@ -454,6 +454,7 @@ textarea.json-box {
 /* Editor de entidades: formulario y JSON en paralelo */
 .modal-card-wide {
   max-width: 1180px;
+  padding: 14px 18px;
 }
 #modal-maestro .modal-card-wide {
   display: flex;
@@ -468,7 +469,7 @@ textarea.json-box {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   width: 100%;
-  gap: 16px;
+  gap: 12px;
 }
 .entity-active-option {
   display: inline-flex;
@@ -488,13 +489,13 @@ textarea.json-box {
 }
 .entity-editor-panel {
   min-width: 0;
-  padding: 12px;
+  padding: 9px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
 }
 .entity-editor-panel h4 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 14px;
 }
 .entity-alias-add {
@@ -528,15 +529,16 @@ textarea.json-box {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 6px;
 }
 .entity-json-actions small {
   color: var(--muted);
   line-height: 1.4;
 }
 #mm-json-entidad {
-  min-height: 460px;
+  min-height: 300px;
+  height: 300px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
   line-height: 1.45;
