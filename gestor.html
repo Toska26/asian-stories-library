@@ -443,45 +443,80 @@
 
           </div>
           <div class="drama-tab-panel" data-drama-panel="relaciones">
-          <div class="section-title">
-            <span>4. Relaciones con otros dramas</span>
-          </div>
-          <div class="form-grid" style="background:#f9fafb; padding:10px; border-radius:6px; border:1px solid var(--border);">
-            <div class="form-group">
-              <label>Tipo de relación</label>
-              <select id="in-rel-tipo">
-                <option value="secuela">secuela</option>
-                <option value="precuela">precuela</option>
-                <option value="spin_off">spin_off</option>
-                <option value="especial">especial</option>
-                <option value="historia_paralela">historia_paralela</option>
-                <option value="relacionado">relacionado</option>
-              </select>
-            </div>
-            <div class="form-group span2">
-              <label>Drama relacionado (busca o crea uno nuevo)</label>
-              <div class="search-picker-wrap">
-                <input type="text" id="in-rel-search" autocomplete="off"
-                       placeholder="Busca drama existente o escribe título nuevo..."
-                       onfocus="filtrarBuscadorRelaciones()"
-                       oninput="filtrarBuscadorRelaciones()" />
-                <input type="hidden" id="in-rel-codigo" />
-                <div id="rel-search-dropdown" class="search-results-dropdown"></div>
+          <div class="section-title"><span>4. Relaciones, origen, especiales e historias</span></div>
+
+          <div class="relation-subsection">
+            <h4>Relaciones con otros dramas</h4>
+            <div class="form-grid" style="background:#f9fafb; padding:10px; border-radius:6px; border:1px solid var(--border);">
+              <div class="form-group">
+                <label>Tipo de relación</label>
+                <select id="in-rel-tipo"></select>
+              </div>
+              <div class="form-group span2">
+                <label>Drama relacionado</label>
+                <div class="search-picker-wrap">
+                  <input type="text" id="in-rel-search" autocomplete="off" placeholder="Busca drama existente o escribe título nuevo..."
+                         onfocus="filtrarBuscadorRelaciones()" oninput="filtrarBuscadorRelaciones()" />
+                  <input type="hidden" id="in-rel-codigo" />
+                  <div id="rel-search-dropdown" class="search-results-dropdown"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Título mostrado</label>
+                <input type="text" id="in-rel-titulo" placeholder="Título en la relación" />
+              </div>
+              <div class="form-group span2">
+                <label>Descripción breve (opcional)</label>
+                <input type="text" id="in-rel-desc" placeholder="Descripción del vínculo" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="agregarRelacion()">+ Añadir relación</button>
               </div>
             </div>
-            <div class="form-group">
-              <label>Título mostrado</label>
-              <input type="text" id="in-rel-titulo" placeholder="Título en la relación" />
-            </div>
-            <div class="form-group span2">
-              <label>Descripción breve (opcional)</label>
-              <input type="text" id="in-rel-desc" placeholder="Ej: Especial emitido tras el final..." />
-            </div>
-            <div class="form-group" style="justify-content:flex-end;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="agregarRelacion()">+ Añadir relación</button>
+            <div id="lista-relaciones-editor" class="item-list"></div>
+          </div>
+
+          <div class="relation-subsection">
+            <h4>Origen de la obra</h4>
+            <p class="empty-list-note">Indica la obra o material del que procede esta producción. No es una relación con otra ficha del catálogo.</p>
+            <div class="form-grid">
+              <div class="form-group"><label>Tipo de origen</label><input id="origen-tipo" type="text" placeholder="Novela, manga, webtoon, videojuego…" oninput="sincronizarOrigenDesdeFormulario()" /></div>
+              <div class="form-group"><label>Relación</label><input id="origen-relacion" type="text" placeholder="Adaptación, continuación, basado libremente…" oninput="sincronizarOrigenDesdeFormulario()" /></div>
+              <div class="form-group"><label>Título de la obra</label><input id="origen-titulo" type="text" oninput="sincronizarOrigenDesdeFormulario()" /></div>
+              <div class="form-group"><label>Título original</label><input id="origen-tituloOriginal" type="text" oninput="sincronizarOrigenDesdeFormulario()" /></div>
+              <div class="form-group"><label>Autor / creador</label><input id="origen-autor" type="text" oninput="sincronizarOrigenDesdeFormulario()" /></div>
+              <div class="form-group"><label>País (código)</label><input id="origen-pais" type="text" maxlength="2" placeholder="TH" oninput="sincronizarOrigenDesdeFormulario()" /></div>
             </div>
           </div>
-          <div id="lista-relaciones-editor" class="item-list"></div>
+
+          <div class="relation-subsection">
+            <h4>Especiales</h4>
+            <div class="form-grid">
+              <div class="form-group"><label>Título</label><input id="esp-titulo" type="text" /></div>
+              <div class="form-group"><label>Título original</label><input id="esp-tituloOriginal" type="text" /></div>
+              <div class="form-group"><label>Alias (uno por línea)</label><textarea id="esp-alias" rows="2"></textarea></div>
+              <div class="form-group"><label>Tipo</label><input id="esp-tipo" type="text" value="Especial" /></div>
+              <div class="form-group"><label>Año</label><input id="esp-anio" type="number" min="1900" max="2200" /></div>
+              <div class="form-group"><label>Episodios</label><input id="esp-episodios" type="number" min="1" /></div>
+              <div class="form-group"><label>Estreno</label><input id="esp-estreno" type="date" /></div>
+              <div class="form-group" style="justify-content:flex-end;"><button type="button" class="btn btn-primary btn-sm" onclick="agregarEspecialDrama()">+ Añadir especial</button></div>
+            </div>
+            <div id="lista-especiales-editor" class="item-list"></div>
+          </div>
+
+          <div class="relation-subsection">
+            <h4>Historias / segmentos</h4>
+            <div class="form-grid">
+              <div class="form-group"><label>Orden</label><input id="hist-orden" type="number" min="1" /></div>
+              <div class="form-group"><label>Título</label><input id="hist-titulo" type="text" /></div>
+              <div class="form-group"><label>Título original</label><input id="hist-tituloOriginal" type="text" /></div>
+              <div class="form-group"><label>Pareja / protagonistas</label><input id="hist-pareja" type="text" /></div>
+              <div class="form-group"><label>Episodios (separados por comas)</label><input id="hist-episodios" type="text" placeholder="1, 2, 3" /></div>
+              <div class="form-group"><label>Foto (URL)</label><input id="hist-foto" type="url" placeholder="https://…" /></div>
+              <div class="form-group" style="justify-content:flex-end;"><button type="button" class="btn btn-primary btn-sm" onclick="agregarHistoriaDrama()">+ Añadir historia</button></div>
+            </div>
+            <div id="lista-historias-editor" class="item-list"></div>
+          </div>
 
           </div>
           <div class="drama-tab-panel" data-drama-panel="multimedia">
@@ -679,7 +714,7 @@
 <script src="js/config.js?v=20261204-redes-sociales1"></script>
 <script src="js/api-github.js"></script>
 <script src="js/auditoria.js"></script>
-<script src="js/editor-drama.js?v=20261204-entidades-multifuncion1"></script>
+<script src="js/editor-drama.js?v=20261204-relaciones-origen-especiales-historias1"></script>
 <script src="js/maestros.js?v=20261204-entidades-redes-web1"></script>
 <script src="js/app.js?v=20261204-entidades-syntaxfix2"></script>
 </body>
