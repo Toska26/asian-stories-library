@@ -31,5 +31,6 @@ const maestros = {
   TIPOS_RELACIONES: [],
   TIPOS_ENTIDADES: [],
   TIPOS_PROFESIONES: [],
+  GENERO_PERSONA: [],
   BIBLIOTECA: []
 };
