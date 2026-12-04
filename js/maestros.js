@@ -524,8 +524,8 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         </div>
         <div class="form-group"><label>Nombre artístico</label><input id="mm-persona-artistico" value="${escaparHtml(personaInicial.nombreArtistico || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
         <div class="form-group"><label>Nombre original / nativo</label><input id="mm-persona-original" value="${escaparHtml(personaInicial.nombreOriginal || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
-        <div class="form-group"><label>País</label><select id="mm-persona-pais" onchange="actualizarJsonPersonaDesdeFormulario()"><option value="">-- Seleccionar --</option>${paisLegacy}${opcionesPais}</select></div>
-        <div class="form-group"><label>Idioma</label><input id="mm-persona-idioma" value="${escaparHtml(personaInicial.idioma || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" placeholder="ja, ko, zh..." /></div>
+        <div class="form-group"><label>País</label><select id="mm-persona-pais" onchange="cambiarPaisPersona()"><option value="">-- Seleccionar --</option>${paisLegacy}${opcionesPais}</select></div>
+        <div class="form-group"><label>Idioma</label><select id="mm-persona-idioma" onchange="actualizarJsonPersonaDesdeFormulario()"><option value="">-- Seleccionar país primero --</option></select></div>
         <div class="form-group full"><label>Profesiones</label><div class="entity-alias-add"><select id="mm-persona-profesion">${opcionesProfesion}</select><button type="button" class="btn btn-sm" onclick="agregarProfesionPersona()">+ Añadir</button></div><div id="mm-persona-profesiones-list" class="chips-wrap"></div></div>
         <div class="form-group"><label>Fecha de nacimiento</label><input type="date" id="mm-persona-fecha-nacimiento" value="${escaparHtml(personaInicial.fechaNacimiento || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
         <div class="form-group"><label>Lugar de nacimiento</label><input id="mm-persona-lugar-nacimiento" value="${escaparHtml(personaInicial.lugarNacimiento || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
@@ -544,6 +544,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         <textarea id="mm-json-persona" rows="16" spellcheck="false" oninput="marcarJsonPersonaPendiente()" style="width:100%; min-height:300px; height:300px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(personaInicial, null, 2))}</textarea>
         <div class="entity-json-actions"><small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small><button type="button" class="btn btn-sm" onclick="validarAplicarJsonPersona()">✓ Validar / Aplicar JSON</button></div>
       </section>`;
+    actualizarSelectorIdiomaPersona(paisActual, personaInicial.idioma || '', true);
     renderizarAliasPersona();
     renderizarProfesionesPersona();
     renderizarFotosPersona();
@@ -679,6 +680,32 @@ function aplicarShipEnFormulario(o){
 function validarAplicarJsonShip(){const fb=document.getElementById("modal-maestro-feedback");try{const o=validarJsonShipActual();aplicarShipEnFormulario(o);fb.className="alert-box alert-ok";fb.textContent="✓ JSON válido: "+o.codigo+" — "+o.nombre+". Formulario sincronizado; ya puedes guardarlo en GitHub."}catch(e){fb.className="alert-box alert-err";fb.textContent="❌ "+e.message}fb.classList.remove("hidden")}
 
 
+function obtenerIdiomasPaisPersona(codigoPais) {
+  const pais = (maestros.PAISES || []).find(p => typeof p === "object" && p.codigo === codigoPais);
+  const idiomas = pais ? (Array.isArray(pais.idioma) ? pais.idioma : (pais.idioma ? [pais.idioma] : [])) : [];
+  return [...new Set(idiomas.filter(x => typeof x === "string" && x.trim()))];
+}
+function etiquetaIdiomaPersona(codigo) {
+  const nombres = { ja:"Japonés", ko:"Coreano", zh:"Chino", th:"Tailandés", id:"Indonesio", ms:"Malayo", en:"Inglés", tl:"Filipino / Tagalo", vi:"Vietnamita", pt:"Portugués", ta:"Tamil" };
+  return nombres[codigo] ? nombres[codigo] + " (" + codigo + ")" : codigo;
+}
+function actualizarSelectorIdiomaPersona(pais, idioma, conservarNoCompatible) {
+  const sel = document.getElementById("mm-persona-idioma");
+  if (!sel) return;
+  const codigos = pais ? obtenerIdiomasPaisPersona(pais) : [...new Set((maestros.PAISES || []).flatMap(p => typeof p === "object" ? (Array.isArray(p.idioma) ? p.idioma : (p.idioma ? [p.idioma] : [])) : []))].sort();
+  const actual = idioma || "";
+  const opciones = codigos.map(c => '<option value="' + escaparHtml(c) + '">' + escaparHtml(etiquetaIdiomaPersona(c)) + '</option>');
+  if (actual && !codigos.includes(actual) && conservarNoCompatible) opciones.unshift('<option value="' + escaparHtml(actual) + '">' + escaparHtml(etiquetaIdiomaPersona(actual) + " (valor actual)") + '</option>');
+  sel.innerHTML = '<option value="">-- Seleccionar --</option>' + opciones.join("");
+  sel.value = actual && (codigos.includes(actual) || conservarNoCompatible) ? actual : "";
+}
+function cambiarPaisPersona() {
+  const pais = document.getElementById("mm-persona-pais")?.value || "";
+  const idiomaActual = document.getElementById("mm-persona-idioma")?.value || "";
+  actualizarSelectorIdiomaPersona(pais, idiomaActual, false);
+  actualizarJsonPersonaDesdeFormulario();
+}
+
 function actualizarJsonPersonaDesdeFormulario() {
   const campo = document.getElementById("mm-json-persona");
   if (!campo) return;
@@ -778,7 +805,8 @@ function aplicarPersonaEnFormulario(o) {
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v??"";};
   set("mm-persona-codigo",o.codigo); set("mm-persona-nombre",o.nombre); set("mm-persona-genero",o.genero);
   set("mm-persona-artistico",o.nombreArtistico); set("mm-persona-original",o.nombreOriginal); set("mm-persona-pais",o.pais);
-  set("mm-persona-idioma",o.idioma); set("mm-persona-fecha-nacimiento",o.fechaNacimiento); set("mm-persona-lugar-nacimiento",o.lugarNacimiento);
+  actualizarSelectorIdiomaPersona(o.pais || "", o.idioma || "", true);
+  set("mm-persona-fecha-nacimiento",o.fechaNacimiento); set("mm-persona-lugar-nacimiento",o.lugarNacimiento);
   set("mm-persona-fallecimiento",o.fallecimiento); set("mm-persona-nombre-orden",o.nombreOrden); set("mm-persona-biografia",o.biografia);
   set("mm-persona-instagram",o.redes?.instagram); set("mm-persona-x",o.redes?.x); set("mm-persona-tiktok",o.redes?.tiktok);
   document.getElementById("mm-persona-activo").checked=o.activo!==false;
