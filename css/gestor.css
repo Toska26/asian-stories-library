@@ -547,3 +547,11 @@ textarea.json-box {
   #modal-maestro-campos.entity-editor-grid { grid-template-columns: 1fr; }
   .modal-card-wide { max-width: 720px; }
 }
+
+/* Editor de SHIPS */
+#modal-maestro-campos.ship-editor-grid { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); width:100%; gap:12px; }
+.ship-checks { display:flex; gap:20px; flex-wrap:wrap; }
+.ship-checks label { display:inline-flex; align-items:center; gap:7px; font-weight:600; }
+.ship-checks input { width:auto; margin:0; }
+#mm-json-ship { min-height:300px; height:300px; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:12px; line-height:1.45; }
+@media (max-width:850px) { #modal-maestro-campos.ship-editor-grid { grid-template-columns:1fr; } }
