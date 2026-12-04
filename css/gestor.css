@@ -819,7 +819,9 @@ textarea.json-box {
 /* Ajustes de distribución y medidas de Datos generales */
 .editor-grid {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr) !important;
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1.2fr) minmax(380px, .9fr) !important;
   gap: 16px;
   align-items: start;
 }
@@ -830,7 +832,7 @@ textarea.json-box {
 .continuity-grid {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(120px, .75fr) minmax(160px, 1fr) minmax(240px, 1.5fr) minmax(220px, 1.35fr);
+  grid-template-columns: minmax(95px, .65fr) minmax(135px, .9fr) minmax(190px, 1.45fr) minmax(175px, 1.25fr);
   gap: 12px;
   align-items: start;
 }
