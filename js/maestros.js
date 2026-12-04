@@ -658,7 +658,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
 
 
 function normalizarBusquedaPersona(valor) {
-  return String(valor || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+  return String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 function nombresBusquedaPersona(p) {
   const valores = [p.nombre, p.nombreArtistico, p.nombreOriginal, p.nombreNativo, p.apodo, p.apodos, p.sobrenombre, p.alias];
@@ -685,7 +685,7 @@ function buscarPersonaShip(indice) {
   caja.innerHTML=resultados.length?resultados.map(({p,nombres})=>{
     const principal=p.nombreArtistico||p.nombre||p.nombreOriginal||p.codigo;
     const secundarios=nombres.filter(n=>n!==principal).join(" · ");
-    return '<button type="button" class="ship-person-result" onclick="seleccionarPersonaShip('+indice+', \' '+escaparHtml(p.codigo)+'\'.trim())"><strong>'+escaparHtml(principal)+'</strong><small>'+escaparHtml(p.codigo+(secundarios?" · "+secundarios:""))+'</small></button>';
+    return '<button type="button" class="ship-person-result" onclick="seleccionarPersonaShip('+indice+', \'"+escaparHtml(p.codigo)+"\')"><strong>'+escaparHtml(principal)+'</strong><small>'+escaparHtml(p.codigo+(secundarios?" · "+secundarios:""))+'</small></button>';
   }).join(""):'<div class="ship-person-no-results">No se encontraron personas.</div>';
 }
 function seleccionarPersonaShip(indice,codigo) {
