@@ -429,14 +429,11 @@
               <label>Entidad (EN...)</label>
               <select id="in-entidad-codigo"></select>
             </div>
-            <div class="form-group">
-              <label>Función</label>
-              <select id="in-entidad-funcion">
-                <option value="Emisora">Emisora</option>
-                <option value="Productora">Productora</option>
-                <option value="Plataforma">Plataforma</option>
-                <option value="Distribuidora">Distribuidora</option>
-              </select>
+            <div class="form-group span2">
+              <label>Funciones (puedes seleccionar varias)</label>
+              <div id="in-entidad-funciones" class="entity-functions-checks">
+                <span class="empty-list-note">Cargando funciones…</span>
+              </div>
             </div>
             <div class="form-group" style="justify-content:flex-end;">
               <button type="button" class="btn btn-primary btn-sm" onclick="agregarEntidad()">+ Añadir entidad</button>
@@ -682,8 +679,8 @@
 <script src="js/config.js?v=20261204-redes-sociales1"></script>
 <script src="js/api-github.js"></script>
 <script src="js/auditoria.js"></script>
-<script src="js/editor-drama.js?v=20261204-reparto-ships1"></script>
+<script src="js/editor-drama.js?v=20261204-entidades-multifuncion1"></script>
 <script src="js/maestros.js?v=20261204-entidades-redes-web1"></script>
-<script src="js/app.js?v=20261204-reparto-ships1"></script>
+<script src="js/app.js?v=20261204-entidades-multifuncion1"></script>
 </body>
 </html>
