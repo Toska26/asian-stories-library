@@ -147,6 +147,14 @@ function poblarSelectsMaestros() {
       ).join("");
   }
 
+  const selUniverso = document.getElementById("f-universo");
+  if (selUniverso) {
+    selUniverso.innerHTML = `<option value="">(Sin universo)</option>` +
+      (maestros.UNIVERSOS || []).map(u =>
+        `<option value="${escaparHtml(u.codigo)}">${escaparHtml(u.codigo)} · ${escaparHtml(u.nombre || "")}</option>`
+      ).join("");
+  }
+
   const selEnt = document.getElementById("in-entidad-codigo");
   if (selEnt) {
     selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
