@@ -1193,7 +1193,7 @@ function poblarSelectTiposRelacionModal(valorDirectaDefecto = "especial") {
   if (selDirecta) sugerirRelacionInversa(selDirecta.value);
 }
 
-function parsearArrayComas(valor) {
+function parsearListaPorLinea(valor) {
   if (Array.isArray(valor)) {
     return valor.map(v => String(v || "").trim()).filter(Boolean);
   }
@@ -1210,15 +1210,15 @@ function sincronizarCamposExtrasDesdeFormulario() {
   const elTags = document.getElementById("f-tags") || document.getElementById("in-tags");
 
   if (elGeneros) {
-    dramaActual.generos = parsearArrayComas(elGeneros.value);
+    dramaActual.generos = parsearListaPorLinea(elGeneros.value);
   } else if (!Array.isArray(dramaActual.generos)) {
-    dramaActual.generos = parsearArrayComas(dramaActual.generos);
+    dramaActual.generos = parsearListaPorLinea(dramaActual.generos);
   }
 
   if (elTags) {
-    dramaActual.tags = parsearArrayComas(elTags.value);
+    dramaActual.tags = parsearListaPorLinea(elTags.value);
   } else if (!Array.isArray(dramaActual.tags)) {
-    dramaActual.tags = parsearArrayComas(dramaActual.tags);
+    dramaActual.tags = parsearListaPorLinea(dramaActual.tags);
   }
 }
 
