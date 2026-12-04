@@ -883,6 +883,28 @@ textarea.json-box {
   .continuity-order-field { flex-basis: 82px; }
 }
 
+
+/* Separación visual de reparto, equipo y ships */
+.personas-groups { display:grid; gap:14px; margin-top:12px; }
+.personas-group {
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+  background:var(--card-bg, #fff);
+}
+.personas-group h4 {
+  margin:0 0 8px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  font-weight:700;
+}
+.empty-list-note { color:var(--muted); font-size:12px; padding:8px 4px; }
+.ships-editor-heading { margin-top:22px; }
+.ship-add-form { margin-bottom:10px; }
+.ship-item-row { align-items:center; }
+.ship-character-names { margin-top:3px; color:var(--muted); font-size:12px; }
+
 /* Ajustes de distribución y medidas de Datos generales */
 .editor-grid {
   display: grid !important;
