@@ -2110,7 +2110,7 @@
       "su alias 1",
       "su alias 2"
     ],
-    "pais": "",
+    "pais": "ID",
     "tipos": [
       "Emisora",
       "Productora"
