@@ -8,6 +8,8 @@ let franquiciaJsonValidado = null;
 let entidadAliasTemp = [];
 let entidadTiposDisponibles = [];
 let entidadJsonBase = null;
+let shipJsonBase = null;
+let shipFotosTemp = [];
 
 function seleccionarTablaMaestro(tipo) {
   tablaMaestroActual = tipo;
@@ -485,6 +487,44 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         </section>
     `;
     renderizarAliasEntidad();
+  } else if (tipoMaestroModal === "SHIPS") {
+    const shipInicial = esEdicion ? JSON.parse(JSON.stringify(registroExistente)) : { codigo: sigCod, nombre: textoInicial || "", personas: ["", ""], activo: true, multimedia: { foto: [] }, oficial: false };
+    shipJsonBase = shipInicial;
+    shipFotosTemp = Array.isArray(shipInicial.multimedia?.foto) ? [...shipInicial.multimedia.foto] : [];
+    const personasActuales = Array.isArray(shipInicial.personas) ? shipInicial.personas : [];
+    const opcionesPersona = (maestros.PERSONAS || []).map(p => {
+      const cod = String(p.codigo || ""), nombre = p.nombreArtistico || p.nombre || p.nombreNativo || cod;
+      const detalle = p.nombre && p.nombreArtistico && p.nombre !== p.nombreArtistico ? " — " + p.nombre : "";
+      return '<option value="' + escaparHtml(cod) + '">' + escaparHtml(nombre + detalle + " (" + cod + ")") + '</option>';
+    }).join("");
+    const crearSelectPersona = (i) => {
+      const actual = String(personasActuales[i] || "");
+      const legacy = actual && !(maestros.PERSONAS || []).some(p => String(p.codigo || "") === actual) ? '<option value="' + escaparHtml(actual) + '" selected>' + escaparHtml(actual + " (no encontrada en PERSONAS.json)") + '</option>' : "";
+      return '<select id="mm-ship-persona-' + (i+1) + '" onchange="actualizarJsonShipDesdeFormulario()"><option value="">-- Seleccionar persona --</option>' + legacy + opcionesPersona + '</select>';
+    };
+    document.getElementById("modal-maestro-campos").classList.add("entity-editor-grid", "ship-editor-grid");
+    document.getElementById("modal-maestro-campos").innerHTML = `
+      <section class="entity-editor-panel"><h4>Datos del ship</h4><div class="form-grid">
+        <div class="form-group"><label>Código</label><input id="mm-ship-codigo" value="${escaparHtml(sigCod)}" readonly /></div>
+        <div class="form-group full"><label>Nombre *</label><input id="mm-ship-nombre" value="${escaparHtml(shipInicial.nombre || "")}" oninput="actualizarJsonShipDesdeFormulario()" /></div>
+        <div class="form-group full"><label>Primera persona *</label>${crearSelectPersona(0)}</div>
+        <div class="form-group full"><label>Segunda persona *</label>${crearSelectPersona(1)}</div>
+        <div class="form-group full ship-checks">
+          <label><input type="checkbox" id="mm-ship-activo" ${shipInicial.activo !== false ? "checked" : ""} onchange="actualizarJsonShipDesdeFormulario()" /> Activo</label>
+          <label><input type="checkbox" id="mm-ship-oficial" ${shipInicial.oficial === true ? "checked" : ""} onchange="actualizarJsonShipDesdeFormulario()" /> Oficial</label>
+        </div>
+        <div class="form-group full"><label>Fotografías</label><div class="entity-alias-add">
+          <input type="url" id="mm-ship-foto-input" placeholder="https://..." onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarFotoShip();}" />
+          <button type="button" class="btn btn-sm" onclick="agregarFotoShip()">+ Añadir</button>
+        </div><div id="mm-ship-fotos-list" class="chips-wrap"></div></div>
+      </div></section>
+      <section class="entity-editor-panel entity-json-panel"><h4>JSON del ship</h4>
+        <textarea id="mm-json-ship" rows="16" spellcheck="false" oninput="marcarJsonShipPendiente()" style="width:100%; min-height:300px; height:300px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(shipInicial, null, 2))}</textarea>
+        <div class="entity-json-actions"><small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small><button type="button" class="btn btn-sm" onclick="validarAplicarJsonShip()">✓ Validar / Aplicar JSON</button></div>
+      </section>`;
+    document.getElementById("mm-ship-persona-1").value = personasActuales[0] || "";
+    document.getElementById("mm-ship-persona-2").value = personasActuales[1] || "";
+    renderizarFotosShip();
   } else if (tipoMaestroModal === "PERSONAS") {
     aliasMaestroTemp = esEdicion && Array.isArray(registroExistente.alias)
       ? [...registroExistente.alias]
@@ -620,11 +660,45 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
   }
 
   const modalCard = document.querySelector("#modal-maestro .modal-card");
-  if (modalCard) modalCard.classList.toggle("modal-card-wide", tipoMaestroModal === "ENTIDADES");
+  if (modalCard) modalCard.classList.toggle("modal-card-wide", tipoMaestroModal === "ENTIDADES" || tipoMaestroModal === "SHIPS");
   document.getElementById("modal-maestro").classList.add("open");
 }
 
 
+
+
+function validarJsonShipActual() {
+ const campo=document.getElementById("mm-json-ship"); if(!campo) throw new Error("No se encontró el editor JSON de SHIPS.");
+ let o; try{o=JSON.parse(campo.value)}catch(e){throw new Error("JSON no válido: "+e.message)}
+ if(!o||typeof o!=="object"||Array.isArray(o)) throw new Error("El contenido debe ser un objeto JSON.");
+ o.codigo=String(o.codigo||"").trim().toUpperCase(); o.nombre=String(o.nombre||"").trim();
+ if(!/^SH\d{6}$/.test(o.codigo)) throw new Error("El código debe tener el formato SH000000.");
+ if(!o.nombre) throw new Error("El nombre es obligatorio.");
+ if(codigoEdicionMaestro&&o.codigo!==codigoEdicionMaestro) throw new Error("No puedes cambiar el código al editar.");
+ if((maestros.SHIPS||[]).some(x=>String(x.codigo||"").toUpperCase()===o.codigo&&o.codigo!==codigoEdicionMaestro)) throw new Error("Ya existe el código "+o.codigo+".");
+ if(!Array.isArray(o.personas)||o.personas.length!==2||!o.personas.every(x=>typeof x==="string"&&x.trim())) throw new Error("Debes indicar exactamente dos códigos de persona.");
+ o.personas=o.personas.map(x=>x.trim().toUpperCase());
+ if(o.activo===undefined)o.activo=true; if(o.oficial===undefined)o.oficial=false;
+ if(typeof o.activo!=="boolean"||typeof o.oficial!=="boolean") throw new Error("Activo y oficial deben ser true o false.");
+ if(o.multimedia==null)o.multimedia={}; if(typeof o.multimedia!=="object"||Array.isArray(o.multimedia)) throw new Error("multimedia debe ser un objeto.");
+ if(o.multimedia.foto===undefined)o.multimedia.foto=[];
+ if(!Array.isArray(o.multimedia.foto)||!o.multimedia.foto.every(x=>typeof x==="string")) throw new Error("multimedia.foto debe ser una lista de textos.");
+ return o;
+}
+function actualizarJsonShipDesdeFormulario(){
+ const campo=document.getElementById("mm-json-ship"); if(!campo)return;
+ campo.value=JSON.stringify({...((shipJsonBase)||{}),codigo:document.getElementById("mm-ship-codigo").value.trim().toUpperCase(),nombre:document.getElementById("mm-ship-nombre").value.trim(),personas:[document.getElementById("mm-ship-persona-1").value,document.getElementById("mm-ship-persona-2").value],activo:document.getElementById("mm-ship-activo").checked,multimedia:{...((shipJsonBase||{}).multimedia||{}),foto:[...shipFotosTemp]},oficial:document.getElementById("mm-ship-oficial").checked},null,2);
+}
+function marcarJsonShipPendiente(){document.getElementById("modal-maestro-feedback").classList.add("hidden")}
+function agregarFotoShip(){const input=document.getElementById("mm-ship-foto-input"),url=input.value.trim();if(url&&!shipFotosTemp.includes(url))shipFotosTemp.push(url);input.value="";renderizarFotosShip();actualizarJsonShipDesdeFormulario()}
+function quitarFotoShip(i){shipFotosTemp.splice(i,1);renderizarFotosShip();actualizarJsonShipDesdeFormulario()}
+function renderizarFotosShip(){const cont=document.getElementById("mm-ship-fotos-list");if(!cont)return;cont.innerHTML=shipFotosTemp.map((url,i)=>'<span class="chip" title="'+escaparHtml(url)+'">Foto '+(i+1)+' <button type="button" onclick="quitarFotoShip('+i+')">×</button></span>').join("")}
+function aplicarShipEnFormulario(o){
+ shipJsonBase=o;shipFotosTemp=[...o.multimedia.foto];document.getElementById("mm-ship-codigo").value=o.codigo;document.getElementById("mm-ship-nombre").value=o.nombre;document.getElementById("mm-ship-activo").checked=o.activo;document.getElementById("mm-ship-oficial").checked=o.oficial;
+ o.personas.forEach((cod,i)=>{const sel=document.getElementById("mm-ship-persona-"+(i+1));if(![...sel.options].some(x=>x.value===cod)){const op=document.createElement("option");op.value=cod;op.textContent=cod+" (no encontrada en PERSONAS.json)";sel.appendChild(op)}sel.value=cod});
+ renderizarFotosShip();document.getElementById("mm-json-ship").value=JSON.stringify(o,null,2);
+}
+function validarAplicarJsonShip(){const fb=document.getElementById("modal-maestro-feedback");try{const o=validarJsonShipActual();aplicarShipEnFormulario(o);fb.className="alert-box alert-ok";fb.textContent="✓ JSON válido: "+o.codigo+" — "+o.nombre+". Formulario sincronizado; ya puedes guardarlo en GitHub."}catch(e){fb.className="alert-box alert-err";fb.textContent="❌ "+e.message}fb.classList.remove("hidden")}
 
 function validarJsonEntidadActual() {
   const campo = document.getElementById("mm-json-entidad");
@@ -976,7 +1050,10 @@ async function guardarNuevoRegistroMaestro() {
   let franquiciaDesdeJson = null;
   let universoDesdeJson = null;
   let entidadDesdeJson = null;
-  if (tipoMaestroModal === "ENTIDADES") {
+  let shipDesdeJson = null;
+  if (tipoMaestroModal === "SHIPS") {
+    try { shipDesdeJson = validarJsonShipActual(); } catch(e) { fb.className="alert-box alert-err"; fb.textContent="❌ "+e.message; fb.classList.remove("hidden"); return; }
+  } else if (tipoMaestroModal === "ENTIDADES") {
     try {
       entidadDesdeJson = validarJsonEntidadActual();
     } catch (e) {
@@ -1005,14 +1082,18 @@ async function guardarNuevoRegistroMaestro() {
     }
   }
 
-  const cod = entidadDesdeJson
+  const cod = shipDesdeJson
+    ? shipDesdeJson.codigo
+    : entidadDesdeJson
     ? entidadDesdeJson.codigo
     : franquiciaDesdeJson
       ? franquiciaDesdeJson.codigo
       : universoDesdeJson
       ? universoDesdeJson.codigo
       : document.getElementById("mm-codigo").value.trim().toUpperCase();
-  const nombre = entidadDesdeJson
+  const nombre = shipDesdeJson
+    ? shipDesdeJson.nombre
+    : entidadDesdeJson
     ? entidadDesdeJson.nombre
     : franquiciaDesdeJson
       ? franquiciaDesdeJson.nombre
@@ -1034,7 +1115,9 @@ async function guardarNuevoRegistroMaestro() {
 
   let nuevoObj;
 
-  if (tipoMaestroModal === "ENTIDADES") {
+  if (tipoMaestroModal === "SHIPS") {
+    nuevoObj = shipDesdeJson;
+  } else if (tipoMaestroModal === "ENTIDADES") {
     nuevoObj = entidadDesdeJson;
   } else if (tipoMaestroModal === "FRANQUICIAS") {
     nuevoObj = franquiciaDesdeJson;
