@@ -621,7 +621,7 @@ textarea.json-box {
 }
 .ship-person-result:last-child { border-bottom: 0; }
 .ship-person-result:hover { background: var(--surface-2, #f0edf8); }
-.ship-person-result strong { font-size: 14px; line-height: 1.35; }
+.ship-person-result strong { font-size: 13px; line-height: 1.35; }
 .ship-person-result small {
   opacity: .72;
   font-size: 12px;
