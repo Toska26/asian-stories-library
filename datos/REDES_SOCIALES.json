@@ -18,5 +18,10 @@
     "codigo": "facebook",
     "nombre": "Facebook",
     "activo": true
+  },
+  {
+    "codigo": "web",
+    "nombre": "Página web",
+    "activo": true
   }
 ]
