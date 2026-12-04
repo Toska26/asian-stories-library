@@ -1198,7 +1198,7 @@ function parsearArrayComas(valor) {
     return valor.map(v => String(v || "").trim()).filter(Boolean);
   }
   if (typeof valor === "string") {
-    return valor.split(/\\r?\\n/).map(v => v.trim()).filter(Boolean);
+    return valor.split(/\r?\n/).map(v => v.trim()).filter(Boolean);
   }
   return [];
 }
