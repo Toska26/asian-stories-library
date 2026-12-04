@@ -2102,5 +2102,19 @@
       "Plataforma"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000204",
+    "nombre": "entidad de prueba",
+    "alias": [
+      "su alias 1",
+      "su alias 2"
+    ],
+    "pais": "",
+    "tipos": [
+      "Emisora",
+      "Productora"
+    ],
+    "activo": true
   }
 ]
