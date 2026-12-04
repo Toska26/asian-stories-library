@@ -650,3 +650,11 @@ textarea.json-box {
 @media (max-width: 850px) {
   #modal-maestro .modal-card-wide > #modal-maestro-campos.catalog-editor-grid { grid-template-columns: 1fr; }
 }
+
+/* Editor de PERSONAS */
+#modal-maestro-campos.person-editor-grid { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); width:100%; gap:12px; }
+.person-social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.person-social-grid > div { min-width:0; }
+.person-social-grid label { display:block; margin-bottom:4px; font-size:12px; }
+#mm-json-persona { min-height:300px; height:300px; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:12px; line-height:1.45; }
+@media (max-width:850px) { #modal-maestro-campos.person-editor-grid { grid-template-columns:1fr; } .person-social-grid { grid-template-columns:1fr; } }
