@@ -882,6 +882,7 @@ function prepararEditorCatalogo(tipo, inicial) {
       <textarea id="mm-json-catalogo" rows="16" spellcheck="false" oninput="marcarJsonCatalogoPendiente()">${escaparHtml(JSON.stringify(inicial, null, 2))}</textarea>
       <div class="entity-json-actions"><small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small><button type="button" class="btn btn-sm" onclick="validarAplicarJsonCatalogo()">✓ Validar / Aplicar JSON</button></div>
     </section>`;
+  renderizarPaisesCatalogo();
 }
 
 function agregarPaisCatalogo() {
@@ -909,8 +910,7 @@ function renderizarPaisesCatalogo() {
 function actualizarJsonCatalogoDesdeFormulario() {
   const campo=document.getElementById("mm-json-catalogo"); if(!campo)return;
   const esFranquicia=catalogoTipoEditor==="franquicia";
-  const texto=document.getElementById("mm-cat-pais").value.trim();
-  const paises=texto?texto.split(",").map(x=>x.trim().toUpperCase()).filter(Boolean):[];
+  const paises=[...catalogoPaisesTemp];
   const objeto={...(catalogoJsonBase||{}),codigo:document.getElementById("mm-cat-codigo").value.trim().toUpperCase(),nombre:document.getElementById("mm-cat-nombre").value.trim(),pais:Array.isArray(catalogoJsonBase?.pais)||paises.length>1?paises:(paises[0]||""),descripcion:document.getElementById("mm-cat-descripcion").value,activo:document.getElementById("mm-cat-activo").checked};
   if(esFranquicia)objeto.multimedia={...(catalogoJsonBase?.multimedia||{}),portada:document.getElementById("mm-cat-portada").value.trim()};
   campo.value=JSON.stringify(objeto,null,2);
@@ -933,7 +933,7 @@ function validarJsonCatalogoActual(){
   return o;
 }
 function aplicarJsonCatalogoEnFormulario(o){
-  catalogoJsonBase=o;catalogoPaisesTemp=[...new Set((Array.isArray(o.pais)?o.pais:[o.pais]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().toUpperCase()))];document.getElementById("mm-cat-codigo").value=o.codigo;document.getElementById("mm-cat-nombre").value=o.nombre;document.getElementById("mm-cat-descripcion").value=o.descripcion;document.getElementById("mm-cat-activo").checked=o.activo;renderizarPaisesCatalogo();
+  catalogoJsonBase=o;catalogoPaisesTemp=[...new Set((Array.isArray(o.pais)?o.pais:[o.pais]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().toUpperCase()))];document.getElementById("mm-cat-codigo").value=o.codigo;document.getElementById("mm-cat-nombre").value=o.nombre;document.getElementById("mm-cat-descripcion").value=o.descripcion;document.getElementById("mm-cat-activo").checked=o.activo;renderizarPaisesCatalogo();renderizarPaisesCatalogo();
   if(catalogoTipoEditor==="franquicia")document.getElementById("mm-cat-portada").value=o.multimedia.portada;
   document.getElementById("mm-json-catalogo").value=JSON.stringify(o,null,2);
 }
