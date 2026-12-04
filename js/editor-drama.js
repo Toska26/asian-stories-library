@@ -222,6 +222,9 @@ async function iniciarNuevoDrama() {
     activo: true,
     revisado: false,
     relaciones: [],
+    origen: null,
+    especiales: [],
+    historias: [],
     remake: null,
     multimedia: { portada: [], trailers: [], teasers: [], pilotos: [], ost: [], videos: [] }
   };
@@ -251,6 +254,8 @@ async function cargarDrama(codigo, mantenerCola = false) {
     if (!Array.isArray(dramaActual.ships)) dramaActual.ships = [];
     if (!Array.isArray(dramaActual.entidades)) dramaActual.entidades = [];
     if (!Array.isArray(dramaActual.relaciones)) dramaActual.relaciones = [];
+    if (!Array.isArray(dramaActual.especiales)) dramaActual.especiales = [];
+    if (!Array.isArray(dramaActual.historias)) dramaActual.historias = [];
     if (!Array.isArray(dramaActual.generos)) dramaActual.generos = dramaActual.generos ? [dramaActual.generos].flat().filter(Boolean) : [];
     if (!Array.isArray(dramaActual.tags)) dramaActual.tags = dramaActual.tags ? [dramaActual.tags].flat().filter(Boolean) : [];
     if (!Array.isArray(dramaActual.pais)) dramaActual.pais = dramaActual.pais ? [dramaActual.pais] : [];
@@ -337,6 +342,9 @@ function volcarDramaAFormulario() {
 
   document.getElementById("f-sinopsis").value = dramaActual.sinopsis || "";
 
+  volcarOrigenAFormulario();
+  poblarTiposRelacionEditor();
+
   renderizarChipsEditor();
   renderizarIdiomasSugeridosPorPais();
   renderizarListasEditor();
@@ -401,6 +409,7 @@ function sincronizarFormularioADrama() {
   }
 
   sincronizarCamposExtrasDesdeFormulario();
+  sincronizarOrigenDesdeFormulario();
   dramaActual.sinopsis = document.getElementById("f-sinopsis").value;
 
   renderizarIdiomasSugeridosPorPais();
@@ -579,6 +588,7 @@ function agregarEntidad() {
 }
 
 function agregarRelacion() {
+  if (!Array.isArray(dramaActual.relaciones)) dramaActual.relaciones = [];
   const tipo = document.getElementById("in-rel-tipo").value;
   const cod = document.getElementById("in-rel-codigo").value.trim().toUpperCase();
   const titulo = document.getElementById("in-rel-titulo").value.trim();
@@ -600,6 +610,127 @@ function agregarRelacion() {
 
   renderizarListasEditor();
   actualizarSalidaJson();
+}
+
+function poblarTiposRelacionEditor(valorActual = "") {
+  const sel = document.getElementById("in-rel-tipo");
+  if (!sel) return;
+  const tipos = Array.isArray(maestros?.TIPOS_RELACIONES) ? [...maestros.TIPOS_RELACIONES] : [];
+  tipos.sort((a,b) => Number(a.orden || 999) - Number(b.orden || 999));
+  const html = tipos.map(t => {
+    const codigo = String(t.codigo || t.id || "");
+    return codigo ? `<option value="${escaparHtml(codigo)}">${escaparHtml(t.nombre || codigo)}</option>` : "";
+  }).join("");
+  sel.innerHTML = html || '<option value="relacionado">Producción relacionada</option>';
+  if (valorActual && [...sel.options].some(o => o.value === valorActual)) sel.value = valorActual;
+}
+
+function sincronizarOrigenDesdeFormulario() {
+  if (!dramaActual) return;
+  const origen = {
+    tipo: document.getElementById("origen-tipo")?.value.trim() || "",
+    relacion: document.getElementById("origen-relacion")?.value.trim() || "",
+    titulo: document.getElementById("origen-titulo")?.value.trim() || "",
+    tituloOriginal: document.getElementById("origen-tituloOriginal")?.value.trim() || "",
+    autor: document.getElementById("origen-autor")?.value.trim() || "",
+    pais: document.getElementById("origen-pais")?.value.trim().toUpperCase() || ""
+  };
+  if (Object.values(origen).some(Boolean)) dramaActual.origen = origen;
+  else delete dramaActual.origen;
+  actualizarSalidaJson();
+}
+
+function volcarOrigenAFormulario() {
+  const o = dramaActual?.origen && typeof dramaActual.origen === "object" ? dramaActual.origen : {};
+  for (const [id, key] of [["tipo","tipo"],["relacion","relacion"],["titulo","titulo"],["tituloOriginal","tituloOriginal"],["autor","autor"],["pais","pais"]]) {
+    const el = document.getElementById("origen-" + id);
+    if (el) el.value = o[key] || "";
+  }
+}
+
+function parsearEpisodiosHistoria(valor) {
+  return String(valor || "").split(/[,;]+/).map(x => x.trim()).filter(Boolean).map(x => /^\d+$/.test(x) ? Number(x) : x);
+}
+
+function agregarEspecialDrama() {
+  const titulo = document.getElementById("esp-titulo").value.trim();
+  if (!titulo) { alert("Indica el título del especial."); return; }
+  if (!Array.isArray(dramaActual.especiales)) dramaActual.especiales = [];
+  const anio = document.getElementById("esp-anio").value;
+  const episodios = document.getElementById("esp-episodios").value;
+  dramaActual.especiales.push({
+    titulo,
+    tituloOriginal: document.getElementById("esp-tituloOriginal").value.trim(),
+    alias: parsearListaPorLinea(document.getElementById("esp-alias").value),
+    tipo: document.getElementById("esp-tipo").value.trim() || "Especial",
+    anio: anio ? Number(anio) : null,
+    episodios: episodios ? Number(episodios) : null,
+    estreno: document.getElementById("esp-estreno").value
+  });
+  ["esp-titulo","esp-tituloOriginal","esp-alias","esp-anio","esp-episodios","esp-estreno"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("esp-tipo").value = "Especial";
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function agregarHistoriaDrama() {
+  const titulo = document.getElementById("hist-titulo").value.trim();
+  if (!titulo) { alert("Indica el título de la historia."); return; }
+  if (!Array.isArray(dramaActual.historias)) dramaActual.historias = [];
+  const orden = document.getElementById("hist-orden").value;
+  dramaActual.historias.push({
+    orden: orden ? Number(orden) : dramaActual.historias.length + 1,
+    titulo,
+    tituloOriginal: document.getElementById("hist-tituloOriginal").value.trim(),
+    pareja: document.getElementById("hist-pareja").value.trim(),
+    episodios: parsearEpisodiosHistoria(document.getElementById("hist-episodios").value),
+    foto: document.getElementById("hist-foto").value.trim()
+  });
+  ["hist-orden","hist-titulo","hist-tituloOriginal","hist-pareja","hist-episodios","hist-foto"].forEach(id => document.getElementById(id).value = "");
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function actualizarCampoColeccion(campo, indice, propiedad, valor) {
+  if (!dramaActual || !Array.isArray(dramaActual[campo]) || !dramaActual[campo][indice]) return;
+  let v = valor;
+  if (["anio","episodios","orden"].includes(propiedad)) v = valor === "" ? null : Number(valor);
+  if (propiedad === "alias" || propiedad === "episodios") {
+    v = campo === "historias" ? parsearEpisodiosHistoria(valor) : parsearListaPorLinea(valor);
+  }
+  dramaActual[campo][indice][propiedad] = v;
+  actualizarSalidaJson();
+}
+
+function renderizarEspecialesHistorias() {
+  const ce = document.getElementById("lista-especiales-editor");
+  if (ce) ce.innerHTML = (dramaActual.especiales || []).map((e,i) => `
+    <div class="item-row" style="display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Especial ${i+1}</strong><button type="button" class="btn btn-sm" onclick="eliminarItemLista('especiales', ${i})">✕</button></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Título</label><input value="${escaparHtml(e.titulo || "")}" oninput="actualizarCampoColeccion('especiales',${i},'titulo',this.value)"></div>
+        <div class="form-group"><label>Título original</label><input value="${escaparHtml(e.tituloOriginal || "")}" oninput="actualizarCampoColeccion('especiales',${i},'tituloOriginal',this.value)"></div>
+        <div class="form-group"><label>Alias (uno por línea)</label><textarea rows="2" oninput="actualizarCampoColeccion('especiales',${i},'alias',this.value)">${escaparHtml((e.alias || []).join("\n"))}</textarea></div>
+        <div class="form-group"><label>Tipo</label><input value="${escaparHtml(e.tipo || "")}" oninput="actualizarCampoColeccion('especiales',${i},'tipo',this.value)"></div>
+        <div class="form-group"><label>Año</label><input type="number" value="${e.anio ?? ""}" oninput="actualizarCampoColeccion('especiales',${i},'anio',this.value)"></div>
+        <div class="form-group"><label>Episodios</label><input type="number" value="${e.episodios ?? ""}" oninput="actualizarCampoColeccion('especiales',${i},'episodios',this.value)"></div>
+        <div class="form-group"><label>Estreno</label><input type="date" value="${escaparHtml(e.estreno || "")}" oninput="actualizarCampoColeccion('especiales',${i},'estreno',this.value)"></div>
+      </div>
+    </div>`).join("") || '<div class="empty-list-note">No hay especiales añadidos.</div>';
+
+  const ch = document.getElementById("lista-historias-editor");
+  if (ch) ch.innerHTML = (dramaActual.historias || []).map((h,i) => `
+    <div class="item-row" style="display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Historia ${i+1}</strong><button type="button" class="btn btn-sm" onclick="eliminarItemLista('historias', ${i})">✕</button></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Orden</label><input type="number" value="${h.orden ?? i+1}" oninput="actualizarCampoColeccion('historias',${i},'orden',this.value)"></div>
+        <div class="form-group"><label>Título</label><input value="${escaparHtml(h.titulo || "")}" oninput="actualizarCampoColeccion('historias',${i},'titulo',this.value)"></div>
+        <div class="form-group"><label>Título original</label><input value="${escaparHtml(h.tituloOriginal || "")}" oninput="actualizarCampoColeccion('historias',${i},'tituloOriginal',this.value)"></div>
+        <div class="form-group"><label>Pareja / protagonistas</label><input value="${escaparHtml(h.pareja || "")}" oninput="actualizarCampoColeccion('historias',${i},'pareja',this.value)"></div>
+        <div class="form-group"><label>Episodios</label><input value="${escaparHtml((h.episodios || []).join(", "))}" oninput="actualizarCampoColeccion('historias',${i},'episodios',this.value)"></div>
+        <div class="form-group"><label>Foto (URL)</label><input value="${escaparHtml(h.foto || "")}" oninput="actualizarCampoColeccion('historias',${i},'foto',this.value)"></div>
+      </div>
+    </div>`).join("") || '<div class="empty-list-note">No hay historias o segmentos añadidos.</div>';
 }
 
 function agregarPortada() {
@@ -872,6 +1003,7 @@ function renderizarListasEditor() {
       <button type="button" class="btn btn-sm" onclick="eliminarItemLista('relaciones', ${i})">✕</button>
     </div>
   `).join("");
+  renderizarEspecialesHistorias();
 
   document.getElementById("lista-portadas-editor").innerHTML = (dramaActual.multimedia.portada || []).map((u, i) => `
     <div class="item-row">
