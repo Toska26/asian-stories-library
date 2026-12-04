@@ -280,7 +280,7 @@ function volcarDramaAFormulario() {
   document.getElementById("f-tipo").value = dramaActual.tipo || "DR";
   document.getElementById("f-bl").checked = Boolean(dramaActual.bl);
   document.getElementById("f-gl").checked = Boolean(dramaActual.gl);
-  document.getElementById("f-activo").value = String(dramaActual.activo !== false);
+  document.getElementById("f-activo").checked = dramaActual.activo !== false;
   document.getElementById("f-revisado").checked = Boolean(dramaActual.revisado);
 
   document.getElementById("f-titulo").value = dramaActual.titulo || "";
@@ -321,6 +321,7 @@ function volcarDramaAFormulario() {
     : "";
   document.getElementById("f-remake-codigo").value = remCod || "";
   document.getElementById("f-remake-orden").value = remOrd;
+  document.getElementById("f-universo").value = dramaActual.universo || "";
 
   const elGeneros = document.getElementById("f-generos");
   if (elGeneros) {
@@ -347,7 +348,7 @@ function sincronizarFormularioADrama() {
   dramaActual.tipo = document.getElementById("f-tipo").value;
   dramaActual.bl = document.getElementById("f-bl").checked;
   dramaActual.gl = document.getElementById("f-gl").checked;
-  dramaActual.activo = document.getElementById("f-activo").value === "true";
+  dramaActual.activo = document.getElementById("f-activo").checked;
   dramaActual.revisado = document.getElementById("f-revisado").checked;
 
   dramaActual.titulo = document.getElementById("f-titulo").value;
@@ -370,6 +371,9 @@ function sincronizarFormularioADrama() {
   dramaActual.temporadas = tempsVal !== "" ? Number(tempsVal) : null;
 
   dramaActual.serie = document.getElementById("f-serie").value.trim().toUpperCase();
+  const universoVal = document.getElementById("f-universo").value;
+  if (universoVal) dramaActual.universo = universoVal;
+  else delete dramaActual.universo;
   actualizarInfoSerieHelper();
 
   const franCod = document.getElementById("f-franquicia").value.trim();
