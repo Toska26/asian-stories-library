@@ -717,3 +717,32 @@ textarea.json-box {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Paneles del editor PERSONAS: scroll independiente y acciones accesibles */
+#modal-maestro-campos.person-editor-grid {
+  align-items: start;
+}
+#modal-maestro-campos.person-editor-grid > .entity-editor-panel {
+  min-width: 0;
+  max-height: min(68vh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+#modal-maestro-campos.person-editor-grid > .entity-editor-panel:first-child {
+  padding-right: 12px;
+}
+#modal-maestro-campos.person-editor-grid > .entity-editor-panel:last-child {
+  position: sticky;
+  top: 0;
+}
+@media (max-width: 850px) {
+  #modal-maestro-campos.person-editor-grid > .entity-editor-panel {
+    max-height: none;
+    overflow: visible;
+  }
+  #modal-maestro-campos.person-editor-grid > .entity-editor-panel:last-child {
+    position: static;
+  }
+}
