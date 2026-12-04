@@ -746,3 +746,14 @@ textarea.json-box {
     position: static;
   }
 }
+
+/* Redes sociales configurables en el editor de PERSONAS */
+#modal-maestro-campos.person-editor-grid .person-social-add { display:grid; grid-template-columns:minmax(130px,.8fr) minmax(0,1.5fr) auto; gap:7px; align-items:center; }
+#modal-maestro-campos.person-editor-grid .person-social-add input,
+#modal-maestro-campos.person-editor-grid .person-social-add select { box-sizing:border-box; width:100%; min-width:0; height:36px; }
+#modal-maestro-campos.person-editor-grid .person-social-list { display:grid; gap:6px; margin-top:8px; }
+#modal-maestro-campos.person-editor-grid .person-social-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 9px; border:1px solid var(--border); border-radius:6px; background:#f9fafb; }
+#modal-maestro-campos.person-editor-grid .person-social-item span { display:flex; flex-direction:column; min-width:0; gap:2px; overflow-wrap:anywhere; }
+#modal-maestro-campos.person-editor-grid .person-social-item small { color:var(--muted); font-size:12px; }
+#modal-maestro-campos.person-editor-grid .person-social-item button { flex:0 0 auto; }
+@media(max-width:850px) { #modal-maestro-campos.person-editor-grid .person-social-add { grid-template-columns:1fr; } }
