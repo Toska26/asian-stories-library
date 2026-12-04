@@ -358,49 +358,14 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
   const contenedorCamposMaestro = document.getElementById("modal-maestro-campos");
   contenedorCamposMaestro.classList.toggle("form-grid", tipoMaestroModal !== "ENTIDADES");
 
-  if (tipoMaestroModal === "FRANQUICIAS") {
-    const franquiciaInicial = esEdicion
-      ? registroExistente
-      : {
-          codigo: sigCod,
-          nombre: textoInicial || "",
-          pais: "",
-          multimedia: { portada: "" },
-          descripcion: "",
-          activo: true
-        };
-    document.getElementById("modal-maestro-campos").innerHTML = `
-      <div class="form-group full">
-        <label>JSON de la franquicia</label>
-        <textarea id="mm-json-franquicia" rows="20" spellcheck="false"
-          style="width:100%; min-height:360px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(franquiciaInicial, null, 2))}</textarea>
-        <small>Modifica el objeto completo. Se conservarán los campos adicionales que incluyas.</small>
-      </div>
-      <div class="form-group full" style="display:flex; justify-content:flex-end;">
-        <button type="button" class="btn btn-sm" onclick="validarAplicarJsonFranquicia()">✓ Validar / Aplicar JSON</button>
-      </div>
-    `;
-  } else if (tipoMaestroModal === "UNIVERSOS") {
-    const universoInicial = esEdicion
-      ? registroExistente
-      : {
-          codigo: sigCod,
-          nombre: textoInicial || "",
-          pais: "",
-          descripcion: "",
-          activo: true
-        };
-    document.getElementById("modal-maestro-campos").innerHTML = `
-      <div class="form-group full">
-        <label>JSON del universo</label>
-        <textarea id="mm-json-universo" rows="20" spellcheck="false"
-          style="width:100%; min-height:360px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(universoInicial, null, 2))}</textarea>
-        <small>Modifica el objeto completo. Se conservarán los campos adicionales que incluyas.</small>
-      </div>
-      <div class="form-group full" style="display:flex; justify-content:flex-end;">
-        <button type="button" class="btn btn-sm" onclick="validarAplicarJsonUniverso()">✓ Validar / Aplicar JSON</button>
-      </div>
-    `;
+  if (tipoMaestroModal === "FRANQUICIAS" || tipoMaestroModal === "UNIVERSOS") {
+    const esFranquicia = tipoMaestroModal === "FRANQUICIAS";
+    const inicial = esEdicion ? JSON.parse(JSON.stringify(registroExistente)) : {
+      codigo: sigCod, nombre: textoInicial || "", pais: "",
+      ...(esFranquicia ? { multimedia: { portada: "" } } : {}),
+      descripcion: "", activo: true
+    };
+    prepararEditorCatalogo(esFranquicia ? "franquicia" : "universo", inicial);
   } else if (tipoMaestroModal === "ENTIDADES") {
     const entidadInicial = esEdicion
       ? JSON.parse(JSON.stringify(registroExistente))
@@ -649,7 +614,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
   }
 
   const modalCard = document.querySelector("#modal-maestro .modal-card");
-  if (modalCard) modalCard.classList.toggle("modal-card-wide", tipoMaestroModal === "ENTIDADES" || tipoMaestroModal === "SHIPS");
+  if (modalCard) modalCard.classList.toggle("modal-card-wide", ["ENTIDADES", "SHIPS", "FRANQUICIAS", "UNIVERSOS"].includes(tipoMaestroModal));
   document.getElementById("modal-maestro").classList.add("open");
 }
 
@@ -866,6 +831,76 @@ function validarAplicarJsonEntidad() {
     fb.textContent = `❌ ${e.message}`;
     fb.classList.remove("hidden");
   }
+}
+
+
+let catalogoJsonBase = null;
+let catalogoTipoEditor = "";
+
+function prepararEditorCatalogo(tipo, inicial) {
+  catalogoTipoEditor = tipo;
+  catalogoJsonBase = inicial;
+  const esFranquicia = tipo === "franquicia";
+  const paises = Array.isArray(inicial.pais) ? inicial.pais.join(", ") : (inicial.pais || "");
+  const multimedia = inicial.multimedia && typeof inicial.multimedia === "object" ? inicial.multimedia : {};
+  const titulo = esFranquicia ? "franquicia" : "universo";
+  const campos = document.getElementById("modal-maestro-campos");
+  campos.classList.remove("form-grid");
+  campos.classList.add("catalog-editor-grid");
+  campos.innerHTML = `
+    <section class="entity-editor-panel">
+      <h4>Datos de la ${titulo}</h4>
+      <div class="form-grid">
+        <div class="form-group"><label>Código</label><input id="mm-cat-codigo" value="${escaparHtml(inicial.codigo || "")}" readonly /></div>
+        <div class="form-group"><label>País(es)</label><input id="mm-cat-pais" value="${escaparHtml(paises)}" placeholder="Ej.: TH o KR, TH" oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>
+        <div class="form-group full"><label>Nombre *</label><input id="mm-cat-nombre" value="${escaparHtml(inicial.nombre || "")}" oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>
+        ${esFranquicia ? `<div class="form-group full"><label>URL de portada</label><input id="mm-cat-portada" value="${escaparHtml(multimedia.portada || "")}" placeholder="https://..." oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>` : ""}
+        <div class="form-group full"><label>Descripción</label><textarea id="mm-cat-descripcion" rows="5" oninput="actualizarJsonCatalogoDesdeFormulario()">${escaparHtml(inicial.descripcion || "")}</textarea></div>
+        <div class="form-group full"><label class="entity-active-option"><input type="checkbox" id="mm-cat-activo" ${inicial.activo !== false ? "checked" : ""} onchange="actualizarJsonCatalogoDesdeFormulario()" /> Activo</label></div>
+      </div>
+    </section>
+    <section class="entity-editor-panel entity-json-panel">
+      <h4>JSON de la ${titulo}</h4>
+      <textarea id="mm-json-catalogo" rows="16" spellcheck="false" oninput="marcarJsonCatalogoPendiente()">${escaparHtml(JSON.stringify(inicial, null, 2))}</textarea>
+      <div class="entity-json-actions"><small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small><button type="button" class="btn btn-sm" onclick="validarAplicarJsonCatalogo()">✓ Validar / Aplicar JSON</button></div>
+    </section>`;
+}
+function actualizarJsonCatalogoDesdeFormulario() {
+  const campo=document.getElementById("mm-json-catalogo"); if(!campo)return;
+  const esFranquicia=catalogoTipoEditor==="franquicia";
+  const texto=document.getElementById("mm-cat-pais").value.trim();
+  const paises=texto?texto.split(",").map(x=>x.trim().toUpperCase()).filter(Boolean):[];
+  const objeto={...(catalogoJsonBase||{}),codigo:document.getElementById("mm-cat-codigo").value.trim().toUpperCase(),nombre:document.getElementById("mm-cat-nombre").value.trim(),pais:Array.isArray(catalogoJsonBase?.pais)?paises:(paises[0]||""),descripcion:document.getElementById("mm-cat-descripcion").value,activo:document.getElementById("mm-cat-activo").checked};
+  if(esFranquicia)objeto.multimedia={...(catalogoJsonBase?.multimedia||{}),portada:document.getElementById("mm-cat-portada").value.trim()};
+  campo.value=JSON.stringify(objeto,null,2);
+}
+function marcarJsonCatalogoPendiente(){document.getElementById("modal-maestro-feedback").classList.add("hidden")}
+function validarJsonCatalogoActual(){
+  const campo=document.getElementById("mm-json-catalogo");if(!campo)throw new Error("No se encontró el editor JSON.");
+  let o;try{o=JSON.parse(campo.value)}catch(e){throw new Error("JSON no válido: "+e.message)}
+  if(!o||typeof o!=="object"||Array.isArray(o))throw new Error("El contenido debe ser un único objeto JSON.");
+  const fr=catalogoTipoEditor==="franquicia",tipo=fr?"FRANQUICIAS":"UNIVERSOS",pref=fr?"FR":"UN";
+  o.codigo=String(o.codigo||"").trim().toUpperCase();o.nombre=String(o.nombre||"").trim();
+  if(!(new RegExp("^"+pref+"\\d{6}$")).test(o.codigo))throw new Error("El código debe tener el formato "+pref+"000000.");
+  if(!o.nombre)throw new Error("El nombre es obligatorio.");
+  if(codigoEdicionMaestro&&o.codigo!==codigoEdicionMaestro)throw new Error("No puedes cambiar el código al editar.");
+  if((maestros[tipo]||[]).some(x=>String(x.codigo||"").toUpperCase()===o.codigo&&o.codigo!==codigoEdicionMaestro))throw new Error("Ya existe el código "+o.codigo+".");
+  if(o.pais===undefined)o.pais="";if(typeof o.pais!=="string"&&!(Array.isArray(o.pais)&&o.pais.every(x=>typeof x==="string")))throw new Error("pais debe ser un código o una lista de códigos.");
+  if(o.descripcion===undefined)o.descripcion="";if(typeof o.descripcion!=="string")throw new Error("descripcion debe ser un texto.");
+  if(o.activo===undefined)o.activo=true;if(typeof o.activo!=="boolean")throw new Error("activo debe ser true o false.");
+  if(fr){if(o.multimedia==null)o.multimedia={};if(typeof o.multimedia!=="object"||Array.isArray(o.multimedia))throw new Error("multimedia debe ser un objeto.");if(o.multimedia.portada===undefined)o.multimedia.portada="";if(typeof o.multimedia.portada!=="string")throw new Error("multimedia.portada debe ser un texto.");}
+  return o;
+}
+function aplicarJsonCatalogoEnFormulario(o){
+  catalogoJsonBase=o;document.getElementById("mm-cat-codigo").value=o.codigo;document.getElementById("mm-cat-nombre").value=o.nombre;document.getElementById("mm-cat-pais").value=Array.isArray(o.pais)?o.pais.join(", "):(o.pais||"");document.getElementById("mm-cat-descripcion").value=o.descripcion;document.getElementById("mm-cat-activo").checked=o.activo;
+  if(catalogoTipoEditor==="franquicia")document.getElementById("mm-cat-portada").value=o.multimedia.portada;
+  document.getElementById("mm-json-catalogo").value=JSON.stringify(o,null,2);
+}
+function validarAplicarJsonCatalogo(){
+  const fb=document.getElementById("modal-maestro-feedback");
+  try{const o=validarJsonCatalogoActual();aplicarJsonCatalogoEnFormulario(o);fb.className="alert-box alert-ok";fb.textContent="✓ JSON válido: "+o.codigo+" — "+o.nombre+". Formulario sincronizado; ya puedes guardarlo en GitHub."}
+  catch(e){fb.className="alert-box alert-err";fb.textContent="❌ "+e.message}
+  fb.classList.remove("hidden");
 }
 
 function validarJsonFranquiciaActual() {
@@ -1107,7 +1142,7 @@ async function guardarNuevoRegistroMaestro() {
     }
   } else if (tipoMaestroModal === "FRANQUICIAS") {
     try {
-      franquiciaDesdeJson = validarJsonFranquiciaActual();
+      franquiciaDesdeJson = validarJsonCatalogoActual();
     } catch (e) {
       fb.className = "alert-box alert-err";
       fb.textContent = `❌ ${e.message}`;
@@ -1116,7 +1151,7 @@ async function guardarNuevoRegistroMaestro() {
     }
   } else if (tipoMaestroModal === "UNIVERSOS") {
     try {
-      universoDesdeJson = validarJsonUniversoActual();
+      universoDesdeJson = validarJsonCatalogoActual();
     } catch (e) {
       fb.className = "alert-box alert-err";
       fb.textContent = `❌ ${e.message}`;
