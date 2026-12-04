@@ -872,7 +872,7 @@ function prepararEditorCatalogo(tipo, inicial) {
           </div>
           <div id="mm-cat-paises-list" class="chips-wrap"></div>
           ${paisesLegacy.length ? `<small>Países no catalogados conservados: ${escaparHtml(paisesLegacy.join(", "))}</small>` : ""}
-        </div>` : ""}`
+        </div>` : ""}
         <div class="form-group full"><label>Nombre *</label><input id="mm-cat-nombre" value="${escaparHtml(inicial.nombre || "")}" oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>
         ${esFranquicia ? `<div class="form-group full"><label>URL de portada</label><input id="mm-cat-portada" value="${escaparHtml(multimedia.portada || "")}" placeholder="https://..." oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>` : ""}
         <div class="form-group full"><label>Descripción</label><textarea id="mm-cat-descripcion" rows="5" oninput="actualizarJsonCatalogoDesdeFormulario()">${escaparHtml(inicial.descripcion || "")}</textarea></div>
