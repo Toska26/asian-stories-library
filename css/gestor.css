@@ -816,6 +816,73 @@ textarea.json-box {
 
 
 
+/* Relaciones de serie, remake, franquicia y universo */
+.continuity-list {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+}
+.continuity-row {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+.continuity-row-main {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+}
+.continuity-code-field { flex: 1 1 360px; min-width: 180px; }
+.continuity-catalog-field { flex: 1 1 460px; min-width: 180px; }
+.continuity-order-field { flex: 0 0 82px; width: 82px; }
+.continuity-order-field input { width: 100%; box-sizing: border-box; }
+.continuity-create { flex: 0 0 auto; height: 33px; white-space: nowrap; }
+.continuity-summary {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.continuity-linked-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+.continuity-linked-item {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid #dbe3ee;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+.continuity-linked-item small { color: var(--muted); font-size: 10px; }
+.continuity-linked-item em {
+  color: #1d4ed8;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+}
+.continuity-linked-item.is-current {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+.continuity-empty { color: var(--muted); font-style: italic; }
+@media (max-width: 760px) {
+  .continuity-row-main { align-items: stretch; flex-wrap: wrap; }
+  .continuity-code-field, .continuity-catalog-field { flex-basis: 100%; }
+  .continuity-order-field { flex-basis: 82px; }
+}
+
 /* Ajustes de distribución y medidas de Datos generales */
 .editor-grid {
   display: grid !important;
