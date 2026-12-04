@@ -161,7 +161,7 @@
           <div class="form-grid">
             <div class="form-group">
               <label>Código *</label>
-              <input type="text" id="f-codigo" placeholder="DR001704" oninput="sincronizarFormularioADrama()" />
+              <input type="text" id="f-codigo" placeholder="DR001704" readonly />
             </div>
             <div class="subblock-heading">A. Identificación y títulos</div>
             <div class="form-group">
@@ -177,6 +177,9 @@
             </div>
             <div class="form-group">
               <label class="check-field"><input type="checkbox" id="f-bl" onchange="sincronizarFormularioADrama()" /> BL (Boys' Love)</label>
+            </div>
+            <div class="form-group">
+              <label class="check-field"><input type="checkbox" id="f-gl" onchange="sincronizarFormularioADrama()" /> GL (Girls' Love)</label>
             </div>
             <div class="form-group">
               <label>Activo</label>
@@ -303,14 +306,14 @@
                 <label for="f-generos">Géneros (uno por línea)</label>
                 <textarea id="f-generos" rows="5"
                        placeholder="Romance&#10;Drama&#10;BL"
-                       oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();" />
+                       oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();"></textarea>
               </div>
 
               <div class="form-group full">
                 <label for="f-tags">Tags (uno por línea)</label>
                 <textarea id="f-tags" rows="5"
                        placeholder="Universidad&#10;Amigos a amantes&#10;Final feliz"
-                       oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();" />
+                       oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();"></textarea>
               </div>
             </div>
 
