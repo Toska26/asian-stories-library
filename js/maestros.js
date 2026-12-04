@@ -843,9 +843,7 @@ function prepararEditorCatalogo(tipo, inicial) {
   catalogoJsonBase = inicial;
   const esFranquicia = tipo === "franquicia";
   const multimedia = inicial.multimedia && typeof inicial.multimedia === "object" ? inicial.multimedia : {};
-  catalogoPaisesTemp = esFranquicia
-    ? [...new Set((Array.isArray(inicial.pais) ? inicial.pais : [inicial.pais]).filter(x => typeof x === "string" && x.trim()).map(x => x.trim().toUpperCase()))]
-    : [];
+  catalogoPaisesTemp = [...new Set((Array.isArray(inicial.pais) ? inicial.pais : [inicial.pais]).filter(x => typeof x === "string" && x.trim()).map(x => x.trim().toUpperCase()))];
   const opcionesPaises = (maestros.PAISES || []).map(p => {
     const cod = typeof p === "string" ? p : p.codigo;
     const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
@@ -861,8 +859,8 @@ function prepararEditorCatalogo(tipo, inicial) {
       <h4>Datos de la ${titulo}</h4>
       <div class="form-grid">
         <div class="form-group"><label>Código</label><input id="mm-cat-codigo" value="${escaparHtml(inicial.codigo || "")}" readonly /></div>
-        ${esFranquicia ? `<div class="form-group full">
-          <label>País(es)</label>
+        <div class="form-group full">
+          <label>País(es) <small>(opcional para universos)</small></label>
           <div class="entity-alias-add">
             <select id="mm-cat-pais-select">
               <option value="">-- Seleccionar país --</option>
@@ -872,7 +870,7 @@ function prepararEditorCatalogo(tipo, inicial) {
           </div>
           <div id="mm-cat-paises-list" class="chips-wrap"></div>
           ${paisesLegacy.length ? `<small>Países no catalogados conservados: ${escaparHtml(paisesLegacy.join(", "))}</small>` : ""}
-        </div>` : ""}
+        </div>
         <div class="form-group full"><label>Nombre *</label><input id="mm-cat-nombre" value="${escaparHtml(inicial.nombre || "")}" oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>
         ${esFranquicia ? `<div class="form-group full"><label>URL de portada</label><input id="mm-cat-portada" value="${escaparHtml(multimedia.portada || "")}" placeholder="https://..." oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>` : ""}
         <div class="form-group full"><label>Descripción</label><textarea id="mm-cat-descripcion" rows="5" oninput="actualizarJsonCatalogoDesdeFormulario()">${escaparHtml(inicial.descripcion || "")}</textarea></div>
@@ -917,6 +915,10 @@ function actualizarJsonCatalogoDesdeFormulario() {
   if(esFranquicia){
     objeto.pais=Array.isArray(catalogoJsonBase?.pais)||paises.length>1?paises:(paises[0]||"");
     objeto.multimedia={...(catalogoJsonBase?.multimedia||{}),portada:document.getElementById("mm-cat-portada").value.trim()};
+  } else if(paises.length){
+    objeto.pais=Array.isArray(catalogoJsonBase?.pais)||paises.length>1?paises:(paises[0]||"");
+  } else {
+    delete objeto.pais;
   }
   campo.value=JSON.stringify(objeto,null,2);
 }
@@ -939,7 +941,7 @@ function validarJsonCatalogoActual(){
   return o;
 }
 function aplicarJsonCatalogoEnFormulario(o){
-  catalogoJsonBase=o;catalogoPaisesTemp=catalogoTipoEditor==="franquicia"?[...new Set((Array.isArray(o.pais)?o.pais:[o.pais]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().toUpperCase()))]:[];document.getElementById("mm-cat-codigo").value=o.codigo;document.getElementById("mm-cat-nombre").value=o.nombre;document.getElementById("mm-cat-descripcion").value=o.descripcion;document.getElementById("mm-cat-activo").checked=o.activo;if(catalogoTipoEditor==="franquicia")renderizarPaisesCatalogo();
+  catalogoJsonBase=o;catalogoPaisesTemp=[...new Set((Array.isArray(o.pais)?o.pais:[o.pais]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().toUpperCase()))];document.getElementById("mm-cat-codigo").value=o.codigo;document.getElementById("mm-cat-nombre").value=o.nombre;document.getElementById("mm-cat-descripcion").value=o.descripcion;document.getElementById("mm-cat-activo").checked=o.activo;renderizarPaisesCatalogo();
   if(catalogoTipoEditor==="franquicia")document.getElementById("mm-cat-portada").value=o.multimedia.portada;
   document.getElementById("mm-json-catalogo").value=JSON.stringify(o,null,2);
 }
