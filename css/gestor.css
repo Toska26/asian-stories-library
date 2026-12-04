@@ -629,3 +629,24 @@ textarea.json-box {
   overflow-wrap: anywhere;
 }
 .ship-person-no-results { padding: 12px 13px; font-size: 13px; line-height: 1.4; opacity: .75; }
+
+
+/* Formularios de franquicias y universos */
+#modal-maestro-campos.catalog-editor-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  gap: 12px;
+  align-items: start;
+}
+#mm-json-catalogo {
+  width: 100%;
+  min-height: 300px;
+  height: 300px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 850px) {
+  #modal-maestro-campos.catalog-editor-grid { grid-template-columns: 1fr; }
+}
