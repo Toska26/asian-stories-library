@@ -6087,10 +6087,16 @@
       "Modelo",
       "Cantante"
     ],
-    "redes": {
-      "instagram": "tae_darvid",
-      "x": "tae_darvid"
-    },
+    "redes": [
+      {
+        "red": "instagram",
+        "url": "tae_darvid"
+      },
+      {
+        "red": "x",
+        "url": "tae_darvid"
+      }
+    ],
     "multimedia": {
       "foto": []
     },
@@ -6112,11 +6118,20 @@
     "profesiones": [
       "Actor"
     ],
-    "redes": {
-      "instagram": "shanerler",
-      "x": "Shanerler",
-      "tiktok": "shanerler"
-    },
+    "redes": [
+      {
+        "red": "instagram",
+        "url": "shanerler"
+      },
+      {
+        "red": "x",
+        "url": "Shanerler"
+      },
+      {
+        "red": "tiktok",
+        "url": "shanerler"
+      }
+    ],
     "multimedia": {
       "foto": []
     },
@@ -6136,9 +6151,12 @@
     "profesiones": [
       "Actor"
     ],
-    "redes": {
-      "instagram": "kit_ronnakit"
-    },
+    "redes": [
+      {
+        "red": "instagram",
+        "url": "kit_ronnakit"
+      }
+    ],
     "multimedia": {
       "foto": []
     },
@@ -6160,10 +6178,16 @@
       "Actor",
       "Cantante"
     ],
-    "redes": {
-      "instagram": "chinadis",
-      "tiktok": "shinadis"
-    },
+    "redes": [
+      {
+        "red": "instagram",
+        "url": "chinadis"
+      },
+      {
+        "red": "tiktok",
+        "url": "shinadis"
+      }
+    ],
     "multimedia": {
       "foto": []
     },
@@ -6205,9 +6229,12 @@
       "Actor",
       "Cantante"
     ],
-    "redes": {
-      "instagram": "parnthanaporn"
-    },
+    "redes": [
+      {
+        "red": "instagram",
+        "url": "parnthanaporn"
+      }
+    ],
     "multimedia": {
       "foto": []
     },
@@ -6231,9 +6258,12 @@
       "Director",
       "Guionista"
     ],
-    "redes": {
-      "instagram": "jojo_tichakorn"
-    },
+    "redes": [
+      {
+        "red": "instagram",
+        "url": "jojo_tichakorn"
+      }
+    ],
     "multimedia": {
       "foto": []
     },
