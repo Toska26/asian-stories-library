@@ -555,3 +555,14 @@ textarea.json-box {
 .ship-checks input { width:auto; margin:0; }
 #mm-json-ship { min-height:300px; height:300px; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:12px; line-height:1.45; }
 @media (max-width:850px) { #modal-maestro-campos.ship-editor-grid { grid-template-columns:1fr; } }
+
+/* Buscador de personas del editor de SHIPS */
+.ship-person-picker { position:relative; display:flex; flex-direction:column; gap:7px; }
+.ship-person-picker input[type="search"] { width:100%; box-sizing:border-box; }
+.ship-person-selected { font-size:13px; padding:7px 9px; border:1px solid var(--border-color, #ccc); border-radius:6px; background:var(--surface-2, #f7f7f7); }
+.ship-person-results { position:relative; z-index:20; display:flex; flex-direction:column; max-height:230px; overflow-y:auto; border-radius:6px; }
+.ship-person-result { display:flex; flex-direction:column; align-items:flex-start; gap:3px; width:100%; padding:8px 10px; text-align:left; border:1px solid var(--border-color, #ddd); border-bottom:0; background:var(--surface, #fff); color:inherit; cursor:pointer; }
+.ship-person-result:last-child { border-bottom:1px solid var(--border-color, #ddd); }
+.ship-person-result:hover { background:var(--surface-2, #f0edf8); }
+.ship-person-result small { opacity:.72; font-size:11px; line-height:1.35; }
+.ship-person-no-results { padding:9px; font-size:12px; opacity:.7; }
