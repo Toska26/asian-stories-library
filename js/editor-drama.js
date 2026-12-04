@@ -1,3 +1,13 @@
+
+function seleccionarPestanaDrama(clave) {
+  document.querySelectorAll("[data-drama-tab]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.dramaTab === clave);
+  });
+  document.querySelectorAll("[data-drama-panel]").forEach(panel => {
+    panel.classList.toggle("active", panel.dataset.dramaPanel === clave);
+  });
+}
+
 let dramaActual = null;
 let esModoNuevo = true;
 let jsonEsValido = true;
@@ -186,6 +196,7 @@ async function iniciarNuevoDrama() {
   dramaActual = {
     codigo: nuevoCodigo,
     bl: false,
+    gl: false,
     titulo: "",
     tituloOriginal: "",
     alias: [],
@@ -267,7 +278,8 @@ function volcarDramaAFormulario() {
 
   document.getElementById("f-codigo").value = dramaActual.codigo || "";
   document.getElementById("f-tipo").value = dramaActual.tipo || "DR";
-  document.getElementById("f-bl").value = String(Boolean(dramaActual.bl));
+  document.getElementById("f-bl").checked = Boolean(dramaActual.bl);
+  document.getElementById("f-gl").checked = Boolean(dramaActual.gl);
   document.getElementById("f-activo").value = String(dramaActual.activo !== false);
   document.getElementById("f-revisado").checked = Boolean(dramaActual.revisado);
 
@@ -312,12 +324,12 @@ function volcarDramaAFormulario() {
 
   const elGeneros = document.getElementById("f-generos");
   if (elGeneros) {
-    elGeneros.value = Array.isArray(dramaActual.generos) ? dramaActual.generos.join(", ") : (dramaActual.generos || "");
+    elGeneros.value = Array.isArray(dramaActual.generos) ? dramaActual.generos.join("\n") : (dramaActual.generos || "");
   }
 
   const elTags = document.getElementById("f-tags");
   if (elTags) {
-    elTags.value = Array.isArray(dramaActual.tags) ? dramaActual.tags.join(", ") : (dramaActual.tags || "");
+    elTags.value = Array.isArray(dramaActual.tags) ? dramaActual.tags.join("\n") : (dramaActual.tags || "");
   }
 
   document.getElementById("f-sinopsis").value = dramaActual.sinopsis || "";
@@ -333,7 +345,8 @@ function sincronizarFormularioADrama() {
 
   dramaActual.codigo = document.getElementById("f-codigo").value.trim().toUpperCase();
   dramaActual.tipo = document.getElementById("f-tipo").value;
-  dramaActual.bl = document.getElementById("f-bl").value === "true";
+  dramaActual.bl = document.getElementById("f-bl").checked;
+  dramaActual.gl = document.getElementById("f-gl").checked;
   dramaActual.activo = document.getElementById("f-activo").value === "true";
   dramaActual.revisado = document.getElementById("f-revisado").checked;
 
@@ -1185,7 +1198,7 @@ function parsearArrayComas(valor) {
     return valor.map(v => String(v || "").trim()).filter(Boolean);
   }
   if (typeof valor === "string") {
-    return valor.split(",").map(v => v.trim()).filter(Boolean);
+    return valor.split(/\\r?\\n/).map(v => v.trim()).filter(Boolean);
   }
   return [];
 }
