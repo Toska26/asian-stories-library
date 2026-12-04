@@ -236,17 +236,63 @@ function seleccionarCodigoSerie(sr) {
   cerrarTodosLosDropdowns();
 }
 
+function obtenerCodigoContinuidad(valor) {
+  if (valor && typeof valor === "object") return String(valor.codigo || "").trim().toUpperCase();
+  return String(valor || "").trim().toUpperCase();
+}
+
+function crearResumenContinuidad(titulo, fichas, vacio, actualCodigo) {
+  if (!fichas.length) return vacio;
+  return `<strong>${titulo}</strong><div class="continuity-linked-list">${fichas.map(d => {
+    const esActual = String(d.codigo || "").toUpperCase() === actualCodigo;
+    const detalle = [d.anio || "", d.temporada ? `T${d.temporada}` : ""].filter(Boolean).join(" · ");
+    return `<span class="continuity-linked-item${esActual ? " is-current" : ""}"><b>${escaparHtml(d.codigo || "")}</b> · ${escaparHtml(d.titulo || "Sin título")}${detalle ? ` <small>${escaparHtml(detalle)}</small>` : ""}${esActual ? ' <em>Ficha actual</em>' : ""}</span>`;
+  }).join("")}</div>`;
+}
+
 function actualizarInfoSerieHelper() {
-  const helper = document.getElementById("serie-info-helper");
-  const sr = document.getElementById("f-serie").value.trim().toUpperCase();
-  if (!sr) {
-    helper.textContent = "";
-    return;
+  const biblioteca = maestros.BIBLIOTECA || [];
+  const actualCodigo = String(dramaActual?.codigo || "").toUpperCase();
+
+  const sr = document.getElementById("f-serie")?.value.trim().toUpperCase() || "";
+  const serieHelper = document.getElementById("serie-info-helper");
+  if (serieHelper) {
+    if (!sr) serieHelper.innerHTML = '<span class="continuity-empty">Sin serie asignada</span>';
+    else {
+      const vinculados = biblioteca.filter(d => String(d.serie || "").toUpperCase() === sr);
+      serieHelper.innerHTML = crearResumenContinuidad("Fichas de esta serie", vinculados, `No hay otras fichas indexadas con ${escaparHtml(sr)}.`, actualCodigo);
+    }
   }
-  const vinculados = (maestros.BIBLIOTECA || []).filter(d => String(d.serie || "").toUpperCase() === sr);
-  helper.textContent = vinculados.length
-    ? `Temporadas vinculadas a ${sr}: ${vinculados.map(v => `${v.codigo} (${v.titulo})`).join(" · ")}`
-    : `Serie nueva o sin otras temporadas indexadas aún (${sr}).`;
+
+  const rem = document.getElementById("f-remake-codigo")?.value.trim().toUpperCase() || "";
+  const remakeHelper = document.getElementById("remake-info-helper");
+  if (remakeHelper) {
+    const original = rem ? biblioteca.find(d => String(d.codigo || "").toUpperCase() === rem) : null;
+    remakeHelper.innerHTML = original
+      ? crearResumenContinuidad("Obra original", [original], "", actualCodigo)
+      : rem ? `<span class="continuity-empty">No se encuentra ${escaparHtml(rem)} en la biblioteca cargada.</span>`
+      : '<span class="continuity-empty">Sin remake asignado</span>';
+  }
+
+  const fran = obtenerCodigoContinuidad(document.getElementById("f-franquicia")?.value || "");
+  const franHelper = document.getElementById("franquicia-info-helper");
+  if (franHelper) {
+    if (!fran) franHelper.innerHTML = '<span class="continuity-empty">Sin franquicia asignada</span>';
+    else {
+      const vinculados = biblioteca.filter(d => obtenerCodigoContinuidad(d.franquicia) === fran);
+      franHelper.innerHTML = crearResumenContinuidad("Fichas de esta franquicia", vinculados, "Todavía no hay otras fichas indexadas en esta franquicia.", actualCodigo);
+    }
+  }
+
+  const universo = obtenerCodigoContinuidad(document.getElementById("f-universo")?.value || "");
+  const universoHelper = document.getElementById("universo-info-helper");
+  if (universoHelper) {
+    if (!universo) universoHelper.innerHTML = '<span class="continuity-empty">Sin universo asignado</span>';
+    else {
+      const vinculados = biblioteca.filter(d => obtenerCodigoContinuidad(d.universo) === universo);
+      universoHelper.innerHTML = crearResumenContinuidad("Fichas de este universo", vinculados, "Todavía no hay otras fichas indexadas en este universo.", actualCodigo);
+    }
+  }
 }
 
 function filtrarBuscadorRemake() {
