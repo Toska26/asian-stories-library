@@ -12,6 +12,7 @@ let shipJsonBase = null;
 let shipFotosTemp = [];
 let personaJsonBase = null;
 let personaFotosTemp = [];
+let personaRedesTemp = [];
 
 function seleccionarTablaMaestro(tipo) {
   tablaMaestroActual = tipo;
@@ -509,7 +510,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     }).join("");
     const generoLegacy = generoActual && !generos.some(x => (x.codigo || x.id || x.clave) === generoActual)
       ? `<option value="${escaparHtml(generoActual)}" selected>${escaparHtml(generoActual)} (no catalogado)</option>` : "";
-    const redes = personaInicial.redes && typeof personaInicial.redes === "object" ? personaInicial.redes : {};
+    const redes = Array.isArray(personaInicial.redes) ? personaInicial.redes : (personaInicial.redes && typeof personaInicial.redes === "object" ? Object.entries(personaInicial.redes).map(([red,url]) => ({red,url})) : []);
     const activo = personaInicial.activo !== false;
 
     document.getElementById("modal-maestro-campos").classList.add("entity-editor-grid", "person-editor-grid");
@@ -532,11 +533,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         <div class="form-group"><label>Fallecimiento</label><input id="mm-persona-fallecimiento" value="${escaparHtml(personaInicial.fallecimiento || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
         <div class="form-group"><label>Nombre para ordenar</label><input id="mm-persona-nombre-orden" value="${escaparHtml(personaInicial.nombreOrden || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
         <div class="form-group full"><label>Fotografías</label><div class="entity-alias-add"><input type="url" id="mm-persona-foto-input" placeholder="https://..." onkeydown="if(event.key==='Enter'){event.preventDefault();agregarFotoPersona();}" /><button type="button" class="btn btn-sm" onclick="agregarFotoPersona()">+ Añadir</button></div><div id="mm-persona-fotos-list" class="chips-wrap"></div></div>
-        <div class="form-group full"><label>Redes sociales (usuario o URL)</label><div class="person-social-grid">
-          <div><label for="mm-persona-instagram">Instagram</label><input id="mm-persona-instagram" value="${escaparHtml(redes.instagram || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
-          <div><label for="mm-persona-x">X</label><input id="mm-persona-x" value="${escaparHtml(redes.x || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
-          <div><label for="mm-persona-tiktok">TikTok</label><input id="mm-persona-tiktok" value="${escaparHtml(redes.tiktok || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
-        </div></div>
+        <div class="form-group full"><label>Redes sociales</label><div class="person-social-add"><select id="mm-persona-red-select"><option value="">Seleccionar red...</option>${(maestros.REDES_SOCIALES || []).filter(r => r.activo !== false).map(r => '<option value="' + escaparHtml(r.codigo) + '">' + escaparHtml(r.nombre || r.codigo) + '</option>').join("")}</select><input id="mm-persona-red-url" placeholder="URL del perfil o nombre de usuario" /><button type="button" class="btn btn-sm" onclick="agregarRedPersona()">+ Añadir</button></div><div id="mm-persona-redes-list" class="person-social-list"></div></div>
         <div class="form-group full"><label>Biografía</label><textarea id="mm-persona-biografia" rows="4" oninput="actualizarJsonPersonaDesdeFormulario()">${escaparHtml(personaInicial.biografia || "")}</textarea></div>
         <div class="form-group full"><label class="entity-active-option"><input type="checkbox" id="mm-persona-activo" ${activo ? "checked" : ""} onchange="actualizarJsonPersonaDesdeFormulario()" /> Activo</label></div>
       </div></section>
@@ -548,6 +545,8 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     renderizarAliasPersona();
     renderizarProfesionesPersona();
     renderizarFotosPersona();
+    personaRedesTemp = Array.isArray(redes) ? redes.map(r => ({red:r.red || "", url:r.url || ""})) : [];
+    renderizarRedesPersona();
     } else {
     aliasMaestroTemp = [];
     paisesMaestroTemp = [];
@@ -706,17 +705,34 @@ function cambiarPaisPersona() {
   actualizarJsonPersonaDesdeFormulario();
 }
 
+function etiquetaRedPersona(codigo) {
+  const red = (maestros.REDES_SOCIALES || []).find(r => r.codigo === codigo);
+  return red ? (red.nombre || red.codigo) : codigo + " (no catalogada)";
+}
+function agregarRedPersona() {
+  const sel = document.getElementById("mm-persona-red-select");
+  const input = document.getElementById("mm-persona-red-url");
+  const red = sel?.value || "", url = input?.value.trim() || "";
+  if (!red || !url) return;
+  if (personaRedesTemp.some(r => r.red === red)) {
+    const existente = personaRedesTemp.find(r => r.red === red);
+    existente.url = url;
+  } else personaRedesTemp.push({red,url});
+  if (input) input.value = "";
+  renderizarRedesPersona(); actualizarJsonPersonaDesdeFormulario();
+}
+function quitarRedPersona(i) {
+  personaRedesTemp.splice(i,1); renderizarRedesPersona(); actualizarJsonPersonaDesdeFormulario();
+}
+function renderizarRedesPersona() {
+  const c = document.getElementById("mm-persona-redes-list"); if (!c) return;
+  c.innerHTML = personaRedesTemp.map((r,i) => '<div class="person-social-item"><span><strong>' + escaparHtml(etiquetaRedPersona(r.red)) + '</strong><small>' + escaparHtml(r.url) + '</small></span><button type="button" onclick="quitarRedPersona(' + i + ')">×</button></div>').join("");
+}
 function actualizarJsonPersonaDesdeFormulario() {
   const campo = document.getElementById("mm-json-persona");
   if (!campo) return;
   const base = personaJsonBase || {};
-  const redes = { ...(base.redes || {}) };
-  const valoresRedes = {
-    instagram: document.getElementById("mm-persona-instagram").value.trim(),
-    x: document.getElementById("mm-persona-x").value.trim(),
-    tiktok: document.getElementById("mm-persona-tiktok").value.trim()
-  };
-  Object.entries(valoresRedes).forEach(([k,v]) => { if (v) redes[k]=v; else delete redes[k]; });
+  const redes = personaRedesTemp.filter(r => r.red && r.url).map(r => ({ red: r.red, url: r.url }));
   const multimedia = { ...(base.multimedia || {}), foto: [...personaFotosTemp] };
   const objeto = {
     ...base,
@@ -744,7 +760,7 @@ function actualizarJsonPersonaDesdeFormulario() {
   if (!objeto.idioma) delete objeto.idioma;
   if (!objeto.alias.length) delete objeto.alias;
   if (!objeto.profesiones.length) delete objeto.profesiones;
-  if (!Object.keys(redes).length) delete objeto.redes;
+  if (!redes.length) delete objeto.redes;
   campo.value = JSON.stringify(objeto, null, 2);
 }
 function marcarJsonPersonaPendiente() {
@@ -795,6 +811,7 @@ function validarJsonPersonaActual() {
   if(o.profesiones!==undefined && (!Array.isArray(o.profesiones)||!o.profesiones.every(x=>typeof x==="string"))) throw new Error("profesiones debe ser una lista de textos.");
   if(o.multimedia!==undefined && (typeof o.multimedia!=="object"||Array.isArray(o.multimedia))) throw new Error("multimedia debe ser un objeto.");
   if(o.multimedia?.foto!==undefined && (!Array.isArray(o.multimedia.foto)||!o.multimedia.foto.every(x=>typeof x==="string"))) throw new Error("multimedia.foto debe ser una lista de URL.");
+  if(o.redes!==undefined && (!Array.isArray(o.redes)||!o.redes.every(r=>r && typeof r==="object" && typeof r.red==="string" && typeof r.url==="string"))) throw new Error("redes debe ser una lista de objetos con red y url.");
   if(o.genero && !(maestros.GENERO_PERSONA||[]).some(x=>(typeof x==="string"?x:(x.codigo||x.id||x.clave))===o.genero)) throw new Error("El género debe seleccionarse del catálogo GENERO_PERSONA.json.");
   return o;
 }
@@ -808,9 +825,9 @@ function aplicarPersonaEnFormulario(o) {
   actualizarSelectorIdiomaPersona(o.pais || "", o.idioma || "", true);
   set("mm-persona-fecha-nacimiento",o.fechaNacimiento); set("mm-persona-lugar-nacimiento",o.lugarNacimiento);
   set("mm-persona-fallecimiento",o.fallecimiento); set("mm-persona-nombre-orden",o.nombreOrden); set("mm-persona-biografia",o.biografia);
-  set("mm-persona-instagram",o.redes?.instagram); set("mm-persona-x",o.redes?.x); set("mm-persona-tiktok",o.redes?.tiktok);
+  personaRedesTemp = Array.isArray(o.redes) ? o.redes.map(r => ({red:r.red || "", url:r.url || ""})) : (o.redes && typeof o.redes === "object" ? Object.entries(o.redes).map(([red,url]) => ({red,url:String(url)})) : []);
   document.getElementById("mm-persona-activo").checked=o.activo!==false;
-  renderizarAliasPersona(); renderizarProfesionesPersona(); renderizarFotosPersona();
+  renderizarAliasPersona(); renderizarProfesionesPersona(); renderizarFotosPersona(); renderizarRedesPersona();
   document.getElementById("mm-json-persona").value=JSON.stringify(o,null,2);
 }
 function validarAplicarJsonPersona() {
