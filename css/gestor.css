@@ -557,12 +557,75 @@ textarea.json-box {
 @media (max-width:850px) { #modal-maestro-campos.ship-editor-grid { grid-template-columns:1fr; } }
 
 /* Buscador de personas del editor de SHIPS */
-.ship-person-picker { position:relative; display:flex; flex-direction:column; gap:7px; }
-.ship-person-picker input[type="search"] { width:100%; box-sizing:border-box; }
-.ship-person-selected { font-size:13px; padding:7px 9px; border:1px solid var(--border-color, #ccc); border-radius:6px; background:var(--surface-2, #f7f7f7); }
-.ship-person-results { position:relative; z-index:20; display:flex; flex-direction:column; max-height:230px; overflow-y:auto; border-radius:6px; }
-.ship-person-result { display:flex; flex-direction:column; align-items:flex-start; gap:3px; width:100%; padding:8px 10px; text-align:left; border:1px solid var(--border-color, #ddd); border-bottom:0; background:var(--surface, #fff); color:inherit; cursor:pointer; }
-.ship-person-result:last-child { border-bottom:1px solid var(--border-color, #ddd); }
-.ship-person-result:hover { background:var(--surface-2, #f0edf8); }
-.ship-person-result small { opacity:.72; font-size:11px; line-height:1.35; }
-.ship-person-no-results { padding:9px; font-size:12px; opacity:.7; }
+.ship-person-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 2px 0 5px;
+}
+.ship-person-picker input[type="search"] {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 11px 14px !important;
+  border: 1px solid var(--border-color, #b9b9c5) !important;
+  border-radius: 8px !important;
+  font-size: 15px !important;
+  line-height: 1.4;
+  background: var(--surface, #fff);
+}
+.ship-person-picker input[type="search"]:focus {
+  outline: 2px solid rgba(126, 91, 166, .22);
+  border-color: #9272b4 !important;
+}
+.ship-person-selected {
+  min-height: 22px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #d5d2dc);
+  border-radius: 8px;
+  background: var(--surface-2, #f7f5fa);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ship-person-results {
+  position: absolute;
+  top: 53px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color, #d5d2dc);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  box-shadow: 0 8px 22px rgba(25, 20, 35, .16);
+}
+.ship-person-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  padding: 11px 13px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--border-color, #ece9ef);
+  background: var(--surface, #fff);
+  color: inherit;
+  cursor: pointer;
+}
+.ship-person-result:last-child { border-bottom: 0; }
+.ship-person-result:hover { background: var(--surface-2, #f0edf8); }
+.ship-person-result strong { font-size: 14px; line-height: 1.35; }
+.ship-person-result small {
+  opacity: .72;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ship-person-no-results { padding: 12px 13px; font-size: 13px; line-height: 1.4; opacity: .75; }
