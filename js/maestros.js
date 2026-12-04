@@ -361,8 +361,8 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
   if (tipoMaestroModal === "FRANQUICIAS" || tipoMaestroModal === "UNIVERSOS") {
     const esFranquicia = tipoMaestroModal === "FRANQUICIAS";
     const inicial = esEdicion ? JSON.parse(JSON.stringify(registroExistente)) : {
-      codigo: sigCod, nombre: textoInicial || "", pais: "",
-      ...(esFranquicia ? { multimedia: { portada: "" } } : {}),
+      codigo: sigCod, nombre: textoInicial || "",
+      ...(esFranquicia ? { pais: "", multimedia: { portada: "" } } : {}),
       descripcion: "", activo: true
     };
     prepararEditorCatalogo(esFranquicia ? "franquicia" : "universo", inicial);
@@ -841,9 +841,10 @@ function prepararEditorCatalogo(tipo, inicial) {
   catalogoTipoEditor = tipo;
   catalogoJsonBase = inicial;
   const esFranquicia = tipo === "franquicia";
-  const paises = Array.isArray(inicial.pais) ? inicial.pais.join(", ") : (inicial.pais || "");
   const multimedia = inicial.multimedia && typeof inicial.multimedia === "object" ? inicial.multimedia : {};
-  catalogoPaisesTemp = [...new Set((Array.isArray(inicial.pais) ? inicial.pais : [inicial.pais]).filter(x => typeof x === "string" && x.trim()).map(x => x.trim().toUpperCase()))];
+  catalogoPaisesTemp = esFranquicia
+    ? [...new Set((Array.isArray(inicial.pais) ? inicial.pais : [inicial.pais]).filter(x => typeof x === "string" && x.trim()).map(x => x.trim().toUpperCase()))]
+    : [];
   const opcionesPaises = (maestros.PAISES || []).map(p => {
     const cod = typeof p === "string" ? p : p.codigo;
     const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
@@ -859,7 +860,7 @@ function prepararEditorCatalogo(tipo, inicial) {
       <h4>Datos de la ${titulo}</h4>
       <div class="form-grid">
         <div class="form-group"><label>Código</label><input id="mm-cat-codigo" value="${escaparHtml(inicial.codigo || "")}" readonly /></div>
-        <div class="form-group full">
+        ${esFranquicia ? `<div class="form-group full">
           <label>País(es)</label>
           <div class="entity-alias-add">
             <select id="mm-cat-pais-select">
@@ -870,7 +871,7 @@ function prepararEditorCatalogo(tipo, inicial) {
           </div>
           <div id="mm-cat-paises-list" class="chips-wrap"></div>
           ${paisesLegacy.length ? `<small>Países no catalogados conservados: ${escaparHtml(paisesLegacy.join(", "))}</small>` : ""}
-        </div>
+        </div>` : ""}`
         <div class="form-group full"><label>Nombre *</label><input id="mm-cat-nombre" value="${escaparHtml(inicial.nombre || "")}" oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>
         ${esFranquicia ? `<div class="form-group full"><label>URL de portada</label><input id="mm-cat-portada" value="${escaparHtml(multimedia.portada || "")}" placeholder="https://..." oninput="actualizarJsonCatalogoDesdeFormulario()" /></div>` : ""}
         <div class="form-group full"><label>Descripción</label><textarea id="mm-cat-descripcion" rows="5" oninput="actualizarJsonCatalogoDesdeFormulario()">${escaparHtml(inicial.descripcion || "")}</textarea></div>
@@ -911,8 +912,11 @@ function actualizarJsonCatalogoDesdeFormulario() {
   const campo=document.getElementById("mm-json-catalogo"); if(!campo)return;
   const esFranquicia=catalogoTipoEditor==="franquicia";
   const paises=[...catalogoPaisesTemp];
-  const objeto={...(catalogoJsonBase||{}),codigo:document.getElementById("mm-cat-codigo").value.trim().toUpperCase(),nombre:document.getElementById("mm-cat-nombre").value.trim(),pais:Array.isArray(catalogoJsonBase?.pais)||paises.length>1?paises:(paises[0]||""),descripcion:document.getElementById("mm-cat-descripcion").value,activo:document.getElementById("mm-cat-activo").checked};
-  if(esFranquicia)objeto.multimedia={...(catalogoJsonBase?.multimedia||{}),portada:document.getElementById("mm-cat-portada").value.trim()};
+  const objeto={...(catalogoJsonBase||{}),codigo:document.getElementById("mm-cat-codigo").value.trim().toUpperCase(),nombre:document.getElementById("mm-cat-nombre").value.trim(),descripcion:document.getElementById("mm-cat-descripcion").value,activo:document.getElementById("mm-cat-activo").checked};
+  if(esFranquicia){
+    objeto.pais=Array.isArray(catalogoJsonBase?.pais)||paises.length>1?paises:(paises[0]||"");
+    objeto.multimedia={...(catalogoJsonBase?.multimedia||{}),portada:document.getElementById("mm-cat-portada").value.trim()};
+  }
   campo.value=JSON.stringify(objeto,null,2);
 }
 function marcarJsonCatalogoPendiente(){document.getElementById("modal-maestro-feedback").classList.add("hidden")}
@@ -926,14 +930,15 @@ function validarJsonCatalogoActual(){
   if(!o.nombre)throw new Error("El nombre es obligatorio.");
   if(codigoEdicionMaestro&&o.codigo!==codigoEdicionMaestro)throw new Error("No puedes cambiar el código al editar.");
   if((maestros[tipo]||[]).some(x=>String(x.codigo||"").toUpperCase()===o.codigo&&o.codigo!==codigoEdicionMaestro))throw new Error("Ya existe el código "+o.codigo+".");
-  if(o.pais===undefined)o.pais="";if(typeof o.pais!=="string"&&!(Array.isArray(o.pais)&&o.pais.every(x=>typeof x==="string")))throw new Error("pais debe ser un código o una lista de códigos.");
+  if(fr){if(o.pais===undefined)o.pais="";if(typeof o.pais!=="string"&&!(Array.isArray(o.pais)&&o.pais.every(x=>typeof x==="string")))throw new Error("pais debe ser un código o una lista de códigos.");}
+  else if(o.pais!==undefined&&typeof o.pais!=="string"&&!(Array.isArray(o.pais)&&o.pais.every(x=>typeof x==="string")))throw new Error("El pais heredado debe ser un código o una lista de códigos.");
   if(o.descripcion===undefined)o.descripcion="";if(typeof o.descripcion!=="string")throw new Error("descripcion debe ser un texto.");
   if(o.activo===undefined)o.activo=true;if(typeof o.activo!=="boolean")throw new Error("activo debe ser true o false.");
   if(fr){if(o.multimedia==null)o.multimedia={};if(typeof o.multimedia!=="object"||Array.isArray(o.multimedia))throw new Error("multimedia debe ser un objeto.");if(o.multimedia.portada===undefined)o.multimedia.portada="";if(typeof o.multimedia.portada!=="string")throw new Error("multimedia.portada debe ser un texto.");}
   return o;
 }
 function aplicarJsonCatalogoEnFormulario(o){
-  catalogoJsonBase=o;catalogoPaisesTemp=[...new Set((Array.isArray(o.pais)?o.pais:[o.pais]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().toUpperCase()))];document.getElementById("mm-cat-codigo").value=o.codigo;document.getElementById("mm-cat-nombre").value=o.nombre;document.getElementById("mm-cat-descripcion").value=o.descripcion;document.getElementById("mm-cat-activo").checked=o.activo;renderizarPaisesCatalogo();renderizarPaisesCatalogo();
+  catalogoJsonBase=o;catalogoPaisesTemp=catalogoTipoEditor==="franquicia"?[...new Set((Array.isArray(o.pais)?o.pais:[o.pais]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().toUpperCase()))]:[];document.getElementById("mm-cat-codigo").value=o.codigo;document.getElementById("mm-cat-nombre").value=o.nombre;document.getElementById("mm-cat-descripcion").value=o.descripcion;document.getElementById("mm-cat-activo").checked=o.activo;if(catalogoTipoEditor==="franquicia")renderizarPaisesCatalogo();
   if(catalogoTipoEditor==="franquicia")document.getElementById("mm-cat-portada").value=o.multimedia.portada;
   document.getElementById("mm-json-catalogo").value=JSON.stringify(o,null,2);
 }
