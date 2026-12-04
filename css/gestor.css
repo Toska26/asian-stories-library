@@ -658,3 +658,62 @@ textarea.json-box {
 .person-social-grid label { display:block; margin-bottom:4px; font-size:12px; }
 #mm-json-persona { min-height:300px; height:300px; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:12px; line-height:1.45; }
 @media (max-width:850px) { #modal-maestro-campos.person-editor-grid { grid-template-columns:1fr; } .person-social-grid { grid-template-columns:1fr; } }
+
+
+/* Ajuste visual uniforme del formulario de PERSONAS */
+#modal-maestro-campos.person-editor-grid > .entity-editor-panel:first-child .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 11px 12px;
+}
+#modal-maestro-campos.person-editor-grid .form-group {
+  min-width: 0;
+  width: 100%;
+}
+#modal-maestro-campos.person-editor-grid .form-group > input:not([type="checkbox"]),
+#modal-maestro-campos.person-editor-grid .form-group > select,
+#modal-maestro-campos.person-editor-grid .form-group > textarea,
+#modal-maestro-campos.person-editor-grid .entity-alias-add > input,
+#modal-maestro-campos.person-editor-grid .entity-alias-add > select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  height: 36px;
+}
+#modal-maestro-campos.person-editor-grid .form-group > textarea {
+  height: auto;
+  min-height: 96px;
+  resize: vertical;
+}
+#modal-maestro-campos.person-editor-grid .entity-alias-add {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  width: 100%;
+}
+#modal-maestro-campos.person-editor-grid .entity-alias-add > button {
+  flex: 0 0 auto;
+  min-height: 36px;
+}
+#modal-maestro-campos.person-editor-grid .chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+#modal-maestro-campos.person-editor-grid .person-social-grid input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  height: 36px;
+}
+#modal-maestro-campos.person-editor-grid .entity-active-option {
+  min-height: 36px;
+}
+@media (max-width: 850px) {
+  #modal-maestro-campos.person-editor-grid > .entity-editor-panel:first-child .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
