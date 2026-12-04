@@ -767,3 +767,49 @@ textarea.json-box {
 #modal-maestro-campos.entity-editor-grid .entity-social-item span { display:flex; flex-direction:column; min-width:0; gap:2px; overflow-wrap:anywhere; }
 #modal-maestro-campos.entity-editor-grid .entity-social-item small { color:var(--muted); font-size:12px; }
 @media(max-width:850px) { #modal-maestro-campos.entity-editor-grid .entity-social-add { grid-template-columns:1fr; } }
+
+/* Pestañas del editor de fichas de dramas */
+.drama-section-tabs {
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  border-bottom:1px solid var(--border);
+  margin:0 -16px 14px;
+  padding:0 12px;
+  scrollbar-width:thin;
+}
+.drama-section-tabs button {
+  flex:0 0 auto;
+  border:0;
+  border-bottom:3px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  padding:11px 12px;
+  font:600 12px inherit;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.drama-section-tabs button.active {
+  color:var(--primary);
+  border-bottom-color:var(--primary);
+}
+.drama-tab-panel { display:none; }
+.drama-tab-panel.active { display:block; }
+.subblock-heading {
+  grid-column:1 / -1;
+  margin:12px 0 0;
+  padding:8px 0 6px;
+  border-bottom:1px solid var(--border);
+  color:var(--text);
+  font-size:13px;
+  font-weight:800;
+}
+.check-field {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:34px;
+}
+.check-field input[type="checkbox"] { width:16px; height:16px; margin:0; }
+#f-generos, #f-tags { min-height:125px; resize:vertical; }
+#f-sinopsis { min-height:170px; resize:vertical; }
