@@ -309,7 +309,6 @@ function volcarDramaAFormulario() {
   document.getElementById("f-temporadas").value = dramaActual.temporadas ?? "";
 
   document.getElementById("f-serie").value = dramaActual.serie || "";
-  actualizarInfoSerieHelper();
 
   const franCod = dramaActual.franquicia && typeof dramaActual.franquicia === "object"
     ? dramaActual.franquicia.codigo
@@ -329,6 +328,7 @@ function volcarDramaAFormulario() {
   document.getElementById("f-remake-codigo").value = remCod || "";
   document.getElementById("f-remake-orden").value = remOrd;
   document.getElementById("f-universo").value = dramaActual.universo || "";
+  actualizarInfoSerieHelper();
 
   const elGeneros = document.getElementById("f-generos");
   if (elGeneros) {
