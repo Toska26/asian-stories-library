@@ -216,6 +216,7 @@ async function iniciarNuevoDrama() {
     generos: [],
     tags: [],
     personas: [],
+    ships: [],
     entidades: [],
     sinopsis: "",
     activo: true,
@@ -247,6 +248,7 @@ async function cargarDrama(codigo, mantenerCola = false) {
     }
     if (!Array.isArray(dramaActual.multimedia.portada)) dramaActual.multimedia.portada = [];
     if (!Array.isArray(dramaActual.personas)) dramaActual.personas = [];
+    if (!Array.isArray(dramaActual.ships)) dramaActual.ships = [];
     if (!Array.isArray(dramaActual.entidades)) dramaActual.entidades = [];
     if (!Array.isArray(dramaActual.relaciones)) dramaActual.relaciones = [];
     if (!Array.isArray(dramaActual.generos)) dramaActual.generos = dramaActual.generos ? [dramaActual.generos].flat().filter(Boolean) : [];
@@ -483,6 +485,46 @@ function agregarPersona() {
   document.getElementById("in-persona-personaje").value = "";
   document.getElementById("in-persona-principal").checked = false;
 
+  renderizarListasEditor();
+  actualizarSalidaJson();
+}
+
+function autocompletarPersonajesShip() {
+  const codigo = document.getElementById("in-ship-codigo")?.value || "";
+  const ficha = (maestros.SHIPS || []).find(s => String(s.codigo || "").toUpperCase() === codigo.toUpperCase());
+  if (!ficha || !Array.isArray(ficha.personas)) return;
+  const nombres = ficha.personas.map(cod => {
+    const persona = (dramaActual.personas || []).find(p => String(p.persona || "").toUpperCase() === String(cod).toUpperCase());
+    return persona ? String(persona.nombre || "") : "";
+  });
+  document.getElementById("in-ship-personaje1").value = nombres[0] || "";
+  document.getElementById("in-ship-personaje2").value = nombres[1] || "";
+}
+
+function agregarShipDrama() {
+  const codigo = String(document.getElementById("in-ship-codigo").value || "").trim().toUpperCase();
+  const personaje1 = document.getElementById("in-ship-personaje1").value.trim();
+  const personaje2 = document.getElementById("in-ship-personaje2").value.trim();
+  if (!personaje1 || !personaje2) {
+    alert("Indica los dos personajes de la pareja.");
+    return;
+  }
+  const duplicado = (dramaActual.ships || []).some(s =>
+    (codigo && String(s.ship || "").toUpperCase() === codigo) ||
+    (!codigo && Array.isArray(s.personajes) && s.personajes.map(x => String(x).toLowerCase()).sort().join("|") === [personaje1, personaje2].map(x => x.toLowerCase()).sort().join("|"))
+  );
+  if (duplicado) {
+    alert("Esta pareja ya está añadida a la ficha.");
+    return;
+  }
+  dramaActual.ships.push({
+    ...(codigo ? { ship: codigo } : {}),
+    personajes: [personaje1, personaje2],
+    multimedia: []
+  });
+  document.getElementById("in-ship-codigo").value = "";
+  document.getElementById("in-ship-personaje1").value = "";
+  document.getElementById("in-ship-personaje2").value = "";
   renderizarListasEditor();
   actualizarSalidaJson();
 }
@@ -733,8 +775,8 @@ function eliminarItemLista(campo, idx) {
 }
 
 function renderizarListasEditor() {
-  const contPer = document.getElementById("lista-personas-editor");
-  contPer.innerHTML = (dramaActual.personas || []).map((p, i) => {
+  const personas = dramaActual.personas || [];
+  const renderPersona = (p, i) => {
     const codLim = String(p.persona || "").trim().toUpperCase();
     const sinPr = !codLim || codLim === "PR000000";
     const m = !sinPr ? maestros.PERSONAS.find(x => x.codigo === codLim) : null;
@@ -745,7 +787,7 @@ function renderizarListasEditor() {
         <span class="badge" style="background:var(--warn-bg); color:var(--warn);">⚠️ Sin PR</span>
         <div class="inline-pr-picker search-picker-wrap">
           <input type="text" id="inline-pr-input-${i}" autocomplete="off"
-                 placeholder="Buscar actor/director para ${escaparHtml(p.nombre || "este rol")}..."
+                 placeholder="Buscar persona para ${escaparHtml(p.nombre || "este rol")}..."
                  onfocus="filtrarBuscadorPersonaInline(${i})"
                  oninput="filtrarBuscadorPersonaInline(${i})">
           <div id="inline-pr-dropdown-${i}" class="search-results-dropdown"></div>
@@ -770,7 +812,35 @@ function renderizarListasEditor() {
         </div>
       </div>
     `;
-  }).join("");
+  };
+  const personasConPersonaje = personas.map((p, i) => ({ p, i })).filter(({p}) => String(p.nombre || "").trim());
+  const personasSinPersonaje = personas.map((p, i) => ({ p, i })).filter(({p}) => !String(p.nombre || "").trim());
+  const contReparto = document.getElementById("lista-personas-reparto-editor");
+  const contEquipo = document.getElementById("lista-personas-equipo-editor");
+  if (contReparto) contReparto.innerHTML = personasConPersonaje.length
+    ? personasConPersonaje.map(({p,i}) => renderPersona(p,i)).join("")
+    : '<div class="empty-list-note">No hay personas con personaje asignado.</div>';
+  if (contEquipo) contEquipo.innerHTML = personasSinPersonaje.length
+    ? personasSinPersonaje.map(({p,i}) => renderPersona(p,i)).join("")
+    : '<div class="empty-list-note">No hay personal técnico añadido.</div>';
+
+  const contShips = document.getElementById("lista-ships-editor");
+  if (contShips) {
+    contShips.innerHTML = (dramaActual.ships || []).map((shipItem, i) => {
+      const codigoShip = String(shipItem.ship || "").trim().toUpperCase();
+      const fichaShip = codigoShip ? (maestros.SHIPS || []).find(x => String(x.codigo || "").toUpperCase() === codigoShip) : null;
+      const personajes = Array.isArray(shipItem.personajes) ? shipItem.personajes : [];
+      const tituloShip = fichaShip ? fichaShip.nombre : (codigoShip || "Pareja sin ficha oficial");
+      return `<div class="item-row ship-item-row">
+        <span>
+          <strong>${escaparHtml(tituloShip)}</strong>
+          ${codigoShip ? `<span class="badge">${escaparHtml(codigoShip)}</span>` : '<span class="badge">Sin código SH</span>'}
+          <div class="ship-character-names">${personajes.map(x => escaparHtml(x)).join(" & ")}</div>
+        </span>
+        <button type="button" class="btn btn-sm" title="Eliminar pareja de esta ficha" onclick="eliminarItemLista('ships', ${i})">✕</button>
+      </div>`;
+    }).join("") || '<div class="empty-list-note">No hay ships o parejas añadidas.</div>';
+  }
 
   document.getElementById("lista-entidades-editor").innerHTML = (dramaActual.entidades || []).map((e, i) => {
     const m = maestros.ENTIDADES.find(x => x.codigo === e.codigo);
