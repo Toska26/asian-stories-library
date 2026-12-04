@@ -155,6 +155,16 @@ function poblarSelectsMaestros() {
       ).join("");
   }
 
+  const selShip = document.getElementById("in-ship-codigo");
+  if (selShip) {
+    const valorPrevioShip = selShip.value;
+    selShip.innerHTML = `<option value="">-- Pareja sin ficha SH oficial --</option>` +
+      (maestros.SHIPS || []).map(ship =>
+        `<option value="${escaparHtml(ship.codigo)}">${escaparHtml(ship.codigo)} · ${escaparHtml(ship.nombre || "")}</option>`
+      ).join("");
+    if ([...selShip.options].some(o => o.value === valorPrevioShip)) selShip.value = valorPrevioShip;
+  }
+
   const selEnt = document.getElementById("in-entidad-codigo");
   if (selEnt) {
     selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
