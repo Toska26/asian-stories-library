@@ -227,7 +227,8 @@
             <div class="form-group">
               <label class="check-field"><input type="checkbox" id="f-gl" onchange="sincronizarFormularioADrama()" /> GL (Girls' Love)</label>
             </div>
-            <div class="form-group span2">
+            <div class="subblock-heading">C. Series y continuidad</div>
+<div class="form-group span2">
               <label>Serie (código SR...)</label>
               <div class="search-picker-wrap">
                 <input type="text" id="f-serie" autocomplete="off"
@@ -297,46 +298,6 @@
             <div class="form-group">
               <label>Total Temporadas</label>
               <input type="number" id="f-temporadas" min="1" oninput="sincronizarFormularioADrama()" />
-            </div>
-
-            <div class="subblock-heading">C. Series y continuidad</div>
-            <div class="form-group span2">
-              <label>Serie (código SR...)</label>
-              <div class="search-picker-wrap">
-                <input type="text" id="f-serie" autocomplete="off"
-                       placeholder="Ej: SR001670 o busca por título de serie..."
-                       onfocus="filtrarBuscadorSerie()"
-                       oninput="sincronizarFormularioADrama(); filtrarBuscadorSerie()" />
-                <div id="serie-search-dropdown" class="search-results-dropdown"></div>
-              </div>
-              <div id="serie-info-helper" style="font-size:11px; color:var(--muted); margin-top:2px;"></div>
-            </div>
-
-            <div class="form-group">
-              <label>Franquicia</label>
-              <div style="display:flex; gap:4px;">
-                <select id="f-franquicia" onchange="sincronizarFormularioADrama()"></select>
-                <button type="button" class="btn btn-sm" title="Crear nueva franquicia" onclick="abrirModalMaestro('FRANQUICIAS')">+</button>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Orden en Franquicia</label>
-              <input type="number" id="f-franquicia-orden" min="1" oninput="sincronizarFormularioADrama()" />
-            </div>
-
-            <div class="form-group span2">
-              <label>Remake de (Drama original DR...)</label>
-              <div class="search-picker-wrap">
-                <input type="text" id="f-remake-codigo" autocomplete="off"
-                       placeholder="Busca por título o código DR del original..."
-                       onfocus="filtrarBuscadorRemake()"
-                       oninput="sincronizarFormularioADrama(); filtrarBuscadorRemake()" />
-                <div id="remake-search-dropdown" class="search-results-dropdown"></div>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Orden Remake</label>
-              <input type="number" id="f-remake-orden" min="1" oninput="sincronizarFormularioADrama()" />
             </div>
 
             <div class="subblock-heading">E. Clasificación temática</div>
