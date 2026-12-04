@@ -492,23 +492,13 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     shipJsonBase = shipInicial;
     shipFotosTemp = Array.isArray(shipInicial.multimedia?.foto) ? [...shipInicial.multimedia.foto] : [];
     const personasActuales = Array.isArray(shipInicial.personas) ? shipInicial.personas : [];
-    const opcionesPersona = (maestros.PERSONAS || []).map(p => {
-      const cod = String(p.codigo || ""), nombre = p.nombreArtistico || p.nombre || p.nombreNativo || cod;
-      const detalle = p.nombre && p.nombreArtistico && p.nombre !== p.nombreArtistico ? " — " + p.nombre : "";
-      return '<option value="' + escaparHtml(cod) + '">' + escaparHtml(nombre + detalle + " (" + cod + ")") + '</option>';
-    }).join("");
-    const crearSelectPersona = (i) => {
-      const actual = String(personasActuales[i] || "");
-      const legacy = actual && !(maestros.PERSONAS || []).some(p => String(p.codigo || "") === actual) ? '<option value="' + escaparHtml(actual) + '" selected>' + escaparHtml(actual + " (no encontrada en PERSONAS.json)") + '</option>' : "";
-      return '<select id="mm-ship-persona-' + (i+1) + '" onchange="actualizarJsonShipDesdeFormulario()"><option value="">-- Seleccionar persona --</option>' + legacy + opcionesPersona + '</select>';
-    };
     document.getElementById("modal-maestro-campos").classList.add("entity-editor-grid", "ship-editor-grid");
     document.getElementById("modal-maestro-campos").innerHTML = `
       <section class="entity-editor-panel"><h4>Datos del ship</h4><div class="form-grid">
         <div class="form-group"><label>Código</label><input id="mm-ship-codigo" value="${escaparHtml(sigCod)}" readonly /></div>
         <div class="form-group full"><label>Nombre *</label><input id="mm-ship-nombre" value="${escaparHtml(shipInicial.nombre || "")}" oninput="actualizarJsonShipDesdeFormulario()" /></div>
-        <div class="form-group full"><label>Primera persona *</label>${crearSelectPersona(0)}</div>
-        <div class="form-group full"><label>Segunda persona *</label>${crearSelectPersona(1)}</div>
+        <div class="form-group full"><label>Primera persona *</label>${crearBuscadorPersona(0, personasActuales[0] || "")}</div>
+        <div class="form-group full"><label>Segunda persona *</label>${crearBuscadorPersona(1, personasActuales[1] || "")}</div>
         <div class="form-group full ship-checks">
           <label><input type="checkbox" id="mm-ship-activo" ${shipInicial.activo !== false ? "checked" : ""} onchange="actualizarJsonShipDesdeFormulario()" /> Activo</label>
           <label><input type="checkbox" id="mm-ship-oficial" ${shipInicial.oficial === true ? "checked" : ""} onchange="actualizarJsonShipDesdeFormulario()" /> Oficial</label>
@@ -522,8 +512,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         <textarea id="mm-json-ship" rows="16" spellcheck="false" oninput="marcarJsonShipPendiente()" style="width:100%; min-height:300px; height:300px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(shipInicial, null, 2))}</textarea>
         <div class="entity-json-actions"><small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small><button type="button" class="btn btn-sm" onclick="validarAplicarJsonShip()">✓ Validar / Aplicar JSON</button></div>
       </section>`;
-    document.getElementById("mm-ship-persona-1").value = personasActuales[0] || "";
-    document.getElementById("mm-ship-persona-2").value = personasActuales[1] || "";
+    renderizarBuscadorPersonasShip();
     renderizarFotosShip();
   } else if (tipoMaestroModal === "PERSONAS") {
     aliasMaestroTemp = esEdicion && Array.isArray(registroExistente.alias)
@@ -667,6 +656,60 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
 
 
 
+
+function normalizarBusquedaPersona(valor) {
+  return String(valor || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+}
+function nombresBusquedaPersona(p) {
+  const valores = [p.nombre, p.nombreArtistico, p.nombreOriginal, p.nombreNativo, p.apodo, p.apodos, p.sobrenombre, p.alias];
+  return [...new Set(valores.flatMap(v => Array.isArray(v) ? v : [v]).filter(v => typeof v === "string" && v.trim()).map(v => v.trim()))];
+}
+function crearBuscadorPersona(indice, codigo) {
+  const persona = (maestros.PERSONAS || []).find(p => p.codigo === codigo);
+  const nombre = persona ? (persona.nombreArtistico || persona.nombre || codigo) : (codigo ? codigo + " (no encontrada)" : "Ninguna persona seleccionada");
+  return '<div class="ship-person-picker">' +
+    '<input type="search" id="mm-ship-persona-busqueda-' + (indice+1) + '" placeholder="Buscar por nombre, apodo, alias o código..." autocomplete="off" oninput="buscarPersonaShip(' + indice + ')" />' +
+    '<input type="hidden" id="mm-ship-persona-' + (indice+1) + '" value="' + escaparHtml(codigo || "") + '" />' +
+    '<div class="ship-person-selected" id="mm-ship-persona-elegida-' + (indice+1) + '">' + escaparHtml(nombre) + (persona ? " · " + escaparHtml(codigo) : "") + '</div>' +
+    '<div class="ship-person-results" id="mm-ship-persona-resultados-' + (indice+1) + '"></div></div>';
+}
+function buscarPersonaShip(indice) {
+  const input=document.getElementById("mm-ship-persona-busqueda-"+(indice+1));
+  const caja=document.getElementById("mm-ship-persona-resultados-"+(indice+1));
+  if(!input||!caja)return;
+  const q=normalizarBusquedaPersona(input.value);
+  if(!q){caja.innerHTML="";return;}
+  const resultados=(maestros.PERSONAS||[]).map(p=>({p,nombres:nombresBusquedaPersona(p)}))
+    .filter(x=>normalizarBusquedaPersona([x.p.codigo,...x.nombres].join(" ")).includes(q))
+    .slice(0,30);
+  caja.innerHTML=resultados.length?resultados.map(({p,nombres})=>{
+    const principal=p.nombreArtistico||p.nombre||p.nombreOriginal||p.codigo;
+    const secundarios=nombres.filter(n=>n!==principal).join(" · ");
+    return '<button type="button" class="ship-person-result" onclick="seleccionarPersonaShip('+indice+', \' '+escaparHtml(p.codigo)+'\'.trim())"><strong>'+escaparHtml(principal)+'</strong><small>'+escaparHtml(p.codigo+(secundarios?" · "+secundarios:""))+'</small></button>';
+  }).join(""):'<div class="ship-person-no-results">No se encontraron personas.</div>';
+}
+function seleccionarPersonaShip(indice,codigo) {
+  const p=(maestros.PERSONAS||[]).find(x=>x.codigo===codigo);
+  const hidden=document.getElementById("mm-ship-persona-"+(indice+1));
+  const elegido=document.getElementById("mm-ship-persona-elegida-"+(indice+1));
+  const busqueda=document.getElementById("mm-ship-persona-busqueda-"+(indice+1));
+  const resultados=document.getElementById("mm-ship-persona-resultados-"+(indice+1));
+  if(!hidden||!p)return;
+  hidden.value=codigo;
+  elegido.textContent=(p.nombreArtistico||p.nombre||codigo)+" · "+codigo;
+  busqueda.value="";
+  resultados.innerHTML="";
+  actualizarJsonShipDesdeFormulario();
+}
+function renderizarBuscadorPersonasShip() {
+  [0,1].forEach(i=>{
+    const codigo=document.getElementById("mm-ship-persona-"+(i+1))?.value || "";
+    const p=(maestros.PERSONAS||[]).find(x=>x.codigo===codigo);
+    const elegido=document.getElementById("mm-ship-persona-elegida-"+(i+1));
+    if(elegido)elegido.textContent=p?(p.nombreArtistico||p.nombre||codigo)+" · "+codigo:(codigo?codigo+" (no encontrada)":"Ninguna persona seleccionada");
+  });
+}
+
 function validarJsonShipActual() {
  const campo=document.getElementById("mm-json-ship"); if(!campo) throw new Error("No se encontró el editor JSON de SHIPS.");
  let o; try{o=JSON.parse(campo.value)}catch(e){throw new Error("JSON no válido: "+e.message)}
@@ -695,7 +738,7 @@ function quitarFotoShip(i){shipFotosTemp.splice(i,1);renderizarFotosShip();actua
 function renderizarFotosShip(){const cont=document.getElementById("mm-ship-fotos-list");if(!cont)return;cont.innerHTML=shipFotosTemp.map((url,i)=>'<span class="chip" title="'+escaparHtml(url)+'">Foto '+(i+1)+' <button type="button" onclick="quitarFotoShip('+i+')">×</button></span>').join("")}
 function aplicarShipEnFormulario(o){
  shipJsonBase=o;shipFotosTemp=[...o.multimedia.foto];document.getElementById("mm-ship-codigo").value=o.codigo;document.getElementById("mm-ship-nombre").value=o.nombre;document.getElementById("mm-ship-activo").checked=o.activo;document.getElementById("mm-ship-oficial").checked=o.oficial;
- o.personas.forEach((cod,i)=>{const sel=document.getElementById("mm-ship-persona-"+(i+1));if(![...sel.options].some(x=>x.value===cod)){const op=document.createElement("option");op.value=cod;op.textContent=cod+" (no encontrada en PERSONAS.json)";sel.appendChild(op)}sel.value=cod});
+ o.personas.forEach((cod,i)=>{const hidden=document.getElementById("mm-ship-persona-"+(i+1));if(hidden)hidden.value=cod;});renderizarBuscadorPersonasShip();
  renderizarFotosShip();document.getElementById("mm-json-ship").value=JSON.stringify(o,null,2);
 }
 function validarAplicarJsonShip(){const fb=document.getElementById("modal-maestro-feedback");try{const o=validarJsonShipActual();aplicarShipEnFormulario(o);fb.className="alert-box alert-ok";fb.textContent="✓ JSON válido: "+o.codigo+" — "+o.nombre+". Formulario sincronizado; ya puedes guardarlo en GitHub."}catch(e){fb.className="alert-box alert-err";fb.textContent="❌ "+e.message}fb.classList.remove("hidden")}
