@@ -2113,7 +2113,8 @@
     "pais": "ID",
     "tipos": [
       "Emisora",
-      "Productora"
+      "Productora",
+      "Distribuidora"
     ],
     "activo": true
   }
