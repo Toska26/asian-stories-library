@@ -573,7 +573,7 @@ function agregarEntidad() {
   }
 
   document.getElementById("in-entidad-codigo").value = "";
-  document.querySelectorAll('#in-entidad-funciones input[type="checkbox"]').forEach(input => { input.checked = false; });
+  actualizarFuncionesEntidadSeleccionada();
   renderizarListasEditor();
   actualizarSalidaJson();
 }
