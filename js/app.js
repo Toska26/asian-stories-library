@@ -165,6 +165,29 @@ function poblarSelectsMaestros() {
     if ([...selShip.options].some(o => o.value === valorPrevioShip)) selShip.value = valorPrevioShip;
   }
 
+function renderizarChecksFuncionesEntidad() {
+  const contenedor = document.getElementById("in-entidad-funciones");
+  if (!contenedor) return;
+
+  const funciones = (maestros.TIPOS_ENTIDADES || [])
+    .map(item => typeof item === "string" ? item : (item.nombre || item.codigo || ""))
+    .filter(Boolean);
+
+  if (!funciones.length) {
+    contenedor.innerHTML = '<span class="empty-list-note">No hay funciones configuradas en TIPOS_ENTIDADES.json.</span>';
+    return;
+  }
+
+  contenedor.innerHTML = funciones.map((funcion, i) => `
+    <label class="entity-function-option" for="in-entidad-funcion-${i}">
+      <input type="checkbox" id="in-entidad-funcion-${i}" value="${escaparHtml(funcion)}">
+      <span>${escaparHtml(funcion)}</span>
+    </label>
+  `).join("");
+}
+
+  renderizarChecksFuncionesEntidad();
+
   const selEnt = document.getElementById("in-entidad-codigo");
   if (selEnt) {
     selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
