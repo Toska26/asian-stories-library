@@ -109,17 +109,15 @@
   },
   {
     "codigo": "SH000011",
-    "nombre": "Khamphee & Sukonthawan",
+    "nombre": "Khamphee & Sukonthawa",
     "personas": [
-      "PR000040",
+      "PR000041",
       "PR000039"
     ],
     "activo": false,
     "oficial": false,
     "multimedia": {
-      "foto": [
-        "foto"
-      ]
+      "foto": []
     }
   },
   {
