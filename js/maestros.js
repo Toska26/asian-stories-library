@@ -475,9 +475,9 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         </div>
         <section class="entity-editor-panel entity-json-panel">
           <h4>JSON de la entidad</h4>
-          <textarea id="mm-json-entidad" rows="22" spellcheck="false"
+          <textarea id="mm-json-entidad" rows="16" spellcheck="false"
             oninput="marcarJsonEntidadPendiente()"
-            style="width:100%; min-height:420px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(entidadInicial, null, 2))}</textarea>
+            style="width:100%; min-height:300px; height:300px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(entidadInicial, null, 2))}</textarea>
           <div class="entity-json-actions">
             <small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small>
             <button type="button" class="btn btn-sm" onclick="validarAplicarJsonEntidad()">✓ Validar / Aplicar JSON</button>
