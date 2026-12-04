@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestor Editorial - Asian Stories Library</title>
-  <link rel="stylesheet" href="css/gestor.css?v=20261204-drama-tabs-layout3" />
+  <link rel="stylesheet" href="css/gestor.css?v=20261204-drama-layout4" />
 </head>
 <body>
 
@@ -165,11 +165,7 @@
               <input type="text" id="f-codigo" placeholder="DR001704" readonly />
             </div>
             <div class="form-group">
-              <label>Activo</label>
-              <select id="f-activo" onchange="sincronizarFormularioADrama()">
-                <option value="true">Sí (true)</option>
-                <option value="false">No (false)</option>
-              </select>
+              <label class="check-field"><input type="checkbox" id="f-activo" onchange="sincronizarFormularioADrama()" /> Activo</label>
             </div>
 
             <div class="form-group span2">
@@ -208,7 +204,7 @@
 
             <div class="form-group">
               <label>Año</label>
-              <input type="number" id="f-anio" placeholder="2026" oninput="sincronizarFormularioADrama()" />
+              <input type="number" id="f-anio" class="field-year" min="1000" max="9999" maxlength="4" placeholder="2026" oninput="if(this.value.length>4)this.value=this.value.slice(0,4); sincronizarFormularioADrama()" />
             </div>
             <div class="form-group">
               <label>Tipo *</label>
@@ -228,43 +224,35 @@
               <label class="check-field"><input type="checkbox" id="f-gl" onchange="sincronizarFormularioADrama()" /> GL (Girls' Love)</label>
             </div>
             <div class="subblock-heading">C. Series y continuidad</div>
-<div class="form-group span2">
-              <label>Serie (código SR...)</label>
-              <div class="search-picker-wrap">
-                <input type="text" id="f-serie" autocomplete="off"
-                       placeholder="Ej: SR001670 o busca por título de serie..."
-                       onfocus="filtrarBuscadorSerie()"
-                       oninput="sincronizarFormularioADrama(); filtrarBuscadorSerie()" />
-                <div id="serie-search-dropdown" class="search-results-dropdown"></div>
+            <div class="continuity-grid">
+              <div class="form-group continuity-narrow">
+                <label>Serie (SR...)</label>
+                <div class="search-picker-wrap">
+                  <input type="text" id="f-serie" autocomplete="off" placeholder="Código SR..." onfocus="filtrarBuscadorSerie()" oninput="sincronizarFormularioADrama(); filtrarBuscadorSerie()" />
+                  <div id="serie-search-dropdown" class="search-results-dropdown"></div>
+                </div>
+                <div id="serie-info-helper" class="field-helper"></div>
               </div>
-              <div id="serie-info-helper" style="font-size:11px; color:var(--muted); margin-top:2px;"></div>
-            </div>
-
-            <div class="form-group">
-              <label>Franquicia</label>
-              <div style="display:flex; gap:4px;">
-                <select id="f-franquicia" onchange="sincronizarFormularioADrama()"></select>
-                <button type="button" class="btn btn-sm" title="Crear nueva franquicia" onclick="abrirModalMaestro('FRANQUICIAS')">+</button>
+              <div class="form-group continuity-narrow">
+                <label>Remake de (DR...)</label>
+                <div class="search-picker-wrap">
+                  <input type="text" id="f-remake-codigo" autocomplete="off" placeholder="Código o título..." onfocus="filtrarBuscadorRemake()" oninput="sincronizarFormularioADrama(); filtrarBuscadorRemake()" />
+                  <div id="remake-search-dropdown" class="search-results-dropdown"></div>
+                </div>
+                <div class="inline-order"><label for="f-remake-orden">Orden</label><input type="number" id="f-remake-orden" min="1" oninput="sincronizarFormularioADrama()" /></div>
               </div>
-            </div>
-            <div class="form-group">
-              <label>Orden en Franquicia</label>
-              <input type="number" id="f-franquicia-orden" min="1" oninput="sincronizarFormularioADrama()" />
-            </div>
-
-            <div class="form-group span2">
-              <label>Remake de (Drama original DR...)</label>
-              <div class="search-picker-wrap">
-                <input type="text" id="f-remake-codigo" autocomplete="off"
-                       placeholder="Busca por título o código DR del original..."
-                       onfocus="filtrarBuscadorRemake()"
-                       oninput="sincronizarFormularioADrama(); filtrarBuscadorRemake()" />
-                <div id="remake-search-dropdown" class="search-results-dropdown"></div>
+              <div class="form-group continuity-wide">
+                <label>Franquicia</label>
+                <div class="inline-code-order">
+                  <select id="f-franquicia" onchange="sincronizarFormularioADrama()"></select>
+                  <button type="button" class="btn btn-sm" title="Crear nueva franquicia" onclick="abrirModalMaestro('FRANQUICIAS')">+</button>
+                  <input type="number" id="f-franquicia-orden" min="1" aria-label="Orden en franquicia" title="Orden en franquicia" oninput="sincronizarFormularioADrama()" />
+                </div>
               </div>
-            </div>
-            <div class="form-group">
-              <label>Orden Remake</label>
-              <input type="number" id="f-remake-orden" min="1" oninput="sincronizarFormularioADrama()" />
+              <div class="form-group continuity-wide">
+                <label>Universo</label>
+                <select id="f-universo" onchange="sincronizarFormularioADrama()"></select>
+              </div>
             </div>
 
             <div class="subblock-heading">D. Emisión y duración</div>
@@ -301,15 +289,15 @@
             </div>
 
             <div class="subblock-heading">E. Clasificación temática</div>
-            <div class="form-grid">
-              <div class="form-group full">
+            <div class="theme-lists-grid">
+              <div class="form-group">
                 <label for="f-generos">Géneros (uno por línea)</label>
                 <textarea id="f-generos" rows="5"
                        placeholder="Romance&#10;Drama&#10;BL"
                        oninput="sincronizarCamposExtrasDesdeFormulario(); actualizarSalidaJson();"></textarea>
               </div>
 
-              <div class="form-group full">
+              <div class="form-group">
                 <label for="f-tags">Tags (uno por línea)</label>
                 <textarea id="f-tags" rows="5"
                        placeholder="Universidad&#10;Amigos a amantes&#10;Final feliz"
