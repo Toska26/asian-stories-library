@@ -7,6 +7,7 @@ let profesionesMaestroTemp = [];
 let franquiciaJsonValidado = null;
 let entidadAliasTemp = [];
 let entidadTiposDisponibles = [];
+let entidadRedesTemp = [];
 let entidadJsonBase = null;
 let shipJsonBase = null;
 let shipFotosTemp = [];
@@ -375,6 +376,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
       : { codigo: sigCod, nombre: textoInicial || "", alias: [], pais: "", tipos: [], activo: true };
     entidadJsonBase = entidadInicial;
     entidadAliasTemp = Array.isArray(entidadInicial.alias) ? [...entidadInicial.alias] : [];
+    entidadRedesTemp = Array.isArray(entidadInicial.redes) ? entidadInicial.redes.map(r => ({red:r.red || "", url:r.url || ""})) : (entidadInicial.redes && typeof entidadInicial.redes === "object" ? Object.entries(entidadInicial.redes).map(([red,url]) => ({red,url:String(url)})) : []);
     entidadTiposDisponibles = [...new Set([
       ...(maestros.TIPOS_ENTIDADES || []).map(t => typeof t === "string" ? t : t.nombre || t.codigo),
       ...(Array.isArray(entidadInicial.tipos) ? entidadInicial.tipos : [])
@@ -431,6 +433,15 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
               <div id="mm-ent-alias-list" class="chips-wrap"></div>
             </div>
             <div class="form-group full">
+              <label>Redes y página web</label>
+              <div class="entity-social-add">
+                <select id="mm-ent-red-select"><option value="">Seleccionar tipo...</option>${(maestros.REDES_SOCIALES || []).filter(r => r.activo !== false).map(r => '<option value="' + escaparHtml(r.codigo) + '">' + escaparHtml(r.nombre || r.codigo) + '</option>').join("")}</select>
+                <input type="text" id="mm-ent-red-url" placeholder="URL o usuario" />
+                <button type="button" class="btn btn-sm" onclick="agregarRedEntidad()">+ Añadir</button>
+              </div>
+              <div id="mm-ent-redes-list" class="entity-social-list"></div>
+            </div>
+            <div class="form-group full">
               <label>Tipos</label>
               <div id="mm-ent-tipos" class="entity-types-list">${checksTipos}</div>
             </div>
@@ -455,6 +466,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
         </section>
     `;
     renderizarAliasEntidad();
+    renderizarRedesEntidad();
   } else if (tipoMaestroModal === "SHIPS") {
     const shipInicial = esEdicion ? JSON.parse(JSON.stringify(registroExistente)) : { codigo: sigCod, nombre: textoInicial || "", personas: ["", ""], activo: true, multimedia: { foto: [] }, oficial: false };
     shipJsonBase = shipInicial;
@@ -867,11 +879,32 @@ function validarJsonEntidadActual() {
   if (!Array.isArray(objeto.tipos) || !objeto.tipos.every(x => typeof x === "string")) {
     throw new Error("El campo tipos debe ser una lista de textos.");
   }
+  if (objeto.redes === undefined) objeto.redes = [];
+  if (!Array.isArray(objeto.redes) || !objeto.redes.every(r => r && typeof r.red === "string" && typeof r.url === "string")) throw new Error("redes debe ser una lista de objetos con red y url.");
   if (objeto.activo === undefined) objeto.activo = true;
   if (typeof objeto.activo !== "boolean") throw new Error("El campo activo debe ser true o false.");
   return objeto;
 }
 
+function etiquetaRedEntidad(codigo) {
+  const red = (maestros.REDES_SOCIALES || []).find(r => r.codigo === codigo);
+  return red ? (red.nombre || red.codigo) : codigo + " (no catalogada)";
+}
+function agregarRedEntidad() {
+  const sel=document.getElementById("mm-ent-red-select"), input=document.getElementById("mm-ent-red-url");
+  const red=sel?.value || "", url=input?.value.trim() || "";
+  if(!red || !url) return;
+  const existente=entidadRedesTemp.find(r=>r.red===red);
+  if(existente) existente.url=url; else entidadRedesTemp.push({red,url});
+  input.value=""; renderizarRedesEntidad(); actualizarJsonEntidadDesdeFormulario();
+}
+function quitarRedEntidad(i) {
+  entidadRedesTemp.splice(i,1); renderizarRedesEntidad(); actualizarJsonEntidadDesdeFormulario();
+}
+function renderizarRedesEntidad() {
+  const c=document.getElementById("mm-ent-redes-list"); if(!c) return;
+  c.innerHTML=entidadRedesTemp.map((r,i)=>'<div class="entity-social-item"><span><strong>'+escaparHtml(etiquetaRedEntidad(r.red))+'</strong><small>'+escaparHtml(r.url)+'</small></span><button type="button" onclick="quitarRedEntidad('+i+')">×</button></div>').join("");
+}
 function actualizarJsonEntidadDesdeFormulario() {
   const campo = document.getElementById("mm-json-entidad");
   if (!campo) return;
@@ -882,7 +915,8 @@ function actualizarJsonEntidadDesdeFormulario() {
     alias: [...entidadAliasTemp],
     pais: document.getElementById("mm-ent-pais").value,
     tipos: [...document.querySelectorAll(".mm-ent-tipo:checked")].map(x => x.value),
-    activo: document.getElementById("mm-ent-activo").checked
+    activo: document.getElementById("mm-ent-activo").checked,
+    redes: entidadRedesTemp.filter(r => r.red && r.url).map(r => ({red:r.red,url:r.url}))
   };
   campo.value = JSON.stringify(objeto, null, 2);
 }
@@ -918,6 +952,7 @@ function renderizarAliasEntidad() {
 function aplicarEntidadEnFormulario(objeto) {
   entidadJsonBase = objeto;
   entidadAliasTemp = [...objeto.alias];
+  entidadRedesTemp = Array.isArray(objeto.redes) ? objeto.redes.map(r => ({red:r.red || "", url:r.url || ""})) : (objeto.redes && typeof objeto.redes === "object" ? Object.entries(objeto.redes).map(([red,url]) => ({red,url:String(url)})) : []);
   document.getElementById("mm-ent-codigo").value = objeto.codigo;
   document.getElementById("mm-ent-nombre").value = objeto.nombre;
   document.getElementById("mm-ent-activo").checked = objeto.activo;
@@ -944,6 +979,7 @@ function aplicarEntidadEnFormulario(objeto) {
     </label>
   `).join("");
   renderizarAliasEntidad();
+  renderizarRedesEntidad();
   document.getElementById("mm-json-entidad").value = JSON.stringify(objeto, null, 2);
 }
 
