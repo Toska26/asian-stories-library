@@ -947,3 +947,35 @@ textarea.json-box {
   .continuity-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .theme-lists-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Selector múltiple de funciones de entidades en fichas de dramas */
+.entity-functions-checks {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  min-height:38px;
+  padding:7px 9px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:var(--card-bg, #fff);
+}
+.entity-function-option {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 9px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:var(--surface, #f8fafc);
+  cursor:pointer;
+  font-size:12px;
+}
+.entity-function-option input {
+  width:15px;
+  height:15px;
+  margin:0;
+  accent-color:var(--primary);
+}
+
