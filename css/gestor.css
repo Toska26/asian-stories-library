@@ -211,8 +211,8 @@ tr:hover td { background: #f9fafb; }
   gap: 16px;
   align-items: start;
 }
-@media (max-width: 1050px) {
-  .editor-grid { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .editor-grid { grid-template-columns: minmax(0,1fr) !important; }
 }
 
 .form-grid {
