@@ -813,3 +813,65 @@ textarea.json-box {
 .check-field input[type="checkbox"] { width:16px; height:16px; margin:0; }
 #f-generos, #f-tags { min-height:125px; resize:vertical; }
 #f-sinopsis { min-height:170px; resize:vertical; }
+
+
+/* Pestañas de la ficha de dramas: conservar la distribución original */
+.editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.editor-form-column,
+.editor-json-column { min-width: 0; }
+.editor-json-column { position: sticky; top: 66px; }
+.drama-section-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  margin: 0 -16px 14px;
+  padding: 0 12px;
+  scrollbar-width: thin;
+}
+.drama-section-tabs button {
+  flex: 0 0 auto;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.drama-section-tabs button.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.drama-tab-panel { display: none; }
+.drama-tab-panel.active { display: block; }
+.subblock-heading {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  padding: 8px 0 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+}
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+.check-field input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+#f-generos, #f-tags { min-height: 125px; resize: vertical; }
+#f-sinopsis { min-height: 170px; resize: vertical; }
+@media (max-width: 1050px) {
+  .editor-grid { grid-template-columns: minmax(0, 1fr); }
+  .editor-json-column { position: static; }
+}
