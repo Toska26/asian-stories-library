@@ -165,6 +165,16 @@ function poblarSelectsMaestros() {
     if ([...selShip.options].some(o => o.value === valorPrevioShip)) selShip.value = valorPrevioShip;
   }
 
+  const selEnt = document.getElementById("in-entidad-codigo");
+  if (selEnt) {
+    selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
+      (maestros.ENTIDADES || []).map(e =>
+        `<option value="${escaparHtml(e.codigo)}">${escaparHtml(e.codigo)} · ${escaparHtml(e.nombre || "")}</option>`
+      ).join("");
+    actualizarFuncionesEntidadSeleccionada();
+  }
+}
+
 function actualizarFuncionesEntidadSeleccionada() {
   const contenedor = document.getElementById("in-entidad-funciones");
   const selector = document.getElementById("in-entidad-codigo");
@@ -197,15 +207,6 @@ function actualizarFuncionesEntidadSeleccionada() {
     `;
   }).join("");
 }
-
-  const selEnt = document.getElementById("in-entidad-codigo");
-  if (selEnt) {
-    selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
-      (maestros.ENTIDADES || []).map(e =>
-        `<option value="${escaparHtml(e.codigo)}">${escaparHtml(e.codigo)} · ${escaparHtml(e.nombre || "")}</option>`
-      ).join("");
-    actualizarFuncionesEntidadSeleccionada();
-  }
 
 function buscarEnBiblioteca(texto, max = 18) {
   const q = normalizarTextoBusqueda(texto);
