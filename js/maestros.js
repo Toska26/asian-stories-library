@@ -835,7 +835,8 @@ function validarAplicarJsonEntidad() {
 
 
 let catalogoJsonBase = null;
-let catalogoTipoEditor = "";\nlet catalogoPaisesTemp = [];
+let catalogoTipoEditor = "";
+let catalogoPaisesTemp = [];
 
 function prepararEditorCatalogo(tipo, inicial) {
   catalogoTipoEditor = tipo;
