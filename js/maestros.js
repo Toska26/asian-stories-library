@@ -10,6 +10,8 @@ let entidadTiposDisponibles = [];
 let entidadJsonBase = null;
 let shipJsonBase = null;
 let shipFotosTemp = [];
+let personaJsonBase = null;
+let personaFotosTemp = [];
 
 function seleccionarTablaMaestro(tipo) {
   tablaMaestroActual = tipo;
@@ -480,104 +482,72 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
     renderizarBuscadorPersonasShip();
     renderizarFotosShip();
   } else if (tipoMaestroModal === "PERSONAS") {
-    aliasMaestroTemp = esEdicion && Array.isArray(registroExistente.alias)
-      ? [...registroExistente.alias]
-      : [];
-    paisesMaestroTemp = esEdicion && Array.isArray(registroExistente.pais)
-      ? [...registroExistente.pais]
-      : [];
-    profesionesMaestroTemp = esEdicion && Array.isArray(registroExistente.profesion)
-      ? [...registroExistente.profesion]
-      : ["Actor"];
+    const personaInicial = esEdicion
+      ? JSON.parse(JSON.stringify(registroExistente))
+      : { codigo: sigCod, nombre: textoInicial || "", nombreOriginal: "", nombreArtistico: "", alias: [], pais: "", idioma: "", profesiones: ["Actor"], multimedia: { foto: [] }, activo: true };
+    personaJsonBase = personaInicial;
+    aliasMaestroTemp = Array.isArray(personaInicial.alias) ? [...personaInicial.alias] : [];
+    profesionesMaestroTemp = Array.isArray(personaInicial.profesiones) ? [...personaInicial.profesiones] : [];
+    personaFotosTemp = Array.isArray(personaInicial.multimedia?.foto) ? [...personaInicial.multimedia.foto] : [];
 
+    const paisActual = typeof personaInicial.pais === "string" ? personaInicial.pais : "";
     const opcionesPais = (maestros.PAISES || []).map(p => {
       const cod = typeof p === "string" ? p : p.codigo;
       const nom = typeof p === "string" ? p : `${p.bandera || ""} ${p.nombre} (${p.codigo})`.trim();
-      return `<option value="${escaparHtml(cod)}">${escaparHtml(nom)}</option>`;
+      return `<option value="${escaparHtml(cod)}" ${cod === paisActual ? "selected" : ""}>${escaparHtml(nom)}</option>`;
     }).join("");
+    const paisLegacy = paisActual && !(maestros.PAISES || []).some(p => (typeof p === "string" ? p : p.codigo) === paisActual)
+      ? `<option value="${escaparHtml(paisActual)}" selected>${escaparHtml(paisActual)} (no catalogado)</option>` : "";
+    const profesiones = [...new Set([...(maestros.TIPOS_PROFESIONES || []).map(x => typeof x === "string" ? x : x.nombre || x.codigo), ...profesionesMaestroTemp])];
+    const opcionesProfesion = profesiones.map(x => `<option value="${escaparHtml(x)}">${escaparHtml(x)}</option>`).join("");
+    const generos = (maestros.GENERO_PERSONA || []).map(x => typeof x === "string" ? { codigo:x, nombre:x } : x);
+    const generoActual = personaInicial.genero || "";
+    const opcionesGenero = generos.map(x => {
+      const cod = x.codigo || x.id || x.clave || "";
+      const nom = x.nombre || x.etiqueta || cod;
+      return `<option value="${escaparHtml(cod)}" ${cod === generoActual ? "selected" : ""}>${escaparHtml(nom)} (${escaparHtml(cod)})</option>`;
+    }).join("");
+    const generoLegacy = generoActual && !generos.some(x => (x.codigo || x.id || x.clave) === generoActual)
+      ? `<option value="${escaparHtml(generoActual)}" selected>${escaparHtml(generoActual)} (no catalogado)</option>` : "";
+    const redes = personaInicial.redes && typeof personaInicial.redes === "object" ? personaInicial.redes : {};
+    const activo = personaInicial.activo !== false;
 
-    const genVal = esEdicion ? (registroExistente.genero || "") : "M";
-    const nomVal = esEdicion ? (registroExistente.nombre || "") : textoInicial;
-    const artVal = esEdicion ? (registroExistente.nombreArtistico || "") : "";
-    const natVal = esEdicion ? (registroExistente.nombreNativo || registroExistente.nombreOriginal || "") : "";
-    const nacVal = esEdicion ? (registroExistente.nacimiento || "") : "";
-    const actVal = esEdicion ? String(registroExistente.activo !== false) : "true";
-
+    document.getElementById("modal-maestro-campos").classList.add("entity-editor-grid", "person-editor-grid");
     document.getElementById("modal-maestro-campos").innerHTML = `
-      <div class="form-group">
-        <label>Código *</label>
-        <input type="text" id="mm-codigo" value="${escaparHtml(sigCod)}" ${esEdicion ? "readonly" : ""} />
-      </div>
-      <div class="form-group">
-        <label>Género</label>
-        <select id="mm-genero">
-          <option value="M" ${genVal === "M" ? "selected" : ""}>Masculino (M)</option>
-          <option value="F" ${genVal === "F" ? "selected" : ""}>Femenino (F)</option>
-          <option value="NB" ${genVal === "NB" ? "selected" : ""}>No binario (NB)</option>
-          <option value="" ${genVal === "" ? "selected" : ""}>No especificado</option>
-        </select>
-      </div>
-      <div class="form-group full">
-        <label>Nombre completo / real *</label>
-        <input type="text" id="mm-nombre" value="${escaparHtml(nomVal)}" placeholder="Ej: Sakai Masato" />
-      </div>
-      <div class="form-group">
-        <label>Nombre artístico (opcional)</label>
-        <input type="text" id="mm-artistico" value="${escaparHtml(artVal)}" placeholder="Si difiere del nombre real" />
-      </div>
-      <div class="form-group">
-        <label>Nombre nativo</label>
-        <input type="text" id="mm-nativo" value="${escaparHtml(natVal)}" placeholder="Ej: 堺雅人" />
-      </div>
-      <div class="form-group">
-        <label>Fecha de nacimiento</label>
-        <input type="date" id="mm-nacimiento" value="${escaparHtml(nacVal)}" />
-      </div>
-      <div class="form-group">
-        <label>Estado</label>
-        <select id="mm-activo">
-          <option value="true" ${actVal === "true" ? "selected" : ""}>Activo (true)</option>
-          <option value="false" ${actVal === "false" ? "selected" : ""}>Inactivo (false)</option>
-        </select>
-      </div>
-      <div class="form-group full">
-        <label>País(es)</label>
-        <div style="display:flex; gap:6px;">
-          <select id="mm-sel-pais">
-            <option value="">-- Seleccionar país --</option>
-            ${opcionesPais}
-          </select>
-          <button type="button" class="btn btn-sm" onclick="agregarChipModalMaestro('pais')">+ Añadir</button>
+      <section class="entity-editor-panel"><h4>Datos de la persona</h4><div class="form-grid">
+        <div class="form-group"><label>Código</label><input id="mm-persona-codigo" value="${escaparHtml(sigCod)}" readonly /></div>
+        <div class="form-group"><label>Género</label><select id="mm-persona-genero" onchange="actualizarJsonPersonaDesdeFormulario()"><option value="">No especificado</option>${generoLegacy}${opcionesGenero}</select></div>
+        <div class="form-group full"><label>Nombre *</label><input id="mm-persona-nombre" value="${escaparHtml(personaInicial.nombre || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        <div class="form-group full"><label>Alias / otros nombres</label>
+          <div class="entity-alias-add"><input id="mm-persona-alias-input" placeholder="Añadir alias..." onkeydown="if(event.key==='Enter'){event.preventDefault();agregarAliasPersona();}" /><button type="button" class="btn btn-sm" onclick="agregarAliasPersona()">+ Añadir</button></div>
+          <div id="mm-persona-alias-list" class="chips-wrap"></div>
         </div>
-        <div id="mm-chips-pais" class="chips-wrap"></div>
-      </div>
-      <div class="form-group full">
-        <label>Profesión(es)</label>
-        <div style="display:flex; gap:6px;">
-          <select id="mm-sel-profesion">
-            <option value="Actor">Actor</option>
-            <option value="Director">Director</option>
-            <option value="Guionista">Guionista</option>
-            <option value="Productor">Productor</option>
-            <option value="Cantante">Cantante</option>
-            <option value="Autor Original">Autor Original</option>
-          </select>
-          <button type="button" class="btn btn-sm" onclick="agregarChipModalMaestro('profesion')">+ Añadir</button>
-        </div>
-        <div id="mm-chips-profesion" class="chips-wrap"></div>
-      </div>
-      <div class="form-group full">
-        <label>Alias / Otros nombres</label>
-        <div style="display:flex; gap:6px;">
-          <input type="text" id="mm-in-alias" placeholder="Escribe un alias y pulsa Añadir..."
-                 onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarChipModalMaestro('alias');}" />
-          <button type="button" class="btn btn-sm" onclick="agregarChipModalMaestro('alias')">+ Añadir</button>
-        </div>
-        <div id="mm-chips-alias" class="chips-wrap"></div>
-      </div>
-    `;
-    renderizarChipsModalMaestro();
-  } else {
+        <div class="form-group"><label>Nombre artístico</label><input id="mm-persona-artistico" value="${escaparHtml(personaInicial.nombreArtistico || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        <div class="form-group"><label>Nombre original / nativo</label><input id="mm-persona-original" value="${escaparHtml(personaInicial.nombreOriginal || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        <div class="form-group"><label>País</label><select id="mm-persona-pais" onchange="actualizarJsonPersonaDesdeFormulario()"><option value="">-- Seleccionar --</option>${paisLegacy}${opcionesPais}</select></div>
+        <div class="form-group"><label>Idioma</label><input id="mm-persona-idioma" value="${escaparHtml(personaInicial.idioma || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" placeholder="ja, ko, zh..." /></div>
+        <div class="form-group full"><label>Profesiones</label><div class="entity-alias-add"><select id="mm-persona-profesion">${opcionesProfesion}</select><button type="button" class="btn btn-sm" onclick="agregarProfesionPersona()">+ Añadir</button></div><div id="mm-persona-profesiones-list" class="chips-wrap"></div></div>
+        <div class="form-group"><label>Fecha de nacimiento</label><input type="date" id="mm-persona-fecha-nacimiento" value="${escaparHtml(personaInicial.fechaNacimiento || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        <div class="form-group"><label>Lugar de nacimiento</label><input id="mm-persona-lugar-nacimiento" value="${escaparHtml(personaInicial.lugarNacimiento || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        <div class="form-group"><label>Fallecimiento</label><input id="mm-persona-fallecimiento" value="${escaparHtml(personaInicial.fallecimiento || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        <div class="form-group"><label>Nombre para ordenar</label><input id="mm-persona-nombre-orden" value="${escaparHtml(personaInicial.nombreOrden || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        <div class="form-group full"><label>Fotografías</label><div class="entity-alias-add"><input type="url" id="mm-persona-foto-input" placeholder="https://..." onkeydown="if(event.key==='Enter'){event.preventDefault();agregarFotoPersona();}" /><button type="button" class="btn btn-sm" onclick="agregarFotoPersona()">+ Añadir</button></div><div id="mm-persona-fotos-list" class="chips-wrap"></div></div>
+        <div class="form-group full"><label>Redes sociales (usuario o URL)</label><div class="person-social-grid">
+          <div><label for="mm-persona-instagram">Instagram</label><input id="mm-persona-instagram" value="${escaparHtml(redes.instagram || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+          <div><label for="mm-persona-x">X</label><input id="mm-persona-x" value="${escaparHtml(redes.x || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+          <div><label for="mm-persona-tiktok">TikTok</label><input id="mm-persona-tiktok" value="${escaparHtml(redes.tiktok || "")}" oninput="actualizarJsonPersonaDesdeFormulario()" /></div>
+        </div></div>
+        <div class="form-group full"><label>Biografía</label><textarea id="mm-persona-biografia" rows="4" oninput="actualizarJsonPersonaDesdeFormulario()">${escaparHtml(personaInicial.biografia || "")}</textarea></div>
+        <div class="form-group full"><label class="entity-active-option"><input type="checkbox" id="mm-persona-activo" ${activo ? "checked" : ""} onchange="actualizarJsonPersonaDesdeFormulario()" /> Activo</label></div>
+      </div></section>
+      <section class="entity-editor-panel entity-json-panel"><h4>JSON de la persona</h4>
+        <textarea id="mm-json-persona" rows="16" spellcheck="false" oninput="marcarJsonPersonaPendiente()" style="width:100%; min-height:300px; height:300px; font-family:monospace; white-space:pre; tab-size:2;">${escaparHtml(JSON.stringify(personaInicial, null, 2))}</textarea>
+        <div class="entity-json-actions"><small>Los cambios del formulario se reflejan aquí. Para aplicar cambios escritos en el JSON, pulsa Validar / Aplicar.</small><button type="button" class="btn btn-sm" onclick="validarAplicarJsonPersona()">✓ Validar / Aplicar JSON</button></div>
+      </section>`;
+    renderizarAliasPersona();
+    renderizarProfesionesPersona();
+    renderizarFotosPersona();
+    } else {
     aliasMaestroTemp = [];
     paisesMaestroTemp = [];
     profesionesMaestroTemp = [];
@@ -614,7 +584,7 @@ function abrirModalMaestro(tipo, textoInicial = "", registroExistente = null) {
   }
 
   const modalCard = document.querySelector("#modal-maestro .modal-card");
-  if (modalCard) modalCard.classList.toggle("modal-card-wide", ["ENTIDADES", "SHIPS", "FRANQUICIAS", "UNIVERSOS"].includes(tipoMaestroModal));
+  if (modalCard) modalCard.classList.toggle("modal-card-wide", ["PERSONAS", "ENTIDADES", "SHIPS", "FRANQUICIAS", "UNIVERSOS"].includes(tipoMaestroModal));
   document.getElementById("modal-maestro").classList.add("open");
 }
 
@@ -707,6 +677,120 @@ function aplicarShipEnFormulario(o){
  renderizarFotosShip();document.getElementById("mm-json-ship").value=JSON.stringify(o,null,2);
 }
 function validarAplicarJsonShip(){const fb=document.getElementById("modal-maestro-feedback");try{const o=validarJsonShipActual();aplicarShipEnFormulario(o);fb.className="alert-box alert-ok";fb.textContent="✓ JSON válido: "+o.codigo+" — "+o.nombre+". Formulario sincronizado; ya puedes guardarlo en GitHub."}catch(e){fb.className="alert-box alert-err";fb.textContent="❌ "+e.message}fb.classList.remove("hidden")}
+
+
+function actualizarJsonPersonaDesdeFormulario() {
+  const campo = document.getElementById("mm-json-persona");
+  if (!campo) return;
+  const base = personaJsonBase || {};
+  const redes = { ...(base.redes || {}) };
+  const valoresRedes = {
+    instagram: document.getElementById("mm-persona-instagram").value.trim(),
+    x: document.getElementById("mm-persona-x").value.trim(),
+    tiktok: document.getElementById("mm-persona-tiktok").value.trim()
+  };
+  Object.entries(valoresRedes).forEach(([k,v]) => { if (v) redes[k]=v; else delete redes[k]; });
+  const multimedia = { ...(base.multimedia || {}), foto: [...personaFotosTemp] };
+  const objeto = {
+    ...base,
+    codigo: document.getElementById("mm-persona-codigo").value.trim().toUpperCase(),
+    nombre: document.getElementById("mm-persona-nombre").value.trim(),
+    nombreOriginal: document.getElementById("mm-persona-original").value.trim(),
+    nombreArtistico: document.getElementById("mm-persona-artistico").value.trim(),
+    alias: [...aliasMaestroTemp],
+    pais: document.getElementById("mm-persona-pais").value,
+    idioma: document.getElementById("mm-persona-idioma").value.trim(),
+    profesiones: [...profesionesMaestroTemp],
+    multimedia,
+    activo: document.getElementById("mm-persona-activo").checked,
+    fechaNacimiento: document.getElementById("mm-persona-fecha-nacimiento").value,
+    lugarNacimiento: document.getElementById("mm-persona-lugar-nacimiento").value.trim(),
+    fallecimiento: document.getElementById("mm-persona-fallecimiento").value.trim(),
+    nombreOrden: document.getElementById("mm-persona-nombre-orden").value.trim(),
+    biografia: document.getElementById("mm-persona-biografia").value.trim(),
+    redes
+  };
+  const genero = document.getElementById("mm-persona-genero").value;
+  if (genero) objeto.genero = genero; else delete objeto.genero;
+  ["nombreOriginal","nombreArtistico","fechaNacimiento","lugarNacimiento","fallecimiento","nombreOrden","biografia"].forEach(k => { if (!objeto[k]) delete objeto[k]; });
+  if (!objeto.pais) delete objeto.pais;
+  if (!objeto.idioma) delete objeto.idioma;
+  if (!objeto.alias.length) delete objeto.alias;
+  if (!objeto.profesiones.length) delete objeto.profesiones;
+  if (!Object.keys(redes).length) delete objeto.redes;
+  campo.value = JSON.stringify(objeto, null, 2);
+}
+function marcarJsonPersonaPendiente() {
+  const fb=document.getElementById("modal-maestro-feedback");
+  if(fb) fb.classList.add("hidden");
+}
+function agregarAliasPersona() {
+  const input=document.getElementById("mm-persona-alias-input"), valor=input.value.trim();
+  if(valor && !aliasMaestroTemp.includes(valor)) aliasMaestroTemp.push(valor);
+  input.value=""; renderizarAliasPersona(); actualizarJsonPersonaDesdeFormulario();
+}
+function quitarAliasPersona(i) { aliasMaestroTemp.splice(i,1); renderizarAliasPersona(); actualizarJsonPersonaDesdeFormulario(); }
+function renderizarAliasPersona() {
+  const c=document.getElementById("mm-persona-alias-list"); if(!c)return;
+  c.innerHTML=aliasMaestroTemp.map((x,i)=>'<span class="chip">'+escaparHtml(x)+' <button type="button" onclick="quitarAliasPersona('+i+')">×</button></span>').join("");
+}
+function agregarProfesionPersona() {
+  const sel=document.getElementById("mm-persona-profesion"), v=sel.value;
+  if(v && !profesionesMaestroTemp.includes(v)) profesionesMaestroTemp.push(v);
+  renderizarProfesionesPersona(); actualizarJsonPersonaDesdeFormulario();
+}
+function quitarProfesionPersona(i) { profesionesMaestroTemp.splice(i,1); renderizarProfesionesPersona(); actualizarJsonPersonaDesdeFormulario(); }
+function renderizarProfesionesPersona() {
+  const c=document.getElementById("mm-persona-profesiones-list"); if(!c)return;
+  c.innerHTML=profesionesMaestroTemp.map((x,i)=>'<span class="chip">'+escaparHtml(x)+' <button type="button" onclick="quitarProfesionPersona('+i+')">×</button></span>').join("");
+}
+function agregarFotoPersona() {
+  const input=document.getElementById("mm-persona-foto-input"), v=input.value.trim();
+  if(v && !personaFotosTemp.includes(v)) personaFotosTemp.push(v);
+  input.value=""; renderizarFotosPersona(); actualizarJsonPersonaDesdeFormulario();
+}
+function quitarFotoPersona(i) { personaFotosTemp.splice(i,1); renderizarFotosPersona(); actualizarJsonPersonaDesdeFormulario(); }
+function renderizarFotosPersona() {
+  const c=document.getElementById("mm-persona-fotos-list"); if(!c)return;
+  c.innerHTML=personaFotosTemp.map((url,i)=>'<span class="chip" title="'+escaparHtml(url)+'">Foto '+(i+1)+' <button type="button" onclick="quitarFotoPersona('+i+')">×</button></span>').join("");
+}
+function validarJsonPersonaActual() {
+  const campo=document.getElementById("mm-json-persona");
+  if(!campo) throw new Error("No se encontró el editor JSON de personas.");
+  let o; try{o=JSON.parse(campo.value)}catch(e){throw new Error("JSON no válido: "+e.message)}
+  if(!o || typeof o!=="object" || Array.isArray(o)) throw new Error("El contenido debe ser un objeto JSON de persona.");
+  o.codigo=String(o.codigo||"").trim().toUpperCase(); o.nombre=String(o.nombre||"").trim();
+  if(!/^PR\\d{6}$/.test(o.codigo)) throw new Error("El código debe tener el formato PR000000.");
+  if(!o.nombre) throw new Error("El nombre es obligatorio.");
+  if(codigoEdicionMaestro && o.codigo!==codigoEdicionMaestro) throw new Error("No puedes cambiar el código al editar.");
+  if((maestros.PERSONAS||[]).some(x=>String(x.codigo||"").toUpperCase()===o.codigo && o.codigo!==codigoEdicionMaestro)) throw new Error("Ya existe una persona con ese código.");
+  if(o.alias!==undefined && (!Array.isArray(o.alias)||!o.alias.every(x=>typeof x==="string"))) throw new Error("alias debe ser una lista de textos.");
+  if(o.profesiones!==undefined && (!Array.isArray(o.profesiones)||!o.profesiones.every(x=>typeof x==="string"))) throw new Error("profesiones debe ser una lista de textos.");
+  if(o.multimedia!==undefined && (typeof o.multimedia!=="object"||Array.isArray(o.multimedia))) throw new Error("multimedia debe ser un objeto.");
+  if(o.multimedia?.foto!==undefined && (!Array.isArray(o.multimedia.foto)||!o.multimedia.foto.every(x=>typeof x==="string"))) throw new Error("multimedia.foto debe ser una lista de URL.");
+  if(o.genero && !(maestros.GENERO_PERSONA||[]).some(x=>(typeof x==="string"?x:(x.codigo||x.id||x.clave))===o.genero)) throw new Error("El género debe seleccionarse del catálogo GENERO_PERSONA.json.");
+  return o;
+}
+function aplicarPersonaEnFormulario(o) {
+  personaJsonBase=o; aliasMaestroTemp=Array.isArray(o.alias)?[...o.alias]:[];
+  profesionesMaestroTemp=Array.isArray(o.profesiones)?[...o.profesiones]:[];
+  personaFotosTemp=Array.isArray(o.multimedia?.foto)?[...o.multimedia.foto]:[];
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v??"";};
+  set("mm-persona-codigo",o.codigo); set("mm-persona-nombre",o.nombre); set("mm-persona-genero",o.genero);
+  set("mm-persona-artistico",o.nombreArtistico); set("mm-persona-original",o.nombreOriginal); set("mm-persona-pais",o.pais);
+  set("mm-persona-idioma",o.idioma); set("mm-persona-fecha-nacimiento",o.fechaNacimiento); set("mm-persona-lugar-nacimiento",o.lugarNacimiento);
+  set("mm-persona-fallecimiento",o.fallecimiento); set("mm-persona-nombre-orden",o.nombreOrden); set("mm-persona-biografia",o.biografia);
+  set("mm-persona-instagram",o.redes?.instagram); set("mm-persona-x",o.redes?.x); set("mm-persona-tiktok",o.redes?.tiktok);
+  document.getElementById("mm-persona-activo").checked=o.activo!==false;
+  renderizarAliasPersona(); renderizarProfesionesPersona(); renderizarFotosPersona();
+  document.getElementById("mm-json-persona").value=JSON.stringify(o,null,2);
+}
+function validarAplicarJsonPersona() {
+  const fb=document.getElementById("modal-maestro-feedback");
+  try { const o=validarJsonPersonaActual(); aplicarPersonaEnFormulario(o); fb.className="alert-box alert-ok"; fb.textContent="✓ JSON válido: "+o.codigo+" — "+o.nombre+". Formulario sincronizado; ya puedes guardarlo en GitHub."; }
+  catch(e) { fb.className="alert-box alert-err"; fb.textContent="❌ "+e.message; }
+  fb.classList.remove("hidden");
+}
 
 function validarJsonEntidadActual() {
   const campo = document.getElementById("mm-json-entidad");
@@ -1178,7 +1262,10 @@ async function guardarNuevoRegistroMaestro() {
   let universoDesdeJson = null;
   let entidadDesdeJson = null;
   let shipDesdeJson = null;
-  if (tipoMaestroModal === "SHIPS") {
+  let personaDesdeJson = null;
+  if (tipoMaestroModal === "PERSONAS") {
+    try { personaDesdeJson = validarJsonPersonaActual(); } catch(e) { fb.className="alert-box alert-err"; fb.textContent="❌ "+e.message; fb.classList.remove("hidden"); return; }
+  } else if (tipoMaestroModal === "SHIPS") {
     try { shipDesdeJson = validarJsonShipActual(); } catch(e) { fb.className="alert-box alert-err"; fb.textContent="❌ "+e.message; fb.classList.remove("hidden"); return; }
   } else if (tipoMaestroModal === "ENTIDADES") {
     try {
@@ -1209,7 +1296,9 @@ async function guardarNuevoRegistroMaestro() {
     }
   }
 
-  const cod = shipDesdeJson
+  const cod = personaDesdeJson
+    ? personaDesdeJson.codigo
+    : shipDesdeJson
     ? shipDesdeJson.codigo
     : entidadDesdeJson
     ? entidadDesdeJson.codigo
@@ -1218,7 +1307,9 @@ async function guardarNuevoRegistroMaestro() {
       : universoDesdeJson
       ? universoDesdeJson.codigo
       : document.getElementById("mm-codigo").value.trim().toUpperCase();
-  const nombre = shipDesdeJson
+  const nombre = personaDesdeJson
+    ? personaDesdeJson.nombre
+    : shipDesdeJson
     ? shipDesdeJson.nombre
     : entidadDesdeJson
     ? entidadDesdeJson.nombre
@@ -1251,31 +1342,7 @@ async function guardarNuevoRegistroMaestro() {
   } else if (tipoMaestroModal === "UNIVERSOS") {
     nuevoObj = universoDesdeJson;
   } else if (tipoMaestroModal === "PERSONAS") {
-    const artistico = document.getElementById("mm-artistico").value.trim();
-    const nativo = document.getElementById("mm-nativo").value.trim();
-    const genero = document.getElementById("mm-genero").value;
-    const nacimiento = document.getElementById("mm-nacimiento").value;
-    const activo = document.getElementById("mm-activo").value === "true";
-
-    nuevoObj = {
-      ...(existentePrevio || {}),
-      codigo: cod,
-      nombre,
-      nombreArtistico: artistico || "",
-      nombreNativo: nativo || "",
-      alias: [...aliasMaestroTemp],
-      genero: genero || "",
-      nacimiento: nacimiento || "",
-      pais: [...paisesMaestroTemp],
-      profesion: profesionesMaestroTemp.length > 0 ? [...profesionesMaestroTemp] : ["Actor"],
-      activo
-    };
-
-    if (!artistico) delete nuevoObj.nombreArtistico;
-    if (!nativo) delete nuevoObj.nombreNativo;
-    if (aliasMaestroTemp.length === 0) delete nuevoObj.alias;
-    if (!genero) delete nuevoObj.genero;
-    if (!nacimiento) delete nuevoObj.nacimiento;
+    nuevoObj = personaDesdeJson;
   } else {
     const artistico = document.getElementById("mm-artistico").value.trim();
     const nativo = document.getElementById("mm-nativo").value.trim();
