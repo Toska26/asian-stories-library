@@ -345,7 +345,7 @@
             <span>2. Reparto y Equipo (Personas)</span>
             <button type="button" class="btn btn-sm" onclick="abrirModalMaestro('PERSONAS')">+ Nueva Persona</button>
           </div>
-          <div class="form-grid" style="background:#f9fafb; padding:10px; border-radius:6px; border:1px solid var(--border);">
+          <div class="form-grid person-add-form" style="background:#f9fafb; padding:10px; border-radius:6px; border:1px solid var(--border);">
             <div class="form-group span2">
               <label>Buscar Persona (PR...)</label>
               <div class="search-picker-wrap">
@@ -358,8 +358,8 @@
               </div>
             </div>
             <div class="form-group">
-              <label>Personaje (si actúa)</label>
-              <input type="text" id="in-persona-personaje" placeholder="Nombre del personaje" />
+              <label>Personaje (dejar vacío para equipo técnico)</label>
+              <input type="text" id="in-persona-personaje" placeholder="Nombre del personaje, si corresponde" />
             </div>
             <div class="form-group">
               <label>Función</label>
@@ -368,6 +368,8 @@
                 <option value="Director">Director</option>
                 <option value="Guionista">Guionista</option>
                 <option value="Productor">Productor</option>
+                <option value="Compositor">Compositor</option>
+                <option value="Escritor">Escritor</option>
                 <option value="Autor Original">Autor Original</option>
               </select>
             </div>
@@ -377,10 +379,44 @@
               </label>
             </div>
             <div class="form-group" style="justify-content:flex-end;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="agregarPersona()">+ Añadir al reparto</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="agregarPersona()">+ Añadir persona</button>
             </div>
           </div>
-          <div id="lista-personas-editor" class="item-list"></div>
+          <div id="lista-personas-editor" class="personas-groups">
+            <section class="personas-group">
+              <h4>🎭 Reparto · Personas con personaje</h4>
+              <div id="lista-personas-reparto-editor" class="item-list"></div>
+            </section>
+            <section class="personas-group">
+              <h4>🎬 Equipo técnico · Personas sin personaje</h4>
+              <div id="lista-personas-equipo-editor" class="item-list"></div>
+            </section>
+          </div>
+
+          <div class="section-title ships-editor-heading">
+            <span>Ships y parejas</span>
+            <button type="button" class="btn btn-sm" onclick="abrirModalMaestro('SHIPS')">+ Crear Ship oficial</button>
+          </div>
+          <div class="form-grid ship-add-form" style="background:#f9fafb; padding:10px; border-radius:6px; border:1px solid var(--border);">
+            <div class="form-group span2">
+              <label>Ship oficial (opcional)</label>
+              <select id="in-ship-codigo" onchange="autocompletarPersonajesShip()">
+                <option value="">-- Pareja sin ficha SH oficial --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Personaje 1</label>
+              <input type="text" id="in-ship-personaje1" placeholder="Nombre del primer personaje" />
+            </div>
+            <div class="form-group">
+              <label>Personaje 2</label>
+              <input type="text" id="in-ship-personaje2" placeholder="Nombre del segundo personaje" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="agregarShipDrama()">+ Añadir pareja</button>
+            </div>
+          </div>
+          <div id="lista-ships-editor" class="item-list"></div>
 
           </div>
           <div class="drama-tab-panel" data-drama-panel="entidades">
@@ -646,8 +682,8 @@
 <script src="js/config.js?v=20261204-redes-sociales1"></script>
 <script src="js/api-github.js"></script>
 <script src="js/auditoria.js"></script>
-<script src="js/editor-drama.js"></script>
+<script src="js/editor-drama.js?v=20261204-reparto-ships1"></script>
 <script src="js/maestros.js?v=20261204-entidades-redes-web1"></script>
-<script src="js/app.js?v=20261204-continuidad-relaciones1"></script>
+<script src="js/app.js?v=20261204-reparto-ships1"></script>
 </body>
 </html>
