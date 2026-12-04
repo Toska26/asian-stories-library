@@ -44,6 +44,7 @@ async function cargarMaestros() {
     { key: "TIPOS_ENTIDADES", ruta: "datos/TIPOS_ENTIDADES.json", claves: ["tipos_entidades", "tiposEntidades", "items"], esJs: false },
     { key: "TIPOS_PROFESIONES", ruta: "datos/TIPOS_PROFESIONES.json", claves: ["tipos_profesiones", "tiposProfesiones", "profesiones", "items"], esJs: false },
     { key: "GENERO_PERSONA", ruta: "datos/GENERO_PERSONA.json", claves: ["generos", "genero_persona", "items"], esJs: false },
+    { key: "REDES_SOCIALES", ruta: "datos/REDES_SOCIALES.json", claves: ["redes_sociales", "redesSociales", "items"], esJs: false },
     { key: "ESTADOS", ruta: "datos/ESTADOS.json", claves: ["estados", "items"], esJs: false },
     { key: "TIPOS_RELACIONES", ruta: "datos/TIPOS_RELACIONES.json", claves: ["tipos_relaciones", "tiposRelaciones", "relaciones", "items"], esJs: false },
     { key: "BIBLIOTECA", ruta: "datos/biblioteca.js", claves: ["dramas", "items", "biblioteca"], esJs: true }
