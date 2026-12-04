@@ -1,0 +1,22 @@
+[
+  {
+    "codigo": "instagram",
+    "nombre": "Instagram",
+    "activo": true
+  },
+  {
+    "codigo": "x",
+    "nombre": "X",
+    "activo": true
+  },
+  {
+    "codigo": "tiktok",
+    "nombre": "TikTok",
+    "activo": true
+  },
+  {
+    "codigo": "facebook",
+    "nombre": "Facebook",
+    "activo": true
+  }
+]
