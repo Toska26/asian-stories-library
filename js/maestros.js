@@ -760,7 +760,7 @@ function validarJsonPersonaActual() {
   let o; try{o=JSON.parse(campo.value)}catch(e){throw new Error("JSON no válido: "+e.message)}
   if(!o || typeof o!=="object" || Array.isArray(o)) throw new Error("El contenido debe ser un objeto JSON de persona.");
   o.codigo=String(o.codigo||"").trim().toUpperCase(); o.nombre=String(o.nombre||"").trim();
-  if(!/^PR\\d{6}$/.test(o.codigo)) throw new Error("El código debe tener el formato PR000000.");
+  if(!/^PR\d{6}$/.test(o.codigo)) throw new Error("El código debe tener el formato PR000000.");
   if(!o.nombre) throw new Error("El nombre es obligatorio.");
   if(codigoEdicionMaestro && o.codigo!==codigoEdicionMaestro) throw new Error("No puedes cambiar el código al editar.");
   if((maestros.PERSONAS||[]).some(x=>String(x.codigo||"").toUpperCase()===o.codigo && o.codigo!==codigoEdicionMaestro)) throw new Error("Ya existe una persona con ese código.");
