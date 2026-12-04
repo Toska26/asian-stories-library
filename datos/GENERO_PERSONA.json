@@ -1,0 +1,17 @@
+[
+  {
+    "codigo": "M",
+    "nombre": "Masculino",
+    "descripcion": "Persona de género masculino."
+  },
+  {
+    "codigo": "F",
+    "nombre": "Femenino",
+    "descripcion": "Persona de género femenino."
+  },
+  {
+    "codigo": "NB",
+    "nombre": "No binario",
+    "descripcion": "Persona cuya identidad de género no se encuadra exclusivamente en las categorías masculina o femenina."
+  }
+]
