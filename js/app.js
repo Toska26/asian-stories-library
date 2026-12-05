@@ -571,22 +571,25 @@ function actualizarResultadosInvestigacion(){
 }
 
 function consultarTemporadaMDL(){
-  const paisCodigo=document.getElementById("inv-pais").value;
-  const anio=String(document.getElementById("inv-mdl-anio").value||"").trim();
-  const trimestre=String(document.getElementById("inv-mdl-trimestre").value||"").trim();
+  const paisCodigo=document.getElementById("inv-pais")?.value||"";
+  const campoAnio=document.getElementById("inv-anio");
+  const anio=campoAnio ? campoAnio.valueAsNumber : NaN;
+  const trimestre=String(document.getElementById("inv-trimestre")?.value||"");
   const estado=document.getElementById("inv-mdl-estado");
   const cont=document.getElementById("inv-mdl-resultados");
+  if(!estado||!cont)return;
   if(!paisCodigo){estado.textContent="Selecciona primero un país.";return;}
-  if(anio.length!==4||!Array.from(anio).every(ch=>ch>="0"&&ch<="9")||Number(anio)<1900||Number(anio)>2100){estado.textContent="Introduce un año válido.";return;}
+  if(!Number.isInteger(anio)||anio<1900||anio>2100){estado.textContent="Introduce un año válido entre 1900 y 2100.";campoAnio?.focus();return;}
   if(!["1","2","3","4"].includes(trimestre)){estado.textContent="Selecciona un trimestre válido.";return;}
   const pais=(maestros.PAISES||[]).find(p=>p.codigo===paisCodigo);
   const nombreMDL=(Array.isArray(pais?.alias)&&pais.alias.length?pais.alias[0]:(pais?.nombre||paisCodigo));
-  const url="https://mydramalist.com/episode-calendar/q"+trimestre+"-"+anio
+  const url="https://mydramalist.com/episode-calendar/q"+trimestre+"-"+String(anio)
     +"?view=large&scope=all&tz=Europe%2FMadrid&sort=start-date&country%5B%5D="+encodeURIComponent(nombreMDL);
   estado.textContent="Abriendo el calendario de MyDramaList · "+(pais?.nombre||paisCodigo)+" · Q"+trimestre+" "+anio;
   cont.innerHTML='<div class="empty-list-note">El calendario filtrado se abre directamente en MyDramaList. Allí puedes revisar los títulos y sus fechas de inicio.</div><p style="margin-top:10px;"><a class="btn btn-primary" href="'+escaparHtml(url)+'" target="_blank" rel="noopener">Abrir calendario filtrado ↗</a></p>';
   window.open(url,"_blank","noopener");
 }
+
 function construirConsultaInvestigacion(){
   const codigo=document.getElementById("inv-pais").value,modo=document.getElementById("inv-modo").value,anio=document.getElementById("inv-anio").value.trim(),texto=document.getElementById("inv-texto").value.trim();
   if(!codigo){alert("Selecciona primero un país.");return null;}
