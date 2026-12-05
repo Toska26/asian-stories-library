@@ -997,12 +997,25 @@ function renderizarListasEditor() {
     `;
   }).join("") || '<div class="empty-list-note">No hay entidades añadidas.</div>';
 
-  document.getElementById("lista-relaciones-editor").innerHTML = (dramaActual.relaciones || []).map((r, i) => `
-    <div class="item-row">
-      <span><span class="badge">${escaparHtml(r.tipo)}</span> <strong>${escaparHtml((r.codigos || []).join(", "))}</strong> · ${escaparHtml(r.titulo || "")}</span>
-      <button type="button" class="btn btn-sm" onclick="eliminarItemLista('relaciones', ${i})">✕</button>
-    </div>
-  `).join("");
+  document.getElementById("lista-relaciones-editor").innerHTML = (dramaActual.relaciones || []).map((r, i) => {
+    const codigos = Array.isArray(r.codigos) ? r.codigos : [];
+    const dramasRelacionados = codigos.map(cod => {
+      const codigo = String(cod || "").trim().toUpperCase();
+      const ficha = (maestros.BIBLIOTECA || []).find(d => String(d.codigo || "").toUpperCase() === codigo);
+      return ficha
+        ? `<span><strong>${escaparHtml(codigo)}</strong> · ${escaparHtml(ficha.titulo || ficha.tituloOriginal || "Sin título")}</span>`
+        : `<span><strong>${escaparHtml(codigo)}</strong> · ${escaparHtml(r.titulo || "Título no disponible en biblioteca")}</span>`;
+    });
+    const etiqueta = dramasRelacionados.length
+      ? dramasRelacionados.join(" <span class='muted'>|</span> ")
+      : escaparHtml(r.titulo || "Sin drama vinculado");
+    return `
+      <div class="item-row">
+        <span><span class="badge">${escaparHtml(r.tipo || "relacionado")}</span> ${etiqueta}</span>
+        <button type="button" class="btn btn-sm" onclick="eliminarItemLista('relaciones', ${i})">✕</button>
+      </div>
+    `;
+  }).join("");
   renderizarEspecialesHistorias();
 
   document.getElementById("lista-portadas-editor").innerHTML = (dramaActual.multimedia.portada || []).map((u, i) => `
