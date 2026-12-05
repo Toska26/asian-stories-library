@@ -562,7 +562,7 @@ function actualizarResultadosInvestigacion(){
   const sel=document.getElementById("inv-pais"),meta=document.getElementById("inv-meta"),cont=document.getElementById("inv-resultados");if(!sel||!meta||!cont)return;
   const pais=sel.value;if(!pais){meta.textContent="Selecciona un país para consultar los índices de ASL.";cont.innerHTML='<div class="empty-list-note">Selecciona un país para empezar.</div>';return;}
   if(!indicesInvestigacionCargados){meta.textContent="Cargando índices de ASL...";cont.innerHTML='<div class="empty-list-note">Un momento, estamos leyendo los índices.</div>';if(!cargaIndicesInvestigacion)inicializarInvestigacion();return;}
-  const anio=document.getElementById("inv-anio").value.trim(),q=normalizarTextoBusqueda(document.getElementById("inv-texto").value);
+  const anio=document.getElementById("inv-busqueda-anio").value.trim(),q=normalizarTextoBusqueda(document.getElementById("inv-texto").value);
   const lista=indicesInvestigacion.filter(d=>(d.pais||[]).includes(pais)&&(!anio||String(d.anio)===anio)&&coincideTextoInvestigacion(d,q)).sort((a,b)=>String(b.anio).localeCompare(String(a.anio))||String(a.titulo).localeCompare(String(b.titulo),"es"));
   meta.textContent=lista.length+" coincidencia(s) · "+obtenerNombrePaisInvestigacion(pais)+(anio?" · "+anio:"")+(q?' · "'+q+'"':"");
   if(!lista.length){cont.innerHTML='<div class="empty-list-note">No hay coincidencias con estos filtros en los índices cargados.</div>';return;}
@@ -591,7 +591,7 @@ function consultarTemporadaMDL(){
 }
 
 function construirConsultaInvestigacion(){
-  const codigo=document.getElementById("inv-pais").value,modo=document.getElementById("inv-modo").value,anio=document.getElementById("inv-anio").value.trim(),texto=document.getElementById("inv-texto").value.trim();
+  const codigo=document.getElementById("inv-pais").value,modo=document.getElementById("inv-modo").value,anio=document.getElementById("inv-busqueda-anio").value.trim(),texto=document.getElementById("inv-texto").value.trim();
   if(!codigo){alert("Selecciona primero un país.");return null;}
   const p=(maestros.PAISES||[]).find(x=>x.codigo===codigo);
   // Para buscar en fuentes internacionales usamos el nombre inglés del país,
