@@ -577,7 +577,7 @@ function consultarTemporadaMDL(){
   const estado=document.getElementById("inv-mdl-estado");
   const cont=document.getElementById("inv-mdl-resultados");
   if(!paisCodigo){estado.textContent="Selecciona primero un país.";return;}
-  if(!/^\\d{4}$/.test(anio)||Number(anio)<1900||Number(anio)>2100){estado.textContent="Introduce un año válido.";return;}
+  if(anio.length!==4||!Array.from(anio).every(ch=>ch>="0"&&ch<="9")||Number(anio)<1900||Number(anio)>2100){estado.textContent="Introduce un año válido.";return;}
   if(!["1","2","3","4"].includes(trimestre)){estado.textContent="Selecciona un trimestre válido.";return;}
   const pais=(maestros.PAISES||[]).find(p=>p.codigo===paisCodigo);
   const nombreMDL=(Array.isArray(pais?.alias)&&pais.alias.length?pais.alias[0]:(pais?.nombre||paisCodigo));
