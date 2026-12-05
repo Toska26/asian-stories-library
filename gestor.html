@@ -639,35 +639,35 @@
   <div id="panel-investigacion" class="hidden">
     <div class="card">
       <h3 style="margin:0 0 4px;">Investigación de dramas por país</h3>
-      <p class="investigation-muted">Busca novedades o producciones finalizadas en fuentes externas y comprueba si ya existen en ASL antes de crear una ficha.</p>
+      <p class="investigation-muted">Selecciona un país y trabaja en uno de los dos bloques: novedades y próximos estrenos, o dramas finalizados.</p>
       <div class="investigation-filters">
-        <div class="form-group"><label for="inv-modo">Qué queremos buscar</label><select id="inv-modo" onchange="actualizarResultadosInvestigacion()"><option value="novedades">Novedades y próximos estrenos</option><option value="finalizados">Dramas finalizados</option></select></div>
+        <div class="form-group"><label for="inv-pais">País</label><select id="inv-pais" onchange="actualizarResultadosInvestigacion()"><option value="">Cargando países...</option></select></div>
+        <div class="form-group"><label for="inv-modo">Bloque de investigación</label><select id="inv-modo" onchange="actualizarResultadosInvestigacion()"><option value="novedades">Novedades y próximos estrenos</option><option value="finalizados">Dramas finalizados</option></select></div>
         <div class="form-group"><label for="inv-busqueda-anio">Año (opcional)</label><input type="number" id="inv-busqueda-anio" min="1900" max="2100" placeholder="2026" oninput="actualizarResultadosInvestigacion()" /></div>
         <div class="form-group"><label for="inv-texto">Título o palabras clave (opcional)</label><input type="text" id="inv-texto" placeholder="Ej. BL, romance, título..." oninput="actualizarResultadosInvestigacion()" /></div>
       </div>
       <div class="investigation-actions">
-        <button type="button" class="btn btn-primary" onclick="buscarInvestigacionWeb('google')">🌐 Buscar en Google</button>
-        <button type="button" class="btn" onclick="buscarInvestigacionWeb('mdl')">🎬 Buscar en MyDramaList</button>
+        <button type="button" class="btn btn-primary" onclick="buscarInvestigacionWeb('oficiales')">🏢 Buscar fuentes oficiales</button>
+        <button type="button" class="btn" onclick="buscarInvestigacionWeb('mdl')">🎬 Consultar MyDramaList</button>
         <button type="button" class="btn" onclick="buscarInvestigacionWeb('news')">📰 Buscar noticias</button>
       </div>
+      <p class="investigation-help">Los buscadores ayudan a localizar anuncios y páginas de cadenas, plataformas y productoras. Antes de utilizar un dato, comprobaremos que la publicación procede realmente de una fuente oficial.</p>
     </div>
     <div class="card">
-      <h3 style="margin:0 0 4px;">Calendario por temporada de MyDramaList</h3>
-      <p class="investigation-muted">Abre el calendario real de MyDramaList con el año, trimestre y país seleccionados. Los resultados se consultan en MDL y no se incorporan automáticamente a ASL.</p>
+      <h3 style="margin:0 0 4px;">Consulta manual del calendario de MyDramaList</h3>
+      <p class="investigation-muted">El calendario se abre directamente en MDL con el país seleccionado arriba. No leemos ni importamos automáticamente su contenido.</p>
       <div class="investigation-filters investigation-mdl-filters">
-        <div class="form-group"><label for="inv-pais">País</label><select id="inv-pais" onchange="actualizarResultadosInvestigacion()"><option value="">Cargando países...</option></select></div>
         <div class="form-group"><label for="inv-anio">Año</label><input type="number" id="inv-anio" min="1900" max="2100" step="1" value="2024" inputmode="numeric" /></div>
         <div class="form-group"><label for="inv-trimestre">Trimestre</label><select id="inv-trimestre"><option value="1" selected>Q1 · Enero–marzo</option><option value="2">Q2 · Abril–junio</option><option value="3">Q3 · Julio–septiembre</option><option value="4">Q4 · Octubre–diciembre</option></select></div>
         <div class="form-group"><button type="button" class="btn btn-primary" onclick="consultarTemporadaMDL()">Abrir calendario MDL</button></div>
       </div>
       <div id="inv-mdl-estado" class="investigation-muted" style="margin-top:12px;">Selecciona país, año y trimestre para consultar MDL.</div>
-      <div id="inv-mdl-resultados" class="investigation-results" style="margin-top:8px;"><div class="empty-list-note">La lista de títulos aparecerá aquí.</div></div>
+      <div id="inv-mdl-resultados" class="investigation-results" style="margin-top:8px;"><div class="empty-list-note">El calendario se consultará manualmente en MyDramaList.</div></div>
     </div>
     <div class="card">
       <div class="investigation-results-heading"><div><h3 style="margin:0 0 4px;">Coincidencias en ASL</h3><div id="inv-meta" class="investigation-muted">Selecciona un país para consultar los índices de ASL.</div></div><span class="investigation-note">Incluye fichas activas e inactivas</span></div>
       <div id="inv-resultados" class="investigation-results"><div class="empty-list-note">Selecciona un país para empezar.</div></div>
     </div>
-    <div class="investigation-help">La búsqueda web abre la fuente en otra pestaña. Esta primera versión no importa resultados automáticamente: primero revisaremos los títulos y sus datos, y después decidiremos cuáles pasan a la biblioteca.</div>
   </div>
 
 </main>
@@ -753,6 +753,6 @@
 <script src="js/auditoria.js"></script>
 <script src="js/editor-drama.js?v=20261204-relaciones-origen-especiales-historias1"></script>
 <script src="js/maestros.js?v=20261204-entidades-redes-web1"></script>
-<script src="js/app.js?v=20261205-mdl-filtros-unificados2"></script>
+<script src="js/app.js?v=20261205-investigacion-fuentes-seguras1"></script>
 </body>
 </html>
