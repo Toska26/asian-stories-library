@@ -591,20 +591,30 @@ function consultarTemporadaMDL(){
 }
 
 function construirConsultaInvestigacion(){
-  const codigo=document.getElementById("inv-pais").value,modo=document.getElementById("inv-modo").value,anio=document.getElementById("inv-busqueda-anio").value.trim(),texto=document.getElementById("inv-texto").value.trim();
+  const codigo=document.getElementById("inv-pais")?.value||"";
+  const modo=document.getElementById("inv-modo")?.value||"novedades";
+  const anio=document.getElementById("inv-busqueda-anio")?.value.trim()||"";
+  const texto=document.getElementById("inv-texto")?.value.trim()||"";
   if(!codigo){alert("Selecciona primero un país.");return null;}
   const p=(maestros.PAISES||[]).find(x=>x.codigo===codigo);
-  // Para buscar en fuentes internacionales usamos el nombre inglés del país,
-  // no acumulamos el nombre español, la transliteración y el alfabeto local.
   const pais=(Array.isArray(p?.alias)&&p.alias.length?p.alias[0]:(p?.nombre||codigo));
-  const tema=modo==="finalizados"?"completed drama series":"upcoming drama series";
+  const tema=modo==="finalizados"
+    ? "drama series completed finale last episode official broadcaster production company"
+    : "upcoming new announced drama series premiere official broadcaster production company";
   return [pais,tema,anio,texto].filter(Boolean).join(" ").replace(/\s+/g," ").trim();
 }
 function buscarInvestigacionWeb(fuente){
-  const q=construirConsultaInvestigacion();if(!q)return;let url;
-  const parametros="&hl=es&lr=lang_en";
-  if(fuente==="mdl")url="https://www.google.com/search?q="+encodeURIComponent(q+" site:mydramalist.com")+parametros;
-  else if(fuente==="news")url="https://www.google.com/search?tbm=nws&q="+encodeURIComponent(q)+parametros;
-  else url="https://www.google.com/search?q="+encodeURIComponent(q)+parametros;
+  const q=construirConsultaInvestigacion();if(!q)return;
+  let url="";
+  const parametros="&hl=es";
+  if(fuente==="mdl"){
+    const consulta=q+" site:mydramalist.com";
+    url="https://www.google.com/search?q="+encodeURIComponent(consulta)+parametros;
+  }else if(fuente==="news"){
+    url="https://www.google.com/search?tbm=nws&q="+encodeURIComponent(q)+parametros;
+  }else{
+    const consulta=q+" (official OR official website OR press release) -site:mydramalist.com";
+    url="https://www.google.com/search?q="+encodeURIComponent(consulta)+parametros;
+  }
   window.open(url,"_blank","noopener");
 }
