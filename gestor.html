@@ -634,6 +634,31 @@
       </table>
     </div>
   </div>
+
+  <!-- PESTAÑA 5: INVESTIGACIÓN POR PAÍS -->
+  <div id="panel-investigacion" class="hidden">
+    <div class="card">
+      <h3 style="margin:0 0 4px;">Investigación de dramas por país</h3>
+      <p class="investigation-muted">Busca novedades o producciones finalizadas en fuentes externas y comprueba si ya existen en ASL antes de crear una ficha.</p>
+      <div class="investigation-filters">
+        <div class="form-group"><label for="inv-pais">País</label><select id="inv-pais" onchange="actualizarResultadosInvestigacion()"><option value="">Cargando países...</option></select></div>
+        <div class="form-group"><label for="inv-modo">Qué queremos buscar</label><select id="inv-modo" onchange="actualizarResultadosInvestigacion()"><option value="novedades">Novedades y próximos estrenos</option><option value="finalizados">Dramas finalizados</option></select></div>
+        <div class="form-group"><label for="inv-anio">Año (opcional)</label><input type="number" id="inv-anio" min="1900" max="2100" placeholder="2026" oninput="actualizarResultadosInvestigacion()" /></div>
+        <div class="form-group"><label for="inv-texto">Título o palabras clave (opcional)</label><input type="text" id="inv-texto" placeholder="Ej. BL, romance, título..." oninput="actualizarResultadosInvestigacion()" /></div>
+      </div>
+      <div class="investigation-actions">
+        <button type="button" class="btn btn-primary" onclick="buscarInvestigacionWeb('google')">🌐 Buscar en Google</button>
+        <button type="button" class="btn" onclick="buscarInvestigacionWeb('mdl')">🎬 Buscar en MyDramaList</button>
+        <button type="button" class="btn" onclick="buscarInvestigacionWeb('news')">📰 Buscar noticias</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="investigation-results-heading"><div><h3 style="margin:0 0 4px;">Coincidencias en ASL</h3><div id="inv-meta" class="investigation-muted">Selecciona un país para consultar los índices de ASL.</div></div><span class="investigation-note">Incluye fichas activas e inactivas</span></div>
+      <div id="inv-resultados" class="investigation-results"><div class="empty-list-note">Selecciona un país para empezar.</div></div>
+    </div>
+    <div class="investigation-help">La búsqueda web abre la fuente en otra pestaña. Esta primera versión no importa resultados automáticamente: primero revisaremos los títulos y sus datos, y después decidiremos cuáles pasan a la biblioteca.</div>
+  </div>
+
 </main>
 
 <!-- MODAL NUEVO REGISTRO MAESTRO -->
