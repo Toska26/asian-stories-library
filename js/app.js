@@ -572,14 +572,18 @@ function actualizarResultadosInvestigacion(){
 function construirConsultaInvestigacion(){
   const codigo=document.getElementById("inv-pais").value,modo=document.getElementById("inv-modo").value,anio=document.getElementById("inv-anio").value.trim(),texto=document.getElementById("inv-texto").value.trim();
   if(!codigo){alert("Selecciona primero un país.");return null;}
-  const p=(maestros.PAISES||[]).find(x=>x.codigo===codigo),nombre=obtenerNombrePaisInvestigacion(codigo),alias=Array.isArray(p?.alias)?p.alias.slice(0,2).join(" "):"";
-  const tema=modo==="finalizados"?"completed finished television dramas series":"upcoming announced new television dramas series premiere";
-  return ('"'+nombre+'" '+alias+' '+tema+' '+anio+' '+texto).trim().replace(/\s+/g," ");
+  const p=(maestros.PAISES||[]).find(x=>x.codigo===codigo);
+  // Para buscar en fuentes internacionales usamos el nombre inglés del país,
+  // no acumulamos el nombre español, la transliteración y el alfabeto local.
+  const pais=(Array.isArray(p?.alias)&&p.alias.length?p.alias[0]:(p?.nombre||codigo));
+  const tema=modo==="finalizados"?"completed drama series":"upcoming drama series";
+  return [pais,tema,anio,texto].filter(Boolean).join(" ").replace(/\s+/g," ").trim();
 }
 function buscarInvestigacionWeb(fuente){
   const q=construirConsultaInvestigacion();if(!q)return;let url;
-  if(fuente==="mdl")url="https://www.google.com/search?q="+encodeURIComponent(q+" site:mydramalist.com");
-  else if(fuente==="news")url="https://www.google.com/search?tbm=nws&q="+encodeURIComponent(q);
-  else url="https://www.google.com/search?q="+encodeURIComponent(q);
+  const parametros="&hl=es&lr=lang_en";
+  if(fuente==="mdl")url="https://www.google.com/search?q="+encodeURIComponent(q+" site:mydramalist.com")+parametros;
+  else if(fuente==="news")url="https://www.google.com/search?tbm=nws&q="+encodeURIComponent(q)+parametros;
+  else url="https://www.google.com/search?q="+encodeURIComponent(q)+parametros;
   window.open(url,"_blank","noopener");
 }
