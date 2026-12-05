@@ -587,7 +587,7 @@ async function consultarTemporadaMDL(){
     const respuesta=await fetch(url,{headers:{Accept:"application/json"}});
     if(!respuesta.ok)throw new Error("La fuente respondió HTTP "+respuesta.status+".");
     const datos=await respuesta.json();
-    const items=Array.isArray(datos)?datos:(Array.isArray(datos.items)?datos.items:(Array.isArray(datos.data)?datos.data:[]));
+    const items=Array.isArray(datos)?datos:(Array.isArray(datos.items)?datos.items:(Array.isArray(datos.data?.items)?datos.data.items:(Array.isArray(datos.data)?datos.data:[])));
     if(datos.error)throw new Error(datos.description||"La API ha devuelto un error.");
     resultadosTemporadaMDL=items;
     renderizarResultadosTemporadaMDL(paisCodigo,anio,trimestre);
@@ -604,7 +604,6 @@ function renderizarResultadosTemporadaMDL(paisCodigo,anio,trimestre){
     const nombre=normalizarTextoBusqueda(d.country||d.pais||"");
     return claves.includes(nombre);
   });
-  const meses=["","enero-marzo","abril-junio","julio-septiembre","octubre-diciembre"];
   estado.textContent=lista.length+" título(s) de "+(resultadosTemporadaMDL.length)+" devueltos por MDL · "+(pais?.nombre||paisCodigo)+" · Q"+trimestre+" "+anio;
   if(!lista.length){
     cont.innerHTML='<div class="empty-list-note">La consulta respondió, pero no encontramos títulos para este país en ese trimestre. Comprueba si MDL devuelve el país con otro nombre o si la temporada no contiene resultados.</div>';
@@ -615,7 +614,7 @@ function renderizarResultadosTemporadaMDL(paisCodigo,anio,trimestre){
     const fecha=d.air_start||d.start_date||d.fecha_inicio||"Fecha no indicada";
     const episodios=d.episodes||d.episode_count||"—";
     let enlace=typeof d.url==="string"&&d.url.startsWith("https://mydramalist.com/")?d.url:"";
-    if(!enlace&&typeof d.slug==="string")enlace="https://mydramalist.com/"+d.slug.replace(/^\\//,"");
+    if(!enlace&&typeof d.slug==="string")enlace="https://mydramalist.com/"+(d.slug.startsWith("/")?d.slug.slice(1):d.slug);
     if(!enlace&&d.id)enlace="https://mydramalist.com/"+encodeURIComponent(d.id);
     return '<div class="investigation-item"><div class="investigation-item-main"><strong>'+escaparHtml(titulo)+'</strong><span class="investigation-meta">'+escaparHtml(d.country||d.pais||"País no indicado")+' · Inicio: '+escaparHtml(fecha)+' · Episodios: '+escaparHtml(episodios)+'</span></div>'+(enlace?'<a class="btn btn-sm" href="'+escaparHtml(enlace)+'" target="_blank" rel="noopener">Ver en MDL ↗</a>':'')+'</div>';
   }).join("")+'</div>';
