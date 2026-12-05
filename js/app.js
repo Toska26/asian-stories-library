@@ -16,7 +16,7 @@ function normalizarTextoBusqueda(txt) {
 }
 
 function cambiarPestana(nombre) {
-  ["auditoria", "mantenimiento", "editor", "maestros"].forEach(p => {
+  ["auditoria", "mantenimiento", "editor", "maestros", "investigacion"].forEach(p => {
     const panel = document.getElementById(`panel-${p}`);
     const tab = document.getElementById(`tab-${p}`);
     if (panel) panel.classList.toggle("hidden", p !== nombre);
@@ -29,6 +29,8 @@ function cambiarPestana(nombre) {
   } else if (nombre === "mantenimiento") {
     if (typeof renderizarKpisMantenimiento === "function") renderizarKpisMantenimiento();
     if (typeof renderizarTablaMantenimiento === "function") renderizarTablaMantenimiento();
+  } else if (nombre === "investigacion") {
+    inicializarInvestigacion();
   }
 }
 
@@ -518,3 +520,66 @@ async function inicializar() {
 }
 
 window.addEventListener("DOMContentLoaded", inicializar);
+
+
+let indicesInvestigacion = [];
+let indicesInvestigacionCargados = false;
+let cargaIndicesInvestigacion = null;
+function parsearCsvASL(texto) {
+  const filas=[]; let fila=[], campo="", comillas=false; const s=String(texto||"").replace(/^\uFEFF/,"");
+  for(let i=0;i<s.length;i++){const ch=s[i],sig=s[i+1];
+    if(ch==='"'&&comillas&&sig==='"'){campo+='"';i++;}
+    else if(ch==='"')comillas=!comillas;
+    else if(ch===';'&&!comillas){fila.push(campo);campo="";}
+    else if((ch==='\n'||ch==='\r')&&!comillas){if(ch==='\r'&&sig==='\n')i++;fila.push(campo);campo="";if(fila.some(v=>String(v).trim()))filas.push(fila);fila=[];}
+    else campo+=ch;
+  }
+  if(campo.length||fila.length){fila.push(campo);filas.push(fila);}
+  if(filas.length<2)return [];
+  const cab=filas.shift().map(normalizarTextoBusqueda),pos=n=>cab.indexOf(normalizarTextoBusqueda(n));
+  return filas.map(f=>({codigo:f[pos("Código")]||"",pais:String(f[pos("País")]||"").split(/[,\s|]+/).filter(Boolean),anio:f[pos("Año")]||"",estreno:f[pos("Fecha de estreno")]||"",titulo:f[pos("Título")]||"",tituloOriginal:f[pos("Título original")]||"",alias:String(f[pos("Alias")]||"").split("|").map(x=>x.trim()).filter(Boolean)})).filter(d=>d.codigo);
+}
+async function cargarIndicesInvestigacion(){
+  if(indicesInvestigacionCargados)return;if(cargaIndicesInvestigacion)return cargaIndicesInvestigacion;
+  cargaIndicesInvestigacion=(async()=>{
+    const rutas=["informacion/indice_dramas_activo_false.csv","informacion/indice_dramas_alfabetico.csv"],mapa=new Map();
+    for(const ruta of rutas){const r=await fetch(RAW_BASE+"/"+ruta+"?t="+Date.now());if(!r.ok)throw new Error("No se pudo leer "+ruta+" (HTTP "+r.status+")");parsearCsvASL(await r.text()).forEach(d=>{if(!mapa.has(d.codigo))mapa.set(d.codigo,d);});}
+    (maestros.BIBLIOTECA||[]).forEach(d=>{if(!d||!d.codigo)return;mapa.set(d.codigo,{codigo:d.codigo,pais:Array.isArray(d.pais)?d.pais:(d.pais?[d.pais]:[]),anio:d.anio||"",estreno:d.estreno||"",titulo:d.titulo||"",tituloOriginal:d.tituloOriginal||"",alias:Array.isArray(d.alias)?d.alias:[]});});
+    indicesInvestigacion=[...mapa.values()];indicesInvestigacionCargados=true;
+  })();try{await cargaIndicesInvestigacion;}finally{cargaIndicesInvestigacion=null;}
+}
+async function inicializarInvestigacion(){
+  const sel=document.getElementById("inv-pais");if(!sel)return;
+  if(!sel.dataset.inicializado){const paises=(maestros.PAISES||[]).filter(p=>p&&p.activo!==false).sort((a,b)=>String(a.nombre||"").localeCompare(String(b.nombre||""),"es"));
+    sel.innerHTML='<option value="">-- Seleccionar país --</option>'+paises.map(p=>'<option value="'+escaparHtml(p.codigo)+'">'+escaparHtml(p.bandera||"")+' '+escaparHtml(p.nombre||p.codigo)+'</option>').join("");sel.dataset.inicializado="1";}
+  if(!sel.value&&[...sel.options].some(o=>o.value==="JP"))sel.value="JP";
+  try{await cargarIndicesInvestigacion();actualizarResultadosInvestigacion();}
+  catch(e){document.getElementById("inv-meta").textContent="No se pudieron cargar los índices.";document.getElementById("inv-resultados").innerHTML='<div class="alert-box alert-err">'+escaparHtml(e.message)+'</div>';}
+}
+function obtenerNombrePaisInvestigacion(codigo){const p=(maestros.PAISES||[]).find(x=>x.codigo===codigo);return p?(p.nombre||codigo):codigo;}
+function coincideTextoInvestigacion(d,q){if(!q)return true;return [d.titulo,d.tituloOriginal,...(d.alias||[])].map(normalizarTextoBusqueda).some(c=>c.includes(q));}
+function actualizarResultadosInvestigacion(){
+  const sel=document.getElementById("inv-pais"),meta=document.getElementById("inv-meta"),cont=document.getElementById("inv-resultados");if(!sel||!meta||!cont)return;
+  const pais=sel.value;if(!pais){meta.textContent="Selecciona un país para consultar los índices de ASL.";cont.innerHTML='<div class="empty-list-note">Selecciona un país para empezar.</div>';return;}
+  if(!indicesInvestigacionCargados){meta.textContent="Cargando índices de ASL...";cont.innerHTML='<div class="empty-list-note">Un momento, estamos leyendo los índices.</div>';if(!cargaIndicesInvestigacion)inicializarInvestigacion();return;}
+  const anio=document.getElementById("inv-anio").value.trim(),q=normalizarTextoBusqueda(document.getElementById("inv-texto").value);
+  const lista=indicesInvestigacion.filter(d=>(d.pais||[]).includes(pais)&&(!anio||String(d.anio)===anio)&&coincideTextoInvestigacion(d,q)).sort((a,b)=>String(b.anio).localeCompare(String(a.anio))||String(a.titulo).localeCompare(String(b.titulo),"es"));
+  meta.textContent=lista.length+" coincidencia(s) · "+obtenerNombrePaisInvestigacion(pais)+(anio?" · "+anio:"")+(q?' · "'+q+'"':"");
+  if(!lista.length){cont.innerHTML='<div class="empty-list-note">No hay coincidencias con estos filtros en los índices cargados.</div>';return;}
+  const mostrar=lista.slice(0,100);
+  cont.innerHTML='<div class="investigation-list">'+mostrar.map(d=>'<div class="investigation-item"><div class="investigation-item-main"><strong>'+escaparHtml(d.titulo||"Sin título")+'</strong><span class="investigation-original">'+escaparHtml(d.tituloOriginal||"")+'</span><span class="investigation-meta">'+escaparHtml(d.codigo)+' · '+escaparHtml(d.anio||"—")+' · '+escaparHtml(d.estreno||"Sin fecha")+'</span></div><span class="investigation-code">'+escaparHtml(d.codigo)+'</span></div>').join("")+'</div>'+(lista.length>mostrar.length?'<div class="investigation-muted">Se muestran 100 de '+lista.length+'. Añade un año o un título para afinar.</div>':"");
+}
+function construirConsultaInvestigacion(){
+  const codigo=document.getElementById("inv-pais").value,modo=document.getElementById("inv-modo").value,anio=document.getElementById("inv-anio").value.trim(),texto=document.getElementById("inv-texto").value.trim();
+  if(!codigo){alert("Selecciona primero un país.");return null;}
+  const p=(maestros.PAISES||[]).find(x=>x.codigo===codigo),nombre=obtenerNombrePaisInvestigacion(codigo),alias=Array.isArray(p?.alias)?p.alias.slice(0,2).join(" "):"";
+  const tema=modo==="finalizados"?"completed finished television dramas series":"upcoming announced new television dramas series premiere";
+  return ('"'+nombre+'" '+alias+' '+tema+' '+anio+' '+texto).trim().replace(/\s+/g," ");
+}
+function buscarInvestigacionWeb(fuente){
+  const q=construirConsultaInvestigacion();if(!q)return;let url;
+  if(fuente==="mdl")url="https://www.google.com/search?q="+encodeURIComponent(q+" site:mydramalist.com");
+  else if(fuente==="news")url="https://www.google.com/search?tbm=nws&q="+encodeURIComponent(q);
+  else url="https://www.google.com/search?q="+encodeURIComponent(q);
+  window.open(url,"_blank","noopener");
+}
