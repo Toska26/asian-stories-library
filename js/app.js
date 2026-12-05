@@ -570,54 +570,22 @@ function actualizarResultadosInvestigacion(){
   cont.innerHTML='<div class="investigation-list">'+mostrar.map(d=>'<div class="investigation-item"><div class="investigation-item-main"><strong>'+escaparHtml(d.titulo||"Sin título")+'</strong><span class="investigation-original">'+escaparHtml(d.tituloOriginal||"")+'</span><span class="investigation-meta">'+escaparHtml(d.codigo)+' · '+escaparHtml(d.anio||"—")+' · '+escaparHtml(d.estreno||"Sin fecha")+'</span></div><span class="investigation-code">'+escaparHtml(d.codigo)+'</span></div>').join("")+'</div>'+(lista.length>mostrar.length?'<div class="investigation-muted">Se muestran 100 de '+lista.length+'. Añade un año o un título para afinar.</div>':"");
 }
 
-let resultadosTemporadaMDL = [];
-async function consultarTemporadaMDL(){
+function consultarTemporadaMDL(){
   const paisCodigo=document.getElementById("inv-pais").value;
   const anio=String(document.getElementById("inv-mdl-anio").value||"").trim();
   const trimestre=String(document.getElementById("inv-mdl-trimestre").value||"").trim();
   const estado=document.getElementById("inv-mdl-estado");
   const cont=document.getElementById("inv-mdl-resultados");
   if(!paisCodigo){estado.textContent="Selecciona primero un país.";return;}
-  if(!/^\d{4}$/.test(anio)||Number(anio)<1900||Number(anio)>2100){estado.textContent="Introduce un año válido.";return;}
+  if(!/^\\d{4}$/.test(anio)||Number(anio)<1900||Number(anio)>2100){estado.textContent="Introduce un año válido.";return;}
   if(!["1","2","3","4"].includes(trimestre)){estado.textContent="Selecciona un trimestre válido.";return;}
-  estado.textContent="Consultando MyDramaList…";
-  cont.innerHTML='<div class="empty-list-note">Cargando títulos de la temporada.</div>';
-  try{
-    const url="https://kuryana.tbdh.app/seasonal/"+encodeURIComponent(anio)+"/"+encodeURIComponent(trimestre);
-    const respuesta=await fetch(url,{headers:{Accept:"application/json"}});
-    if(!respuesta.ok)throw new Error("La fuente respondió HTTP "+respuesta.status+".");
-    const datos=await respuesta.json();
-    const items=Array.isArray(datos)?datos:(Array.isArray(datos.items)?datos.items:(Array.isArray(datos.data?.items)?datos.data.items:(Array.isArray(datos.data)?datos.data:[])));
-    if(datos.error)throw new Error(datos.description||"La API ha devuelto un error.");
-    resultadosTemporadaMDL=items;
-    renderizarResultadosTemporadaMDL(paisCodigo,anio,trimestre);
-  }catch(e){
-    estado.textContent="No se pudo consultar MDL: "+(e.message||"error de conexión");
-    cont.innerHTML='<div class="empty-list-note">Puede que el servicio esté temporalmente fuera de línea o que el navegador bloquee la conexión. No se ha modificado ningún dato de ASL.</div>';
-  }
-}
-function renderizarResultadosTemporadaMDL(paisCodigo,anio,trimestre){
-  const estado=document.getElementById("inv-mdl-estado"),cont=document.getElementById("inv-mdl-resultados");
   const pais=(maestros.PAISES||[]).find(p=>p.codigo===paisCodigo);
-  const claves=[pais?.nombre,...(Array.isArray(pais?.alias)?pais.alias:[])].filter(Boolean).map(normalizarTextoBusqueda);
-  const lista=resultadosTemporadaMDL.filter(d=>{
-    const nombre=normalizarTextoBusqueda(d.country||d.pais||"");
-    return claves.includes(nombre);
-  });
-  estado.textContent=lista.length+" título(s) de "+(resultadosTemporadaMDL.length)+" devueltos por MDL · "+(pais?.nombre||paisCodigo)+" · Q"+trimestre+" "+anio;
-  if(!lista.length){
-    cont.innerHTML='<div class="empty-list-note">La consulta respondió, pero no encontramos títulos para este país en ese trimestre. Comprueba si MDL devuelve el país con otro nombre o si la temporada no contiene resultados.</div>';
-    return;
-  }
-  cont.innerHTML='<div class="investigation-list">'+lista.map(d=>{
-    const titulo=d.title||d.titulo||d.name||"Sin título";
-    const fecha=d.air_start||d.start_date||d.fecha_inicio||"Fecha no indicada";
-    const episodios=d.episodes||d.episode_count||"—";
-    let enlace=typeof d.url==="string"&&d.url.startsWith("https://mydramalist.com/")?d.url:"";
-    if(!enlace&&typeof d.slug==="string")enlace="https://mydramalist.com/"+(d.slug.startsWith("/")?d.slug.slice(1):d.slug);
-    if(!enlace&&d.id)enlace="https://mydramalist.com/"+encodeURIComponent(d.id);
-    return '<div class="investigation-item"><div class="investigation-item-main"><strong>'+escaparHtml(titulo)+'</strong><span class="investigation-meta">'+escaparHtml(d.country||d.pais||"País no indicado")+' · Inicio: '+escaparHtml(fecha)+' · Episodios: '+escaparHtml(episodios)+'</span></div>'+(enlace?'<a class="btn btn-sm" href="'+escaparHtml(enlace)+'" target="_blank" rel="noopener">Ver en MDL ↗</a>':'')+'</div>';
-  }).join("")+'</div>';
+  const nombreMDL=(Array.isArray(pais?.alias)&&pais.alias.length?pais.alias[0]:(pais?.nombre||paisCodigo));
+  const url="https://mydramalist.com/episode-calendar/q"+trimestre+"-"+anio
+    +"?view=large&scope=all&tz=Europe%2FMadrid&sort=start-date&country%5B%5D="+encodeURIComponent(nombreMDL);
+  estado.textContent="Abriendo el calendario de MyDramaList · "+(pais?.nombre||paisCodigo)+" · Q"+trimestre+" "+anio;
+  cont.innerHTML='<div class="empty-list-note">El calendario filtrado se abre directamente en MyDramaList. Allí puedes revisar los títulos y sus fechas de inicio.</div><p style="margin-top:10px;"><a class="btn btn-primary" href="'+escaparHtml(url)+'" target="_blank" rel="noopener">Abrir calendario filtrado ↗</a></p>';
+  window.open(url,"_blank","noopener");
 }
 function construirConsultaInvestigacion(){
   const codigo=document.getElementById("inv-pais").value,modo=document.getElementById("inv-modo").value,anio=document.getElementById("inv-anio").value.trim(),texto=document.getElementById("inv-texto").value.trim();
