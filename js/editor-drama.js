@@ -625,6 +625,30 @@ function poblarTiposRelacionEditor(valorActual = "") {
   if (valorActual && [...sel.options].some(o => o.value === valorActual)) sel.value = valorActual;
 }
 
+function actualizarRelacionExistente(indice, campo, valor) {
+  const relacion = dramaActual?.relaciones?.[indice];
+  if (!relacion) return;
+  if (campo === "codigos") {
+    relacion.codigos = String(valor || "").split(/[,;\\n]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+  } else {
+    relacion[campo] = valor;
+    if (campo === "descripcion" && !String(valor || "").trim()) delete relacion.descripcion;
+  }
+  actualizarSalidaJson();
+}
+
+function opcionesTiposRelacion(valorActual) {
+  const tipos = Array.isArray(maestros?.TIPOS_RELACIONES) ? [...maestros.TIPOS_RELACIONES] : [];
+  tipos.sort((a,b) => Number(a.orden || 999) - Number(b.orden || 999));
+  if (valorActual && !tipos.some(t => String(t.codigo || t.id || "") === valorActual)) {
+    tipos.unshift({codigo:valorActual,nombre:valorActual});
+  }
+  return tipos.map(t => {
+    const codigo = String(t.codigo || t.id || "");
+    return codigo ? `<option value="${escaparHtml(codigo)}" ${codigo === valorActual ? "selected" : ""}>${escaparHtml(t.nombre || codigo)}</option>` : "";
+  }).join("") || `<option value="${escaparHtml(valorActual || "relacionado")}" selected>${escaparHtml(valorActual || "Producción relacionada")}</option>`;
+}
+
 function sincronizarOrigenDesdeFormulario() {
   if (!dramaActual) return;
   const origen = {
@@ -999,23 +1023,44 @@ function renderizarListasEditor() {
 
   document.getElementById("lista-relaciones-editor").innerHTML = (dramaActual.relaciones || []).map((r, i) => {
     const codigos = Array.isArray(r.codigos) ? r.codigos : [];
-    const dramasRelacionados = codigos.map(cod => {
+    const etiquetaCodigos = codigos.map(cod => {
       const codigo = String(cod || "").trim().toUpperCase();
       const ficha = (maestros.BIBLIOTECA || []).find(d => String(d.codigo || "").toUpperCase() === codigo);
-      return ficha
-        ? `<span><strong>${escaparHtml(codigo)}</strong> · ${escaparHtml(ficha.titulo || ficha.tituloOriginal || "Sin título")}</span>`
-        : `<span><strong>${escaparHtml(codigo)}</strong> · ${escaparHtml(r.titulo || "Título no disponible en biblioteca")}</span>`;
-    });
-    const etiqueta = dramasRelacionados.length
-      ? dramasRelacionados.join(" <span class='muted'>|</span> ")
-      : escaparHtml(r.titulo || "Sin drama vinculado");
+      return ficha ? `${codigo} · ${ficha.titulo || ficha.tituloOriginal || "Sin título"}` : codigo;
+    }).join(", ");
     return `
-      <div class="item-row">
-        <span><span class="badge">${escaparHtml(r.tipo || "relacionado")}</span> ${etiqueta}</span>
-        <button type="button" class="btn btn-sm" onclick="eliminarItemLista('relaciones', ${i})">✕</button>
+      <div class="item-row" style="display:block; padding:12px; margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Relación ${i+1}</strong>
+          <button type="button" class="btn btn-sm" onclick="eliminarItemLista('relaciones', ${i})">Eliminar</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tipo de relación</label>
+            <select onchange="actualizarRelacionExistente(${i}, 'tipo', this.value)">
+              ${opcionesTiposRelacion(String(r.tipo || ""))}
+            </select>
+          </div>
+          <div class="form-group span2">
+            <label>Códigos de dramas (separados por comas)</label>
+            <input type="text" value="${escaparHtml(codigos.join(", "))}" title="${escaparHtml(etiquetaCodigos)}"
+                   onchange="actualizarRelacionExistente(${i}, 'codigos', this.value)" />
+            <small class="form-hint">${escaparHtml(etiquetaCodigos || "Sin dramas vinculados")}</small>
+          </div>
+          <div class="form-group">
+            <label>Título mostrado</label>
+            <input type="text" value="${escaparHtml(r.titulo || "")}"
+                   onchange="actualizarRelacionExistente(${i}, 'titulo', this.value)" />
+          </div>
+          <div class="form-group span2">
+            <label>Descripción</label>
+            <input type="text" value="${escaparHtml(r.descripcion || "")}"
+                   onchange="actualizarRelacionExistente(${i}, 'descripcion', this.value)" />
+          </div>
+        </div>
       </div>
     `;
-  }).join("");
+  }).join("") || '<div class="empty-list-note">No hay relaciones añadidas.</div>';
   renderizarEspecialesHistorias();
 
   document.getElementById("lista-portadas-editor").innerHTML = (dramaActual.multimedia.portada || []).map((u, i) => `
