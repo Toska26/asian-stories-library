@@ -578,7 +578,7 @@ async function consultarTemporadaMDL(){
   const estado=document.getElementById("inv-mdl-estado");
   const cont=document.getElementById("inv-mdl-resultados");
   if(!paisCodigo){estado.textContent="Selecciona primero un país.";return;}
-  if(!/^\\d{4}$/.test(anio)||Number(anio)<1900||Number(anio)>2100){estado.textContent="Introduce un año válido.";return;}
+  if(!/^\d{4}$/.test(anio)||Number(anio)<1900||Number(anio)>2100){estado.textContent="Introduce un año válido.";return;}
   if(!["1","2","3","4"].includes(trimestre)){estado.textContent="Selecciona un trimestre válido.";return;}
   estado.textContent="Consultando MyDramaList…";
   cont.innerHTML='<div class="empty-list-note">Cargando títulos de la temporada.</div>';
