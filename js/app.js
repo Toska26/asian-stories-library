@@ -167,14 +167,56 @@ function poblarSelectsMaestros() {
     if ([...selShip.options].some(o => o.value === valorPrevioShip)) selShip.value = valorPrevioShip;
   }
 
-  const selEnt = document.getElementById("in-entidad-codigo");
-  if (selEnt) {
-    selEnt.innerHTML = `<option value="">-- Seleccionar entidad --</option>` +
-      (maestros.ENTIDADES || []).map(e =>
-        `<option value="${escaparHtml(e.codigo)}">${escaparHtml(e.codigo)} · ${escaparHtml(e.nombre || "")}</option>`
-      ).join("");
+  const inputEntidad = document.getElementById("in-entidad-search");
+  const codigoEntidad = document.getElementById("in-entidad-codigo");
+  if (inputEntidad && codigoEntidad) {
+    inputEntidad.value = "";
+    codigoEntidad.value = "";
     actualizarFuncionesEntidadSeleccionada();
   }
+}
+
+function filtrarBuscadorEntidad() {
+  const input = document.getElementById("in-entidad-search");
+  const codigoInput = document.getElementById("in-entidad-codigo");
+  const dropdown = document.getElementById("entidad-search-dropdown");
+  if (!input || !codigoInput || !dropdown) return;
+
+  // Si el usuario modifica el texto tras seleccionar, invalida la selección anterior.
+  codigoInput.value = "";
+  const contenedorFunciones = document.getElementById("in-entidad-funciones");
+  if (contenedorFunciones) contenedorFunciones.innerHTML = '<span class="empty-list-note">Selecciona una entidad para ver sus funciones.</span>';
+
+  const q = normalizarTextoBusqueda(input.value);
+  const entidades = (maestros.ENTIDADES || []).filter(e => {
+    const campos = [e.codigo, e.nombre, e.pais, ...(Array.isArray(e.alias) ? e.alias : []), ...(Array.isArray(e.tipos) ? e.tipos : [e.tipos || ""])]
+      .map(normalizarTextoBusqueda);
+    return !q || campos.some(c => c.includes(q));
+  }).slice(0, 25);
+
+  dropdown.innerHTML = entidades.length ? entidades.map(e => {
+    const tipos = Array.isArray(e.tipos) ? e.tipos.join(", ") : (e.tipos || "Sin función definida");
+    return `
+      <div class="search-result-item" data-codigo="${escaparHtml(e.codigo)}" data-nombre="${escaparHtml(e.nombre || e.codigo)}"
+           onmousedown="event.preventDefault(); seleccionarEntidadBuscador(this.dataset.codigo, this.dataset.nombre)">
+        <div>
+          <div><strong>${escaparHtml(e.nombre || e.codigo)}</strong> <span class="badge">${escaparHtml(e.codigo || "")}</span></div>
+          <div class="search-result-meta">${escaparHtml(tipos)}${e.pais ? " · " + escaparHtml(e.pais) : ""}</div>
+        </div>
+      </div>
+    `;
+  }).join("") : '<div class="search-result-item search-result-meta">No se encontraron entidades.</div>';
+  dropdown.classList.add("open");
+}
+
+function seleccionarEntidadBuscador(codigo, nombre) {
+  const input = document.getElementById("in-entidad-search");
+  const codigoInput = document.getElementById("in-entidad-codigo");
+  if (!input || !codigoInput) return;
+  codigoInput.value = codigo;
+  input.value = `${codigo} · ${nombre}`;
+  cerrarTodosLosDropdowns();
+  actualizarFuncionesEntidadSeleccionada();
 }
 
 function actualizarFuncionesEntidadSeleccionada() {
