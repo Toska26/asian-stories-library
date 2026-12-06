@@ -582,6 +582,7 @@ function agregarEntidad() {
   }
 
   document.getElementById("in-entidad-codigo").value = "";
+  document.getElementById("in-entidad-search").value = "";
   actualizarFuncionesEntidadSeleccionada();
   renderizarListasEditor();
   actualizarSalidaJson();
