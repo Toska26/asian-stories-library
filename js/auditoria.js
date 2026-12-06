@@ -174,6 +174,16 @@ function renderizarTablaAuditoria() {
     const fechaOAnio = esEnEmision
       ? (item.estreno ? String(item.estreno).split("-").reverse().join("/") : "—")
       : (item.anio || "—");
+    const fechaFin = item.finalizacion
+      ? String(item.finalizacion).split("-").reverse().join("/")
+      : "";
+    const detalleEmision = [
+      fechaFin ? `Finaliza: ${fechaFin}` : "Finalización pendiente",
+      item.episodios ? `${item.episodios} episodios` : ""
+    ].filter(Boolean).join(" · ");
+    const detalleFila = esEnEmision ? detalleEmision : (item.motivo || "");
+    const cabeceraDetalle = document.getElementById("audit-col-detail");
+    if (cabeceraDetalle) cabeceraDetalle.textContent = esEnEmision ? "Detalle de emisión" : "Motivo / Detalle";
     const cabeceraFecha = document.getElementById("audit-col-year");
     if (cabeceraFecha) cabeceraFecha.textContent = esEnEmision ? "Inicio" : "Año";
     return `
@@ -182,7 +192,7 @@ function renderizarTablaAuditoria() {
         <td>${escaparHtml(item.titulo || "—")}</td>
         <td>${escaparHtml(fechaOAnio)}</td>
         <td>${estadoHtml}</td>
-        <td>${escaparHtml(item.motivo || "")}</td>
+        <td>${escaparHtml(detalleFila)}</td>
         <td class="audit-row-actions">
           ${enlaceMDL}
           <button type="button" class="btn btn-primary btn-sm" onclick="abrirDesdeAuditoria('${escaparHtml(codigo)}')">✏️ Editar aquí</button>
