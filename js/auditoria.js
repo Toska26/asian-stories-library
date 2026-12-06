@@ -247,7 +247,7 @@ async function actualizarEstadoDesdeAuditoria(codigo, nuevoEstado, select) {
       },
       body: JSON.stringify({
         message: `Actualizar estado de ${codigoNorm} a ${nombreEstado}`,
-        content: encodeBase64Unicode(JSON.stringify(drama, null, 2) + "\\n"),
+        content: encodeBase64Unicode(JSON.stringify(drama, null, 2) + "\n"),
         sha: datosSha.sha,
         branch: GITHUB_BRANCH
       })
