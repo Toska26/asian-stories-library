@@ -430,7 +430,12 @@
           <div class="form-grid" style="background:#f9fafb; padding:10px; border-radius:6px; border:1px solid var(--border);">
             <div class="form-group span2">
               <label>Entidad (EN...)</label>
-              <select id="in-entidad-codigo" onchange="actualizarFuncionesEntidadSeleccionada()"></select>
+              <div class="search-picker-wrap">
+                <input type="text" id="in-entidad-search" autocomplete="off" placeholder="Buscar por código o nombre de entidad..."
+                       onfocus="filtrarBuscadorEntidad()" oninput="filtrarBuscadorEntidad()" />
+                <input type="hidden" id="in-entidad-codigo" />
+                <div id="entidad-search-dropdown" class="search-results-dropdown"></div>
+              </div>
             </div>
             <div class="form-group span2">
               <label>Funciones (puedes seleccionar varias)</label>
@@ -756,6 +761,6 @@
 <script src="js/auditoria.js?v=20261206-mantenimiento-pais-mdl-pendientes1"></script>
 <script src="js/editor-drama.js?v=20261204-relaciones-origen-especiales-historias1"></script>
 <script src="js/maestros.js?v=20261204-entidades-redes-web1"></script>
-<script src="js/app.js?v=20261206-investigacion-mdl-pais-independiente1"></script>
+<script src="js/app.js?v=20261206-entidades-buscador1"></script>
 </body>
 </html>
