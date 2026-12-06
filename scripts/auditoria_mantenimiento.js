@@ -127,7 +127,8 @@ dramas.forEach(d => {
     const estaRevisado = d.revisado === true;
     if (estaRevisado) {
         totalRevisados++;
-        reporte.listas.revisados.push(resumirDrama(d, "Marcado como revisado: true"));
+    } else {
+        reporte.listas.revisados.push(resumirDrama(d, "Pendiente de revisión: revisado no es true"));
     }
 
     const estado = (d.estado || "").toLowerCase().trim();
@@ -203,15 +204,15 @@ dramas.forEach(d => {
 
     const portadas = d.multimedia && Array.isArray(d.multimedia.portada) ? d.multimedia.portada.filter(Boolean) : [];
     if (portadas.length === 0) {
-        reporte.listas.sinPortada.push(resumirDrama(d));
+        reporte.listas.sinPortada.push(resumirDrama(d, "Falta portada"));
     }
 
     if (!d.sinopsis || String(d.sinopsis).trim() === "") {
-        reporte.listas.sinSinopsis.push(resumirDrama(d));
+        reporte.listas.sinSinopsis.push(resumirDrama(d, "Falta sinopsis"));
     }
 
     if (!Array.isArray(d.personas) || d.personas.length === 0) {
-        reporte.listas.sinPersonas.push(resumirDrama(d));
+        reporte.listas.sinPersonas.push(resumirDrama(d, "Falta reparto/personas"));
     } else {
         const sinPr = obtenerPersonasSinPr(d);
         if (sinPr.length > 0) {
@@ -224,7 +225,7 @@ dramas.forEach(d => {
     }
 
     if (!Array.isArray(d.entidades) || d.entidades.length === 0) {
-        reporte.listas.sinEntidades.push(resumirDrama(d));
+        reporte.listas.sinEntidades.push(resumirDrama(d, "Faltan emisoras, productoras o plataformas"));
     }
 });
 
@@ -257,7 +258,7 @@ const lineasTxt = [
     `• Sin entidades (no revisados): ${reporte.resumen.sinEntidades}`,
     `• Códigos rotos (global): ${reporte.resumen.codigosRotos}`,
     `• Errores en JSON: ${reporte.resumen.erroresJson}`,
-    `• Dramas revisados: ${reporte.resumen.revisados}`,
+    `• Pendientes de revisión: ${reporte.resumen.revisados}`,
     `==================================================\n`
 ];
 
