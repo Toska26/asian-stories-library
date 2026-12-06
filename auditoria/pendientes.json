@@ -1,13 +1,13 @@
 {
-  "generadoEl": "2026-12-03T13:05:20.998Z",
-  "fechaReferencia": "2026-12-03",
+  "generadoEl": "2026-12-06T19:07:49.782Z",
+  "fechaReferencia": "2026-12-06",
   "totalDramas": 1722,
   "totalRevisados": 0,
   "pendientesDeRevision": 1722,
   "resumen": {
-    "enEmision": 103,
-    "proximosYAnunciados": 101,
-    "fechasDesfasadas": 10,
+    "enEmision": 104,
+    "proximosYAnunciados": 100,
+    "fechasDesfasadas": 12,
     "especialesPorMigrar": 125,
     "sinPortada": 123,
     "sinSinopsis": 49,
@@ -66,6 +66,21 @@
         "motivo": ""
       },
       {
+        "codigo": "DR000244",
+        "archivo": "DR000244.json",
+        "titulo": "Double Shuffle",
+        "pais": [
+          "TW"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-11-25",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": ""
+      },
+      {
         "codigo": "DR000609",
         "archivo": "DR000609.json",
         "titulo": "Not Yours",
@@ -109,7 +124,7 @@
         "estreno": "2026-10-29",
         "finalizacion": "2026-12-03",
         "episodios": 6,
-        "motivo": ""
+        "motivo": "Finalización pasada (2026-12-03) -> revisar si ya finalizó"
       },
       {
         "codigo": "DR000713",
@@ -1725,21 +1740,6 @@
         "motivo": ""
       },
       {
-        "codigo": "DR000244",
-        "archivo": "DR000244.json",
-        "titulo": "Double Shuffle",
-        "pais": [
-          "TW"
-        ],
-        "anio": 2026,
-        "estado": "proximo",
-        "revisado": false,
-        "estreno": "2026-11-25",
-        "finalizacion": null,
-        "episodios": 12,
-        "motivo": "Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado"
-      },
-      {
         "codigo": "DR000927",
         "archivo": "DR000927.json",
         "titulo": "Playboyy Season 2",
@@ -1767,7 +1767,7 @@
         "estreno": "2026-12-05",
         "finalizacion": null,
         "episodios": 12,
-        "motivo": ""
+        "motivo": "Estreno alcanzado (2026-12-05) -> revisar si pasó a en_emision/finalizado"
       },
       {
         "codigo": "DR001105",
@@ -3087,24 +3087,24 @@
         "estreno": "2026-12-04",
         "finalizacion": null,
         "episodios": null,
-        "motivo": ""
+        "motivo": "Estreno alcanzado (2026-12-04) -> revisar si pasó a en_emision/finalizado"
       }
     ],
     "fechasDesfasadas": [
       {
-        "codigo": "DR000244",
-        "archivo": "DR000244.json",
-        "titulo": "Double Shuffle",
+        "codigo": "DR000711",
+        "archivo": "DR000711.json",
+        "titulo": "The Proper Way to Write Love Season 2",
         "pais": [
-          "TW"
+          "JP"
         ],
         "anio": 2026,
-        "estado": "proximo",
+        "estado": "en_emision",
         "revisado": false,
-        "estreno": "2026-11-25",
-        "finalizacion": null,
-        "episodios": 12,
-        "motivo": "Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado"
+        "estreno": "2026-10-29",
+        "finalizacion": "2026-12-03",
+        "episodios": 6,
+        "motivo": "Finalización pasada (2026-12-03) -> revisar si ya finalizó"
       },
       {
         "codigo": "DR001097",
@@ -3120,6 +3120,21 @@
         "finalizacion": "2026-11-25",
         "episodios": 10,
         "motivo": "Finalización pasada (2026-11-25) -> revisar si ya finalizó"
+      },
+      {
+        "codigo": "DR001101",
+        "archivo": "DR001101.json",
+        "titulo": "Gift",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-05",
+        "finalizacion": null,
+        "episodios": 12,
+        "motivo": "Estreno alcanzado (2026-12-05) -> revisar si pasó a en_emision/finalizado"
       },
       {
         "codigo": "DR001109",
@@ -3240,6 +3255,21 @@
         "finalizacion": null,
         "episodios": 26,
         "motivo": "Estreno alcanzado (2026-12-03) -> revisar si pasó a en_emision/finalizado"
+      },
+      {
+        "codigo": "DR001704",
+        "archivo": "DR001704.json",
+        "titulo": "VIVANT (película, 2026)",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Estreno alcanzado (2026-12-04) -> revisar si pasó a en_emision/finalizado"
       }
     ],
     "especialesPorMigrar": [
@@ -7983,7 +8013,7 @@
           "TW"
         ],
         "anio": 2026,
-        "estado": "proximo",
+        "estado": "en_emision",
         "revisado": false,
         "estreno": "2026-11-25",
         "finalizacion": null,
@@ -28119,7 +28149,7 @@
           "TW"
         ],
         "anio": 2026,
-        "estado": "proximo",
+        "estado": "en_emision",
         "revisado": false,
         "estreno": "2026-11-25",
         "finalizacion": null,
