@@ -1,13 +1,13 @@
 {
-  "generadoEl": "2026-12-06T19:07:49.782Z",
+  "generadoEl": "2026-12-06T19:17:50.529Z",
   "fechaReferencia": "2026-12-06",
   "totalDramas": 1722,
   "totalRevisados": 0,
   "pendientesDeRevision": 1722,
   "resumen": {
-    "enEmision": 104,
-    "proximosYAnunciados": 100,
-    "fechasDesfasadas": 12,
+    "enEmision": 103,
+    "proximosYAnunciados": 99,
+    "fechasDesfasadas": 9,
     "especialesPorMigrar": 125,
     "sinPortada": 123,
     "sinSinopsis": 49,
@@ -110,21 +110,6 @@
         "finalizacion": null,
         "episodios": 10,
         "motivo": ""
-      },
-      {
-        "codigo": "DR000711",
-        "archivo": "DR000711.json",
-        "titulo": "The Proper Way to Write Love Season 2",
-        "pais": [
-          "JP"
-        ],
-        "anio": 2026,
-        "estado": "en_emision",
-        "revisado": false,
-        "estreno": "2026-10-29",
-        "finalizacion": "2026-12-03",
-        "episodios": 6,
-        "motivo": "Finalización pasada (2026-12-03) -> revisar si ya finalizó"
       },
       {
         "codigo": "DR000713",
@@ -368,21 +353,6 @@
         "motivo": ""
       },
       {
-        "codigo": "DR001097",
-        "archivo": "DR001097.json",
-        "titulo": "The Remarried Empress",
-        "pais": [
-          "KR"
-        ],
-        "anio": 2026,
-        "estado": "en_emision",
-        "revisado": false,
-        "estreno": "2026-11-03",
-        "finalizacion": "2026-11-25",
-        "episodios": 10,
-        "motivo": "Finalización pasada (2026-11-25) -> revisar si ya finalizó"
-      },
-      {
         "codigo": "DR001098",
         "archivo": "DR001098.json",
         "titulo": "One of a Kind Romance",
@@ -409,6 +379,21 @@
         "revisado": false,
         "estreno": "2026-11-11",
         "finalizacion": "2026-12-17",
+        "episodios": 12,
+        "motivo": ""
+      },
+      {
+        "codigo": "DR001101",
+        "archivo": "DR001101.json",
+        "titulo": "Gift",
+        "pais": [
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-12-05",
+        "finalizacion": "2027-01-10",
         "episodios": 12,
         "motivo": ""
       },
@@ -1755,21 +1740,6 @@
         "motivo": ""
       },
       {
-        "codigo": "DR001101",
-        "archivo": "DR001101.json",
-        "titulo": "Gift",
-        "pais": [
-          "KR"
-        ],
-        "anio": 2026,
-        "estado": "proximo",
-        "revisado": false,
-        "estreno": "2026-12-05",
-        "finalizacion": null,
-        "episodios": 12,
-        "motivo": "Estreno alcanzado (2026-12-05) -> revisar si pasó a en_emision/finalizado"
-      },
-      {
         "codigo": "DR001105",
         "archivo": "DR001105.json",
         "titulo": "The Second Signal",
@@ -3091,51 +3061,6 @@
       }
     ],
     "fechasDesfasadas": [
-      {
-        "codigo": "DR000711",
-        "archivo": "DR000711.json",
-        "titulo": "The Proper Way to Write Love Season 2",
-        "pais": [
-          "JP"
-        ],
-        "anio": 2026,
-        "estado": "en_emision",
-        "revisado": false,
-        "estreno": "2026-10-29",
-        "finalizacion": "2026-12-03",
-        "episodios": 6,
-        "motivo": "Finalización pasada (2026-12-03) -> revisar si ya finalizó"
-      },
-      {
-        "codigo": "DR001097",
-        "archivo": "DR001097.json",
-        "titulo": "The Remarried Empress",
-        "pais": [
-          "KR"
-        ],
-        "anio": 2026,
-        "estado": "en_emision",
-        "revisado": false,
-        "estreno": "2026-11-03",
-        "finalizacion": "2026-11-25",
-        "episodios": 10,
-        "motivo": "Finalización pasada (2026-11-25) -> revisar si ya finalizó"
-      },
-      {
-        "codigo": "DR001101",
-        "archivo": "DR001101.json",
-        "titulo": "Gift",
-        "pais": [
-          "KR"
-        ],
-        "anio": 2026,
-        "estado": "proximo",
-        "revisado": false,
-        "estreno": "2026-12-05",
-        "finalizacion": null,
-        "episodios": 12,
-        "motivo": "Estreno alcanzado (2026-12-05) -> revisar si pasó a en_emision/finalizado"
-      },
       {
         "codigo": "DR001109",
         "archivo": "DR001109.json",
@@ -14951,7 +14876,7 @@
           "JP"
         ],
         "anio": 2026,
-        "estado": "en_emision",
+        "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-10-29",
         "finalizacion": "2026-12-03",
@@ -35162,7 +35087,7 @@
           "JP"
         ],
         "anio": 2026,
-        "estado": "en_emision",
+        "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-10-29",
         "finalizacion": "2026-12-03",
@@ -40853,7 +40778,7 @@
           "KR"
         ],
         "anio": 2026,
-        "estado": "en_emision",
+        "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-11-03",
         "finalizacion": "2026-11-25",
@@ -40914,10 +40839,10 @@
           "KR"
         ],
         "anio": 2026,
-        "estado": "proximo",
+        "estado": "en_emision",
         "revisado": false,
         "estreno": "2026-12-05",
-        "finalizacion": null,
+        "finalizacion": "2027-01-10",
         "episodios": 12,
         "motivo": ""
       },
