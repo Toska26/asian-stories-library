@@ -156,18 +156,123 @@ function renderizarTablaAuditoria() {
     return;
   }
 
-  tbody.innerHTML = filtrada.map(item => `
-    <tr>
-      <td><strong>${escaparHtml(item.codigo || "—")}</strong></td>
-      <td>${escaparHtml(item.titulo || "—")}</td>
-      <td>${escaparHtml(item.anio || "—")}</td>
-      <td><span class="badge">${escaparHtml(item.estado || "—")}</span></td>
-      <td>${escaparHtml(item.motivo || "")}</td>
-      <td>
-        <button type="button" class="btn btn-primary btn-sm" onclick="abrirDesdeAuditoria('${escaparHtml(item.codigo)}')">✏️ Editar aquí</button>
-      </td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = filtrada.map(item => {
+    const codigo = String(item.codigo || "");
+    const esFechasDesfasadas = categoriaActual === "fechasDesfasadas";
+    const estadoHtml = esFechasDesfasadas
+      ? `<select class="audit-state-select" aria-label="Cambiar estado de ${escaparHtml(item.titulo || codigo)}"
+          data-estado-anterior="${escaparHtml(item.estado || "")}"
+          onchange="actualizarEstadoDesdeAuditoria('${escaparHtml(codigo)}', this.value, this)">
+          ${crearOpcionesEstadoAuditoria(item.estado)}
+        </select>`
+      : `<span class="badge">${escaparHtml(item.estado || "—")}</span>`;
+    const enlaceMDL = esFechasDesfasadas
+      ? `<a class="btn btn-sm" href="https://mydramalist.com/search?q=${encodeURIComponent(item.titulo || item.tituloOriginal || codigo)}" target="_blank" rel="noopener">🎬 MDL</a>`
+      : "";
+    return `
+      <tr>
+        <td><strong>${escaparHtml(codigo || "—")}</strong></td>
+        <td>${escaparHtml(item.titulo || "—")}</td>
+        <td>${escaparHtml(item.anio || "—")}</td>
+        <td>${estadoHtml}</td>
+        <td>${escaparHtml(item.motivo || "")}</td>
+        <td class="audit-row-actions">
+          ${enlaceMDL}
+          <button type="button" class="btn btn-primary btn-sm" onclick="abrirDesdeAuditoria('${escaparHtml(codigo)}')">✏️ Editar aquí</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function crearOpcionesEstadoAuditoria(estadoActual) {
+  const estados = Array.isArray(maestros.ESTADOS) ? maestros.ESTADOS : [];
+  const opciones = estados.map(estado =>
+    `<option value="${escaparHtml(estado.id)}" ${estado.id === estadoActual ? "selected" : ""}>${escaparHtml(estado.nombre || estado.id)}</option>`
+  );
+  if (estadoActual && !estados.some(estado => estado.id === estadoActual)) {
+    opciones.push(`<option value="${escaparHtml(estadoActual)}" selected>${escaparHtml(estadoActual)} (no catalogado)</option>`);
+  }
+  return opciones.join("");
+}
+
+async function actualizarEstadoDesdeAuditoria(codigo, nuevoEstado, select) {
+  const codigoNorm = String(codigo || "").trim().toUpperCase();
+  const estadoAnterior = select?.dataset.estadoAnterior || "";
+  const estadosValidos = (maestros.ESTADOS || []).map(estado => estado.id);
+  if (!codigoNorm || !/^DR\\d{6}$/i.test(codigoNorm)) {
+    alert("No se reconoce el código de la ficha.");
+    if (select) select.value = estadoAnterior;
+    return;
+  }
+  if (!estadosValidos.includes(nuevoEstado)) {
+    alert("Selecciona un estado del catálogo ESTADOS.json.");
+    if (select) select.value = estadoAnterior;
+    return;
+  }
+  const token = typeof obtenerToken === "function" ? obtenerToken() : "";
+  if (!token) {
+    alert("Conecta tu token de GitHub para cambiar el estado desde el listado.");
+    if (select) select.value = estadoAnterior;
+    return;
+  }
+  if (nuevoEstado === estadoAnterior) return;
+
+  const nombreEstado = (maestros.ESTADOS || []).find(estado => estado.id === nuevoEstado)?.nombre || nuevoEstado;
+  if (select) select.disabled = true;
+  try {
+    const ruta = `datos/dramas/${codigoNorm}.json`;
+    const drama = await fetchJsonSinCache(ruta);
+    if (!drama || String(drama.codigo || "").toUpperCase() !== codigoNorm) {
+      throw new Error("La ficha recuperada no coincide con el código solicitado.");
+    }
+    const respuestaSha = await fetch(`${API_BASE}/${ruta}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    const datosSha = await respuestaSha.json().catch(() => ({}));
+    if (!respuestaSha.ok || !datosSha.sha) {
+      throw new Error(datosSha.message || "No se pudo obtener la versión actual de la ficha en GitHub.");
+    }
+
+    drama.estado = nuevoEstado;
+    const respuestaPut = await fetch(`${API_BASE}/${ruta}`, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `Actualizar estado de ${codigoNorm} a ${nombreEstado}`,
+        content: encodeBase64Unicode(JSON.stringify(drama, null, 2) + "\\n"),
+        sha: datosSha.sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+    const resultadoPut = await respuestaPut.json().catch(() => ({}));
+    if (!respuestaPut.ok) throw new Error(resultadoPut.message || `Error HTTP ${respuestaPut.status}`);
+
+    const indice = (maestros.BIBLIOTECA || []).findIndex(item => String(item.codigo || "").toUpperCase() === codigoNorm);
+    if (indice >= 0) maestros.BIBLIOTECA[indice] = { ...maestros.BIBLIOTECA[indice], estado: nuevoEstado };
+    Object.values(reporteAuditoria?.listas || {}).forEach(lista => {
+      if (!Array.isArray(lista)) return;
+      lista.forEach(item => {
+        if (String(item.codigo || "").toUpperCase() === codigoNorm) item.estado = nuevoEstado;
+      });
+    });
+    if (select) select.dataset.estadoAnterior = nuevoEstado;
+    renderizarTablaAuditoria();
+    const meta = document.getElementById("audit-meta");
+    if (meta) meta.textContent = `Estado actualizado: ${codigoNorm} · ${nombreEstado}. Recarga el informe para actualizar las categorías.`;
+  } catch (error) {
+    if (select) select.value = estadoAnterior;
+    alert(`No se pudo actualizar el estado de ${codigoNorm}: ${error.message}`);
+  } finally {
+    if (select) select.disabled = false;
+  }
 }
 
 function renderizarKpisMantenimiento() {
