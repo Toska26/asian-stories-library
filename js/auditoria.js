@@ -200,7 +200,7 @@ async function actualizarEstadoDesdeAuditoria(codigo, nuevoEstado, select) {
   const codigoNorm = String(codigo || "").trim().toUpperCase();
   const estadoAnterior = select?.dataset.estadoAnterior || "";
   const estadosValidos = (maestros.ESTADOS || []).map(estado => estado.id);
-  if (!codigoNorm || !/^DR\\d{6}$/i.test(codigoNorm)) {
+  if (!codigoNorm || !/^DR\d{6}$/i.test(codigoNorm)) {
     alert("No se reconoce el código de la ficha.");
     if (select) select.value = estadoAnterior;
     return;
