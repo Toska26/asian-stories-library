@@ -549,9 +549,12 @@ async function cargarIndicesInvestigacion(){
   })();try{await cargaIndicesInvestigacion;}finally{cargaIndicesInvestigacion=null;}
 }
 async function inicializarInvestigacion(){
-  const sel=document.getElementById("inv-pais");if(!sel)return;
-  if(!sel.dataset.inicializado){const paises=(maestros.PAISES||[]).filter(p=>p&&p.activo!==false).sort((a,b)=>String(a.nombre||"").localeCompare(String(b.nombre||""),"es"));
-    sel.innerHTML='<option value="">-- Seleccionar país --</option>'+paises.map(p=>'<option value="'+escaparHtml(p.codigo)+'">'+escaparHtml(p.bandera||"")+' '+escaparHtml(p.nombre||p.codigo)+'</option>').join("");sel.dataset.inicializado="1";}
+  const sel=document.getElementById("inv-pais"),selMDL=document.getElementById("inv-mdl-pais");
+  if(!sel)return;
+  const paises=(maestros.PAISES||[]).filter(p=>p&&p.activo!==false).sort((a,b)=>String(a.nombre||"").localeCompare(String(b.nombre||""),"es"));
+  const opciones=paises.map(p=>'<option value="'+escaparHtml(p.codigo)+'">'+escaparHtml(p.bandera||"")+' '+escaparHtml(p.nombre||p.codigo)+'</option>').join("");
+  if(!sel.dataset.inicializado){sel.innerHTML='<option value="">-- Seleccionar país --</option>'+opciones;sel.dataset.inicializado="1";}
+  if(selMDL&&!selMDL.dataset.inicializado){selMDL.innerHTML='<option value="">Todos los países</option>'+opciones;selMDL.dataset.inicializado="1";}
   if(!sel.value&&[...sel.options].some(o=>o.value==="JP"))sel.value="JP";
   try{await cargarIndicesInvestigacion();actualizarResultadosInvestigacion();}
   catch(e){document.getElementById("inv-meta").textContent="No se pudieron cargar los índices.";document.getElementById("inv-resultados").innerHTML='<div class="alert-box alert-err">'+escaparHtml(e.message)+'</div>';}
@@ -571,25 +574,24 @@ function actualizarResultadosInvestigacion(){
 }
 
 function consultarTemporadaMDL(){
-  const paisCodigo=document.getElementById("inv-pais")?.value||"";
+  const paisCodigo=document.getElementById("inv-mdl-pais")?.value||"";
   const campoAnio=document.getElementById("inv-anio");
   const anio=campoAnio ? campoAnio.valueAsNumber : NaN;
   const trimestre=String(document.getElementById("inv-trimestre")?.value||"");
   const estado=document.getElementById("inv-mdl-estado");
   const cont=document.getElementById("inv-mdl-resultados");
   if(!estado||!cont)return;
-  if(!paisCodigo){estado.textContent="Selecciona primero un país.";return;}
   if(!Number.isInteger(anio)||anio<1900||anio>2100){estado.textContent="Introduce un año válido entre 1900 y 2100.";campoAnio?.focus();return;}
   if(!["1","2","3","4"].includes(trimestre)){estado.textContent="Selecciona un trimestre válido.";return;}
   const pais=(maestros.PAISES||[]).find(p=>p.codigo===paisCodigo);
-  const nombreMDL=(Array.isArray(pais?.alias)&&pais.alias.length?pais.alias[0]:(pais?.nombre||paisCodigo));
-  const url="https://mydramalist.com/episode-calendar/q"+trimestre+"-"+String(anio)
-    +"?view=large&scope=all&tz=Europe%2FMadrid&sort=start-date&country%5B%5D="+encodeURIComponent(nombreMDL);
-  estado.textContent="Abriendo el calendario de MyDramaList · "+(pais?.nombre||paisCodigo)+" · Q"+trimestre+" "+anio;
-  cont.innerHTML='<div class="empty-list-note">El calendario filtrado se abre directamente en MyDramaList. Allí puedes revisar los títulos y sus fechas de inicio.</div><p style="margin-top:10px;"><a class="btn btn-primary" href="'+escaparHtml(url)+'" target="_blank" rel="noopener">Abrir calendario filtrado ↗</a></p>';
+  const nombreMDL=pais?(Array.isArray(pais.alias)&&pais.alias.length?pais.alias[0]:(pais.nombre||paisCodigo)):"";
+  let url="https://mydramalist.com/episode-calendar/q"+trimestre+"-"+String(anio)+"?view=large&scope=all&tz=Europe%2FMadrid&sort=start-date";
+  if(paisCodigo)url+="&country%5B%5D="+encodeURIComponent(nombreMDL);
+  const etiquetaPais=pais?(pais.nombre||paisCodigo):"todos los países";
+  estado.textContent="Abriendo el calendario de MyDramaList · "+etiquetaPais+" · Q"+trimestre+" "+anio;
+  cont.innerHTML='<div class="empty-list-note">El calendario se abre directamente en MyDramaList. Allí puedes revisar los títulos y sus fechas de inicio.</div><p style="margin-top:10px;"><a class="btn btn-primary" href="'+escaparHtml(url)+'" target="_blank" rel="noopener">Abrir calendario '+(pais?'filtrado':'global')+' ↗</a></p>';
   window.open(url,"_blank","noopener");
 }
-
 function construirConsultaInvestigacion(){
   const codigo=document.getElementById("inv-pais")?.value||"";
   const modo=document.getElementById("inv-modo")?.value||"novedades";
