@@ -160,7 +160,8 @@ function renderizarTablaAuditoria() {
     const codigo = String(item.codigo || "");
     const esFechasDesfasadas = categoriaActual === "fechasDesfasadas";
     const esEnEmision = categoriaActual === "enEmision";
-    const permiteCambioEstado = esFechasDesfasadas || esEnEmision;
+    const esProximosYAnunciados = categoriaActual === "proximosYAnunciados";
+    const permiteCambioEstado = esFechasDesfasadas || esEnEmision || esProximosYAnunciados;
     const estadoHtml = permiteCambioEstado
       ? `<select class="audit-state-select" aria-label="Cambiar estado de ${escaparHtml(item.titulo || codigo)}"
           data-estado-anterior="${escaparHtml(item.estado || "")}"
@@ -181,7 +182,16 @@ function renderizarTablaAuditoria() {
       fechaFin ? `Finaliza: ${fechaFin}` : "Finalización pendiente",
       item.episodios ? `${item.episodios} episodios` : ""
     ].filter(Boolean).join(" · ");
-    const detalleFila = esEnEmision ? detalleEmision : (item.motivo || "");
+    const fechaEstrenoDetalle = item.estreno
+      ? String(item.estreno).split("-").reverse().join("/")
+      : "";
+    const detalleNovedad = [
+      item.motivo || (item.estado === "anunciado"
+        ? "Sin fecha de estreno confirmada"
+        : (fechaEstrenoDetalle ? `Estreno previsto: ${fechaEstrenoDetalle}` : "Fecha de estreno pendiente")),
+      item.episodios ? `${item.episodios} episodios` : ""
+    ].filter(Boolean).join(" · ");
+    const detalleFila = esEnEmision ? detalleEmision : (esProximosYAnunciados ? detalleNovedad : (item.motivo || ""));
     const cabeceraDetalle = document.getElementById("audit-col-detail");
     if (cabeceraDetalle) cabeceraDetalle.textContent = esEnEmision ? "Detalle de emisión" : "Motivo / Detalle";
     const cabeceraFecha = document.getElementById("audit-col-year");
