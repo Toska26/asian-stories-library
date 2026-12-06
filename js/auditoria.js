@@ -284,9 +284,15 @@ async function actualizarEstadoDesdeAuditoria(codigo, nuevoEstado, select) {
       const listaEmision = reporteAuditoria.listas.enEmision;
       if (Array.isArray(listaEmision)) {
         reporteAuditoria.listas.enEmision = listaEmision.filter(item => String(item.codigo || "").toUpperCase() !== codigoNorm);
-        if (reporteAuditoria.resumen && typeof reporteAuditoria.resumen.enEmision === "number") {
-          reporteAuditoria.resumen.enEmision = reporteAuditoria.listas.enEmision.length;
-        }
+        if (reporteAuditoria.resumen && typeof reporteAuditoria.resumen.enEmision === "number") reporteAuditoria.resumen.enEmision = reporteAuditoria.listas.enEmision.length;
+      }
+      renderizarKpisAuditoria();
+    }
+    if (categoriaActual === "proximosYAnunciados" && !["anunciado", "proximo"].includes(nuevoEstado)) {
+      const listaProximos = reporteAuditoria.listas.proximosYAnunciados;
+      if (Array.isArray(listaProximos)) {
+        reporteAuditoria.listas.proximosYAnunciados = listaProximos.filter(item => String(item.codigo || "").toUpperCase() !== codigoNorm);
+        if (reporteAuditoria.resumen && typeof reporteAuditoria.resumen.proximosYAnunciados === "number") reporteAuditoria.resumen.proximosYAnunciados = reporteAuditoria.listas.proximosYAnunciados.length;
       }
       renderizarKpisAuditoria();
     }
