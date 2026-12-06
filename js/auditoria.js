@@ -19,7 +19,7 @@ const CATEGORIAS_MANTENIMIENTO = {
   sinEntidades: "Sin entidades",
   codigosRotos: "Códigos rotos",
   erroresJson: "Errores en JSON",
-  revisados: "Dramas revisados"
+  revisados: "Pendientes de revisión"
 };
 
 function obtenerTotalDramasReferencia() {
@@ -34,12 +34,9 @@ function obtenerConteoCategoria(clave) {
   const total = obtenerTotalDramasReferencia();
 
   if (clave === "revisados") {
-    const rev = (reporteAuditoria.resumen && typeof reporteAuditoria.resumen.revisados === "number")
-      ? reporteAuditoria.resumen.revisados
-      : ((reporteAuditoria.listas && Array.isArray(reporteAuditoria.listas.revisados))
-          ? reporteAuditoria.listas.revisados.length
-          : (typeof reporteAuditoria.totalRevisados === "number" ? reporteAuditoria.totalRevisados : 0));
-    return `${rev} / ${total}`;
+    return Array.isArray(reporteAuditoria.listas?.revisados)
+      ? reporteAuditoria.listas.revisados.length
+      : (typeof reporteAuditoria.pendientesDeRevision === "number" ? reporteAuditoria.pendientesDeRevision : 0);
   }
 
   if (reporteAuditoria.resumen && typeof reporteAuditoria.resumen[clave] === "number") {
@@ -363,35 +360,49 @@ function renderizarTablaMantenimiento() {
     ? reporteAuditoria.listas[categoriaMantenimientoActual]
     : [];
 
-  if (titleEl) {
-    titleEl.textContent = `${CATEGORIAS_MANTENIMIENTO[categoriaMantenimientoActual] || categoriaMantenimientoActual} (${lista.length})`;
-  }
+  if (titleEl) titleEl.textContent = `${CATEGORIAS_MANTENIMIENTO[categoriaMantenimientoActual] || categoriaMantenimientoActual} (${lista.length})`;
 
   const filtrada = filtro
-    ? lista.filter(item =>
-        [item.codigo, item.titulo, item.motivo, item.estado]
-          .map(normalizarTextoBusqueda)
-          .some(v => v.includes(filtro))
-      )
+    ? lista.filter(item => [item.codigo, item.titulo, item.motivo, item.estado, item.anio, ...(Array.isArray(item.pais) ? item.pais : [item.pais || ""])]
+        .map(normalizarTextoBusqueda).some(v => v.includes(filtro)))
     : lista;
 
   if (filtrada.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No hay elementos en esta categoría.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">No hay elementos en esta categoría.</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = filtrada.map(item => `
-    <tr>
-      <td><strong>${escaparHtml(item.codigo || "—")}</strong></td>
-      <td>${escaparHtml(item.titulo || "—")}</td>
-      <td>${escaparHtml(item.anio || "—")}</td>
-      <td><span class="badge">${escaparHtml(item.estado || "—")}</span></td>
-      <td>${escaparHtml(item.motivo || "")}</td>
-      <td>
-        <button type="button" class="btn btn-primary btn-sm" onclick="abrirDesdeAuditoria('${escaparHtml(item.codigo)}')">✏️ Editar aquí</button>
-      </td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = filtrada.map(item => {
+    const codigo = String(item.codigo || "");
+    const codigosPais = Array.isArray(item.pais) ? item.pais : (item.pais ? [item.pais] : []);
+    const paisesTexto = codigosPais.map(codigoPais => {
+      const pais = (maestros.PAISES || []).find(p => p.codigo === codigoPais);
+      return pais ? `${pais.bandera ? pais.bandera + " " : ""}${pais.nombre}` : codigoPais;
+    }).filter(Boolean).join(", ") || "—";
+    const detallePorCategoria = {
+      sinPortada: "Falta portada",
+      sinSinopsis: "Falta sinopsis",
+      sinPersonas: "Falta reparto/personas",
+      sinEntidades: "Faltan emisoras, productoras o plataformas",
+      revisados: "Pendiente de revisión"
+    };
+    const detalle = item.motivo || detallePorCategoria[categoriaMantenimientoActual] || "Revisar ficha";
+    const enlaceMDL = `https://mydramalist.com/search?q=${encodeURIComponent(item.titulo || codigo)}`;
+    return `
+      <tr>
+        <td><strong>${escaparHtml(codigo || "—")}</strong></td>
+        <td>${escaparHtml(item.titulo || "—")}</td>
+        <td>${escaparHtml(paisesTexto)}</td>
+        <td>${escaparHtml(item.anio || "—")}</td>
+        <td><span class="badge">${escaparHtml(item.estado || "—")}</span></td>
+        <td>${escaparHtml(detalle)}</td>
+        <td class="audit-row-actions">
+          <a class="btn btn-sm" href="${enlaceMDL}" target="_blank" rel="noopener">🎬 MDL</a>
+          <button type="button" class="btn btn-primary btn-sm" data-codigo="${escaparHtml(codigo)}" onclick="abrirDesdeAuditoria(this.dataset.codigo)">✏️ Editar aquí</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
 }
 
 async function ejecutarWorkflowAuditoria(workflowFile = "auditoria_mantenimiento.yml", ref = "main") {
