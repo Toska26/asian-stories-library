@@ -159,21 +159,28 @@ function renderizarTablaAuditoria() {
   tbody.innerHTML = filtrada.map(item => {
     const codigo = String(item.codigo || "");
     const esFechasDesfasadas = categoriaActual === "fechasDesfasadas";
-    const estadoHtml = esFechasDesfasadas
+    const esEnEmision = categoriaActual === "enEmision";
+    const permiteCambioEstado = esFechasDesfasadas || esEnEmision;
+    const estadoHtml = permiteCambioEstado
       ? `<select class="audit-state-select" aria-label="Cambiar estado de ${escaparHtml(item.titulo || codigo)}"
           data-estado-anterior="${escaparHtml(item.estado || "")}"
           onchange="actualizarEstadoDesdeAuditoria('${escaparHtml(codigo)}', this.value, this)">
           ${crearOpcionesEstadoAuditoria(item.estado)}
         </select>`
       : `<span class="badge">${escaparHtml(item.estado || "—")}</span>`;
-    const enlaceMDL = esFechasDesfasadas
+    const enlaceMDL = permiteCambioEstado
       ? `<a class="btn btn-sm" href="https://mydramalist.com/search?q=${encodeURIComponent(item.titulo || item.tituloOriginal || codigo)}" target="_blank" rel="noopener">🎬 MDL</a>`
       : "";
+    const fechaOAnio = esEnEmision
+      ? (item.estreno ? String(item.estreno).split("-").reverse().join("/") : "—")
+      : (item.anio || "—");
+    const cabeceraFecha = document.getElementById("audit-col-year");
+    if (cabeceraFecha) cabeceraFecha.textContent = esEnEmision ? "Inicio" : "Año";
     return `
       <tr>
         <td><strong>${escaparHtml(codigo || "—")}</strong></td>
         <td>${escaparHtml(item.titulo || "—")}</td>
-        <td>${escaparHtml(item.anio || "—")}</td>
+        <td>${escaparHtml(fechaOAnio)}</td>
         <td>${estadoHtml}</td>
         <td>${escaparHtml(item.motivo || "")}</td>
         <td class="audit-row-actions">
@@ -263,6 +270,16 @@ async function actualizarEstadoDesdeAuditoria(codigo, nuevoEstado, select) {
         if (String(item.codigo || "").toUpperCase() === codigoNorm) item.estado = nuevoEstado;
       });
     });
+    if (categoriaActual === "enEmision" && nuevoEstado !== "en_emision") {
+      const listaEmision = reporteAuditoria.listas.enEmision;
+      if (Array.isArray(listaEmision)) {
+        reporteAuditoria.listas.enEmision = listaEmision.filter(item => String(item.codigo || "").toUpperCase() !== codigoNorm);
+        if (reporteAuditoria.resumen && typeof reporteAuditoria.resumen.enEmision === "number") {
+          reporteAuditoria.resumen.enEmision = reporteAuditoria.listas.enEmision.length;
+        }
+      }
+      renderizarKpisAuditoria();
+    }
     if (select) select.dataset.estadoAnterior = nuevoEstado;
     renderizarTablaAuditoria();
     const meta = document.getElementById("audit-meta");
