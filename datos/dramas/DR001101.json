@@ -10,10 +10,7 @@
   "idioma": "ko",
   "anio": 2026,
   "tipo": "SER",
-  "franquicia": null,
-  "universo": null,
-  "serie": null,
-  "remake": null,
+  "serie": "",
   "origen": {
     "tipo": "Webtoon",
     "relacion": "Adaptación",
@@ -25,10 +22,10 @@
   "temporadas": 1,
   "temporada": 1,
   "episodios": 12,
-  "duracion": null,
-  "estado": "proximo",
+  "duracion": 70,
+  "estado": "en_emision",
   "estreno": "2026-12-05",
-  "finalizacion": null,
+  "finalizacion": "2027-01-10",
   "generos": [
     "Drama",
     "Deportes"
@@ -90,15 +87,24 @@
     "portada": [
       "https://i.mydramalist.com/DykYyy_4f.jpg"
     ],
-    "trailer": [
-      "https://www.youtube.com/watch?v=pEFjLryfqRk"
-    ],
-    "teaser": [
-      "https://www.youtube.com/watch?v=SiB1LXkdDhk"
-    ],
-    "pilot": [],
     "ost": [],
-    "videos": []
+    "videos": [],
+    "trailers": [
+      {
+        "titulo": "Tráiler",
+        "url": "https://www.youtube.com/watch?v=pEFjLryfqRk"
+      }
+    ],
+    "teasers": [
+      {
+        "titulo": "Teaser",
+        "url": "https://www.youtube.com/watch?v=SiB1LXkdDhk"
+      }
+    ],
+    "pilotos": []
   },
-  "activo": true
+  "activo": true,
+  "historias": [],
+  "gl": false,
+  "revisado": false
 }
