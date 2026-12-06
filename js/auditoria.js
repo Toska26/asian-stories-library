@@ -172,6 +172,11 @@ function renderizarTablaAuditoria() {
     const enlaceMDL = permiteCambioEstado
       ? `<a class="btn btn-sm" href="https://mydramalist.com/search?q=${encodeURIComponent(item.titulo || item.tituloOriginal || codigo)}" target="_blank" rel="noopener">🎬 MDL</a>`
       : "";
+    const codigosPais = Array.isArray(item.pais) ? item.pais : (item.pais ? [item.pais] : []);
+    const paisesTexto = codigosPais.map(codigoPais => {
+      const pais = (maestros.PAISES || []).find(p => p.codigo === codigoPais);
+      return pais ? `${pais.bandera ? pais.bandera + " " : ""}${pais.nombre}` : codigoPais;
+    }).filter(Boolean).join(", ") || "—";
     const fechaOAnio = esEnEmision
       ? (item.estreno ? String(item.estreno).split("-").reverse().join("/") : "—")
       : (item.anio || "—");
@@ -200,6 +205,7 @@ function renderizarTablaAuditoria() {
       <tr>
         <td><strong>${escaparHtml(codigo || "—")}</strong></td>
         <td>${escaparHtml(item.titulo || "—")}</td>
+        <td>${escaparHtml(paisesTexto)}</td>
         <td>${escaparHtml(fechaOAnio)}</td>
         <td>${estadoHtml}</td>
         <td>${escaparHtml(detalleFila)}</td>
