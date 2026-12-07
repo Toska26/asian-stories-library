@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001796",
+  "bl": false,
+  "gl": false,
+  "titulo": "Spinnerbait",
+  "tituloOriginal": "スピナーベイト",
+  "alias": [
+    "Supinābeito"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-06-30",
+  "activo": true,
+  "revisado": false
+}
