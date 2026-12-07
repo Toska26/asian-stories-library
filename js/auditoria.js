@@ -19,7 +19,8 @@ const CATEGORIAS_MANTENIMIENTO = {
   sinEntidades: "Sin entidades",
   codigosRotos: "Códigos rotos",
   erroresJson: "Errores en JSON",
-  revisados: "Pendientes de revisión"
+  revisados: "Pendientes de revisión",
+  noActivos: "Dramas no activos"
 };
 
 function obtenerTotalDramasReferencia() {
