@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001750",
+  "bl": false,
+  "gl": false,
+  "titulo": "Please Teach Me, Fujishima-san!",
+  "tituloOriginal": "教えてください、藤縞さん！",
+  "alias": [
+    "Oshiete Kudasai, Fujishima-san!"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-01-09",
+  "activo": true,
+  "revisado": false
+}

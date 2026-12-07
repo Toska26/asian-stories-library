@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001749",
+  "bl": false,
+  "gl": false,
+  "titulo": "We Are Bad Barbers",
+  "tituloOriginal": "俺たちバッドバーバーズ",
+  "alias": [
+    "Oretachi Bad Barbers"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-01-09",
+  "activo": true,
+  "revisado": false
+}
