@@ -1,11 +1,11 @@
-📋 AUDITORÍA DE MANTENIMIENTO (2026-12-06)
+📋 AUDITORÍA DE MANTENIMIENTO (2026-12-07)
 ==================================================
 Progreso de revisión: 0 / 1722 fichas cerradas (0.0%)
 Pendientes de revisar: 1722
 --------------------------------------------------
 • En emisión: 103
 • Próximos / Anunciados: 99
-• Alertas de fechas desfasadas: 9
+• Alertas de fechas desfasadas: 10
 • Especiales por revisar/migrar (no revisados): 125
 • Sin portada (no revisados): 123
 • Sin sinopsis (no revisados): 49
@@ -14,10 +14,11 @@ Pendientes de revisar: 1722
 • Sin entidades (no revisados): 1417
 • Códigos rotos (global): 0
 • Errores en JSON: 0
-• Dramas revisados: 0
+• Pendientes de revisión: 1722
 ==================================================
 
---- ALERTAS DE FECHAS DESFASADAS (9) ---
+--- ALERTAS DE FECHAS DESFASADAS (10) ---
+  [DR001105] The Second Signal (2026) -> Estreno alcanzado (2026-12-07) -> revisar si pasó a en_emision/finalizado
   [DR001109] Nine to Six (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
   [DR001276] Good Partner Season 2 (2026) -> Estreno alcanzado (2026-11-20) -> revisar si pasó a en_emision/finalizado
   [DR001278] The Grim Lover (2026) -> Estreno alcanzado (2026-11-28) -> revisar si pasó a en_emision/finalizado
@@ -145,7 +146,7 @@ Pendientes de revisar: 1722
   [DR000093] Billionaire Biker (2026)
   [DR000118] Light on Me 2 (2026)
   [DR000927] Playboyy Season 2 (s/f)
-  [DR001105] The Second Signal (2026)
+  [DR001105] The Second Signal (2026) -> Estreno alcanzado (2026-12-07) -> revisar si pasó a en_emision/finalizado
   [DR001109] Nine to Six (2026) -> Estreno alcanzado (2026-11-25) -> revisar si pasó a en_emision/finalizado
   [DR001244] The Guardian Liu Hengshun (2026)
   [DR001276] Good Partner Season 2 (2026) -> Estreno alcanzado (2026-11-20) -> revisar si pasó a en_emision/finalizado
