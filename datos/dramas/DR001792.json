@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001792",
+  "bl": false,
+  "gl": false,
+  "titulo": "One Vote from the Galaxy",
+  "tituloOriginal": "銀河の一票",
+  "alias": [
+    "Ginga no Ippyo"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-04-20",
+  "activo": true,
+  "revisado": false
+}
