@@ -1,0 +1,23 @@
+{
+  "codigo": "DR001756",
+  "bl": false,
+  "gl": false,
+  "titulo": "Punch-Drunk Woman",
+  "tituloOriginal": "パンチドランク・ウーマン −脱獄まであと××日−",
+  "alias": [
+    "Punch Doranku Woman"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "serie": "SR001756",
+  "temporadas": 2,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-01-11",
+  "activo": true,
+  "revisado": false
+}
