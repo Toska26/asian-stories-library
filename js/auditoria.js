@@ -34,9 +34,11 @@ function obtenerConteoCategoria(clave) {
   const total = obtenerTotalDramasReferencia();
 
   if (clave === "revisados") {
-    return Array.isArray(reporteAuditoria.listas?.revisados)
-      ? reporteAuditoria.listas.revisados.length
-      : (typeof reporteAuditoria.pendientesDeRevision === "number" ? reporteAuditoria.pendientesDeRevision : 0);
+    const listaPendientes = reporteAuditoria.listas?.revisados;
+    if (Array.isArray(listaPendientes) && listaPendientes.length > 0) return listaPendientes.length;
+    return typeof reporteAuditoria.pendientesDeRevision === "number"
+      ? reporteAuditoria.pendientesDeRevision
+      : (Array.isArray(listaPendientes) ? listaPendientes.length : 0);
   }
 
   if (reporteAuditoria.resumen && typeof reporteAuditoria.resumen[clave] === "number") {
