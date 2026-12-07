@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001791",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Time Agent",
+  "tituloOriginal": "時光代理人",
+  "alias": [
+    "Shiguang Dailiren"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-04-11",
+  "activo": true,
+  "revisado": false
+}
