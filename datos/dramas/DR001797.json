@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001797",
+  "bl": false,
+  "gl": false,
+  "titulo": "Mushoran Mitsuboshi",
+  "tituloOriginal": "ムショラン三ツ星",
+  "alias": [
+    "Mushoran Mitsuboshi"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-05-23",
+  "activo": true,
+  "revisado": false
+}
