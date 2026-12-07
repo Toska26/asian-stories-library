@@ -127,8 +127,6 @@ dramas.forEach(d => {
     const estaRevisado = d.revisado === true;
     if (estaRevisado) {
         totalRevisados++;
-    } else {
-        reporte.listas.revisados.push(resumirDrama(d, "Pendiente de revisión: revisado no es true"));
     }
 
     const estado = (d.estado || "").toLowerCase().trim();
@@ -228,6 +226,11 @@ dramas.forEach(d => {
         reporte.listas.sinEntidades.push(resumirDrama(d, "Faltan emisoras, productoras o plataformas"));
     }
 });
+
+// Construir explícitamente el listado de fichas pendientes: revisado debe ser exactamente true para excluirse.
+reporte.listas.revisados = dramas
+    .filter(d => d.revisado !== true)
+    .map(d => resumirDrama(d, "Pendiente de revisión: revisado no es true"));
 
 reporte.totalRevisados = totalRevisados;
 reporte.pendientesDeRevision = dramas.length - totalRevisados;
