@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001794",
+  "bl": false,
+  "gl": false,
+  "titulo": "Emiri and Maria",
+  "tituloOriginal": "エミリとマリア",
+  "alias": [
+    "Emiri to Maria"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-06-18",
+  "activo": true,
+  "revisado": false
+}
