@@ -119,7 +119,8 @@ const reporte = {
         sinEntidades: [],
         codigosRotos: [],
         erroresJson: erroresLectura,
-        revisados: []
+        revisados: [],
+        noActivos: []
     }
 };
 
@@ -127,6 +128,10 @@ dramas.forEach(d => {
     const estaRevisado = d.revisado === true;
     if (estaRevisado) {
         totalRevisados++;
+    }
+
+    if (d.activo === false) {
+        reporte.listas.noActivos.push(resumirDrama(d, "Ficha marcada como no activa"));
     }
 
     const estado = (d.estado || "").toLowerCase().trim();
