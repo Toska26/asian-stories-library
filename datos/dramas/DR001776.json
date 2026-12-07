@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001776",
+  "bl": false,
+  "gl": false,
+  "titulo": "Rosanjin's Kitchen",
+  "tituloOriginal": "魯山人のかまど",
+  "alias": [
+    "Rosanjin no Kamado"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-03-31",
+  "activo": true,
+  "revisado": false
+}
