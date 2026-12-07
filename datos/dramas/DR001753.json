@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001753",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Refutation of Sirius",
+  "tituloOriginal": "シリウスの反証",
+  "alias": [
+    "Shiriusu no Hanshō"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-01-10",
+  "activo": true,
+  "revisado": false
+}
