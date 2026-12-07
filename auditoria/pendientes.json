@@ -1,5 +1,5 @@
 {
-  "generadoEl": "2026-12-07T15:18:55.999Z",
+  "generadoEl": "2026-12-07T16:43:01.268Z",
   "fechaReferencia": "2026-12-07",
   "totalDramas": 1722,
   "totalRevisados": 0,
@@ -16,7 +16,8 @@
     "sinEntidades": 1417,
     "codigosRotos": 0,
     "erroresJson": 0,
-    "revisados": 1722
+    "revisados": 1722,
+    "noActivos": 7
   },
   "listas": {
     "enEmision": [
@@ -74927,6 +74928,113 @@
         "finalizacion": "2012-12-08",
         "episodios": 1,
         "motivo": "Pendiente de revisión: revisado no es true"
+      }
+    ],
+    "noActivos": [
+      {
+        "codigo": "DR000950",
+        "archivo": "DR000950.json",
+        "titulo": "Only Boo!",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-03-31",
+        "finalizacion": "2024-06-23",
+        "episodios": 12,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001030",
+        "archivo": "DR001030.json",
+        "titulo": "Peach and Me",
+        "pais": [
+          "TH"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-07-11",
+        "finalizacion": "2026-08-01",
+        "episodios": 4,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001187",
+        "archivo": "DR001187.json",
+        "titulo": "Ye Se Liao Ren",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-16",
+        "finalizacion": null,
+        "episodios": 76,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001191",
+        "archivo": "DR001191.json",
+        "titulo": "Gong Lue Miao Jiang Shao Zhu",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-23",
+        "finalizacion": null,
+        "episodios": 78,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001193",
+        "archivo": "DR001193.json",
+        "titulo": "Ci Sheng Ruo De Xiao Yu Bai",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001198",
+        "archivo": "DR001198.json",
+        "titulo": "Paris Breeze in Waiting",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001253",
+        "archivo": "DR001253.json",
+        "titulo": "The Wife Snatcher",
+        "pais": [
+          "CN"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-09-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Ficha marcada como no activa"
       }
     ]
   }
