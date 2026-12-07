@@ -1,0 +1,23 @@
+{
+  "codigo": "DR001754",
+  "bl": false,
+  "gl": false,
+  "titulo": "Yokohama Neighbors",
+  "tituloOriginal": "横浜ネイバーズ",
+  "alias": [
+    "Yokohama Neibāzu"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "serie": "SR001754",
+  "temporadas": 2,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-01-10",
+  "activo": true,
+  "revisado": false
+}
