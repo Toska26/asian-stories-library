@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001759",
+  "bl": false,
+  "gl": false,
+  "titulo": "Kaedama Bravo!",
+  "tituloOriginal": "替え玉ブラヴォー！",
+  "alias": [
+    "Kaedama Buravō!"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-01-05",
+  "activo": true,
+  "revisado": false
+}
