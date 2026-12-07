@@ -16,7 +16,8 @@ const ETIQUETAS_CATEGORIAS = {
   sinEntidades: "🏢 Sin entidades",
   codigosRotos: "🚨 Códigos rotos",
   erroresJson: "❌ Errores JSON",
-  revisados: "🕓 Pte. revisión"
+  revisados: "🕓 Pte. revisión",
+  noActivos: "⏸️ Dramas no activos"
 };
 
 const maestros = {
