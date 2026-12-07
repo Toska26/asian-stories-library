@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001800",
+  "bl": false,
+  "gl": false,
+  "titulo": "Ten Cuts to Fell a Tree",
+  "tituloOriginal": "10回切って倒れない木はない",
+  "alias": [
+    "Jukkai Kitte Taorenai Ki wa Nai"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-04-12",
+  "activo": true,
+  "revisado": false
+}
