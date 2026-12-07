@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001766",
+  "bl": false,
+  "gl": false,
+  "titulo": "Reborn: The Last Hero",
+  "tituloOriginal": "リボーン ～最後のヒーロー～",
+  "alias": [
+    "Ribōn: Saigo no Hīrō"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-04-14",
+  "activo": true,
+  "revisado": false
+}
