@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001774",
+  "bl": false,
+  "gl": false,
+  "titulo": "Share",
+  "tituloOriginal": "share",
+  "alias": [
+    "Share"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-04-19",
+  "activo": true,
+  "revisado": false
+}
