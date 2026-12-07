@@ -1,0 +1,22 @@
+{
+  "codigo": "DR001764",
+  "bl": false,
+  "gl": false,
+  "titulo": "Kitakata Kenzō's Water Margin",
+  "tituloOriginal": "北方謙三 水滸伝",
+  "alias": [
+    "Kitakata Kenzō Suikoden"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "DR",
+  "temporadas": 1,
+  "temporada": 1,
+  "estado": "finalizado",
+  "estreno": "2026-02-15",
+  "activo": true,
+  "revisado": false
+}
