@@ -17,6 +17,6 @@
   "temporada": 1,
   "estado": "finalizado",
   "estreno": "2026-01-08",
-  "activo": true,
+  "activo": false,
   "revisado": false
 }
