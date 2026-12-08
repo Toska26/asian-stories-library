@@ -26,9 +26,11 @@
   "relaciones": [],
   "activo": true,
   "codigo": "DR001117",
-  "titulo": "Oishii Kyūshoku Season 3",
+  "titulo": "School Meals Time Season 3",
   "tituloOriginal": "おいしい給食 season3",
-  "alias": [],
+  "alias": [
+    "Oishii Kyūshoku Season 3"
+  ],
   "anio": 2023,
   "origen": null,
   "temporada": 3,
