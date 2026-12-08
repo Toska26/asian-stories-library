@@ -1,20 +1,20 @@
 📋 AUDITORÍA DE MANTENIMIENTO (2026-12-08)
 ==================================================
-Progreso de revisión: 0 / 1798 fichas cerradas (0.0%)
-Pendientes de revisar: 1798
+Progreso de revisión: 0 / 1825 fichas cerradas (0.0%)
+Pendientes de revisar: 1825
 --------------------------------------------------
 • En emisión: 103
-• Próximos / Anunciados: 99
+• Próximos / Anunciados: 100
 • Alertas de fechas desfasadas: 10
 • Especiales por revisar/migrar (no revisados): 125
-• Sin portada (no revisados): 199
-• Sin sinopsis (no revisados): 125
-• Sin reparto/personas (no revisados): 1043
+• Sin portada (no revisados): 226
+• Sin sinopsis (no revisados): 152
+• Sin reparto/personas (no revisados): 1070
 • Reparto sin PR (no revisados): 373
-• Sin entidades (no revisados): 1493
+• Sin entidades (no revisados): 1520
 • Códigos rotos (global): 0
 • Errores en JSON: 0
-• Pendientes de revisión: 1798
+• Pendientes de revisión: 1825
 ==================================================
 
 --- ALERTAS DE FECHAS DESFASADAS (10) ---
@@ -58,7 +58,7 @@ Pendientes de revisar: 1798
   [DR001103] Crash 2: Road of Rage (2026)
   [DR001107] Happy Anding (2026)
   [DR001112] Tengu no Daidokoro Season 3 (2026)
-  [DR001120] Oishii Kyūshoku Season 4 (2026)
+  [DR001120] School Meals Time Season 4 (2026)
   [DR001125] Banshaku no Ryūgi 5 (2026)
   [DR001127] Watashi ga Anata to Iru Riyū 2 (2026)
   [DR001128] Doubt: Revenge After 15 Years (2026)
@@ -79,7 +79,7 @@ Pendientes de revisar: 1798
   [DR001143] Life Trade (2026)
   [DR001144] Welcome Back, First Love (2026)
   [DR001145] Hakone Ekiden: Our Story (2026)
-  [DR001151] Kyūmei Byōtō 24-ji — Temporada 6 (2026)
+  [DR001151] Emergency Room 24 Hours Season 6 (2026)
   [DR001153] Iroha's Love Crosses Time (2026)
   [DR001154] A Calm Sea and Beautiful Days with You T2 (2026)
   [DR001156] Extraordinary Attorney Minami (2026)
@@ -134,7 +134,7 @@ Pendientes de revisar: 1798
   [DR001677] Blossom (2026)
   [DR001690] Merry Berry Love (2026)
 
---- PRÓXIMOS Y ANUNCIADOS (99) ---
+--- PRÓXIMOS Y ANUNCIADOS (100) ---
   [DR000037] The Invisible Dragon (2026)
   [DR000051] Write You Again (2026)
   [DR000055] I Will Always Save You (2026)
@@ -234,6 +234,7 @@ Pendientes de revisar: 1798
   [DR001616] Akinai Seiden: Kin to Gin Kanketsu-hen (2027)
   [DR001621] Haguregumo 2 (2027)
   [DR001704] VIVANT (película, 2026) (2026) -> Estreno alcanzado (2026-12-04) -> revisar si pasó a en_emision/finalizado
+  [DR001826] The Solitary Gourmet 2026 New Year's Eve Special (2026)
 
 --- ESPECIALES POR REVISAR / MIGRAR A RELACIONES (125) ---
   [DR000002] 2gether (2020) -> 2 especial(es): Play2gether | 2gether: Behind the Scenes
@@ -353,9 +354,9 @@ Pendientes de revisar: 1798
   [DR001092] Doctor-X T3 (2014) -> 1 especial(es): Doctor-X Special
   [DR001111] Tengu no Daidokoro Season 2 (2024) -> 1 especial(es): Tengu no Daidokoro Season2 Hōsō Chokuzen SP
   [DR001126] Watashi ga Anata to Iru Riyū (2025) -> 1 especial(es): Watashi ga Anata to Iru Riyū Special: Guam ga Kureta, Ano Hi no Tsuzuki
-  [DR001146] Kyūmei Byōtō 24-ji — Temporada 1 (1999) -> 1 especial(es): Kyūmei Byōtō 24-ji: Shinsun Special – Kyūshutsu Time Limit
-  [DR001148] Kyūmei Byōtō 24-ji — Temporada 3 (2005) -> 1 especial(es): Kyūmei Byōtō 24-ji: Another Story – Kangoshi-tachi no Kyūmei Kyūkyū Center
-  [DR001149] Kyūmei Byōtō 24-ji — Temporada 4 (2009) -> 2 especial(es): Kyūmei Byōtō 24-ji: Emergency Special – Kyūmei-i Kojima Kaede | Kyūmei Byōtō 24-ji – 2010 Special
+  [DR001146] Emergency Room 24 Hours (1999) -> 1 especial(es): Kyūmei Byōtō 24-ji: Shinsun Special – Kyūshutsu Time Limit
+  [DR001148] Emergency Room 24 Hours Season 3 (2005) -> 1 especial(es): Kyūmei Byōtō 24-ji: Another Story – Kangoshi-tachi no Kyūmei Kyūkyū Center
+  [DR001149] Emergency Room 24 Hours Season 4 (2009) -> 2 especial(es): Kyūmei Byōtō 24-ji: Emergency Special – Kyūmei-i Kojima Kaede | Kyūmei Byōtō 24-ji – 2010 Special
   [DR001607] Project Loki (2026) -> 1 especial(es): Project Loki: Case Zero
   [DR001665] Zeni-gata Heiji (1987) (1987) -> 1 especial(es): Especiales televisivos
   [DR001666] Zeni-gata Heiji (1991) (1991) -> 1 especial(es): Especial televisivo previo a la serie (1990-07-11)

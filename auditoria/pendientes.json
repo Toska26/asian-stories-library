@@ -1,23 +1,23 @@
 {
-  "generadoEl": "2026-12-08T12:55:16.081Z",
+  "generadoEl": "2026-12-08T20:37:47.326Z",
   "fechaReferencia": "2026-12-08",
-  "totalDramas": 1798,
+  "totalDramas": 1825,
   "totalRevisados": 0,
-  "pendientesDeRevision": 1798,
+  "pendientesDeRevision": 1825,
   "resumen": {
     "enEmision": 103,
-    "proximosYAnunciados": 99,
+    "proximosYAnunciados": 100,
     "fechasDesfasadas": 10,
     "especialesPorMigrar": 125,
-    "sinPortada": 199,
-    "sinSinopsis": 125,
-    "sinPersonas": 1043,
+    "sinPortada": 226,
+    "sinSinopsis": 152,
+    "sinPersonas": 1070,
     "repartoSinPR": 373,
-    "sinEntidades": 1493,
+    "sinEntidades": 1520,
     "codigosRotos": 0,
     "erroresJson": 0,
-    "revisados": 1798,
-    "noActivos": 9
+    "revisados": 1825,
+    "noActivos": 10
   },
   "listas": {
     "enEmision": [
@@ -446,7 +446,7 @@
       {
         "codigo": "DR001120",
         "archivo": "DR001120.json",
-        "titulo": "Oishii Kyūshoku Season 4",
+        "titulo": "School Meals Time Season 4",
         "pais": [
           "JP"
         ],
@@ -763,7 +763,7 @@
       {
         "codigo": "DR001151",
         "archivo": "DR001151.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 6",
+        "titulo": "Emergency Room 24 Hours Season 6",
         "pais": [
           "JP"
         ],
@@ -1570,7 +1570,7 @@
         "revisado": false,
         "estreno": "2026-10-07",
         "finalizacion": null,
-        "episodios": null,
+        "episodios": 10,
         "motivo": ""
       }
     ],
@@ -3059,6 +3059,21 @@
         "finalizacion": null,
         "episodios": null,
         "motivo": "Estreno alcanzado (2026-12-04) -> revisar si pasó a en_emision/finalizado"
+      },
+      {
+        "codigo": "DR001826",
+        "archivo": "DR001826.json",
+        "titulo": "The Solitary Gourmet 2026 New Year's Eve Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-31",
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": ""
       }
     ],
     "fechasDesfasadas": [
@@ -4972,7 +4987,7 @@
       {
         "codigo": "DR001146",
         "archivo": "DR001146.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 1",
+        "titulo": "Emergency Room 24 Hours",
         "pais": [
           "JP"
         ],
@@ -4987,7 +5002,7 @@
       {
         "codigo": "DR001148",
         "archivo": "DR001148.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 3",
+        "titulo": "Emergency Room 24 Hours Season 3",
         "pais": [
           "JP"
         ],
@@ -5002,7 +5017,7 @@
       {
         "codigo": "DR001149",
         "archivo": "DR001149.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 4",
+        "titulo": "Emergency Room 24 Hours Season 4",
         "pais": [
           "JP"
         ],
@@ -7862,8 +7877,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-06-19",
+        "episodios": 12,
         "motivo": "Falta portada"
       },
       {
@@ -7877,8 +7892,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-05-22",
+        "episodios": 8,
         "motivo": "Falta portada"
       },
       {
@@ -8074,6 +8089,411 @@
         "estreno": "2026-06-05",
         "finalizacion": null,
         "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001802",
+        "archivo": "DR001802.json",
+        "titulo": "The Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-01-05",
+        "finalizacion": "2012-03-22",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001803",
+        "archivo": "DR001803.json",
+        "titulo": "The Solitary Gourmet Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-10-10",
+        "finalizacion": "2012-12-26",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001804",
+        "archivo": "DR001804.json",
+        "titulo": "The Solitary Gourmet Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2013,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2013-07-10",
+        "finalizacion": "2013-09-25",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001805",
+        "archivo": "DR001805.json",
+        "titulo": "The Solitary Gourmet Season 4",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-07-09",
+        "finalizacion": "2014-09-24",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001806",
+        "archivo": "DR001806.json",
+        "titulo": "The Solitary Gourmet Season 5",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2015,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2015-10-03",
+        "finalizacion": "2015-12-19",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001807",
+        "archivo": "DR001807.json",
+        "titulo": "The Solitary Gourmet Season 6",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-04-08",
+        "finalizacion": "2017-07-01",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001808",
+        "archivo": "DR001808.json",
+        "titulo": "The Solitary Gourmet Season 7",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-04-07",
+        "finalizacion": "2018-06-30",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001809",
+        "archivo": "DR001809.json",
+        "titulo": "The Solitary Gourmet Season 8",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-10-05",
+        "finalizacion": "2019-12-21",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001810",
+        "archivo": "DR001810.json",
+        "titulo": "The Solitary Gourmet Season 9",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-07-10",
+        "finalizacion": "2021-09-25",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001811",
+        "archivo": "DR001811.json",
+        "titulo": "The Solitary Gourmet Season 10",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-10-08",
+        "finalizacion": "2022-12-24",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001812",
+        "archivo": "DR001812.json",
+        "titulo": "Summer Hakata Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-08-09",
+        "finalizacion": "2014-08-09",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001813",
+        "archivo": "DR001813.json",
+        "titulo": "New Year's Special: Midwinter Hokkaido – Asahikawa Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-01-01",
+        "finalizacion": "2016-01-01",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001814",
+        "archivo": "DR001814.json",
+        "titulo": "Summer Tohoku – Miyagi Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-08-03",
+        "finalizacion": "2016-08-03",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001815",
+        "archivo": "DR001815.json",
+        "titulo": "New Year's Special: Goro Inogashira's Long Day",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-01-02",
+        "finalizacion": "2017-01-02",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001816",
+        "archivo": "DR001816.json",
+        "titulo": "New Year's Eve Special: Last Meal of the Year – Setouchi Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-12-31",
+        "finalizacion": "2017-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001817",
+        "archivo": "DR001817.json",
+        "titulo": "New Year's Eve Special: Kyoto and Nagoya Business Trip – Live, Let's Eat!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-12-31",
+        "finalizacion": "2018-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001818",
+        "archivo": "DR001818.json",
+        "titulo": "New Year's Eve Special 2019: Emergency Mission! Narita–Fukuoka–Busan Dash Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-12-31",
+        "finalizacion": "2019-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001819",
+        "archivo": "DR001819.json",
+        "titulo": "New Year's Eve Special 2020: There's No Crowding in My Meals – The Solitary Fireworks Operation",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-12-31",
+        "finalizacion": "2020-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001820",
+        "archivo": "DR001820.json",
+        "titulo": "New Year's Eve Special 2021: Spectacular Views and Gourmet Food – Year-End Road Movie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-12-31",
+        "finalizacion": "2021-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001821",
+        "archivo": "DR001821.json",
+        "titulo": "New Year's Eve Special 2022: Year-End Food Battle – The Crab's Messenger Is in Trouble",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-12-31",
+        "finalizacion": "2022-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001822",
+        "archivo": "DR001822.json",
+        "titulo": "New Year's Eve Special 2023: Goro Inogashira Flees South – Don't Look for Me",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-12-31",
+        "finalizacion": "2023-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001823",
+        "archivo": "DR001823.json",
+        "titulo": "New Year's Eve Special 2024: From the Pacific to the Sea of Japan – Goro Heads North",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-12-31",
+        "finalizacion": "2024-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001824",
+        "archivo": "DR001824.json",
+        "titulo": "New Year's Eve Special 2025: Goro Will Carry His Own Refills",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-12-31",
+        "finalizacion": "2025-12-31",
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001825",
+        "archivo": "DR001825.json",
+        "titulo": "The Solitary Gourmet: Each One's Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-10-04",
+        "finalizacion": "2024-12-20",
+        "episodios": 12,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001826",
+        "archivo": "DR001826.json",
+        "titulo": "The Solitary Gourmet 2026 New Year's Eve Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-31",
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001827",
+        "archivo": "DR001827.json",
+        "titulo": "The Essence of Weekend Travel",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-07-05",
+        "finalizacion": "2023-08-23",
+        "episodios": 8,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001828",
+        "archivo": "DR001828.json",
+        "titulo": "The Essence of Weekend Travel Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-01-09",
+        "finalizacion": "2025-02-27",
+        "episodios": 8,
         "motivo": "Falta portada"
       }
     ],
@@ -9740,8 +10160,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-06-19",
+        "episodios": 12,
         "motivo": "Falta sinopsis"
       },
       {
@@ -9755,8 +10175,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-05-22",
+        "episodios": 8,
         "motivo": "Falta sinopsis"
       },
       {
@@ -9952,6 +10372,411 @@
         "estreno": "2026-06-05",
         "finalizacion": null,
         "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001802",
+        "archivo": "DR001802.json",
+        "titulo": "The Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-01-05",
+        "finalizacion": "2012-03-22",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001803",
+        "archivo": "DR001803.json",
+        "titulo": "The Solitary Gourmet Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-10-10",
+        "finalizacion": "2012-12-26",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001804",
+        "archivo": "DR001804.json",
+        "titulo": "The Solitary Gourmet Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2013,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2013-07-10",
+        "finalizacion": "2013-09-25",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001805",
+        "archivo": "DR001805.json",
+        "titulo": "The Solitary Gourmet Season 4",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-07-09",
+        "finalizacion": "2014-09-24",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001806",
+        "archivo": "DR001806.json",
+        "titulo": "The Solitary Gourmet Season 5",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2015,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2015-10-03",
+        "finalizacion": "2015-12-19",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001807",
+        "archivo": "DR001807.json",
+        "titulo": "The Solitary Gourmet Season 6",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-04-08",
+        "finalizacion": "2017-07-01",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001808",
+        "archivo": "DR001808.json",
+        "titulo": "The Solitary Gourmet Season 7",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-04-07",
+        "finalizacion": "2018-06-30",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001809",
+        "archivo": "DR001809.json",
+        "titulo": "The Solitary Gourmet Season 8",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-10-05",
+        "finalizacion": "2019-12-21",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001810",
+        "archivo": "DR001810.json",
+        "titulo": "The Solitary Gourmet Season 9",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-07-10",
+        "finalizacion": "2021-09-25",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001811",
+        "archivo": "DR001811.json",
+        "titulo": "The Solitary Gourmet Season 10",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-10-08",
+        "finalizacion": "2022-12-24",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001812",
+        "archivo": "DR001812.json",
+        "titulo": "Summer Hakata Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-08-09",
+        "finalizacion": "2014-08-09",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001813",
+        "archivo": "DR001813.json",
+        "titulo": "New Year's Special: Midwinter Hokkaido – Asahikawa Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-01-01",
+        "finalizacion": "2016-01-01",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001814",
+        "archivo": "DR001814.json",
+        "titulo": "Summer Tohoku – Miyagi Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-08-03",
+        "finalizacion": "2016-08-03",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001815",
+        "archivo": "DR001815.json",
+        "titulo": "New Year's Special: Goro Inogashira's Long Day",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-01-02",
+        "finalizacion": "2017-01-02",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001816",
+        "archivo": "DR001816.json",
+        "titulo": "New Year's Eve Special: Last Meal of the Year – Setouchi Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-12-31",
+        "finalizacion": "2017-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001817",
+        "archivo": "DR001817.json",
+        "titulo": "New Year's Eve Special: Kyoto and Nagoya Business Trip – Live, Let's Eat!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-12-31",
+        "finalizacion": "2018-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001818",
+        "archivo": "DR001818.json",
+        "titulo": "New Year's Eve Special 2019: Emergency Mission! Narita–Fukuoka–Busan Dash Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-12-31",
+        "finalizacion": "2019-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001819",
+        "archivo": "DR001819.json",
+        "titulo": "New Year's Eve Special 2020: There's No Crowding in My Meals – The Solitary Fireworks Operation",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-12-31",
+        "finalizacion": "2020-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001820",
+        "archivo": "DR001820.json",
+        "titulo": "New Year's Eve Special 2021: Spectacular Views and Gourmet Food – Year-End Road Movie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-12-31",
+        "finalizacion": "2021-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001821",
+        "archivo": "DR001821.json",
+        "titulo": "New Year's Eve Special 2022: Year-End Food Battle – The Crab's Messenger Is in Trouble",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-12-31",
+        "finalizacion": "2022-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001822",
+        "archivo": "DR001822.json",
+        "titulo": "New Year's Eve Special 2023: Goro Inogashira Flees South – Don't Look for Me",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-12-31",
+        "finalizacion": "2023-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001823",
+        "archivo": "DR001823.json",
+        "titulo": "New Year's Eve Special 2024: From the Pacific to the Sea of Japan – Goro Heads North",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-12-31",
+        "finalizacion": "2024-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001824",
+        "archivo": "DR001824.json",
+        "titulo": "New Year's Eve Special 2025: Goro Will Carry His Own Refills",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-12-31",
+        "finalizacion": "2025-12-31",
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001825",
+        "archivo": "DR001825.json",
+        "titulo": "The Solitary Gourmet: Each One's Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-10-04",
+        "finalizacion": "2024-12-20",
+        "episodios": 12,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001826",
+        "archivo": "DR001826.json",
+        "titulo": "The Solitary Gourmet 2026 New Year's Eve Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-31",
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001827",
+        "archivo": "DR001827.json",
+        "titulo": "The Essence of Weekend Travel",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-07-05",
+        "finalizacion": "2023-08-23",
+        "episodios": 8,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001828",
+        "archivo": "DR001828.json",
+        "titulo": "The Essence of Weekend Travel Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-01-09",
+        "finalizacion": "2025-02-27",
+        "episodios": 8,
         "motivo": "Falta sinopsis"
       }
     ],
@@ -25400,8 +26225,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-06-19",
+        "episodios": 12,
         "motivo": "Falta reparto/personas"
       },
       {
@@ -25415,8 +26240,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-05-22",
+        "episodios": 8,
         "motivo": "Falta reparto/personas"
       },
       {
@@ -25612,6 +26437,411 @@
         "estreno": "2026-06-05",
         "finalizacion": null,
         "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001802",
+        "archivo": "DR001802.json",
+        "titulo": "The Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-01-05",
+        "finalizacion": "2012-03-22",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001803",
+        "archivo": "DR001803.json",
+        "titulo": "The Solitary Gourmet Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-10-10",
+        "finalizacion": "2012-12-26",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001804",
+        "archivo": "DR001804.json",
+        "titulo": "The Solitary Gourmet Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2013,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2013-07-10",
+        "finalizacion": "2013-09-25",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001805",
+        "archivo": "DR001805.json",
+        "titulo": "The Solitary Gourmet Season 4",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-07-09",
+        "finalizacion": "2014-09-24",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001806",
+        "archivo": "DR001806.json",
+        "titulo": "The Solitary Gourmet Season 5",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2015,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2015-10-03",
+        "finalizacion": "2015-12-19",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001807",
+        "archivo": "DR001807.json",
+        "titulo": "The Solitary Gourmet Season 6",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-04-08",
+        "finalizacion": "2017-07-01",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001808",
+        "archivo": "DR001808.json",
+        "titulo": "The Solitary Gourmet Season 7",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-04-07",
+        "finalizacion": "2018-06-30",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001809",
+        "archivo": "DR001809.json",
+        "titulo": "The Solitary Gourmet Season 8",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-10-05",
+        "finalizacion": "2019-12-21",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001810",
+        "archivo": "DR001810.json",
+        "titulo": "The Solitary Gourmet Season 9",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-07-10",
+        "finalizacion": "2021-09-25",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001811",
+        "archivo": "DR001811.json",
+        "titulo": "The Solitary Gourmet Season 10",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-10-08",
+        "finalizacion": "2022-12-24",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001812",
+        "archivo": "DR001812.json",
+        "titulo": "Summer Hakata Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-08-09",
+        "finalizacion": "2014-08-09",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001813",
+        "archivo": "DR001813.json",
+        "titulo": "New Year's Special: Midwinter Hokkaido – Asahikawa Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-01-01",
+        "finalizacion": "2016-01-01",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001814",
+        "archivo": "DR001814.json",
+        "titulo": "Summer Tohoku – Miyagi Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-08-03",
+        "finalizacion": "2016-08-03",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001815",
+        "archivo": "DR001815.json",
+        "titulo": "New Year's Special: Goro Inogashira's Long Day",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-01-02",
+        "finalizacion": "2017-01-02",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001816",
+        "archivo": "DR001816.json",
+        "titulo": "New Year's Eve Special: Last Meal of the Year – Setouchi Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-12-31",
+        "finalizacion": "2017-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001817",
+        "archivo": "DR001817.json",
+        "titulo": "New Year's Eve Special: Kyoto and Nagoya Business Trip – Live, Let's Eat!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-12-31",
+        "finalizacion": "2018-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001818",
+        "archivo": "DR001818.json",
+        "titulo": "New Year's Eve Special 2019: Emergency Mission! Narita–Fukuoka–Busan Dash Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-12-31",
+        "finalizacion": "2019-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001819",
+        "archivo": "DR001819.json",
+        "titulo": "New Year's Eve Special 2020: There's No Crowding in My Meals – The Solitary Fireworks Operation",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-12-31",
+        "finalizacion": "2020-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001820",
+        "archivo": "DR001820.json",
+        "titulo": "New Year's Eve Special 2021: Spectacular Views and Gourmet Food – Year-End Road Movie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-12-31",
+        "finalizacion": "2021-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001821",
+        "archivo": "DR001821.json",
+        "titulo": "New Year's Eve Special 2022: Year-End Food Battle – The Crab's Messenger Is in Trouble",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-12-31",
+        "finalizacion": "2022-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001822",
+        "archivo": "DR001822.json",
+        "titulo": "New Year's Eve Special 2023: Goro Inogashira Flees South – Don't Look for Me",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-12-31",
+        "finalizacion": "2023-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001823",
+        "archivo": "DR001823.json",
+        "titulo": "New Year's Eve Special 2024: From the Pacific to the Sea of Japan – Goro Heads North",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-12-31",
+        "finalizacion": "2024-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001824",
+        "archivo": "DR001824.json",
+        "titulo": "New Year's Eve Special 2025: Goro Will Carry His Own Refills",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-12-31",
+        "finalizacion": "2025-12-31",
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001825",
+        "archivo": "DR001825.json",
+        "titulo": "The Solitary Gourmet: Each One's Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-10-04",
+        "finalizacion": "2024-12-20",
+        "episodios": 12,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001826",
+        "archivo": "DR001826.json",
+        "titulo": "The Solitary Gourmet 2026 New Year's Eve Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-31",
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001827",
+        "archivo": "DR001827.json",
+        "titulo": "The Essence of Weekend Travel",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-07-05",
+        "finalizacion": "2023-08-23",
+        "episodios": 8,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001828",
+        "archivo": "DR001828.json",
+        "titulo": "The Essence of Weekend Travel Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-01-09",
+        "finalizacion": "2025-02-27",
+        "episodios": 8,
         "motivo": "Falta reparto/personas"
       }
     ],
@@ -31077,7 +32307,7 @@
         "revisado": false,
         "estreno": "2026-10-07",
         "finalizacion": null,
-        "episodios": null,
+        "episodios": 10,
         "motivo": "9 de 9 sin código PR: Lee Yubin, Shirahama Karin, Park Gunam, Mizuno Mari (+5 más)"
       },
       {
@@ -44450,7 +45680,7 @@
       {
         "codigo": "DR001113",
         "archivo": "DR001113.json",
-        "titulo": "Oishii Kyūshoku",
+        "titulo": "School Meals Time",
         "pais": [
           "JP"
         ],
@@ -44480,7 +45710,7 @@
       {
         "codigo": "DR001115",
         "archivo": "DR001115.json",
-        "titulo": "Oishii Kyūshoku Season 2",
+        "titulo": "School Meals Time Season 2",
         "pais": [
           "JP"
         ],
@@ -44510,7 +45740,7 @@
       {
         "codigo": "DR001117",
         "archivo": "DR001117.json",
-        "titulo": "Oishii Kyūshoku Season 3",
+        "titulo": "School Meals Time Season 3",
         "pais": [
           "JP"
         ],
@@ -44555,7 +45785,7 @@
       {
         "codigo": "DR001120",
         "archivo": "DR001120.json",
-        "titulo": "Oishii Kyūshoku Season 4",
+        "titulo": "School Meals Time Season 4",
         "pais": [
           "JP"
         ],
@@ -44947,7 +46177,7 @@
       {
         "codigo": "DR001146",
         "archivo": "DR001146.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 1",
+        "titulo": "Emergency Room 24 Hours",
         "pais": [
           "JP"
         ],
@@ -44962,7 +46192,7 @@
       {
         "codigo": "DR001147",
         "archivo": "DR001147.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 2",
+        "titulo": "Emergency Room 24 Hours Season 2",
         "pais": [
           "JP"
         ],
@@ -44977,7 +46207,7 @@
       {
         "codigo": "DR001148",
         "archivo": "DR001148.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 3",
+        "titulo": "Emergency Room 24 Hours Season 3",
         "pais": [
           "JP"
         ],
@@ -44992,7 +46222,7 @@
       {
         "codigo": "DR001149",
         "archivo": "DR001149.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 4",
+        "titulo": "Emergency Room 24 Hours Season 4",
         "pais": [
           "JP"
         ],
@@ -45007,7 +46237,7 @@
       {
         "codigo": "DR001150",
         "archivo": "DR001150.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 5",
+        "titulo": "Emergency Room 24 Hours Season 5",
         "pais": [
           "JP"
         ],
@@ -45022,7 +46252,7 @@
       {
         "codigo": "DR001151",
         "archivo": "DR001151.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 6",
+        "titulo": "Emergency Room 24 Hours Season 6",
         "pais": [
           "JP"
         ],
@@ -53419,8 +54649,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-06-19",
+        "episodios": 12,
         "motivo": "Faltan emisoras, productoras o plataformas"
       },
       {
@@ -53434,8 +54664,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-05-22",
+        "episodios": 8,
         "motivo": "Faltan emisoras, productoras o plataformas"
       },
       {
@@ -53631,6 +54861,411 @@
         "estreno": "2026-06-05",
         "finalizacion": null,
         "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001802",
+        "archivo": "DR001802.json",
+        "titulo": "The Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-01-05",
+        "finalizacion": "2012-03-22",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001803",
+        "archivo": "DR001803.json",
+        "titulo": "The Solitary Gourmet Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-10-10",
+        "finalizacion": "2012-12-26",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001804",
+        "archivo": "DR001804.json",
+        "titulo": "The Solitary Gourmet Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2013,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2013-07-10",
+        "finalizacion": "2013-09-25",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001805",
+        "archivo": "DR001805.json",
+        "titulo": "The Solitary Gourmet Season 4",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-07-09",
+        "finalizacion": "2014-09-24",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001806",
+        "archivo": "DR001806.json",
+        "titulo": "The Solitary Gourmet Season 5",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2015,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2015-10-03",
+        "finalizacion": "2015-12-19",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001807",
+        "archivo": "DR001807.json",
+        "titulo": "The Solitary Gourmet Season 6",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-04-08",
+        "finalizacion": "2017-07-01",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001808",
+        "archivo": "DR001808.json",
+        "titulo": "The Solitary Gourmet Season 7",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-04-07",
+        "finalizacion": "2018-06-30",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001809",
+        "archivo": "DR001809.json",
+        "titulo": "The Solitary Gourmet Season 8",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-10-05",
+        "finalizacion": "2019-12-21",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001810",
+        "archivo": "DR001810.json",
+        "titulo": "The Solitary Gourmet Season 9",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-07-10",
+        "finalizacion": "2021-09-25",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001811",
+        "archivo": "DR001811.json",
+        "titulo": "The Solitary Gourmet Season 10",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-10-08",
+        "finalizacion": "2022-12-24",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001812",
+        "archivo": "DR001812.json",
+        "titulo": "Summer Hakata Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-08-09",
+        "finalizacion": "2014-08-09",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001813",
+        "archivo": "DR001813.json",
+        "titulo": "New Year's Special: Midwinter Hokkaido – Asahikawa Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-01-01",
+        "finalizacion": "2016-01-01",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001814",
+        "archivo": "DR001814.json",
+        "titulo": "Summer Tohoku – Miyagi Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-08-03",
+        "finalizacion": "2016-08-03",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001815",
+        "archivo": "DR001815.json",
+        "titulo": "New Year's Special: Goro Inogashira's Long Day",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-01-02",
+        "finalizacion": "2017-01-02",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001816",
+        "archivo": "DR001816.json",
+        "titulo": "New Year's Eve Special: Last Meal of the Year – Setouchi Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-12-31",
+        "finalizacion": "2017-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001817",
+        "archivo": "DR001817.json",
+        "titulo": "New Year's Eve Special: Kyoto and Nagoya Business Trip – Live, Let's Eat!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-12-31",
+        "finalizacion": "2018-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001818",
+        "archivo": "DR001818.json",
+        "titulo": "New Year's Eve Special 2019: Emergency Mission! Narita–Fukuoka–Busan Dash Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-12-31",
+        "finalizacion": "2019-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001819",
+        "archivo": "DR001819.json",
+        "titulo": "New Year's Eve Special 2020: There's No Crowding in My Meals – The Solitary Fireworks Operation",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-12-31",
+        "finalizacion": "2020-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001820",
+        "archivo": "DR001820.json",
+        "titulo": "New Year's Eve Special 2021: Spectacular Views and Gourmet Food – Year-End Road Movie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-12-31",
+        "finalizacion": "2021-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001821",
+        "archivo": "DR001821.json",
+        "titulo": "New Year's Eve Special 2022: Year-End Food Battle – The Crab's Messenger Is in Trouble",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-12-31",
+        "finalizacion": "2022-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001822",
+        "archivo": "DR001822.json",
+        "titulo": "New Year's Eve Special 2023: Goro Inogashira Flees South – Don't Look for Me",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-12-31",
+        "finalizacion": "2023-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001823",
+        "archivo": "DR001823.json",
+        "titulo": "New Year's Eve Special 2024: From the Pacific to the Sea of Japan – Goro Heads North",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-12-31",
+        "finalizacion": "2024-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001824",
+        "archivo": "DR001824.json",
+        "titulo": "New Year's Eve Special 2025: Goro Will Carry His Own Refills",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-12-31",
+        "finalizacion": "2025-12-31",
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001825",
+        "archivo": "DR001825.json",
+        "titulo": "The Solitary Gourmet: Each One's Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-10-04",
+        "finalizacion": "2024-12-20",
+        "episodios": 12,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001826",
+        "archivo": "DR001826.json",
+        "titulo": "The Solitary Gourmet 2026 New Year's Eve Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-31",
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001827",
+        "archivo": "DR001827.json",
+        "titulo": "The Essence of Weekend Travel",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-07-05",
+        "finalizacion": "2023-08-23",
+        "episodios": 8,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001828",
+        "archivo": "DR001828.json",
+        "titulo": "The Essence of Weekend Travel Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-01-09",
+        "finalizacion": "2025-02-27",
+        "episodios": 8,
         "motivo": "Faltan emisoras, productoras o plataformas"
       }
     ],
@@ -70305,7 +71940,7 @@
       {
         "codigo": "DR001113",
         "archivo": "DR001113.json",
-        "titulo": "Oishii Kyūshoku",
+        "titulo": "School Meals Time",
         "pais": [
           "JP"
         ],
@@ -70335,7 +71970,7 @@
       {
         "codigo": "DR001115",
         "archivo": "DR001115.json",
-        "titulo": "Oishii Kyūshoku Season 2",
+        "titulo": "School Meals Time Season 2",
         "pais": [
           "JP"
         ],
@@ -70365,7 +72000,7 @@
       {
         "codigo": "DR001117",
         "archivo": "DR001117.json",
-        "titulo": "Oishii Kyūshoku Season 3",
+        "titulo": "School Meals Time Season 3",
         "pais": [
           "JP"
         ],
@@ -70410,7 +72045,7 @@
       {
         "codigo": "DR001120",
         "archivo": "DR001120.json",
-        "titulo": "Oishii Kyūshoku Season 4",
+        "titulo": "School Meals Time Season 4",
         "pais": [
           "JP"
         ],
@@ -70802,7 +72437,7 @@
       {
         "codigo": "DR001146",
         "archivo": "DR001146.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 1",
+        "titulo": "Emergency Room 24 Hours",
         "pais": [
           "JP"
         ],
@@ -70817,7 +72452,7 @@
       {
         "codigo": "DR001147",
         "archivo": "DR001147.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 2",
+        "titulo": "Emergency Room 24 Hours Season 2",
         "pais": [
           "JP"
         ],
@@ -70832,7 +72467,7 @@
       {
         "codigo": "DR001148",
         "archivo": "DR001148.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 3",
+        "titulo": "Emergency Room 24 Hours Season 3",
         "pais": [
           "JP"
         ],
@@ -70847,7 +72482,7 @@
       {
         "codigo": "DR001149",
         "archivo": "DR001149.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 4",
+        "titulo": "Emergency Room 24 Hours Season 4",
         "pais": [
           "JP"
         ],
@@ -70862,7 +72497,7 @@
       {
         "codigo": "DR001150",
         "archivo": "DR001150.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 5",
+        "titulo": "Emergency Room 24 Hours Season 5",
         "pais": [
           "JP"
         ],
@@ -70877,7 +72512,7 @@
       {
         "codigo": "DR001151",
         "archivo": "DR001151.json",
-        "titulo": "Kyūmei Byōtō 24-ji — Temporada 6",
+        "titulo": "Emergency Room 24 Hours Season 6",
         "pais": [
           "JP"
         ],
@@ -78961,7 +80596,7 @@
         "revisado": false,
         "estreno": "2026-10-07",
         "finalizacion": null,
-        "episodios": null,
+        "episodios": 10,
         "motivo": "Pendiente de revisión: revisado no es true"
       },
       {
@@ -80415,8 +82050,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-06-19",
+        "episodios": 12,
         "motivo": "Pendiente de revisión: revisado no es true"
       },
       {
@@ -80430,8 +82065,8 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-04-03",
-        "finalizacion": null,
-        "episodios": null,
+        "finalizacion": "2026-05-22",
+        "episodios": 8,
         "motivo": "Pendiente de revisión: revisado no es true"
       },
       {
@@ -80628,6 +82263,411 @@
         "finalizacion": null,
         "episodios": null,
         "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001802",
+        "archivo": "DR001802.json",
+        "titulo": "The Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-01-05",
+        "finalizacion": "2012-03-22",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001803",
+        "archivo": "DR001803.json",
+        "titulo": "The Solitary Gourmet Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2012,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2012-10-10",
+        "finalizacion": "2012-12-26",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001804",
+        "archivo": "DR001804.json",
+        "titulo": "The Solitary Gourmet Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2013,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2013-07-10",
+        "finalizacion": "2013-09-25",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001805",
+        "archivo": "DR001805.json",
+        "titulo": "The Solitary Gourmet Season 4",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-07-09",
+        "finalizacion": "2014-09-24",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001806",
+        "archivo": "DR001806.json",
+        "titulo": "The Solitary Gourmet Season 5",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2015,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2015-10-03",
+        "finalizacion": "2015-12-19",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001807",
+        "archivo": "DR001807.json",
+        "titulo": "The Solitary Gourmet Season 6",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-04-08",
+        "finalizacion": "2017-07-01",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001808",
+        "archivo": "DR001808.json",
+        "titulo": "The Solitary Gourmet Season 7",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-04-07",
+        "finalizacion": "2018-06-30",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001809",
+        "archivo": "DR001809.json",
+        "titulo": "The Solitary Gourmet Season 8",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-10-05",
+        "finalizacion": "2019-12-21",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001810",
+        "archivo": "DR001810.json",
+        "titulo": "The Solitary Gourmet Season 9",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-07-10",
+        "finalizacion": "2021-09-25",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001811",
+        "archivo": "DR001811.json",
+        "titulo": "The Solitary Gourmet Season 10",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-10-08",
+        "finalizacion": "2022-12-24",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001812",
+        "archivo": "DR001812.json",
+        "titulo": "Summer Hakata Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2014,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2014-08-09",
+        "finalizacion": "2014-08-09",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001813",
+        "archivo": "DR001813.json",
+        "titulo": "New Year's Special: Midwinter Hokkaido – Asahikawa Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-01-01",
+        "finalizacion": "2016-01-01",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001814",
+        "archivo": "DR001814.json",
+        "titulo": "Summer Tohoku – Miyagi Business Trip Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2016,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2016-08-03",
+        "finalizacion": "2016-08-03",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001815",
+        "archivo": "DR001815.json",
+        "titulo": "New Year's Special: Goro Inogashira's Long Day",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-01-02",
+        "finalizacion": "2017-01-02",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001816",
+        "archivo": "DR001816.json",
+        "titulo": "New Year's Eve Special: Last Meal of the Year – Setouchi Business Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2017,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2017-12-31",
+        "finalizacion": "2017-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001817",
+        "archivo": "DR001817.json",
+        "titulo": "New Year's Eve Special: Kyoto and Nagoya Business Trip – Live, Let's Eat!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2018,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2018-12-31",
+        "finalizacion": "2018-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001818",
+        "archivo": "DR001818.json",
+        "titulo": "New Year's Eve Special 2019: Emergency Mission! Narita–Fukuoka–Busan Dash Trip",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2019,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2019-12-31",
+        "finalizacion": "2019-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001819",
+        "archivo": "DR001819.json",
+        "titulo": "New Year's Eve Special 2020: There's No Crowding in My Meals – The Solitary Fireworks Operation",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2020,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2020-12-31",
+        "finalizacion": "2020-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001820",
+        "archivo": "DR001820.json",
+        "titulo": "New Year's Eve Special 2021: Spectacular Views and Gourmet Food – Year-End Road Movie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2021,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2021-12-31",
+        "finalizacion": "2021-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001821",
+        "archivo": "DR001821.json",
+        "titulo": "New Year's Eve Special 2022: Year-End Food Battle – The Crab's Messenger Is in Trouble",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-12-31",
+        "finalizacion": "2022-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001822",
+        "archivo": "DR001822.json",
+        "titulo": "New Year's Eve Special 2023: Goro Inogashira Flees South – Don't Look for Me",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-12-31",
+        "finalizacion": "2023-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001823",
+        "archivo": "DR001823.json",
+        "titulo": "New Year's Eve Special 2024: From the Pacific to the Sea of Japan – Goro Heads North",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-12-31",
+        "finalizacion": "2024-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001824",
+        "archivo": "DR001824.json",
+        "titulo": "New Year's Eve Special 2025: Goro Will Carry His Own Refills",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-12-31",
+        "finalizacion": "2025-12-31",
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001825",
+        "archivo": "DR001825.json",
+        "titulo": "The Solitary Gourmet: Each One's Solitary Gourmet",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-10-04",
+        "finalizacion": "2024-12-20",
+        "episodios": 12,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001826",
+        "archivo": "DR001826.json",
+        "titulo": "The Solitary Gourmet 2026 New Year's Eve Special",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "proximo",
+        "revisado": false,
+        "estreno": "2026-12-31",
+        "finalizacion": null,
+        "episodios": 1,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001827",
+        "archivo": "DR001827.json",
+        "titulo": "The Essence of Weekend Travel",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2023,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2023-07-05",
+        "finalizacion": "2023-08-23",
+        "episodios": 8,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001828",
+        "archivo": "DR001828.json",
+        "titulo": "The Essence of Weekend Travel Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2025,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2025-01-09",
+        "finalizacion": "2025-02-27",
+        "episodios": 8,
+        "motivo": "Pendiente de revisión: revisado no es true"
       }
     ],
     "noActivos": [
@@ -80748,6 +82788,21 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-09-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001743",
+        "archivo": "DR001743.json",
+        "titulo": "Professional: Insurance Investigator Ren Amane",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
         "finalizacion": null,
         "episodios": null,
         "motivo": "Ficha marcada como no activa"
