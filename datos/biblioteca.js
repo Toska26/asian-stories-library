@@ -1540,6 +1540,7 @@ window.biblioteca = window.biblioteca || [
 	{"codigo":"DR001806","titulo":"The Solitary Gourmet Season 5","pais":["JP"],"anio":2015,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":5,"temporadas":11},
 	{"codigo":"DR001807","titulo":"The Solitary Gourmet Season 6","pais":["JP"],"anio":2017,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":6,"temporadas":11},
 	{"codigo":"DR001808","titulo":"The Solitary Gourmet Season 7","pais":["JP"],"anio":2018,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":7,"temporadas":11},
+	{"codigo":"DR001809","titulo":"The Solitary Gourmet Season 8","pais":["JP"],"anio":2019,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":8,"temporadas":11},
 	{"codigo":"DR000484","titulo":"The Sound of Nostalgia","pais":["VN"],"anio":2025,"tipo":"COR","estado":"finalizado","activo":true,"tieneSinopsis":true},
 	{"codigo":"DR001084","titulo":"The Sound of Sugar Cubes","pais":["KR"],"anio":2026,"tipo":"DR","estado":"finalizado","activo":true,"tieneSinopsis":true,"tienePersonas":true,"tieneOrigen":true,"portada":"https://i.mydramalist.com/3vo3lv_4f.jpg","ship":"Yoo Do-hyun & Chan Hyun","numShips":1},
 	{"codigo":"DR000552","titulo":"The Sparkle in Your Eye","pais":["SG"],"anio":2025,"tipo":"DR","estado":"finalizado","activo":true,"tieneSinopsis":true,"portada":"https://i.mydramalist.com/O8WkRP_4f.jpg"},
