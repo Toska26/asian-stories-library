@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001805",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 4",
+  "tituloOriginal": "孤独のグルメ Season4",
+  "alias": [
+    "Kodoku no Gurume Season 4"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2014,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 4,
+  "episodios": 12,
+  "duracion": 47,
+  "estado": "finalizado",
+  "estreno": "2014-07-09",
+  "finalizacion": "2014-09-24",
+  "activo": true,
+  "revisado": false
+}
