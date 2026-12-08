@@ -121,5 +121,7 @@
       }
     ]
   },
-  "activo": true
+  "activo": true,
+  "episodios": 10,
+  "duracion": 47
 }
