@@ -1,23 +1,23 @@
 {
-  "generadoEl": "2026-12-07T16:43:26.810Z",
-  "fechaReferencia": "2026-12-07",
-  "totalDramas": 1722,
+  "generadoEl": "2026-12-08T12:55:16.081Z",
+  "fechaReferencia": "2026-12-08",
+  "totalDramas": 1798,
   "totalRevisados": 0,
-  "pendientesDeRevision": 1722,
+  "pendientesDeRevision": 1798,
   "resumen": {
     "enEmision": 103,
     "proximosYAnunciados": 99,
     "fechasDesfasadas": 10,
     "especialesPorMigrar": 125,
-    "sinPortada": 123,
-    "sinSinopsis": 49,
-    "sinPersonas": 967,
+    "sinPortada": 199,
+    "sinSinopsis": 125,
+    "sinPersonas": 1043,
     "repartoSinPR": 373,
-    "sinEntidades": 1417,
+    "sinEntidades": 1493,
     "codigosRotos": 0,
     "erroresJson": 0,
-    "revisados": 1722,
-    "noActivos": 7
+    "revisados": 1798,
+    "noActivos": 9
   },
   "listas": {
     "enEmision": [
@@ -6935,6 +6935,1146 @@
         "finalizacion": "2026-09-23",
         "episodios": 3,
         "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001726",
+        "archivo": "DR001726.json",
+        "titulo": "He's Definitely My Husband",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001727",
+        "archivo": "DR001727.json",
+        "titulo": "Kimbap to Onigiri",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001728",
+        "archivo": "DR001728.json",
+        "titulo": "The Uncertain Court of Themis",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001729",
+        "archivo": "DR001729.json",
+        "titulo": "Kurosaki-san's Unwavering Love",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001730",
+        "archivo": "DR001730.json",
+        "titulo": "Predatory Marriage",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001731",
+        "archivo": "DR001731.json",
+        "titulo": "AKIBA LOST",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001732",
+        "archivo": "DR001732.json",
+        "titulo": "The Narcotics Agent and the Mad Dog",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001733",
+        "archivo": "DR001733.json",
+        "titulo": "Something About Winter, Something About Spring",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001734",
+        "archivo": "DR001734.json",
+        "titulo": "Writing Erotic Novels in the Reiwa Era",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001735",
+        "archivo": "DR001735.json",
+        "titulo": "Are You a Reserve Self-Defense Hero?!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001736",
+        "archivo": "DR001736.json",
+        "titulo": "Holy Love Survivors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001737",
+        "archivo": "DR001737.json",
+        "titulo": "Is This Love a Mistake?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001738",
+        "archivo": "DR001738.json",
+        "titulo": "Yukari-kun's Gap Is Unfair",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-02-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001739",
+        "archivo": "DR001739.json",
+        "titulo": "Game Change",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001740",
+        "archivo": "DR001740.json",
+        "titulo": "The Ransom Is a Kidnapping",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001741",
+        "archivo": "DR001741.json",
+        "titulo": "The Faceless Patient: Save or Judge",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001742",
+        "archivo": "DR001742.json",
+        "titulo": "I Thought It Wasn't About Looks",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001743",
+        "archivo": "DR001743.json",
+        "titulo": "Professional: Insurance Investigator Ren Amane",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001744",
+        "archivo": "DR001744.json",
+        "titulo": "Save, Be Devoured",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001745",
+        "archivo": "DR001745.json",
+        "titulo": "I Shouldn't Have Loved You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001746",
+        "archivo": "DR001746.json",
+        "titulo": "The Housewife of the Forensic Science Lab",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001747",
+        "archivo": "DR001747.json",
+        "titulo": "Marriage Hunting Battlefield 37",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001748",
+        "archivo": "DR001748.json",
+        "titulo": "Even If You Become an Adult",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001749",
+        "archivo": "DR001749.json",
+        "titulo": "We Are Bad Barbers",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001750",
+        "archivo": "DR001750.json",
+        "titulo": "Please Teach Me, Fujishima-san!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001751",
+        "archivo": "DR001751.json",
+        "titulo": "We Are Worse at Love than Pandas",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001752",
+        "archivo": "DR001752.json",
+        "titulo": "50 Minutes Lover",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001753",
+        "archivo": "DR001753.json",
+        "titulo": "The Refutation of Sirius",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001754",
+        "archivo": "DR001754.json",
+        "titulo": "Yokohama Neighbors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001755",
+        "archivo": "DR001755.json",
+        "titulo": "Yokohama Neighbors Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001756",
+        "archivo": "DR001756.json",
+        "titulo": "Punch-Drunk Woman",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001757",
+        "archivo": "DR001757.json",
+        "titulo": "Punch-Drunk Woman Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001758",
+        "archivo": "DR001758.json",
+        "titulo": "A Lie Is a Lie, and a Lie Is a Lie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001759",
+        "archivo": "DR001759.json",
+        "titulo": "Kaedama Bravo!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001760",
+        "archivo": "DR001760.json",
+        "titulo": "The Incident Is Happening Around It",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-08-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001761",
+        "archivo": "DR001761.json",
+        "titulo": "The Incident Is Happening Around It 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-09-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001762",
+        "archivo": "DR001762.json",
+        "titulo": "The Incident Is Happening Around It 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001763",
+        "archivo": "DR001763.json",
+        "titulo": "Travel, Me, and a Cat",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001764",
+        "archivo": "DR001764.json",
+        "titulo": "Kitakata Kenzō's Water Margin",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001765",
+        "archivo": "DR001765.json",
+        "titulo": "Heartbreak Karuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001766",
+        "archivo": "DR001766.json",
+        "titulo": "Reborn: The Last Hero",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001767",
+        "archivo": "DR001767.json",
+        "titulo": "Borderless: Wide-Area Mobile Investigation Unit",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001768",
+        "archivo": "DR001768.json",
+        "titulo": "The 102nd Proposal",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001769",
+        "archivo": "DR001769.json",
+        "titulo": "Wednesday, Please Let My Husband Hold You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001770",
+        "archivo": "DR001770.json",
+        "titulo": "The Flowers of Evil",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001771",
+        "archivo": "DR001771.json",
+        "titulo": "Runashii",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001772",
+        "archivo": "DR001772.json",
+        "titulo": "Deep Revenge: The Housekeeper Who Abandoned Her Face",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001773",
+        "archivo": "DR001773.json",
+        "titulo": "Revenge of the Betrayed: Wives' Alliance",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001774",
+        "archivo": "DR001774.json",
+        "titulo": "Share",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-19",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001775",
+        "archivo": "DR001775.json",
+        "titulo": "Dogukai-san Is a Secretly Affectionate Boss",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001776",
+        "archivo": "DR001776.json",
+        "titulo": "Rosanjin's Kitchen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001777",
+        "archivo": "DR001777.json",
+        "titulo": "I Win Because I'm Cunning and Cute",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001778",
+        "archivo": "DR001778.json",
+        "titulo": "We Did It for the Best of Reasons: The Trial of Men's Failures",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001779",
+        "archivo": "DR001779.json",
+        "titulo": "Before You Are Sentenced to Death",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001780",
+        "archivo": "DR001780.json",
+        "titulo": "That Genius Is Obsessed with His Fake Girlfriend",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001781",
+        "archivo": "DR001781.json",
+        "titulo": "That Night, I Became Pregnant with the President's Child",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001782",
+        "archivo": "DR001782.json",
+        "titulo": "Is It Wrong for a Girl to Take the Lead?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001783",
+        "archivo": "DR001783.json",
+        "titulo": "Netajo",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001784",
+        "archivo": "DR001784.json",
+        "titulo": "The Detective Returns to Square One",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001785",
+        "archivo": "DR001785.json",
+        "titulo": "Draft King: Border Line",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001786",
+        "archivo": "DR001786.json",
+        "titulo": "The Husband with Three Months to Live",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001787",
+        "archivo": "DR001787.json",
+        "titulo": "The Solitary Gourmet Season 11",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001788",
+        "archivo": "DR001788.json",
+        "titulo": "The Essence of Weekend Travel Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001789",
+        "archivo": "DR001789.json",
+        "titulo": "Tatsuki-sensei Is Too Sweet!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001790",
+        "archivo": "DR001790.json",
+        "titulo": "I Fell in Love with a Terminator",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001791",
+        "archivo": "DR001791.json",
+        "titulo": "The Time Agent",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001792",
+        "archivo": "DR001792.json",
+        "titulo": "One Vote from the Galaxy",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001793",
+        "archivo": "DR001793.json",
+        "titulo": "Convenience Store Brothers: Tenderness Mojiko Koganemura Store",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001794",
+        "archivo": "DR001794.json",
+        "titulo": "Emiri and Maria",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001795",
+        "archivo": "DR001795.json",
+        "titulo": "Shall We Stop Being Best Friends Now?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-25",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001796",
+        "archivo": "DR001796.json",
+        "titulo": "Spinnerbait",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001797",
+        "archivo": "DR001797.json",
+        "titulo": "Mushoran Mitsuboshi",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001798",
+        "archivo": "DR001798.json",
+        "titulo": "BLOOD & SWEAT",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001799",
+        "archivo": "DR001799.json",
+        "titulo": "Error",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001800",
+        "archivo": "DR001800.json",
+        "titulo": "Ten Cuts to Fell a Tree",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
+      },
+      {
+        "codigo": "DR001801",
+        "archivo": "DR001801.json",
+        "titulo": "My Offset Diary",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta portada"
       }
     ],
     "sinSinopsis": [
@@ -7671,6 +8811,1146 @@
         "revisado": false,
         "estreno": "2026-02-08",
         "finalizacion": "2026-02-08",
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001726",
+        "archivo": "DR001726.json",
+        "titulo": "He's Definitely My Husband",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001727",
+        "archivo": "DR001727.json",
+        "titulo": "Kimbap to Onigiri",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001728",
+        "archivo": "DR001728.json",
+        "titulo": "The Uncertain Court of Themis",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001729",
+        "archivo": "DR001729.json",
+        "titulo": "Kurosaki-san's Unwavering Love",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001730",
+        "archivo": "DR001730.json",
+        "titulo": "Predatory Marriage",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001731",
+        "archivo": "DR001731.json",
+        "titulo": "AKIBA LOST",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001732",
+        "archivo": "DR001732.json",
+        "titulo": "The Narcotics Agent and the Mad Dog",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001733",
+        "archivo": "DR001733.json",
+        "titulo": "Something About Winter, Something About Spring",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001734",
+        "archivo": "DR001734.json",
+        "titulo": "Writing Erotic Novels in the Reiwa Era",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001735",
+        "archivo": "DR001735.json",
+        "titulo": "Are You a Reserve Self-Defense Hero?!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001736",
+        "archivo": "DR001736.json",
+        "titulo": "Holy Love Survivors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001737",
+        "archivo": "DR001737.json",
+        "titulo": "Is This Love a Mistake?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001738",
+        "archivo": "DR001738.json",
+        "titulo": "Yukari-kun's Gap Is Unfair",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-02-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001739",
+        "archivo": "DR001739.json",
+        "titulo": "Game Change",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001740",
+        "archivo": "DR001740.json",
+        "titulo": "The Ransom Is a Kidnapping",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001741",
+        "archivo": "DR001741.json",
+        "titulo": "The Faceless Patient: Save or Judge",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001742",
+        "archivo": "DR001742.json",
+        "titulo": "I Thought It Wasn't About Looks",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001743",
+        "archivo": "DR001743.json",
+        "titulo": "Professional: Insurance Investigator Ren Amane",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001744",
+        "archivo": "DR001744.json",
+        "titulo": "Save, Be Devoured",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001745",
+        "archivo": "DR001745.json",
+        "titulo": "I Shouldn't Have Loved You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001746",
+        "archivo": "DR001746.json",
+        "titulo": "The Housewife of the Forensic Science Lab",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001747",
+        "archivo": "DR001747.json",
+        "titulo": "Marriage Hunting Battlefield 37",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001748",
+        "archivo": "DR001748.json",
+        "titulo": "Even If You Become an Adult",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001749",
+        "archivo": "DR001749.json",
+        "titulo": "We Are Bad Barbers",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001750",
+        "archivo": "DR001750.json",
+        "titulo": "Please Teach Me, Fujishima-san!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001751",
+        "archivo": "DR001751.json",
+        "titulo": "We Are Worse at Love than Pandas",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001752",
+        "archivo": "DR001752.json",
+        "titulo": "50 Minutes Lover",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001753",
+        "archivo": "DR001753.json",
+        "titulo": "The Refutation of Sirius",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001754",
+        "archivo": "DR001754.json",
+        "titulo": "Yokohama Neighbors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001755",
+        "archivo": "DR001755.json",
+        "titulo": "Yokohama Neighbors Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001756",
+        "archivo": "DR001756.json",
+        "titulo": "Punch-Drunk Woman",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001757",
+        "archivo": "DR001757.json",
+        "titulo": "Punch-Drunk Woman Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001758",
+        "archivo": "DR001758.json",
+        "titulo": "A Lie Is a Lie, and a Lie Is a Lie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001759",
+        "archivo": "DR001759.json",
+        "titulo": "Kaedama Bravo!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001760",
+        "archivo": "DR001760.json",
+        "titulo": "The Incident Is Happening Around It",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-08-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001761",
+        "archivo": "DR001761.json",
+        "titulo": "The Incident Is Happening Around It 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-09-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001762",
+        "archivo": "DR001762.json",
+        "titulo": "The Incident Is Happening Around It 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001763",
+        "archivo": "DR001763.json",
+        "titulo": "Travel, Me, and a Cat",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001764",
+        "archivo": "DR001764.json",
+        "titulo": "Kitakata Kenzō's Water Margin",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001765",
+        "archivo": "DR001765.json",
+        "titulo": "Heartbreak Karuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001766",
+        "archivo": "DR001766.json",
+        "titulo": "Reborn: The Last Hero",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001767",
+        "archivo": "DR001767.json",
+        "titulo": "Borderless: Wide-Area Mobile Investigation Unit",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001768",
+        "archivo": "DR001768.json",
+        "titulo": "The 102nd Proposal",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001769",
+        "archivo": "DR001769.json",
+        "titulo": "Wednesday, Please Let My Husband Hold You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001770",
+        "archivo": "DR001770.json",
+        "titulo": "The Flowers of Evil",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001771",
+        "archivo": "DR001771.json",
+        "titulo": "Runashii",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001772",
+        "archivo": "DR001772.json",
+        "titulo": "Deep Revenge: The Housekeeper Who Abandoned Her Face",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001773",
+        "archivo": "DR001773.json",
+        "titulo": "Revenge of the Betrayed: Wives' Alliance",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001774",
+        "archivo": "DR001774.json",
+        "titulo": "Share",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-19",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001775",
+        "archivo": "DR001775.json",
+        "titulo": "Dogukai-san Is a Secretly Affectionate Boss",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001776",
+        "archivo": "DR001776.json",
+        "titulo": "Rosanjin's Kitchen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001777",
+        "archivo": "DR001777.json",
+        "titulo": "I Win Because I'm Cunning and Cute",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001778",
+        "archivo": "DR001778.json",
+        "titulo": "We Did It for the Best of Reasons: The Trial of Men's Failures",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001779",
+        "archivo": "DR001779.json",
+        "titulo": "Before You Are Sentenced to Death",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001780",
+        "archivo": "DR001780.json",
+        "titulo": "That Genius Is Obsessed with His Fake Girlfriend",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001781",
+        "archivo": "DR001781.json",
+        "titulo": "That Night, I Became Pregnant with the President's Child",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001782",
+        "archivo": "DR001782.json",
+        "titulo": "Is It Wrong for a Girl to Take the Lead?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001783",
+        "archivo": "DR001783.json",
+        "titulo": "Netajo",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001784",
+        "archivo": "DR001784.json",
+        "titulo": "The Detective Returns to Square One",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001785",
+        "archivo": "DR001785.json",
+        "titulo": "Draft King: Border Line",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001786",
+        "archivo": "DR001786.json",
+        "titulo": "The Husband with Three Months to Live",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001787",
+        "archivo": "DR001787.json",
+        "titulo": "The Solitary Gourmet Season 11",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001788",
+        "archivo": "DR001788.json",
+        "titulo": "The Essence of Weekend Travel Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001789",
+        "archivo": "DR001789.json",
+        "titulo": "Tatsuki-sensei Is Too Sweet!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001790",
+        "archivo": "DR001790.json",
+        "titulo": "I Fell in Love with a Terminator",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001791",
+        "archivo": "DR001791.json",
+        "titulo": "The Time Agent",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001792",
+        "archivo": "DR001792.json",
+        "titulo": "One Vote from the Galaxy",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001793",
+        "archivo": "DR001793.json",
+        "titulo": "Convenience Store Brothers: Tenderness Mojiko Koganemura Store",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001794",
+        "archivo": "DR001794.json",
+        "titulo": "Emiri and Maria",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001795",
+        "archivo": "DR001795.json",
+        "titulo": "Shall We Stop Being Best Friends Now?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-25",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001796",
+        "archivo": "DR001796.json",
+        "titulo": "Spinnerbait",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001797",
+        "archivo": "DR001797.json",
+        "titulo": "Mushoran Mitsuboshi",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001798",
+        "archivo": "DR001798.json",
+        "titulo": "BLOOD & SWEAT",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001799",
+        "archivo": "DR001799.json",
+        "titulo": "Error",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001800",
+        "archivo": "DR001800.json",
+        "titulo": "Ten Cuts to Fell a Tree",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta sinopsis"
+      },
+      {
+        "codigo": "DR001801",
+        "archivo": "DR001801.json",
+        "titulo": "My Offset Diary",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-05",
+        "finalizacion": null,
         "episodios": null,
         "motivo": "Falta sinopsis"
       }
@@ -22192,6 +24472,1146 @@
         "estreno": "2026-02-10",
         "finalizacion": "2026-03-10",
         "episodios": 2,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001726",
+        "archivo": "DR001726.json",
+        "titulo": "He's Definitely My Husband",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001727",
+        "archivo": "DR001727.json",
+        "titulo": "Kimbap to Onigiri",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001728",
+        "archivo": "DR001728.json",
+        "titulo": "The Uncertain Court of Themis",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001729",
+        "archivo": "DR001729.json",
+        "titulo": "Kurosaki-san's Unwavering Love",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001730",
+        "archivo": "DR001730.json",
+        "titulo": "Predatory Marriage",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001731",
+        "archivo": "DR001731.json",
+        "titulo": "AKIBA LOST",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001732",
+        "archivo": "DR001732.json",
+        "titulo": "The Narcotics Agent and the Mad Dog",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001733",
+        "archivo": "DR001733.json",
+        "titulo": "Something About Winter, Something About Spring",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001734",
+        "archivo": "DR001734.json",
+        "titulo": "Writing Erotic Novels in the Reiwa Era",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001735",
+        "archivo": "DR001735.json",
+        "titulo": "Are You a Reserve Self-Defense Hero?!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001736",
+        "archivo": "DR001736.json",
+        "titulo": "Holy Love Survivors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001737",
+        "archivo": "DR001737.json",
+        "titulo": "Is This Love a Mistake?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001738",
+        "archivo": "DR001738.json",
+        "titulo": "Yukari-kun's Gap Is Unfair",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-02-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001739",
+        "archivo": "DR001739.json",
+        "titulo": "Game Change",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001740",
+        "archivo": "DR001740.json",
+        "titulo": "The Ransom Is a Kidnapping",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001741",
+        "archivo": "DR001741.json",
+        "titulo": "The Faceless Patient: Save or Judge",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001742",
+        "archivo": "DR001742.json",
+        "titulo": "I Thought It Wasn't About Looks",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001743",
+        "archivo": "DR001743.json",
+        "titulo": "Professional: Insurance Investigator Ren Amane",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001744",
+        "archivo": "DR001744.json",
+        "titulo": "Save, Be Devoured",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001745",
+        "archivo": "DR001745.json",
+        "titulo": "I Shouldn't Have Loved You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001746",
+        "archivo": "DR001746.json",
+        "titulo": "The Housewife of the Forensic Science Lab",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001747",
+        "archivo": "DR001747.json",
+        "titulo": "Marriage Hunting Battlefield 37",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001748",
+        "archivo": "DR001748.json",
+        "titulo": "Even If You Become an Adult",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001749",
+        "archivo": "DR001749.json",
+        "titulo": "We Are Bad Barbers",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001750",
+        "archivo": "DR001750.json",
+        "titulo": "Please Teach Me, Fujishima-san!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001751",
+        "archivo": "DR001751.json",
+        "titulo": "We Are Worse at Love than Pandas",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001752",
+        "archivo": "DR001752.json",
+        "titulo": "50 Minutes Lover",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001753",
+        "archivo": "DR001753.json",
+        "titulo": "The Refutation of Sirius",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001754",
+        "archivo": "DR001754.json",
+        "titulo": "Yokohama Neighbors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001755",
+        "archivo": "DR001755.json",
+        "titulo": "Yokohama Neighbors Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001756",
+        "archivo": "DR001756.json",
+        "titulo": "Punch-Drunk Woman",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001757",
+        "archivo": "DR001757.json",
+        "titulo": "Punch-Drunk Woman Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001758",
+        "archivo": "DR001758.json",
+        "titulo": "A Lie Is a Lie, and a Lie Is a Lie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001759",
+        "archivo": "DR001759.json",
+        "titulo": "Kaedama Bravo!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001760",
+        "archivo": "DR001760.json",
+        "titulo": "The Incident Is Happening Around It",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-08-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001761",
+        "archivo": "DR001761.json",
+        "titulo": "The Incident Is Happening Around It 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-09-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001762",
+        "archivo": "DR001762.json",
+        "titulo": "The Incident Is Happening Around It 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001763",
+        "archivo": "DR001763.json",
+        "titulo": "Travel, Me, and a Cat",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001764",
+        "archivo": "DR001764.json",
+        "titulo": "Kitakata Kenzō's Water Margin",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001765",
+        "archivo": "DR001765.json",
+        "titulo": "Heartbreak Karuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001766",
+        "archivo": "DR001766.json",
+        "titulo": "Reborn: The Last Hero",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001767",
+        "archivo": "DR001767.json",
+        "titulo": "Borderless: Wide-Area Mobile Investigation Unit",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001768",
+        "archivo": "DR001768.json",
+        "titulo": "The 102nd Proposal",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001769",
+        "archivo": "DR001769.json",
+        "titulo": "Wednesday, Please Let My Husband Hold You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001770",
+        "archivo": "DR001770.json",
+        "titulo": "The Flowers of Evil",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001771",
+        "archivo": "DR001771.json",
+        "titulo": "Runashii",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001772",
+        "archivo": "DR001772.json",
+        "titulo": "Deep Revenge: The Housekeeper Who Abandoned Her Face",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001773",
+        "archivo": "DR001773.json",
+        "titulo": "Revenge of the Betrayed: Wives' Alliance",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001774",
+        "archivo": "DR001774.json",
+        "titulo": "Share",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-19",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001775",
+        "archivo": "DR001775.json",
+        "titulo": "Dogukai-san Is a Secretly Affectionate Boss",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001776",
+        "archivo": "DR001776.json",
+        "titulo": "Rosanjin's Kitchen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001777",
+        "archivo": "DR001777.json",
+        "titulo": "I Win Because I'm Cunning and Cute",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001778",
+        "archivo": "DR001778.json",
+        "titulo": "We Did It for the Best of Reasons: The Trial of Men's Failures",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001779",
+        "archivo": "DR001779.json",
+        "titulo": "Before You Are Sentenced to Death",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001780",
+        "archivo": "DR001780.json",
+        "titulo": "That Genius Is Obsessed with His Fake Girlfriend",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001781",
+        "archivo": "DR001781.json",
+        "titulo": "That Night, I Became Pregnant with the President's Child",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001782",
+        "archivo": "DR001782.json",
+        "titulo": "Is It Wrong for a Girl to Take the Lead?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001783",
+        "archivo": "DR001783.json",
+        "titulo": "Netajo",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001784",
+        "archivo": "DR001784.json",
+        "titulo": "The Detective Returns to Square One",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001785",
+        "archivo": "DR001785.json",
+        "titulo": "Draft King: Border Line",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001786",
+        "archivo": "DR001786.json",
+        "titulo": "The Husband with Three Months to Live",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001787",
+        "archivo": "DR001787.json",
+        "titulo": "The Solitary Gourmet Season 11",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001788",
+        "archivo": "DR001788.json",
+        "titulo": "The Essence of Weekend Travel Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001789",
+        "archivo": "DR001789.json",
+        "titulo": "Tatsuki-sensei Is Too Sweet!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001790",
+        "archivo": "DR001790.json",
+        "titulo": "I Fell in Love with a Terminator",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001791",
+        "archivo": "DR001791.json",
+        "titulo": "The Time Agent",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001792",
+        "archivo": "DR001792.json",
+        "titulo": "One Vote from the Galaxy",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001793",
+        "archivo": "DR001793.json",
+        "titulo": "Convenience Store Brothers: Tenderness Mojiko Koganemura Store",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001794",
+        "archivo": "DR001794.json",
+        "titulo": "Emiri and Maria",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001795",
+        "archivo": "DR001795.json",
+        "titulo": "Shall We Stop Being Best Friends Now?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-25",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001796",
+        "archivo": "DR001796.json",
+        "titulo": "Spinnerbait",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001797",
+        "archivo": "DR001797.json",
+        "titulo": "Mushoran Mitsuboshi",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001798",
+        "archivo": "DR001798.json",
+        "titulo": "BLOOD & SWEAT",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001799",
+        "archivo": "DR001799.json",
+        "titulo": "Error",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001800",
+        "archivo": "DR001800.json",
+        "titulo": "Ten Cuts to Fell a Tree",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Falta reparto/personas"
+      },
+      {
+        "codigo": "DR001801",
+        "archivo": "DR001801.json",
+        "titulo": "My Offset Diary",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-05",
+        "finalizacion": null,
+        "episodios": null,
         "motivo": "Falta reparto/personas"
       }
     ],
@@ -49072,6 +52492,1146 @@
         "finalizacion": "2026-03-22",
         "episodios": 9,
         "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001726",
+        "archivo": "DR001726.json",
+        "titulo": "He's Definitely My Husband",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001727",
+        "archivo": "DR001727.json",
+        "titulo": "Kimbap to Onigiri",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001728",
+        "archivo": "DR001728.json",
+        "titulo": "The Uncertain Court of Themis",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001729",
+        "archivo": "DR001729.json",
+        "titulo": "Kurosaki-san's Unwavering Love",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001730",
+        "archivo": "DR001730.json",
+        "titulo": "Predatory Marriage",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001731",
+        "archivo": "DR001731.json",
+        "titulo": "AKIBA LOST",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001732",
+        "archivo": "DR001732.json",
+        "titulo": "The Narcotics Agent and the Mad Dog",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001733",
+        "archivo": "DR001733.json",
+        "titulo": "Something About Winter, Something About Spring",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001734",
+        "archivo": "DR001734.json",
+        "titulo": "Writing Erotic Novels in the Reiwa Era",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001735",
+        "archivo": "DR001735.json",
+        "titulo": "Are You a Reserve Self-Defense Hero?!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001736",
+        "archivo": "DR001736.json",
+        "titulo": "Holy Love Survivors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001737",
+        "archivo": "DR001737.json",
+        "titulo": "Is This Love a Mistake?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001738",
+        "archivo": "DR001738.json",
+        "titulo": "Yukari-kun's Gap Is Unfair",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-02-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001739",
+        "archivo": "DR001739.json",
+        "titulo": "Game Change",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001740",
+        "archivo": "DR001740.json",
+        "titulo": "The Ransom Is a Kidnapping",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001741",
+        "archivo": "DR001741.json",
+        "titulo": "The Faceless Patient: Save or Judge",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001742",
+        "archivo": "DR001742.json",
+        "titulo": "I Thought It Wasn't About Looks",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001743",
+        "archivo": "DR001743.json",
+        "titulo": "Professional: Insurance Investigator Ren Amane",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001744",
+        "archivo": "DR001744.json",
+        "titulo": "Save, Be Devoured",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001745",
+        "archivo": "DR001745.json",
+        "titulo": "I Shouldn't Have Loved You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001746",
+        "archivo": "DR001746.json",
+        "titulo": "The Housewife of the Forensic Science Lab",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001747",
+        "archivo": "DR001747.json",
+        "titulo": "Marriage Hunting Battlefield 37",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001748",
+        "archivo": "DR001748.json",
+        "titulo": "Even If You Become an Adult",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001749",
+        "archivo": "DR001749.json",
+        "titulo": "We Are Bad Barbers",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001750",
+        "archivo": "DR001750.json",
+        "titulo": "Please Teach Me, Fujishima-san!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001751",
+        "archivo": "DR001751.json",
+        "titulo": "We Are Worse at Love than Pandas",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001752",
+        "archivo": "DR001752.json",
+        "titulo": "50 Minutes Lover",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001753",
+        "archivo": "DR001753.json",
+        "titulo": "The Refutation of Sirius",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001754",
+        "archivo": "DR001754.json",
+        "titulo": "Yokohama Neighbors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001755",
+        "archivo": "DR001755.json",
+        "titulo": "Yokohama Neighbors Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001756",
+        "archivo": "DR001756.json",
+        "titulo": "Punch-Drunk Woman",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001757",
+        "archivo": "DR001757.json",
+        "titulo": "Punch-Drunk Woman Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001758",
+        "archivo": "DR001758.json",
+        "titulo": "A Lie Is a Lie, and a Lie Is a Lie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001759",
+        "archivo": "DR001759.json",
+        "titulo": "Kaedama Bravo!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001760",
+        "archivo": "DR001760.json",
+        "titulo": "The Incident Is Happening Around It",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-08-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001761",
+        "archivo": "DR001761.json",
+        "titulo": "The Incident Is Happening Around It 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-09-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001762",
+        "archivo": "DR001762.json",
+        "titulo": "The Incident Is Happening Around It 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001763",
+        "archivo": "DR001763.json",
+        "titulo": "Travel, Me, and a Cat",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001764",
+        "archivo": "DR001764.json",
+        "titulo": "Kitakata Kenzō's Water Margin",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001765",
+        "archivo": "DR001765.json",
+        "titulo": "Heartbreak Karuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001766",
+        "archivo": "DR001766.json",
+        "titulo": "Reborn: The Last Hero",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001767",
+        "archivo": "DR001767.json",
+        "titulo": "Borderless: Wide-Area Mobile Investigation Unit",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001768",
+        "archivo": "DR001768.json",
+        "titulo": "The 102nd Proposal",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001769",
+        "archivo": "DR001769.json",
+        "titulo": "Wednesday, Please Let My Husband Hold You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001770",
+        "archivo": "DR001770.json",
+        "titulo": "The Flowers of Evil",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001771",
+        "archivo": "DR001771.json",
+        "titulo": "Runashii",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001772",
+        "archivo": "DR001772.json",
+        "titulo": "Deep Revenge: The Housekeeper Who Abandoned Her Face",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001773",
+        "archivo": "DR001773.json",
+        "titulo": "Revenge of the Betrayed: Wives' Alliance",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001774",
+        "archivo": "DR001774.json",
+        "titulo": "Share",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-19",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001775",
+        "archivo": "DR001775.json",
+        "titulo": "Dogukai-san Is a Secretly Affectionate Boss",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001776",
+        "archivo": "DR001776.json",
+        "titulo": "Rosanjin's Kitchen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001777",
+        "archivo": "DR001777.json",
+        "titulo": "I Win Because I'm Cunning and Cute",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001778",
+        "archivo": "DR001778.json",
+        "titulo": "We Did It for the Best of Reasons: The Trial of Men's Failures",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001779",
+        "archivo": "DR001779.json",
+        "titulo": "Before You Are Sentenced to Death",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001780",
+        "archivo": "DR001780.json",
+        "titulo": "That Genius Is Obsessed with His Fake Girlfriend",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001781",
+        "archivo": "DR001781.json",
+        "titulo": "That Night, I Became Pregnant with the President's Child",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001782",
+        "archivo": "DR001782.json",
+        "titulo": "Is It Wrong for a Girl to Take the Lead?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001783",
+        "archivo": "DR001783.json",
+        "titulo": "Netajo",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001784",
+        "archivo": "DR001784.json",
+        "titulo": "The Detective Returns to Square One",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001785",
+        "archivo": "DR001785.json",
+        "titulo": "Draft King: Border Line",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001786",
+        "archivo": "DR001786.json",
+        "titulo": "The Husband with Three Months to Live",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001787",
+        "archivo": "DR001787.json",
+        "titulo": "The Solitary Gourmet Season 11",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001788",
+        "archivo": "DR001788.json",
+        "titulo": "The Essence of Weekend Travel Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001789",
+        "archivo": "DR001789.json",
+        "titulo": "Tatsuki-sensei Is Too Sweet!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001790",
+        "archivo": "DR001790.json",
+        "titulo": "I Fell in Love with a Terminator",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001791",
+        "archivo": "DR001791.json",
+        "titulo": "The Time Agent",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001792",
+        "archivo": "DR001792.json",
+        "titulo": "One Vote from the Galaxy",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001793",
+        "archivo": "DR001793.json",
+        "titulo": "Convenience Store Brothers: Tenderness Mojiko Koganemura Store",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001794",
+        "archivo": "DR001794.json",
+        "titulo": "Emiri and Maria",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001795",
+        "archivo": "DR001795.json",
+        "titulo": "Shall We Stop Being Best Friends Now?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-25",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001796",
+        "archivo": "DR001796.json",
+        "titulo": "Spinnerbait",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001797",
+        "archivo": "DR001797.json",
+        "titulo": "Mushoran Mitsuboshi",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001798",
+        "archivo": "DR001798.json",
+        "titulo": "BLOOD & SWEAT",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001799",
+        "archivo": "DR001799.json",
+        "titulo": "Error",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001800",
+        "archivo": "DR001800.json",
+        "titulo": "Ten Cuts to Fell a Tree",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
+      },
+      {
+        "codigo": "DR001801",
+        "archivo": "DR001801.json",
+        "titulo": "My Offset Diary",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Faltan emisoras, productoras o plataformas"
       }
     ],
     "codigosRotos": [],
@@ -74928,6 +79488,1146 @@
         "finalizacion": "2012-12-08",
         "episodios": 1,
         "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001726",
+        "archivo": "DR001726.json",
+        "titulo": "He's Definitely My Husband",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001727",
+        "archivo": "DR001727.json",
+        "titulo": "Kimbap to Onigiri",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001728",
+        "archivo": "DR001728.json",
+        "titulo": "The Uncertain Court of Themis",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001729",
+        "archivo": "DR001729.json",
+        "titulo": "Kurosaki-san's Unwavering Love",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001730",
+        "archivo": "DR001730.json",
+        "titulo": "Predatory Marriage",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001731",
+        "archivo": "DR001731.json",
+        "titulo": "AKIBA LOST",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-13",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001732",
+        "archivo": "DR001732.json",
+        "titulo": "The Narcotics Agent and the Mad Dog",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001733",
+        "archivo": "DR001733.json",
+        "titulo": "Something About Winter, Something About Spring",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001734",
+        "archivo": "DR001734.json",
+        "titulo": "Writing Erotic Novels in the Reiwa Era",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001735",
+        "archivo": "DR001735.json",
+        "titulo": "Are You a Reserve Self-Defense Hero?!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001736",
+        "archivo": "DR001736.json",
+        "titulo": "Holy Love Survivors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001737",
+        "archivo": "DR001737.json",
+        "titulo": "Is This Love a Mistake?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001738",
+        "archivo": "DR001738.json",
+        "titulo": "Yukari-kun's Gap Is Unfair",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-02-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001739",
+        "archivo": "DR001739.json",
+        "titulo": "Game Change",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001740",
+        "archivo": "DR001740.json",
+        "titulo": "The Ransom Is a Kidnapping",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001741",
+        "archivo": "DR001741.json",
+        "titulo": "The Faceless Patient: Save or Judge",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001742",
+        "archivo": "DR001742.json",
+        "titulo": "I Thought It Wasn't About Looks",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "sin_estado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001743",
+        "archivo": "DR001743.json",
+        "titulo": "Professional: Insurance Investigator Ren Amane",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001744",
+        "archivo": "DR001744.json",
+        "titulo": "Save, Be Devoured",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001745",
+        "archivo": "DR001745.json",
+        "titulo": "I Shouldn't Have Loved You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001746",
+        "archivo": "DR001746.json",
+        "titulo": "The Housewife of the Forensic Science Lab",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001747",
+        "archivo": "DR001747.json",
+        "titulo": "Marriage Hunting Battlefield 37",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001748",
+        "archivo": "DR001748.json",
+        "titulo": "Even If You Become an Adult",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001749",
+        "archivo": "DR001749.json",
+        "titulo": "We Are Bad Barbers",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001750",
+        "archivo": "DR001750.json",
+        "titulo": "Please Teach Me, Fujishima-san!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001751",
+        "archivo": "DR001751.json",
+        "titulo": "We Are Worse at Love than Pandas",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001752",
+        "archivo": "DR001752.json",
+        "titulo": "50 Minutes Lover",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001753",
+        "archivo": "DR001753.json",
+        "titulo": "The Refutation of Sirius",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001754",
+        "archivo": "DR001754.json",
+        "titulo": "Yokohama Neighbors",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-10",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001755",
+        "archivo": "DR001755.json",
+        "titulo": "Yokohama Neighbors Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001756",
+        "archivo": "DR001756.json",
+        "titulo": "Punch-Drunk Woman",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001757",
+        "archivo": "DR001757.json",
+        "titulo": "Punch-Drunk Woman Season 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-29",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001758",
+        "archivo": "DR001758.json",
+        "titulo": "A Lie Is a Lie, and a Lie Is a Lie",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001759",
+        "archivo": "DR001759.json",
+        "titulo": "Kaedama Bravo!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-01-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001760",
+        "archivo": "DR001760.json",
+        "titulo": "The Incident Is Happening Around It",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2022,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2022-08-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001761",
+        "archivo": "DR001761.json",
+        "titulo": "The Incident Is Happening Around It 2",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2024,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2024-09-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001762",
+        "archivo": "DR001762.json",
+        "titulo": "The Incident Is Happening Around It 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001763",
+        "archivo": "DR001763.json",
+        "titulo": "Travel, Me, and a Cat",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001764",
+        "archivo": "DR001764.json",
+        "titulo": "Kitakata Kenzō's Water Margin",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-02-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001765",
+        "archivo": "DR001765.json",
+        "titulo": "Heartbreak Karuta",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001766",
+        "archivo": "DR001766.json",
+        "titulo": "Reborn: The Last Hero",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-14",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001767",
+        "archivo": "DR001767.json",
+        "titulo": "Borderless: Wide-Area Mobile Investigation Unit",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-08",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001768",
+        "archivo": "DR001768.json",
+        "titulo": "The 102nd Proposal",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001769",
+        "archivo": "DR001769.json",
+        "titulo": "Wednesday, Please Let My Husband Hold You",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001770",
+        "archivo": "DR001770.json",
+        "titulo": "The Flowers of Evil",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001771",
+        "archivo": "DR001771.json",
+        "titulo": "Runashii",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001772",
+        "archivo": "DR001772.json",
+        "titulo": "Deep Revenge: The Housekeeper Who Abandoned Her Face",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-09",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001773",
+        "archivo": "DR001773.json",
+        "titulo": "Revenge of the Betrayed: Wives' Alliance",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-01",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001774",
+        "archivo": "DR001774.json",
+        "titulo": "Share",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-19",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001775",
+        "archivo": "DR001775.json",
+        "titulo": "Dogukai-san Is a Secretly Affectionate Boss",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-06",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001776",
+        "archivo": "DR001776.json",
+        "titulo": "Rosanjin's Kitchen",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-31",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001777",
+        "archivo": "DR001777.json",
+        "titulo": "I Win Because I'm Cunning and Cute",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001778",
+        "archivo": "DR001778.json",
+        "titulo": "We Did It for the Best of Reasons: The Trial of Men's Failures",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001779",
+        "archivo": "DR001779.json",
+        "titulo": "Before You Are Sentenced to Death",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001780",
+        "archivo": "DR001780.json",
+        "titulo": "That Genius Is Obsessed with His Fake Girlfriend",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001781",
+        "archivo": "DR001781.json",
+        "titulo": "That Night, I Became Pregnant with the President's Child",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-16",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001782",
+        "archivo": "DR001782.json",
+        "titulo": "Is It Wrong for a Girl to Take the Lead?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-03-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001783",
+        "archivo": "DR001783.json",
+        "titulo": "Netajo",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001784",
+        "archivo": "DR001784.json",
+        "titulo": "The Detective Returns to Square One",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-17",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001785",
+        "archivo": "DR001785.json",
+        "titulo": "Draft King: Border Line",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-15",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001786",
+        "archivo": "DR001786.json",
+        "titulo": "The Husband with Three Months to Live",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-24",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001787",
+        "archivo": "DR001787.json",
+        "titulo": "The Solitary Gourmet Season 11",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001788",
+        "archivo": "DR001788.json",
+        "titulo": "The Essence of Weekend Travel Season 3",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-03",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001789",
+        "archivo": "DR001789.json",
+        "titulo": "Tatsuki-sensei Is Too Sweet!",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001790",
+        "archivo": "DR001790.json",
+        "titulo": "I Fell in Love with a Terminator",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-04",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001791",
+        "archivo": "DR001791.json",
+        "titulo": "The Time Agent",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-11",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001792",
+        "archivo": "DR001792.json",
+        "titulo": "One Vote from the Galaxy",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-20",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001793",
+        "archivo": "DR001793.json",
+        "titulo": "Convenience Store Brothers: Tenderness Mojiko Koganemura Store",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-28",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001794",
+        "archivo": "DR001794.json",
+        "titulo": "Emiri and Maria",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-18",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001795",
+        "archivo": "DR001795.json",
+        "titulo": "Shall We Stop Being Best Friends Now?",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-25",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001796",
+        "archivo": "DR001796.json",
+        "titulo": "Spinnerbait",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-30",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001797",
+        "archivo": "DR001797.json",
+        "titulo": "Mushoran Mitsuboshi",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-05-23",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001798",
+        "archivo": "DR001798.json",
+        "titulo": "BLOOD & SWEAT",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001799",
+        "archivo": "DR001799.json",
+        "titulo": "Error",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001800",
+        "archivo": "DR001800.json",
+        "titulo": "Ten Cuts to Fell a Tree",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-12",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
+      },
+      {
+        "codigo": "DR001801",
+        "archivo": "DR001801.json",
+        "titulo": "My Offset Diary",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-06-05",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Pendiente de revisión: revisado no es true"
       }
     ],
     "noActivos": [
@@ -74959,6 +80659,22 @@
         "estreno": "2026-07-11",
         "finalizacion": "2026-08-01",
         "episodios": 4,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001077",
+        "archivo": "DR001077.json",
+        "titulo": "Merry Berry Love",
+        "pais": [
+          "JP",
+          "KR"
+        ],
+        "anio": 2026,
+        "estado": "en_emision",
+        "revisado": false,
+        "estreno": "2026-10-07",
+        "finalizacion": null,
+        "episodios": 12,
         "motivo": "Ficha marcada como no activa"
       },
       {
@@ -75032,6 +80748,21 @@
         "estado": "finalizado",
         "revisado": false,
         "estreno": "2026-09-07",
+        "finalizacion": null,
+        "episodios": null,
+        "motivo": "Ficha marcada como no activa"
+      },
+      {
+        "codigo": "DR001779",
+        "archivo": "DR001779.json",
+        "titulo": "Before You Are Sentenced to Death",
+        "pais": [
+          "JP"
+        ],
+        "anio": 2026,
+        "estado": "finalizado",
+        "revisado": false,
+        "estreno": "2026-04-02",
         "finalizacion": null,
         "episodios": null,
         "motivo": "Ficha marcada como no activa"

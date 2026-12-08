@@ -1,20 +1,20 @@
-📋 AUDITORÍA DE MANTENIMIENTO (2026-12-07)
+📋 AUDITORÍA DE MANTENIMIENTO (2026-12-08)
 ==================================================
-Progreso de revisión: 0 / 1722 fichas cerradas (0.0%)
-Pendientes de revisar: 1722
+Progreso de revisión: 0 / 1798 fichas cerradas (0.0%)
+Pendientes de revisar: 1798
 --------------------------------------------------
 • En emisión: 103
 • Próximos / Anunciados: 99
 • Alertas de fechas desfasadas: 10
 • Especiales por revisar/migrar (no revisados): 125
-• Sin portada (no revisados): 123
-• Sin sinopsis (no revisados): 49
-• Sin reparto/personas (no revisados): 967
+• Sin portada (no revisados): 199
+• Sin sinopsis (no revisados): 125
+• Sin reparto/personas (no revisados): 1043
 • Reparto sin PR (no revisados): 373
-• Sin entidades (no revisados): 1417
+• Sin entidades (no revisados): 1493
 • Códigos rotos (global): 0
 • Errores en JSON: 0
-• Pendientes de revisión: 1722
+• Pendientes de revisión: 1798
 ==================================================
 
 --- ALERTAS DE FECHAS DESFASADAS (10) ---
