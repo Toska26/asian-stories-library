@@ -1,10 +1,14 @@
 {
   "codigo": "DR001146",
   "bl": false,
-  "titulo": "Kyūmei Byōtō 24-ji — Temporada 1",
+  "titulo": "Emergency Room 24 Hours",
   "tituloOriginal": "救命病棟24時",
-  "alias": ["Emergency Room 24 Hours", "救命病棟24時 第1シリーズ"],
-  "pais": ["JP"],
+  "alias": [
+    "Kyūmei Byōtō 24-ji"
+  ],
+  "pais": [
+    "JP"
+  ],
   "idioma": "ja",
   "anio": 1999,
   "tipo": "DR",
@@ -20,29 +24,119 @@
   "estado": "finalizado",
   "estreno": "1999-01-05",
   "finalizacion": "1999-03-23",
-  "generos": ["Drama", "Médico"],
+  "generos": [
+    "Drama",
+    "Médico"
+  ],
   "tags": [
-    "Medicina", "Hospital", "Urgencias", "Emergencias médicas",
-    "Médicos", "Enfermería", "Cirugía", "Residentes",
-    "Relaciones profesionales", "Trabajo en equipo",
-    "Ética médica", "Superación personal", "Vida y muerte"
+    "Medicina",
+    "Hospital",
+    "Urgencias",
+    "Emergencias médicas",
+    "Médicos",
+    "Enfermería",
+    "Cirugía",
+    "Residentes",
+    "Relaciones profesionales",
+    "Trabajo en equipo",
+    "Ética médica",
+    "Superación personal",
+    "Vida y muerte"
   ],
   "personas": [
-    {"nombre": "Shindo Issei", "persona": "PR001309", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kojima Kaede", "persona": "PR001310", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Sakurai Yuki", "persona": "PR001311", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Ochiai Masato", "persona": "PR001312", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Sakai Shinichi", "persona": "PR001186", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kikuchi Tamotsu", "persona": "PR001264", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Tada Kazuhiko", "persona": "PR001313", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Tao Ruriko", "persona": "PR001314", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Igarashi Kyoko", "persona": "PR001315", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Kanzaki Aiko", "persona": "PR001316", "funcion": ["Actor"], "principal": false},
-    {"persona": "PR001383", "funcion": ["Guionista"]}
+    {
+      "nombre": "Shindo Issei",
+      "persona": "PR001309",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kojima Kaede",
+      "persona": "PR001310",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakurai Yuki",
+      "persona": "PR001311",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Ochiai Masato",
+      "persona": "PR001312",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakai Shinichi",
+      "persona": "PR001186",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kikuchi Tamotsu",
+      "persona": "PR001264",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tada Kazuhiko",
+      "persona": "PR001313",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tao Ruriko",
+      "persona": "PR001314",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Igarashi Kyoko",
+      "persona": "PR001315",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kanzaki Aiko",
+      "persona": "PR001316",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "persona": "PR001383",
+      "funcion": [
+        "Guionista"
+      ]
+    }
   ],
   "ships": [
     {
-      "personajes": ["Ochiai Masato", "Igarashi Kyoko"],
+      "personajes": [
+        "Ochiai Masato",
+        "Igarashi Kyoko"
+      ],
       "multimedia": []
     }
   ],
@@ -58,7 +152,9 @@
   "relaciones": [],
   "sinopsis": "En el centro de emergencias de un gran hospital de Tokio, el brillante cirujano Issei Shindo y la joven residente Kaede Kojima comienzan una complicada relación profesional. Sus diferentes formas de entender la medicina provocan continuos enfrentamientos, pero el trabajo diario, las urgencias y las vidas que dependen de ellos les obligan a aprender a confiar el uno en el otro. Junto al resto del equipo médico y de enfermería, deberán enfrentarse a las exigencias físicas y emocionales de un servicio donde cada decisión puede marcar la diferencia entre la vida y la muerte.",
   "multimedia": {
-    "portada": ["https://i.mydramalist.com/G1wlyf.jpg"],
+    "portada": [
+      "https://i.mydramalist.com/G1wlyf.jpg"
+    ],
     "trailer": [],
     "teaser": [],
     "pilot": [],
