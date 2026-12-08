@@ -1,10 +1,14 @@
 {
   "codigo": "DR001151",
   "bl": false,
-  "titulo": "Kyūmei Byōtō 24-ji — Temporada 6",
+  "titulo": "Emergency Room 24 Hours Season 6",
   "tituloOriginal": "救命病棟24時",
-  "alias": ["Emergency Room 24 Hours 6", "救命病棟24時 第6シリーズ"],
-  "pais": ["JP"],
+  "alias": [
+    "Kyūmei Byōtō 24-ji 6"
+  ],
+  "pais": [
+    "JP"
+  ],
   "idioma": "ja",
   "anio": 2026,
   "tipo": "DR",
@@ -20,36 +24,187 @@
   "estado": "en_emision",
   "estreno": "2026-10-12",
   "finalizacion": null,
-  "generos": ["Drama", "Médico"],
+  "generos": [
+    "Drama",
+    "Médico"
+  ],
   "tags": [
-    "Medicina", "Hospital", "Urgencias", "Emergencias médicas",
-    "Médicos", "Enfermería", "Residentes", "Formación médica",
-    "Trabajo en equipo", "Liderazgo", "Ética médica",
-    "Conflictos profesionales", "Superación personal", "Vida y muerte"
+    "Medicina",
+    "Hospital",
+    "Urgencias",
+    "Emergencias médicas",
+    "Médicos",
+    "Enfermería",
+    "Residentes",
+    "Formación médica",
+    "Trabajo en equipo",
+    "Liderazgo",
+    "Ética médica",
+    "Conflictos profesionales",
+    "Superación personal",
+    "Vida y muerte"
   ],
   "personas": [
-    {"nombre": "Shindo Issei", "persona": "PR001309", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kojima Kaede", "persona": "PR001310", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Miyazawa Ren", "persona": "PR001359", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Amano Tomoya", "persona": "PR001360", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Hiiragi Amira", "persona": "PR001361", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Tanaka Mei", "persona": "PR001362", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Nagara Tappei", "persona": "PR001363", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Azechi Yuka", "persona": "PR001364", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Kanno Shinya", "persona": "PR001365", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Masuda Tokichiro", "persona": "PR001366", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Sawa Yosuke", "persona": "PR001367", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Tobano Tsubaki", "persona": "PR001368", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Tsuji Tomohiro", "persona": "PR001248", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Ochiai Masato", "persona": "PR001312", "funcion": ["Actor"], "principal": false},
-    {"persona": "PR001387", "funcion": ["Guionista"]},
-    {"persona": "PR001393", "funcion": ["Guionista"]},
-    {"persona": "PR001394", "funcion": ["Guionista"]},
-    {"persona": "PR001392", "funcion": ["Guionista"]},
-    {"persona": "PR001398", "funcion": ["Director"]},
-    {"persona": "PR001409", "funcion": ["Director"]},
-    {"persona": "PR001410", "funcion": ["Director"]},
-    {"persona": "PR001411", "funcion": ["Director"]}
+    {
+      "nombre": "Shindo Issei",
+      "persona": "PR001309",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kojima Kaede",
+      "persona": "PR001310",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Miyazawa Ren",
+      "persona": "PR001359",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Amano Tomoya",
+      "persona": "PR001360",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hiiragi Amira",
+      "persona": "PR001361",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Tanaka Mei",
+      "persona": "PR001362",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Nagara Tappei",
+      "persona": "PR001363",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Azechi Yuka",
+      "persona": "PR001364",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kanno Shinya",
+      "persona": "PR001365",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Masuda Tokichiro",
+      "persona": "PR001366",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sawa Yosuke",
+      "persona": "PR001367",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tobano Tsubaki",
+      "persona": "PR001368",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tsuji Tomohiro",
+      "persona": "PR001248",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Ochiai Masato",
+      "persona": "PR001312",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "persona": "PR001387",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001393",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001394",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001392",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001398",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001409",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001410",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001411",
+      "funcion": [
+        "Director"
+      ]
+    }
   ],
   "ships": [],
   "entidades": [],
@@ -57,8 +212,12 @@
   "relaciones": [],
   "sinopsis": "Trece años después, el equipo de emergencias vuelve a reunirse con nuevos profesionales y viejos conocidos. Kaede Kojima continúa trabajando para salvar vidas, mientras el joven médico Ren Miyazawa y sus compañeros se enfrentan a las exigencias de un servicio que no despierta el mismo interés en todos. La llegada de nuevos residentes, sus diferencias de actitud y la presión de atender a pacientes en situaciones críticas obligarán a cada integrante a cuestionar qué significa realmente ser médico de urgencias.",
   "multimedia": {
-    "portada": ["https://i.mydramalist.com/VBX130_4f.jpg"],
-    "trailer": ["https://v.mydramalist.com/bc6/bc6f45b2a09bd321f2ed4c02b7a5d15f.mp4"],
+    "portada": [
+      "https://i.mydramalist.com/VBX130_4f.jpg"
+    ],
+    "trailer": [
+      "https://v.mydramalist.com/bc6/bc6f45b2a09bd321f2ed4c02b7a5d15f.mp4"
+    ],
     "teaser": [],
     "pilot": [],
     "ost": [],
