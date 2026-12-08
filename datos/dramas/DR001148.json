@@ -1,10 +1,14 @@
 {
   "codigo": "DR001148",
   "bl": false,
-  "titulo": "Kyūmei Byōtō 24-ji — Temporada 3",
+  "titulo": "Emergency Room 24 Hours Season 3",
   "tituloOriginal": "救命病棟24時 第3シリーズ",
-  "alias": ["Emergency Room 24 Hours 3"],
-  "pais": ["JP"],
+  "alias": [
+    "Kyūmei Byōtō 24-ji 3"
+  ],
+  "pais": [
+    "JP"
+  ],
   "idioma": "ja",
   "anio": 2005,
   "tipo": "DR",
@@ -20,32 +24,162 @@
   "estado": "finalizado",
   "estreno": "2005-01-11",
   "finalizacion": "2005-03-22",
-  "generos": ["Drama", "Médico", "Desastres"],
+  "generos": [
+    "Drama",
+    "Médico",
+    "Desastres"
+  ],
   "tags": [
-    "Medicina", "Hospital", "Urgencias", "Terremoto",
-    "Desastre natural", "Catástrofe", "Medicina de emergencia",
-    "Rescate", "Supervivencia", "Médicos", "Enfermería",
-    "Trabajo en equipo", "Solidaridad", "Sacrificio",
-    "Crisis sanitaria", "Vida y muerte"
+    "Medicina",
+    "Hospital",
+    "Urgencias",
+    "Terremoto",
+    "Desastre natural",
+    "Catástrofe",
+    "Medicina de emergencia",
+    "Rescate",
+    "Supervivencia",
+    "Médicos",
+    "Enfermería",
+    "Trabajo en equipo",
+    "Solidaridad",
+    "Sacrificio",
+    "Crisis sanitaria",
+    "Vida y muerte"
   ],
   "personas": [
-    {"nombre": "Shindo Issei", "persona": "PR001309", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kojima Kaede", "persona": "PR001310", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kuroki Harumasa", "persona": "PR001323", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Isobe Nozomi", "persona": "PR001324", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kono Kazuya", "persona": "PR001325", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kono Junsuke", "persona": "PR001326", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Otomo Hazuki", "persona": "PR001327", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Hibiya Manabu", "persona": "PR001328", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Kawarasaki Mieko", "persona": "PR001329", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Sudo Masayo", "persona": "PR001330", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Teraizumi Kaori", "persona": "PR001331", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Kono Keiko", "persona": "PR001332", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Kaga Hiroki", "persona": "PR001333", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Kono Sadao", "persona": "PR001334", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Teraizumi Hayato", "persona": "PR001335", "funcion": ["Actor"], "principal": false},
-    {"persona": "PR001384", "funcion": ["Guionista"]},
-    {"persona": "PR001401", "funcion": ["Director"]}
+    {
+      "nombre": "Shindo Issei",
+      "persona": "PR001309",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kojima Kaede",
+      "persona": "PR001310",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kuroki Harumasa",
+      "persona": "PR001323",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Isobe Nozomi",
+      "persona": "PR001324",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kono Kazuya",
+      "persona": "PR001325",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kono Junsuke",
+      "persona": "PR001326",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Otomo Hazuki",
+      "persona": "PR001327",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hibiya Manabu",
+      "persona": "PR001328",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kawarasaki Mieko",
+      "persona": "PR001329",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sudo Masayo",
+      "persona": "PR001330",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Teraizumi Kaori",
+      "persona": "PR001331",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kono Keiko",
+      "persona": "PR001332",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kaga Hiroki",
+      "persona": "PR001333",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kono Sadao",
+      "persona": "PR001334",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Teraizumi Hayato",
+      "persona": "PR001335",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "persona": "PR001384",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001401",
+      "funcion": [
+        "Director"
+      ]
+    }
   ],
   "ships": [],
   "entidades": [],
@@ -60,7 +194,9 @@
   "relaciones": [],
   "sinopsis": "Un gran terremoto sacude Tokio y convierte el hospital en uno de los principales escenarios de la catástrofe. Mientras los edificios se derrumban y los servicios de emergencia quedan desbordados, Issei Shindo y Kaede Kojima deben coordinarse con el resto del personal para atender a un número creciente de heridos. La falta de recursos, la incertidumbre sobre sus propias familias y la presión de tener que decidir a quién atender primero pondrán a prueba la resistencia y la humanidad de todo el equipo.",
   "multimedia": {
-    "portada": ["https://i.mydramalist.com/aDkgDf.jpg"],
+    "portada": [
+      "https://i.mydramalist.com/aDkgDf.jpg"
+    ],
     "trailer": [],
     "teaser": [],
     "pilot": [],
