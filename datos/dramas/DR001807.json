@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001807",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 6",
+  "tituloOriginal": "孤独のグルメ Season6",
+  "alias": [
+    "Kodoku no Gurume Season 6"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2017,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 6,
+  "episodios": 12,
+  "duracion": 40,
+  "estado": "finalizado",
+  "estreno": "2017-04-08",
+  "finalizacion": "2017-07-01",
+  "activo": true,
+  "revisado": false
+}
