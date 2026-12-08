@@ -26,9 +26,11 @@
   "relaciones": [],
   "activo": true,
   "codigo": "DR001113",
-  "titulo": "Oishii Kyūshoku",
+  "titulo": "School Meals Time",
   "tituloOriginal": "おいしい給食",
-  "alias": [],
+  "alias": [
+    "Oishii Kyūshoku"
+  ],
   "anio": 2019,
   "origen": null,
   "temporada": 1,
