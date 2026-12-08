@@ -1534,6 +1534,7 @@ window.biblioteca = window.biblioteca || [
 	{"codigo":"DR000527","titulo":"The Sleuth of the Ming Dynasty","pais":["CN"],"anio":2020,"tipo":"DR","estado":"finalizado","activo":true,"tieneSinopsis":true,"tieneOrigen":true,"portada":"https://i.mydramalist.com/vWX22f.jpg"},
 	{"codigo":"DR001802","titulo":"The Solitary Gourmet","pais":["JP"],"anio":2012,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":1,"temporadas":11},
 	{"codigo":"DR001787","titulo":"The Solitary Gourmet Season 11","pais":["JP"],"anio":2026,"tipo":"DR","estado":"finalizado","activo":true},
+	{"codigo":"DR001803","titulo":"The Solitary Gourmet Season 2","pais":["JP"],"anio":2012,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":2,"temporadas":11},
 	{"codigo":"DR000484","titulo":"The Sound of Nostalgia","pais":["VN"],"anio":2025,"tipo":"COR","estado":"finalizado","activo":true,"tieneSinopsis":true},
 	{"codigo":"DR001084","titulo":"The Sound of Sugar Cubes","pais":["KR"],"anio":2026,"tipo":"DR","estado":"finalizado","activo":true,"tieneSinopsis":true,"tienePersonas":true,"tieneOrigen":true,"portada":"https://i.mydramalist.com/3vo3lv_4f.jpg","ship":"Yoo Do-hyun & Chan Hyun","numShips":1},
 	{"codigo":"DR000552","titulo":"The Sparkle in Your Eye","pais":["SG"],"anio":2025,"tipo":"DR","estado":"finalizado","activo":true,"tieneSinopsis":true,"portada":"https://i.mydramalist.com/O8WkRP_4f.jpg"},
