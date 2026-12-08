@@ -26,9 +26,11 @@
   "relaciones": [],
   "activo": true,
   "codigo": "DR001115",
-  "titulo": "Oishii Kyūshoku Season 2",
+  "titulo": "School Meals Time Season 2",
   "tituloOriginal": "おいしい給食 season2",
-  "alias": [],
+  "alias": [
+    "Oishii Kyūshoku Season 2"
+  ],
   "anio": 2021,
   "origen": null,
   "temporada": 2,
