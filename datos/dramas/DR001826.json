@@ -1,0 +1,33 @@
+{
+  "codigo": "DR001826",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet 2026 New Year's Eve Special",
+  "tituloOriginal": "孤独のグルメ2026大晦日スペシャル（仮）",
+  "alias": [
+    "Kodoku no Gurume 2026 Ōmisoka Special (Kari)"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2026,
+  "tipo": "ESP",
+  "episodios": 1,
+  "duracion": 90,
+  "estado": "proximo",
+  "estreno": "2026-12-31",
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001802"
+      ],
+      "titulo": "The Solitary Gourmet",
+      "episodios": [],
+      "descripcion": "Especial de Nochevieja anunciado por TV Tokyo para el 31 de diciembre de 2026; título provisional."
+    }
+  ],
+  "activo": true,
+  "revisado": false
+}
