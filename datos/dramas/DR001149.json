@@ -1,10 +1,14 @@
 {
   "codigo": "DR001149",
   "bl": false,
-  "titulo": "Kyūmei Byōtō 24-ji — Temporada 4",
+  "titulo": "Emergency Room 24 Hours Season 4",
   "tituloOriginal": "救命病棟24時 第4シリーズ",
-  "alias": ["Emergency Room 24 Hours 4"],
-  "pais": ["JP"],
+  "alias": [
+    "Kyūmei Byōtō 24-ji 4"
+  ],
+  "pais": [
+    "JP"
+  ],
   "idioma": "ja",
   "anio": 2009,
   "tipo": "DR",
@@ -20,32 +24,157 @@
   "estado": "finalizado",
   "estreno": "2009-08-11",
   "finalizacion": "2009-09-22",
-  "generos": ["Drama", "Médico"],
+  "generos": [
+    "Drama",
+    "Médico"
+  ],
   "tags": [
-    "Medicina", "Hospital", "Urgencias", "Emergencias médicas",
-    "Crisis sanitaria", "Escasez de personal", "Falta de recursos",
-    "Médicos", "Enfermería", "Residentes", "Errores médicos",
-    "Responsabilidad profesional", "Ética médica",
-    "Trabajo en equipo", "Presión laboral", "Vida y muerte"
+    "Medicina",
+    "Hospital",
+    "Urgencias",
+    "Emergencias médicas",
+    "Crisis sanitaria",
+    "Escasez de personal",
+    "Falta de recursos",
+    "Médicos",
+    "Enfermería",
+    "Residentes",
+    "Errores médicos",
+    "Responsabilidad profesional",
+    "Ética médica",
+    "Trabajo en equipo",
+    "Presión laboral",
+    "Vida y muerte"
   ],
   "personas": [
-    {"nombre": "Shindo Issei", "persona": "PR001309", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kojima Kaede", "persona": "PR001310", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Yamashiro Saeko", "persona": "PR001336", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kamoi Chinatsu", "persona": "PR001187", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Hanawa Katsushi", "persona": "PR001337", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Yokomizo Shizuka", "persona": "PR001338", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Kudo Ryosuke", "persona": "PR001339", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Tanbara Hirotsugu", "persona": "PR001340", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Sakaguchi Rie", "persona": "PR001341", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Noguchi Akimitsu", "persona": "PR001342", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Hotta Akiko", "persona": "PR001343", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Saeki Toru", "persona": "PR001344", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Sawai Etsuji", "persona": "PR001345", "funcion": ["Actor"], "principal": true},
-    {"persona": "PR001389", "funcion": ["Guionista"]},
-    {"persona": "PR001391", "funcion": ["Guionista"]},
-    {"persona": "PR001404", "funcion": ["Director"]},
-    {"persona": "PR001405", "funcion": ["Director"]}
+    {
+      "nombre": "Shindo Issei",
+      "persona": "PR001309",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kojima Kaede",
+      "persona": "PR001310",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Yamashiro Saeko",
+      "persona": "PR001336",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kamoi Chinatsu",
+      "persona": "PR001187",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Hanawa Katsushi",
+      "persona": "PR001337",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Yokomizo Shizuka",
+      "persona": "PR001338",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Kudo Ryosuke",
+      "persona": "PR001339",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Tanbara Hirotsugu",
+      "persona": "PR001340",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sakaguchi Rie",
+      "persona": "PR001341",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Noguchi Akimitsu",
+      "persona": "PR001342",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Hotta Akiko",
+      "persona": "PR001343",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Saeki Toru",
+      "persona": "PR001344",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Sawai Etsuji",
+      "persona": "PR001345",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "persona": "PR001389",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001391",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001404",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001405",
+      "funcion": [
+        "Director"
+      ]
+    }
   ],
   "ships": [],
   "entidades": [],
@@ -56,10 +185,22 @@
       "fecha": "2009-07-14",
       "tipo": "Especial",
       "partes": [
-        {"titulo": "Shinsaku! Unmei no Saikai – Yomigaeru Kenshūi Jidai", "fecha": "2009-07-14"},
-        {"titulo": "Shinrai no Tomo to Tsunagu Inochi – Dai 1 Series Kōhen", "fecha": "2009-07-21"},
-        {"titulo": "Kyōfu no Gairai Kanja!? – Dai 2 Series Sōshūhen", "fecha": "2009-07-28"},
-        {"titulo": "Semaru! Saidai no Kiki – Dai 3 Series Tokubetsuhen", "fecha": "2009-08-04"}
+        {
+          "titulo": "Shinsaku! Unmei no Saikai – Yomigaeru Kenshūi Jidai",
+          "fecha": "2009-07-14"
+        },
+        {
+          "titulo": "Shinrai no Tomo to Tsunagu Inochi – Dai 1 Series Kōhen",
+          "fecha": "2009-07-21"
+        },
+        {
+          "titulo": "Kyōfu no Gairai Kanja!? – Dai 2 Series Sōshūhen",
+          "fecha": "2009-07-28"
+        },
+        {
+          "titulo": "Semaru! Saidai no Kiki – Dai 3 Series Tokubetsuhen",
+          "fecha": "2009-08-04"
+        }
       ]
     },
     {
@@ -72,7 +213,9 @@
   "relaciones": [],
   "sinopsis": "Issei Shindo y Kaede Kojima vuelven a encontrarse en un sistema sanitario cada vez más debilitado. La falta de médicos, la escasez de camas, la saturación de las urgencias y los conflictos derivados de los errores médicos amenazan el funcionamiento del centro. En medio de una plantilla agotada y desmotivada, ambos deberán recuperar la confianza en su trabajo y demostrar que todavía es posible ofrecer una atención digna a quienes necesitan ayuda.",
   "multimedia": {
-    "portada": ["https://i.mydramalist.com/wPORJ_4f.jpg"],
+    "portada": [
+      "https://i.mydramalist.com/wPORJ_4f.jpg"
+    ],
     "trailer": [],
     "teaser": [],
     "pilot": [],
