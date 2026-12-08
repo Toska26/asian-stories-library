@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001809",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 8",
+  "tituloOriginal": "孤独のグルメ Season8",
+  "alias": [
+    "Kodoku no Gurume Season 8"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2019,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 8,
+  "episodios": 12,
+  "duracion": 40,
+  "estado": "finalizado",
+  "estreno": "2019-10-05",
+  "finalizacion": "2019-12-21",
+  "activo": true,
+  "revisado": false
+}
