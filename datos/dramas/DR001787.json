@@ -13,10 +13,14 @@
   "idioma": "ja",
   "anio": 2026,
   "tipo": "DR",
-  "temporadas": 1,
-  "temporada": 1,
+  "temporadas": 11,
+  "temporada": 11,
   "estado": "finalizado",
   "estreno": "2026-04-03",
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "serie": "SR001802",
+  "episodios": 12,
+  "duracion": 40,
+  "finalizacion": "2026-06-19"
 }
