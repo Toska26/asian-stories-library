@@ -1,10 +1,14 @@
 {
   "codigo": "DR001147",
   "bl": false,
-  "titulo": "Kyūmei Byōtō 24-ji — Temporada 2",
+  "titulo": "Emergency Room 24 Hours Season 2",
   "tituloOriginal": "救命病棟24時 第2シリーズ",
-  "alias": ["Emergency Room 24 Hours 2"],
-  "pais": ["JP"],
+  "alias": [
+    "Kyūmei Byōtō 24-ji 2"
+  ],
+  "pais": [
+    "JP"
+  ],
   "idioma": "ja",
   "anio": 2001,
   "tipo": "DR",
@@ -20,31 +24,147 @@
   "estado": "finalizado",
   "estreno": "2001-07-03",
   "finalizacion": "2001-09-18",
-  "generos": ["Drama", "Médico"],
+  "generos": [
+    "Drama",
+    "Médico"
+  ],
   "tags": [
-    "Medicina", "Hospital", "Urgencias", "Emergencias médicas",
-    "Médicos", "Enfermería", "Cirugía", "Trabajo en equipo",
-    "Liderazgo", "Conflictos profesionales", "Ética médica",
-    "Presión laboral", "Vida y muerte", "Superación personal"
+    "Medicina",
+    "Hospital",
+    "Urgencias",
+    "Emergencias médicas",
+    "Médicos",
+    "Enfermería",
+    "Cirugía",
+    "Trabajo en equipo",
+    "Liderazgo",
+    "Conflictos profesionales",
+    "Ética médica",
+    "Presión laboral",
+    "Vida y muerte",
+    "Superación personal"
   ],
   "personas": [
-    {"nombre": "Shindo Issei", "persona": "PR001309", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kosaka Tamaki", "persona": "PR001317", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Yabe Junpei", "persona": "PR001318", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Sakurai Yuki", "persona": "PR001311", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Otagawa Natsu", "persona": "PR001319", "funcion": ["Actor"], "principal": true},
-    {"nombre": "Kanbayashi Chiharu", "persona": "PR001248", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Baba Musashi", "persona": "PR001320", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Jojima Shun", "persona": "PR001321", "funcion": ["Actor"], "principal": false},
-    {"nombre": "Odagiri Kaoru", "persona": "PR001322", "funcion": ["Actor"], "principal": false},
-    {"persona": "PR001384", "funcion": ["Guionista"]},
-    {"persona": "PR001385", "funcion": ["Guionista"]},
-    {"persona": "PR001387", "funcion": ["Guionista"]},
-    {"persona": "PR001396", "funcion": ["Director"]},
-    {"persona": "PR001397", "funcion": ["Director"]},
-    {"persona": "PR001398", "funcion": ["Director"]},
-    {"persona": "PR001399", "funcion": ["Director"]},
-    {"persona": "PR001400", "funcion": ["Director"]}
+    {
+      "nombre": "Shindo Issei",
+      "persona": "PR001309",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kosaka Tamaki",
+      "persona": "PR001317",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Yabe Junpei",
+      "persona": "PR001318",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Sakurai Yuki",
+      "persona": "PR001311",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Otagawa Natsu",
+      "persona": "PR001319",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": true
+    },
+    {
+      "nombre": "Kanbayashi Chiharu",
+      "persona": "PR001248",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Baba Musashi",
+      "persona": "PR001320",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Jojima Shun",
+      "persona": "PR001321",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "nombre": "Odagiri Kaoru",
+      "persona": "PR001322",
+      "funcion": [
+        "Actor"
+      ],
+      "principal": false
+    },
+    {
+      "persona": "PR001384",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001385",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001387",
+      "funcion": [
+        "Guionista"
+      ]
+    },
+    {
+      "persona": "PR001396",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001397",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001398",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001399",
+      "funcion": [
+        "Director"
+      ]
+    },
+    {
+      "persona": "PR001400",
+      "funcion": [
+        "Director"
+      ]
+    }
   ],
   "ships": [],
   "entidades": [],
@@ -52,7 +172,9 @@
   "relaciones": [],
   "sinopsis": "Dos años y medio después de los acontecimientos de la primera temporada, Issei Shindo regresa a un nuevo centro de emergencias. Allí deberá trabajar junto a Tamaki Kosaka, una médica con una visión distinta de la medicina y del funcionamiento del hospital. Entre las urgencias cotidianas, los conflictos internos, las diferencias de criterio y las disputas profesionales, el equipo tendrá que aprender a colaborar para proteger a sus pacientes.",
   "multimedia": {
-    "portada": ["https://i.mydramalist.com/aVXEyf.jpg"],
+    "portada": [
+      "https://i.mydramalist.com/aVXEyf.jpg"
+    ],
     "trailer": [],
     "teaser": [],
     "pilot": [],
