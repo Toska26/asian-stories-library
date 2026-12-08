@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001803",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 2",
+  "tituloOriginal": "孤独のグルメ Season2",
+  "alias": [
+    "Kodoku no Gurume Season 2"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2012,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 2,
+  "episodios": 12,
+  "duracion": 47,
+  "estado": "finalizado",
+  "estreno": "2012-10-10",
+  "finalizacion": "2012-12-26",
+  "activo": true,
+  "revisado": false
+}
