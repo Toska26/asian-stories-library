@@ -1,0 +1,34 @@
+{
+  "codigo": "DR001812",
+  "bl": false,
+  "gl": false,
+  "titulo": "Summer Hakata Business Trip Special",
+  "tituloOriginal": "孤独のグルメ Season4 特別編 真夏の博多出張スペシャル",
+  "alias": [
+    "Kodoku no Gurume Season 4 Tokubetsu-hen: Manatsu no Hakata Shucchō Special"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2014,
+  "tipo": "ESP",
+  "episodios": 1,
+  "duracion": 55,
+  "estado": "finalizado",
+  "estreno": "2014-08-09",
+  "finalizacion": "2014-08-09",
+  "relaciones": [
+    {
+      "tipo": "especial_de",
+      "codigos": [
+        "DR001802"
+      ],
+      "titulo": "The Solitary Gourmet",
+      "episodios": [],
+      "descripcion": "Especial televisivo independiente vinculado a la serie The Solitary Gourmet."
+    }
+  ],
+  "activo": true,
+  "revisado": false
+}
