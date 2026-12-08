@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001804",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 3",
+  "tituloOriginal": "孤独のグルメ Season3",
+  "alias": [
+    "Kodoku no Gurume Season 3"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2013,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 3,
+  "episodios": 12,
+  "duracion": 47,
+  "estado": "finalizado",
+  "estreno": "2013-07-10",
+  "finalizacion": "2013-09-25",
+  "activo": true,
+  "revisado": false
+}
