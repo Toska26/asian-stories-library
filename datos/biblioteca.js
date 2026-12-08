@@ -1534,7 +1534,7 @@ window.biblioteca = window.biblioteca || [
 	{"codigo":"DR000527","titulo":"The Sleuth of the Ming Dynasty","pais":["CN"],"anio":2020,"tipo":"DR","estado":"finalizado","activo":true,"tieneSinopsis":true,"tieneOrigen":true,"portada":"https://i.mydramalist.com/vWX22f.jpg"},
 	{"codigo":"DR001802","titulo":"The Solitary Gourmet","pais":["JP"],"anio":2012,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":1,"temporadas":11},
 	{"codigo":"DR001811","titulo":"The Solitary Gourmet Season 10","pais":["JP"],"anio":2022,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":10,"temporadas":11},
-	{"codigo":"DR001787","titulo":"The Solitary Gourmet Season 11","pais":["JP"],"anio":2026,"tipo":"DR","estado":"finalizado","activo":true},
+	{"codigo":"DR001787","titulo":"The Solitary Gourmet Season 11","pais":["JP"],"anio":2026,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":11,"temporadas":11},
 	{"codigo":"DR001803","titulo":"The Solitary Gourmet Season 2","pais":["JP"],"anio":2012,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":2,"temporadas":11},
 	{"codigo":"DR001804","titulo":"The Solitary Gourmet Season 3","pais":["JP"],"anio":2013,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":3,"temporadas":11},
 	{"codigo":"DR001805","titulo":"The Solitary Gourmet Season 4","pais":["JP"],"anio":2014,"tipo":"DR","estado":"finalizado","activo":true,"serie":"SR001802","temporada":4,"temporadas":11},
