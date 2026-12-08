@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001827",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Essence of Weekend Travel",
+  "tituloOriginal": "週末旅の極意～夫婦ってそんな簡単じゃないもの～",
+  "alias": [
+    "Shūmatsu Tabi no Gokui"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2023,
+  "tipo": "DR",
+  "serie": "SR001827",
+  "temporadas": 3,
+  "temporada": 1,
+  "episodios": 8,
+  "duracion": 30,
+  "estado": "finalizado",
+  "estreno": "2023-07-05",
+  "finalizacion": "2023-08-23",
+  "activo": true,
+  "revisado": false
+}
