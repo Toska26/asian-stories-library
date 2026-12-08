@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001828",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Essence of Weekend Travel Season 2",
+  "tituloOriginal": "週末旅の極意2～家族って近くにいて遠いもの～",
+  "alias": [
+    "Shūmatsu Tabi no Gokui 2"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2025,
+  "tipo": "DR",
+  "serie": "SR001827",
+  "temporadas": 3,
+  "temporada": 2,
+  "episodios": 8,
+  "duracion": 30,
+  "estado": "finalizado",
+  "estreno": "2025-01-09",
+  "finalizacion": "2025-02-27",
+  "activo": true,
+  "revisado": false
+}
