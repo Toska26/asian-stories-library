@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001810",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 9",
+  "tituloOriginal": "孤独のグルメ Season9",
+  "alias": [
+    "Kodoku no Gurume Season 9"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2021,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 9,
+  "episodios": 12,
+  "duracion": 40,
+  "estado": "finalizado",
+  "estreno": "2021-07-10",
+  "finalizacion": "2021-09-25",
+  "activo": true,
+  "revisado": false
+}
