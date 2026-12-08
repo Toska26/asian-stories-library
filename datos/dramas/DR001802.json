@@ -22,5 +22,142 @@
   "estreno": "2012-01-05",
   "finalizacion": "2012-03-22",
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "relaciones": [
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001812"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001813"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001814"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001815"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001816"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001817"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001818"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001819"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001820"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001821"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001822"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001823"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001824"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "especial",
+      "codigos": [
+        "DR001826"
+      ],
+      "titulo": "",
+      "episodios": [],
+      "descripcion": "Especial televisivo de The Solitary Gourmet."
+    },
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001825"
+      ],
+      "titulo": "The Solitary Gourmet: Each One's Solitary Gourmet",
+      "episodios": [],
+      "descripcion": "Serie derivada de The Solitary Gourmet, centrada en historias gastronómicas de distintos personajes."
+    }
+  ]
 }
