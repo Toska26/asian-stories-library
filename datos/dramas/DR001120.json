@@ -26,9 +26,11 @@
   "relaciones": [],
   "activo": true,
   "codigo": "DR001120",
-  "titulo": "Oishii Kyūshoku Season 4",
+  "titulo": "School Meals Time Season 4",
   "tituloOriginal": "おいしい給食 season4",
-  "alias": [],
+  "alias": [
+    "Oishii Kyūshoku Season 4"
+  ],
   "anio": 2026,
   "origen": null,
   "temporada": 4,
