@@ -1,0 +1,36 @@
+{
+  "codigo": "DR001825",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet: Each One's Solitary Gourmet",
+  "tituloOriginal": "それぞれの孤独のグルメ",
+  "alias": [
+    "Sorezore no Kodoku no Gurume"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2024,
+  "tipo": "ANT",
+  "temporadas": 1,
+  "temporada": 1,
+  "episodios": 12,
+  "duracion": 40,
+  "estado": "finalizado",
+  "estreno": "2024-10-04",
+  "finalizacion": "2024-12-20",
+  "relaciones": [
+    {
+      "tipo": "spin_off",
+      "codigos": [
+        "DR001802"
+      ],
+      "titulo": "The Solitary Gourmet",
+      "episodios": [],
+      "descripcion": "Serie derivada de The Solitary Gourmet; antología de historias centradas en distintos personajes y sus experiencias gastronómicas."
+    }
+  ],
+  "activo": true,
+  "revisado": false
+}
