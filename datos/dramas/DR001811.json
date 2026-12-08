@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001811",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 10",
+  "tituloOriginal": "孤独のグルメ Season10",
+  "alias": [
+    "Kodoku no Gurume Season 10"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2022,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 10,
+  "episodios": 12,
+  "duracion": 40,
+  "estado": "finalizado",
+  "estreno": "2022-10-08",
+  "finalizacion": "2022-12-24",
+  "activo": true,
+  "revisado": false
+}
