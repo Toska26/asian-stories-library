@@ -1,0 +1,26 @@
+{
+  "codigo": "DR001806",
+  "bl": false,
+  "gl": false,
+  "titulo": "The Solitary Gourmet Season 5",
+  "tituloOriginal": "孤独のグルメ Season5",
+  "alias": [
+    "Kodoku no Gurume Season 5"
+  ],
+  "pais": [
+    "JP"
+  ],
+  "idioma": "ja",
+  "anio": 2015,
+  "tipo": "DR",
+  "serie": "SR001802",
+  "temporadas": 11,
+  "temporada": 5,
+  "episodios": 12,
+  "duracion": 40,
+  "estado": "finalizado",
+  "estreno": "2015-10-03",
+  "finalizacion": "2015-12-19",
+  "activo": true,
+  "revisado": false
+}
