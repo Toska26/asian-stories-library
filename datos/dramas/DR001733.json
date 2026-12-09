@@ -13,8 +13,31 @@
   "tipo": "DR",
   "temporadas": 1,
   "temporada": 1,
-  "estado": "",
+  "estado": "finalizado",
   "estreno": "2026-01-14",
   "activo": true,
-  "revisado": false
+  "revisado": false,
+  "episodios": 10,
+  "duracion": 60,
+  "finalizacion": "2026-03-25",
+  "entidades": [
+    {
+      "codigo": "EN000177",
+      "funcion": [
+        "Emisora"
+      ]
+    },
+    {
+      "codigo": "EN000179",
+      "funcion": [
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000204",
+      "funcion": [
+        "Productora"
+      ]
+    }
+  ]
 }
