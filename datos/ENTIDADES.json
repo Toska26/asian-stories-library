@@ -2102,5 +2102,68 @@
       "Plataforma"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000204",
+    "nombre": "Lat-Lon",
+    "alias": [],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000205",
+    "nombre": "Izumi TV Production",
+    "alias": [
+      "泉放送制作",
+      "株式会社泉放送制作",
+      "Izumi Hoso Seisaku",
+      "Izumi TV Production, Inc."
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000206",
+    "nombre": "Yoshimoto Kogyo",
+    "alias": [
+      "吉本興業",
+      "吉本興業株式会社",
+      "Yoshimoto Kogyo Co., Ltd."
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000207",
+    "nombre": "82style",
+    "alias": [
+      "82スタイル"
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
+  },
+  {
+    "codigo": "EN000208",
+    "nombre": "Hulu",
+    "alias": [
+      "フールー"
+    ],
+    "pais": "US",
+    "tipos": [
+      "Plataforma"
+    ],
+    "activo": true
   }
 ]
