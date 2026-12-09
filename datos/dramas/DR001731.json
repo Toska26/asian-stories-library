@@ -1,9 +1,9 @@
 {
   "codigo": "DR001731",
   "titulo": "AKIBA LOST",
-  "tituloOriginal": "アキバロスト",
+  "tituloOriginal": "AKIBA LOST",
   "alias": [
-    "Akiba Rosuto"
+    "AKIBA LOST"
   ],
   "pais": [
     "JP"
@@ -18,7 +18,7 @@
   "activo": true,
   "revisado": false,
   "episodios": 6,
-  "duracion": 30,
+  "duracion": 22,
   "finalizacion": "2026-03-03",
   "entidades": [
     {
@@ -31,6 +31,12 @@
       "codigo": "EN000179",
       "funcion": [
         "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000208",
+      "funcion": [
+        "Plataforma"
       ]
     }
   ]
