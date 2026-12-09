@@ -6,7 +6,7 @@
   "pais": [
     "JP"
   ],
-  "idioma": "Japonés",
+  "idioma": "ja",
   "anio": 2026,
   "tipo": "DR",
   "temporadas": 1,
@@ -25,6 +25,12 @@
       "codigo": "EN000170",
       "funcion": [
         "Emisora",
+        "Productora"
+      ]
+    },
+    {
+      "codigo": "EN000209",
+      "funcion": [
         "Productora"
       ]
     }
