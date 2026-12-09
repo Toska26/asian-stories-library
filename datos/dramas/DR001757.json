@@ -25,15 +25,9 @@
   "finalizacion": "2026-04-26",
   "entidades": [
     {
-      "codigo": "EN000208",
-      "funcion": [
-        "Plataforma"
-      ]
-    },
-    {
       "codigo": "EN000177",
       "funcion": [
-        "Productora"
+        "Emisora"
       ]
     },
     {
