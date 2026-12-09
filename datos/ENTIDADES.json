@@ -2165,5 +2165,19 @@
       "Plataforma"
     ],
     "activo": true
+  },
+  {
+    "codigo": "EN000209",
+    "nombre": "TBS Sparkle",
+    "alias": [
+      "株式会社TBSスパークル",
+      "TBSスパークル",
+      "TBS Sparkle, Inc."
+    ],
+    "pais": "JP",
+    "tipos": [
+      "Productora"
+    ],
+    "activo": true
   }
 ]
